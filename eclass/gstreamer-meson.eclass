@@ -72,7 +72,7 @@ case ${GST_PLUGINS_MULTILIB} in
 esac
 
 # Bump based on upstream release notes
-if [[ ${PV} =~ 1.26.* ]]; then
+if ver_test -ge 1.26; then
 	BDEPEND=">=dev-build/meson-1.4"
 fi
 
