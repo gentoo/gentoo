@@ -839,8 +839,12 @@ cargo_src_compile() {
 # In some cases workspaces need an alternative --path parameter.
 # Defaults to '--path ./' if no path is specified.
 # '--path ./somedir' can be passed directly to cargo_src_install.
+#
+# Banned starting EAPI 9.
 cargo_src_install() {
 	debug-print-function ${FUNCNAME} "$@"
+
+	[[ ${EAPI} = 8 ]] || die "cargo.eclass: src_install no longer provided since EAPI 9"
 
 	_cargo_check_initialized
 
