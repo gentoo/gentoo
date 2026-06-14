@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 JAVA_PKG_IUSE="doc source test"
 JAVA_TESTING_FRAMEWORKS="junit-4"
@@ -17,13 +17,13 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="amd64 arm64 ppc64"
 
-CP_DEPEND=">=dev-java/guava-33.4.8:0"
+CP_DEPEND=">=dev-java/guava-33.4.8:33.4.8"
 
 DEPEND="
 	${CP_DEPEND}
 	>=virtual/jdk-1.8:*
 	test? (
-		>=dev-java/guava-testlib-33.4.8:0
+		>=dev-java/guava-testlib-33.4.8:33.4.8
 		dev-java/velocity:0
 		dev-java/truth:0
 	)
@@ -35,5 +35,5 @@ RDEPEND="
 "
 
 JAVA_SRC_DIR="src/main/java"
-JAVA_TEST_GENTOO_CLASSPATH="guava-testlib,junit-4,truth,velocity"
+JAVA_TEST_GENTOO_CLASSPATH="guava-testlib-33.4.8,junit-4,truth,velocity"
 JAVA_TEST_SRC_DIR="src/test/java"
