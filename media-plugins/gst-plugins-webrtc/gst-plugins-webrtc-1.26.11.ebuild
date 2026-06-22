@@ -28,6 +28,14 @@ PATCHES=(
 
 src_prepare() {
 	default
+
+	if has_version ">=dev-cpp/abseil-cpp-20260107.0"; then
+		# Abseil-cpp comes as a dependency of webrtc-audio-processing
+		# needs >=c++20, bug #977896
+		sed -e "s|default_cppstd = 'cpp_std=c++17'|default_cppstd = 'cpp_std=c++20'|" \
+			-i ext/webrtcdsp/meson.build || die
+	fi
+
 	gstreamer_system_package \
 		gstwebrtc_dep:gstreamer-webrtc \
 		gstsctp_dep:gstreamer-sctp \
