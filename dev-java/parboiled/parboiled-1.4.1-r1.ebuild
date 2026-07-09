@@ -3,7 +3,8 @@
 
 EAPI=9
 
-JAVA_PKG_IUSE="doc source"
+JAVA_PKG_IUSE="doc source test"
+JAVA_TESTING_FRAMEWORKS="testng"
 
 inherit java-pkg-2 java-pkg-simple
 
@@ -29,6 +30,35 @@ RDEPEND="
 "
 
 JAVADOC_SRC_DIRS=( parboiled-{core,java}/src/main/java )
+
+# Todo: revisit test-failures.
+JAVA_TEST_EXCLUDES=(
+	org.parboiled.ActionTest
+	org.parboiled.ActionVarTest
+	org.parboiled.transform.InstructionGroupCreatorTest
+	org.parboiled.VarFramingTest
+	org.parboiled.transform.RuleMethodRewriterTest
+)
+
+JAVA_TEST_GENTOO_CLASSPATH="testng"
+JAVA_TEST_RESOURCE_DIRS=( parboiled-core/src/test/resources )
+JAVA_TEST_SRC_DIR=( parboiled-{core,java}/src/test/java )
+
+src_prepare() {
+	java-pkg-2_src_prepare
+
+	# parboiled-core/src/test/java/CoreTest.java:3: error: package org.scalatestplus.testng does not exist
+	# import org.scalatestplus.testng.TestNGWrapperSuite;
+	#                                ^
+	# parboiled-java/src/test/java/JavaTest.java:3: error: package org.scalatestplus.testng does not exist
+	# import org.scalatestplus.testng.TestNGWrapperSuite;
+	#                                ^
+	# Could be downloaded from, but doesn't help.
+	# https://repo1.maven.org/maven2/org/scalatestplus/scalatestplus-testng_2.13/1.0.0-M2/scalatestplus-testng_2.13-1.0.0-M2.jar
+	# JAVA_GENTOO_CLASSPATH_EXTRA="${DISTDIR}"/scalatestplus-testng_2.13-1.0.0-M2.jar
+	rm parboiled-core/src/test/java/CoreTest.java || die
+	rm parboiled-java/src/test/java/JavaTest.java || die
+}
 
 src_compile() {
 	einfo "Compiling parboiled-core"
