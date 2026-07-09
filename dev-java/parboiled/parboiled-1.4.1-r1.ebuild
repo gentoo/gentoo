@@ -4,10 +4,6 @@
 EAPI=9
 
 JAVA_PKG_IUSE="doc source"
-MAVEN_PROVIDES="
-	org.parboiled:parboiled-core:${PV}
-	org.parboiled:parboiled-java:${PV}
-"
 
 inherit java-pkg-2 java-pkg-simple
 
@@ -21,10 +17,16 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 CP_DEPEND="dev-java/asm:0"
-DEPEND="${CP_DEPEND}
-	>=virtual/jdk-11:*"
-RDEPEND="${CP_DEPEND}
-	>=virtual/jre-1.8:*"
+
+DEPEND="
+	${CP_DEPEND}
+	>=virtual/jdk-11:*
+"
+
+RDEPEND="
+	${CP_DEPEND}
+	>=virtual/jre-1.8:*
+"
 
 src_compile() {
 	einfo "Compiling parboiled-core"
