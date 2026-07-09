@@ -28,6 +28,8 @@ RDEPEND="
 	>=virtual/jre-1.8:*
 "
 
+JAVADOC_SRC_DIRS=( parboiled-{core,java}/src/main/java )
+
 src_compile() {
 	einfo "Compiling parboiled-core"
 	JAVA_JAR_FILENAME="parboiled-core.jar"
@@ -43,14 +45,8 @@ src_compile() {
 	JAVA_GENTOO_CLASSPATH_EXTRA+=":parboiled-java.jar"
 	rm -r target || die
 
-	if use doc; then
-		JAVA_SRC_DIR=(
-			"parboiled-core/src/main/java"
-			"parboiled-java/src/main/java"
-		)
-		JAVA_JAR_FILENAME="ignoreme.jar"
-		java-pkg-simple_src_compile
-	fi
+	JAVADOC_CLASSPATH="${JAVA_GENTOO_CLASSPATH}"
+	use doc && ejavadoc
 }
 
 src_install() {
@@ -58,10 +54,6 @@ src_install() {
 
 	java-pkg_dojar "parboiled-core.jar"
 	java-pkg_dojar "parboiled-java.jar"
-
-	if use doc; then
-		java-pkg_dojavadoc target/api
-	fi
 
 	if use source; then
 		java-pkg_dosrc "parboiled-core/src/main/java/*"
