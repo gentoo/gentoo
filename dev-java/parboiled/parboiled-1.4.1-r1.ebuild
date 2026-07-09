@@ -50,13 +50,7 @@ src_compile() {
 }
 
 src_install() {
-	default
-
-	java-pkg_dojar "parboiled-core.jar"
-	java-pkg_dojar "parboiled-java.jar"
-
-	if use source; then
-		java-pkg_dosrc "parboiled-core/src/main/java/*"
-		java-pkg_dosrc "parboiled-java/src/main/java/*"
-	fi
+	JAVA_SRC_DIR=( parboiled-{core,java}/src/main/java/* ) # for the 'source' flag
+	java-pkg_dojar parboiled-core.jar
+	java-pkg-simple_src_install
 }
