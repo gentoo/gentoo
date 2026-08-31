@@ -71,10 +71,10 @@ multilib_src_configure() {
 		$(meson_native_use_feature doc documentation)
 		$(meson_feature lzma minidebuginfo)
 		$(meson_feature zlib zlibdebuginfo)
-		# conservative_checks: validate memory addresses before use; as of 1.0.1,
-		# only x86_64 supports this, yet may be useful for debugging, couple it with
-		# debug useflag.
-		$(meson_use debug conservative_checks)
+		# Leave conservative_checks at its upstream default (enabled): it makes
+		# the unwinder validate addresses before dereferencing them, so bad CFI
+		# or a corrupt stack ends the unwind instead of faulting inside
+		# libunwind, which typically happens in a crash handler.
 		$(meson_use debug debug_logs)
 	)
 
