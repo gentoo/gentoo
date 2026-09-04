@@ -1,7 +1,7 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 JAVA_PKG_IUSE="doc source test"
 MAVEN_ID="com.gitlab.pdftk-java:pdftk-java:3.3.3"
@@ -30,7 +30,7 @@ SLOT="0"
 # Switch back to bcprov:0 once pdftk updates its bcprov dependency.
 CP_DEPEND="
 	dev-java/bcprov:0
-	dev-java/commons-lang:3.6
+	dev-java/commons-lang:0
 "
 
 DEPEND="
@@ -58,7 +58,6 @@ JAVA_TEST_GENTOO_CLASSPATH="junit-4,system-rules"
 JAVA_TEST_SRC_DIR="test"
 
 src_prepare() {
-	default #780585
 	java-pkg-2_src_prepare
 	mkdir resources || die
 	cp -r {,resources/}java || die
