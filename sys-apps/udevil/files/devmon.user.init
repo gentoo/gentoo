@@ -1,0 +1,6 @@
+#!/sbin/openrc-run
+
+description="Mount external storage media (such as pendrives) automatically with udevil's devmon."
+
+supervisor=supervise-daemon
+command="/usr/bin/devmon"
