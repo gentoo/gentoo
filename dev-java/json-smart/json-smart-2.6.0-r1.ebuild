@@ -51,13 +51,8 @@ src_compile() {
 }
 
 src_install() {
-	einstalldocs
+	java-pkg-simple_src_install
 	java-pkg_dojar "accessors-smart.jar"
-	java-pkg_dojar "json-smart.jar"
-
-	if use doc; then
-		java-pkg_dojavadoc target/api
-	fi
 
 	if use source; then
 		java-pkg_dosrc "accessors-smart/src/main/java/*"
