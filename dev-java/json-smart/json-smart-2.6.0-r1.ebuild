@@ -5,10 +5,6 @@ EAPI=9
 
 JAVA_PKG_IUSE="doc source test"
 JAVA_TESTING_FRAMEWORKS="junit-jupiter"
-MAVEN_PROVIDES="
-	net.minidev:accessors-smart:${PV}
-	net.minidev:json-smart:${PV}
-"
 
 inherit java-pkg-2 java-pkg-simple junit5
 
