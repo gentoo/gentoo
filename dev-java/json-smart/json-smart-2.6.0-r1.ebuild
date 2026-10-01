@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 JAVA_PKG_IUSE="doc source test"
 JAVA_TESTING_FRAMEWORKS="junit-jupiter"
@@ -21,9 +21,10 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="amd64 arm64 ppc64"
 
+# max jdk-25 because of bug #983563
 DEPEND="
 	dev-java/asm:0
-	>=virtual/jdk-1.8:*
+	<virtual/jdk-26
 	test? ( dev-java/opentest4j:0 )
 "
 
