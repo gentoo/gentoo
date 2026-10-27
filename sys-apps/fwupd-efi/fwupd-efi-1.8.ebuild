@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{11..14} )
 
-inherit meson python-any-r1 secureboot
+inherit meson python-any-r1 secureboot toolchain-funcs
 
 DESCRIPTION="EFI executable for fwupd"
 HOMEPAGE="https://fwupd.org"
@@ -47,6 +47,11 @@ src_prepare() {
 }
 
 src_configure() {
+	# mold rejects OUTPUT_ARCH in the EFI linker script (bug #965314).
+	if tc-ld-is-mold; then
+		tc-ld-force-bfd
+	fi
+
 	local emesonargs=(
 		-Defi-libdir="${EPREFIX}"/usr/$(get_libdir)
 		-Defi_sbat_distro_id="gentoo"
