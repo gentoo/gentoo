@@ -1,4 +1,4 @@
-# Copyright 2019-2025 Gentoo Authors
+# Copyright 2019-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -13,7 +13,7 @@ if [[ ${PV} == *9999 ]]; then
 	EGIT_REPO_URI="https://git.sr.ht/~rjarry/aerc"
 else
 	SRC_URI="https://git.sr.ht/~rjarry/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz"
-	SRC_URI+=" https://dev.gentoo.org/~williamh/dist/${P}-deps.tar.xz"
+	SRC_URI+=" https://github.com/gentoo-golang-dist/${PN}/releases/download/${PV}/${P}-deps.tar.xz"
 	KEYWORDS="~amd64 ~ppc64"
 fi
 
@@ -26,7 +26,7 @@ DEPEND="${COMMON_DEPEND}"
 RDEPEND="${COMMON_DEPEND}"
 BDEPEND="
 	>=app-text/scdoc-1.11.3
-	>=dev-lang/go-1.24.3
+	>=dev-lang/go-1.26.0
 "
 
 src_unpack() {
