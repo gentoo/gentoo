@@ -46,10 +46,13 @@ DEPEND="
 	>=app-text/doxygen-1.13.0[dot]
 	dev-libs/boost:=
 	dev-libs/libfmt
+	$( python_gen_cond_dep 'dev-python/jinja2[${PYTHON_USEDEP}]' )
 	python? (
 		$(python_gen_cond_dep '
 			dev-python/cython[${PYTHON_USEDEP}]
 			dev-python/pip[${PYTHON_USEDEP}]
+			dev-python/setuptools[${PYTHON_USEDEP}]
+			dev-python/wheel[${PYTHON_USEDEP}]
 		')
 	)
 	test? (
