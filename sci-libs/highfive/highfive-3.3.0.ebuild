@@ -28,7 +28,7 @@ DEPEND="
 	${RDEPEND}
 	test? (
 		>=dev-cpp/catch-3.4.0:0
-		dev-cpp/eigen
+		dev-cpp/eigen:=
 		dev-libs/boost
 		media-libs/opencv
 	)
