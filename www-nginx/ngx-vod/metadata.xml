@@ -10,7 +10,7 @@
 		<name>Proxy Maintainers</name>
 	</maintainer>
 	<upstream>
-		<bugs-to>https://github.com/kaltura/nginx-vod-module/issues</bugs-to>
-		<remote-id type="github">kaltura/nginx-vod-module</remote-id>
+		<bugs-to>https://github.com/dio-az/nginx-vod-module/issues</bugs-to>
+		<remote-id type="github">dio-az/nginx-vod-module</remote-id>
 	</upstream>
 </pkgmetadata>
