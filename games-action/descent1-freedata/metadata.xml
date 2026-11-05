@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="project" proxied="maintainer-and-proxy">
+	<maintainer type="project">
 		<email>games@gentoo.org</email>
 		<name>Gentoo Games Project</name>
-	</maintainer>
-	<maintainer type="person" proxied="yes">
-		<email>iansilvester@fastmail.fm</email>
-		<name>Ian Silvester</name>
 	</maintainer>
 	<longdescription>
 		Descent 1 is a classic first-person shooter released in 1995
