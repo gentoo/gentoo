@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="person" proxied="maintainer-and-proxy">
+	<maintainer type="person">
 		<email>arthurzam@gentoo.org</email>
 		<name>Arthur Zamarin</name>
 	</maintainer>
 	<maintainer type="person">
 		<email>prometheanfire@gentoo.org</email>
 		<name>Matthew Thode</name>
-	</maintainer>
-	<maintainer type="person" proxied="yes">
-		<email>leohdz172@proton.me</email>
-		<name>Leonardo Hernández Hernández</name>
 	</maintainer>
 	<longdescription lang="en">
 		Pluggable, composable, unopinionated modules for building a Wayland
