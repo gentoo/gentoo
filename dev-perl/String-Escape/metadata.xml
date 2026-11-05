@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-    <maintainer type="person" proxied="yes">
-        <email>mb@cattlegrid.info</email>
-        <name>Michele Beltrame</name>
-    </maintainer>
-    <maintainer type="project" proxied="maintainer-and-proxy">
+    <maintainer type="project">
         <email>perl@gentoo.org</email>
         <name>Gentoo Perl Project</name>
     </maintainer>
