@@ -5,13 +5,9 @@
     <email>sci@gentoo.org</email>
     <name>Gentoo Science Project</name>
   </maintainer>
-  <maintainer type="person" proxied="maintainer-and-proxy">
+  <maintainer type="person">
     <email>candrews@gentoo.org</email>
     <name>Craig Andrews</name>
-  </maintainer>
-  <maintainer type="person" proxied="yes">
-    <email>gentoo@holzke.net</email>
-    <name>Wilfried Holzke</name>
   </maintainer>
   <upstream>
     <remote-id type="pypi">CppHeaderParser</remote-id>
