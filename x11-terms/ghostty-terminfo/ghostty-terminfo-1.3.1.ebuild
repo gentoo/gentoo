@@ -6,7 +6,7 @@ EAPI=8
 DESCRIPTION="Terminfo for ghostty, a fast, feature-rich, and cross-platform terminal emulator"
 HOMEPAGE="https://ghostty.org/ https://github.com/ghostty-org/ghostty"
 
-# NOTE: Keep in sync with x11-terms/ghostty ebuilds.
+# NOTE: Keep in sync with gui-terms/ghostty ebuilds.
 declare -g -r -A ZBS_DEPENDENCIES=(
 	[N-V-__8AAAzZywE3s51XfsLbP9eyEw57ae9swYB9aGB6fCMs.tar.gz]='https://deps.files.ghostty.org/wuffs-122037b39d577ec2db3fd7b2130e7b69ef6cc1807d68607a7c232c958315d381b5cd.tar.gz'
 	[N-V-__8AAB0eQwD-0MdOEBmz7intriBReIsIDNlukNVoNu6o.tar.gz]='https://deps.files.ghostty.org/zlib-1220fed0c74e1019b3ee29edae2051788b080cd96e90d56836eea857b0b966742efb.tar.gz'

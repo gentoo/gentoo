@@ -30,7 +30,7 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="static-libs"
 RESTRICT="test"
 
-RDEPEND="!<x11-terms/ghostty-1.4.0-r1"
+RDEPEND="!<gui-terms/ghostty-1.4.0-r1"
 
 src_configure() {
 	local my_zbs_args=(

@@ -3,3 +3,4 @@ slotmove kde-plasma/kup 0 6
 move x11-misc/sddm gui-apps/sddm
 move app-portage/gentoo-reminders app-portage/gentoodo
 move x11-terms/alacritty gui-terms/alacritty
+move x11-terms/ghostty gui-terms/ghostty
