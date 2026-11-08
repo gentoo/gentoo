@@ -83,6 +83,7 @@ gnustep-base
 gnustep-libs
 gui-apps
 gui-libs
+gui-terms
 gui-wm
 kde-apps
 kde-frameworks
