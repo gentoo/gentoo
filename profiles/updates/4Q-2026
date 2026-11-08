@@ -5,3 +5,4 @@ move app-portage/gentoo-reminders app-portage/gentoodo
 move x11-terms/alacritty gui-terms/alacritty
 move x11-terms/ghostty gui-terms/ghostty
 move x11-terms/ghostty-terminfo gui-terms/ghostty-terminfo
+move x11-terms/ptyxis gui-terms/ptyxis
