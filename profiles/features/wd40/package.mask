@@ -233,7 +233,7 @@ dev-python/textile
 
 # matoro <matoro_gentoo@matoro.tk> (2024-07-27)
 # Additional entries exposed by correcting musl, #936643
-x11-terms/alacritty
+gui-terms/alacritty
 www-client/firefox
 www-client/firefox-l10n
 www-misc/buku
