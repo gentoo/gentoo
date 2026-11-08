@@ -17,7 +17,7 @@ HOMEPAGE="https://ghostty.org/ https://github.com/ghostty-org/ghostty"
 #        affected but source builds will be.
 _iterm2_color_schemes_uri="https://deps.files.ghostty.org/ghostty-themes-release-20261019-151001-86a776d.tgz"
 
-# NOTE: Keep in sync with x11-terms/ghostty-terminfo ebuilds.
+# NOTE: Keep in sync with gui-terms/ghostty-terminfo ebuilds.
 declare -g -r -A ZBS_DEPENDENCIES=(
 	[N-V-__8AAB0eQwD-0MdOEBmz7intriBReIsIDNlukNVoNu6o.tar.gz]='https://deps.files.ghostty.org/zlib-1220fed0c74e1019b3ee29edae2051788b080cd96e90d56836eea857b0b966742efb.tar.gz'
 	[N-V-__8AABzkUgISeKGgXAzgtutgJsZc0-kkeqBBscJgMkvy.tar.gz]='https://deps.files.ghostty.org/glslang-12201278a1a05c0ce0b6eb6026c65cd3e9247aa041b1c260324bf29cee559dd23ba1.tar.gz'
@@ -97,7 +97,7 @@ COMMON_DEPEND="
 DEPEND="${COMMON_DEPEND}"
 RDEPEND="
 	${COMMON_DEPEND}
-	~x11-terms/ghostty-terminfo-${PV}
+	~gui-terms/ghostty-terminfo-${PV}
 "
 BDEPEND="
 	|| (
