@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
+# Dependencies are not keyworded here
+xfce-base/xfce4-polkit kde lxqt
+
 # Florian Schmaus <flow@gentoo.org> (2026-12-01)
 # Xen builds the HVM firmware (hvmloader, OVMF) only on x86. USE=hvm is
 # only masked for >=4.22.0, as older versions require it with their
