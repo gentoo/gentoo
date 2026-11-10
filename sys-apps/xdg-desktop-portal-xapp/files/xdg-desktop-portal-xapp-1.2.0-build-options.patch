@@ -1,0 +1,134 @@
+From 7e744454c2e0f859f5fcab7880eb81205b9f19a4 Mon Sep 17 00:00:00 2001
+From: Sparky Bluefang <sparky@bluefang-logic.com>
+Date: Mon, 9 Nov 2026 23:19:08 -0500
+Subject: [PATCH 1/2] Add feature options to control x11 and wayland
+ dependencies.
+
+This is primarily useful for distros like Gentoo, allowing the
+package manager to explicitly handle x11 and wayland dependencies
+rather than compile time autodetection.
+---
+ meson_options.txt | 12 ++++++++++++
+ src/meson.build   |  4 ++--
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/meson_options.txt b/meson_options.txt
+index 7953401..7c67a4d 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -7,3 +7,15 @@ option('systemduserunitdir',
+   type: 'string',
+   description: 'Directory for systemd user service files'
+ )
++
++option('wayland',
++  type: 'feature',
++  value: 'auto',
++  description: 'Enable Wayland support'
++)
++
++option('x11',
++  type: 'feature',
++  value: 'auto',
++  description: 'Enable X11 support'
++)
+diff --git a/src/meson.build b/src/meson.build
+index 5c4a2b0..6e8e825 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -64,10 +64,10 @@ config_entries = {
+ }
+ config = configuration_data(config_entries)
+ 
+-gtk_x11_dep = dependency('gtk+-x11-3.0', required: false)
++gtk_x11_dep = dependency('gtk+-x11-3.0', required: get_option('x11'))
+ config.set('HAVE_GTK_X11', gtk_x11_dep.found())
+ 
+-gtk_wayland_dep = dependency('gtk+-wayland-3.0', required: false)
++gtk_wayland_dep = dependency('gtk+-wayland-3.0', required: get_option('wayland'))
+ config.set('HAVE_GTK_WAYLAND', gtk_wayland_dep.found())
+ 
+ built_sources += configure_file(output: 'config.h', configuration: config)
+
+From 8448ace9654e663ad13b87a4e7dca917bd658545 Mon Sep 17 00:00:00 2001
+From: Sparky Bluefang <sparky@bluefang-logic.com>
+Date: Sun, 13 Dec 2026 04:33:42 -0500
+Subject: [PATCH 2/2] Unify systemduserunitdir handling across projects. * Move
+ the systemd dependency behind a feature option. * Fall back to
+ systemduserunitdir option if systemd is disabled. * Don't install the units
+ if systemd is disabled and systemduserunitdir is blank.
+
+---
+ data/meson.build  | 18 ++++++++++--------
+ meson.build       |  7 ++++---
+ meson_options.txt |  6 ++++++
+ 3 files changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/data/meson.build b/data/meson.build
+index 4b127d9..57f0032 100644
+--- a/data/meson.build
++++ b/data/meson.build
+@@ -16,14 +16,16 @@ configure_file(
+   install_dir: dbus_service_dir,
+ )
+ 
+-filename = 'xdg-desktop-portal-xapp'
+-# systemd unit
+-configure_file(
+-  input: filename + '.service.in',
+-  output: filename + '.service',
+-  configuration: libexecdir_conf,
+-  install_dir: systemduserunitdir,
+-)
++if systemduserunitdir != ''
++  filename = 'xdg-desktop-portal-xapp'
++  # systemd unit
++  configure_file(
++    input: filename + '.service.in',
++    output: filename + '.service',
++    configuration: libexecdir_conf,
++    install_dir: systemduserunitdir,
++  )
++endif
+ 
+ # Desktop file
+ configure_file(
+diff --git a/meson.build b/meson.build
+index bb176fe..f9b8b29 100644
+--- a/meson.build
++++ b/meson.build
+@@ -7,13 +7,14 @@ libexecdir = get_option('libexecdir')
+ 
+ i18n = import('i18n')
+ 
+-systemduserunitdir = get_option('systemduserunitdir')
+-if systemduserunitdir == ''
+-  systemd = dependency('systemd', version: '>= 242')
++systemd = dependency('systemd', version: '>= 242', required: get_option('systemd'))
++if systemd.found()
+   systemduserunitdir = systemd.get_variable(
+     pkgconfig: 'systemduserunitdir',
+     pkgconfig_define: ['prefix', get_option('prefix')]
+   )
++else
++  systemduserunitdir = get_option('systemduserunitdir')
+ endif
+ 
+ dbus_service_dir = get_option('dbus_service_dir')
+diff --git a/meson_options.txt b/meson_options.txt
+index 7c67a4d..6386791 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -3,6 +3,12 @@ option('dbus_service_dir',
+   description: 'Directory for D-Bus service files'
+ )
+ 
++option('systemd',
++  type: 'feature',
++  value: 'auto',
++  description: 'Enable systemd support. This overrides systemduserunitdir.'
++)
++
+ option('systemduserunitdir',
+   type: 'string',
+   description: 'Directory for systemd user service files'
