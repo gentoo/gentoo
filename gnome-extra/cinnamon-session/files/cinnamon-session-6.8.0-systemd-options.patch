@@ -1,0 +1,87 @@
+From 46f34f08cae7a62c8a5c46978a4f56597314c130 Mon Sep 17 00:00:00 2001
+From: Sparky Bluefang <sparky@bluefang-logic.com>
+Date: Sun, 13 Dec 2026 03:16:53 -0500
+Subject: [PATCH] Unify systemduserunitdir handling across projects. * Move the
+ systemd dependency behind a feature option. * Fall back to systemduserunitdir
+ option if systemd is disabled. * Don't install the units if systemd is
+ disabled and systemduserunitdir is blank.
+
+---
+ data/systemd/user/meson.build |  2 +-
+ meson.build                   | 28 +++++++++++-----------------
+ meson_options.txt             |  2 +-
+ 3 files changed, 13 insertions(+), 19 deletions(-)
+
+diff --git a/data/systemd/user/meson.build b/data/systemd/user/meson.build
+index f0edc4c..2c5a3ba 100644
+--- a/data/systemd/user/meson.build
++++ b/data/systemd/user/meson.build
+@@ -1,4 +1,4 @@
+-if enable_systemd
++if systemduserunitdir != ''
+ install_data(
+   [
+     'cinnamon-session.target',
+diff --git a/meson.build b/meson.build
+index 265d508..d98b24e 100644
+--- a/meson.build
++++ b/meson.build
+@@ -58,23 +58,6 @@ else
+ endif
+ conf.set('HAVE_LOGIND', logind.found())
+ 
+-systemd_opt = get_option('systemd')
+-systemd_dep = dependency('systemd', required: systemd_opt)
+-if systemd_dep.found()
+-  systemduserunitdir = systemd_dep.get_variable(
+-    pkgconfig: 'systemduserunitdir',
+-    default_value: join_paths(get_option('prefix'), 'lib', 'systemd', 'user')
+-  )
+-  enable_systemd = true
+-else
+-  enable_systemd = false
+-  systemduserunitdir = join_paths(get_option('prefix'), 'lib', 'systemd', 'user')
+-endif
+-
+-message('Systemd integration: ' + (enable_systemd ? 'enabled' : 'disabled'))
+-message('Systemd user unit dir: ' + systemduserunitdir)
+-
+-
+ if gio_unix.found() and libelogind.found()
+   elogind = declare_dependency(dependencies: [ gio_unix, libelogind ])
+ else
+@@ -82,6 +65,16 @@ else
+ endif
+ conf.set('HAVE_ELOGIND', elogind.found())
+ 
++systemd = dependency('systemd', version: '>= 242', required: get_option('systemd'))
++if systemd.found()
++  systemduserunitdir = systemd.get_variable(
++    pkgconfig: 'systemduserunitdir',
++    pkgconfig_define: ['prefix', get_option('prefix')]
++  )
++else
++  systemduserunitdir = get_option('systemduserunitdir')
++endif
++
+ 
+ xtest   = dependency('xtst',    required: false)
+ conf.set('HAVE_XTEST', xtest.found())
+@@ -184,6 +177,7 @@ message('\n'.join([
+ '        sysconfdir:               @0@'.format(get_option('sysconfdir')),
+ '        localstatedir:            @0@'.format(get_option('localstatedir')),
+ '        datadir:                  @0@'.format(get_option('datadir')),
++'        systemduserunitdir:       @0@'.format(systemduserunitdir),
+ '        source code location:     @0@'.format(meson.project_source_root()),
+ '        compiler:                 @0@'.format(cc.get_id()),
+ '        cflags:                   @0@'.format(project_cflags),
+diff --git a/meson_options.txt b/meson_options.txt
+index 410e872..4df4bbe 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -2,4 +2,4 @@ option('frequent_warnings',  type: 'boolean', value: false)
+ option('ipv6',               type: 'boolean', value: true)
+ option('xtrans',             type: 'boolean', value: true)
+ option('systemd',            type: 'feature', value: 'auto')
+-
++option('systemduserunitdir', type: 'string')
