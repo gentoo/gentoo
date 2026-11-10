@@ -25,10 +25,10 @@ BDEPEND="
 		x11-apps/bdftopcf
 		ttf? ( media-gfx/fontforge )
 	)
-	verify-sig? ( sec-keys/openpgp-keys-paulhardy )
+	verify-sig? ( sec-keys/openpgp-keys-unifont )
 "
 
-VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/paulhardy.asc
+VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/${PN}.asc
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-17.0.03-Makefile.patch
