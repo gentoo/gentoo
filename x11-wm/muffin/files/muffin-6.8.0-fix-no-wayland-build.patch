@@ -1,0 +1,50 @@
+From f1cd548300c8bee038360e04fbb4dec33afc1355 Mon Sep 17 00:00:00 2001
+From: Sparky Bluefang <sparky@bluefang-logic.com>
+Date: Mon, 7 Dec 2026 00:45:18 -0500
+Subject: [PATCH] Fix build with native_backend disabled.
+
+---
+ meson.build     | 2 +-
+ src/meson.build | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/meson.build b/meson.build
+index 1afc1d1d0..f6c1bf080 100644
+--- a/meson.build
++++ b/meson.build
+@@ -135,6 +135,7 @@ endif
+ have_egl = get_option('egl')
+ if have_egl
+   egl_dep = dependency('egl')
++  libdrm_dep = dependency('libdrm')
+ endif
+ 
+ have_glx = get_option('glx')
+@@ -184,7 +185,6 @@ endif
+ have_native_backend = get_option('native_backend')
+ 
+ if have_native_backend
+-  libdrm_dep = dependency('libdrm')
+   libgbm_dep = dependency('gbm', version: gbm_req)
+   libinput_dep = dependency('libinput', version: libinput_req)
+ 
+diff --git a/src/meson.build b/src/meson.build
+index aa4015f04..49f70d22f 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -44,6 +44,7 @@ endif
+ if have_egl
+   muffin_pkg_deps += [
+     egl_dep,
++    libdrm_dep,
+   ]
+ endif
+ 
+@@ -119,7 +120,6 @@ endif
+ 
+ if have_native_backend
+   muffin_pkg_private_deps += [
+-    libdrm_dep,
+     libinput_dep,
+     gudev_dep,
+     libgbm_dep,
