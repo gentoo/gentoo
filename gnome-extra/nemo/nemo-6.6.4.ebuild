@@ -121,7 +121,6 @@ pkg_postinst() {
 	optfeature "EPUB" "app-arch/unzip app-text/html2text"
 	optfeature "image metadata" media-gfx/exif
 	optfeature "MP3 tags" media-sound/id3
-	optfeature "Microsoft Office .doc" app-text/catdoc
 	optfeature "Microsoft Office .xls" dev-python/xlrd
 	optfeature "PDF" "app-text/poppler[utils]"
 	optfeature "PostScript" app-text/ghostscript-gpl
