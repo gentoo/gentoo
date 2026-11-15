@@ -13,4 +13,8 @@
 		<flag name="gtk2">Use gtk:2 for widgets.</flag>
 		<flag name="extras">Build a lot of extra packages, including lhelp chm viewer program.</flag>
 	</use>
+	<upstream>
+		<remote-id type="gitlab">freepascal.org/lazarus/lazarus</remote-id>
+		<remote-id type="sourceforge">lazarus</remote-id>
+	</upstream>
 </pkgmetadata>
