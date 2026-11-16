@@ -1,4 +1,4 @@
-# Copyright 1999-2023 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -14,7 +14,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 BDEPEND="
-	>=dev-lang/lazarus-1.8.0
+	>=dev-lang/lazarus-1.8.0[extras,gtk2(-),gui]
 	>=dev-lang/fpc-3.0.2
 "
 RDEPEND="
@@ -23,7 +23,7 @@ RDEPEND="
 	virtual/mysql[server]
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf
-	x11-libs/gtk+
+	x11-libs/gtk+:2
 	x11-libs/libX11
 	x11-libs/pango
 "
