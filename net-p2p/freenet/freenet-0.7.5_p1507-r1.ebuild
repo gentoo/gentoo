@@ -40,7 +40,7 @@ CP_DEPEND="
 	>=dev-java/jna-5.18.1:0
 	>=dev-java/lzma-26.03:0
 	dev-java/lzmajio:0
-	>=dev-java/pebble-3.1.6:0
+	>=dev-java/pebble-3.1.6:3.1.6
 "
 
 DEPEND="

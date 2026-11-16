@@ -1,7 +1,7 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 # No tests due to missing eclass suppoert for junit-jupiter, bug #839681
 JAVA_PKG_IUSE="doc source"
@@ -15,7 +15,7 @@ SRC_URI="https://github.com/PebbleTemplates/${PN}/archive/v${PV}.tar.gz -> ${P}.
 S="${WORKDIR}/${P}/${PN}"
 
 LICENSE="BSD"
-SLOT="0"
+SLOT="3.1.6"
 KEYWORDS="amd64 ~arm64"
 
 CP_DEPEND="
