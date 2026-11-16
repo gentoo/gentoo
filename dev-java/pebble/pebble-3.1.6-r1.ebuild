@@ -3,11 +3,10 @@
 
 EAPI=9
 
-# No tests due to missing eclass suppoert for junit-jupiter, bug #839681
-JAVA_PKG_IUSE="doc source"
-MAVEN_ID="io.pebbletemplates:pebble:${PV}"
+JAVA_PKG_IUSE="doc source test"
+JAVA_TESTING_FRAMEWORKS="junit-jupiter"
 
-inherit java-pkg-2 java-pkg-simple
+inherit java-pkg-2 java-pkg-simple junit5
 
 DESCRIPTION="Templating engine for Java"
 HOMEPAGE="https://pebbletemplates.io"
@@ -25,10 +24,16 @@ CP_DEPEND="
 	dev-java/slf4j-api:0
 	dev-java/unbescape:0
 "
+
 DEPEND="
 	${CP_DEPEND}
 	>=virtual/jdk-1.8:*
+	test? (
+		>=dev-java/assertj-core-3.27.7:0
+		dev-java/commons-io:0
+	)
 "
+
 RDEPEND="
 	${CP_DEPEND}
 	>=virtual/jre-1.8:*
@@ -36,3 +41,11 @@ RDEPEND="
 
 JAVA_AUTOMATIC_MODULE_NAME="io.pebbletemplates"
 JAVA_SRC_DIR="src/main/java"
+JAVA_TEST_EXCLUDES=(
+	# This test fails also with maven-bin
+	com.mitchellbosecke.pebble.attributes.methodaccess.BlacklistMethodAccessValidatorTest
+)
+JAVA_TEST_EXTRA_ARGS+=( --add-opens=java.base/java.lang=ALL-UNNAMED )
+JAVA_TEST_GENTOO_CLASSPATH="assertj-core commons-io"
+JAVA_TEST_RESOURCE_DIRS="src/test/resources"
+JAVA_TEST_SRC_DIR="src/test/java"
