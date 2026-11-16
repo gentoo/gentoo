@@ -21,7 +21,7 @@ else
 	KEYWORDS="~amd64 ~arm ~riscv ~x86"
 fi
 
-IUSE="+audio +alsa +analog +digital channels ctrlport doc dtv examples fec +filter grc iio jack llvm-libunwind modtool network oss performance-counters portaudio sdl soapy test trellis uhd vocoder +utils wavelet zeromq"
+IUSE="+audio +alsa +analog +digital channels ctrlport doc dtv examples fec +filter grc iio jack llvm-libunwind modtool network oss performance-counters portaudio qt6 sdl soapy test trellis uhd vocoder +utils wavelet zeromq"
 
 #RESTRICT="!test? ( test )"
 # Tests are pulling in the installed python libs and breaking
