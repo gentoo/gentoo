@@ -99,7 +99,6 @@ RDEPEND="${PYTHON_DEPS}
 	)
 	utils? (
 		$(python_gen_cond_dep 'dev-python/click[${PYTHON_USEDEP}]
-		dev-python/click-plugins[${PYTHON_USEDEP}]
 		dev-python/mako[${PYTHON_USEDEP}]
 		dev-python/matplotlib[${PYTHON_USEDEP}]')
 	)
