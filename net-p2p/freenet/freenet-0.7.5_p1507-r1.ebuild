@@ -189,6 +189,7 @@ src_test() {
 		-Dtest.l10npath_test="freenet/l10n/"
 		-Dtest.l10npath_main="freenet/l10n/"
 		--enable-native-access=ALL-UNNAMED
+		-Djdk.reflect.allowNonSerializableConstruction=true # JDK-8393262
 	)
 	local vm_version="$(java-config -g PROVIDES_VERSION)"
 	if ver_test "${vm_version}" -ge 17; then
