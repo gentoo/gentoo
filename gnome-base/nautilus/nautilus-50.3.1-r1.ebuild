@@ -18,7 +18,7 @@ REQUIRED_USE="gtk-doc? ( introspection )"
 
 DEPEND="
 	>=dev-libs/glib-2.84.0:2
-	media-libs/glycin:2
+	media-libs/glycin:2[gtk]
 	media-libs/gexiv2:0.16/4
 	gstreamer? ( media-libs/gstreamer:1.0
 		media-libs/gst-plugins-base:1.0 )
