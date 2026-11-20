@@ -1,37 +1,38 @@
-# Copyright 2020-2025 Gentoo Authors
+# Copyright 2020-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI="8"
+
 LUA_COMPAT=( lua5-{1..4} luajit )
 
 inherit cmake flag-o-matic lua-single
 
-if [[ "${PV}" == "99999999999999" ]]; then
-	inherit git-r3
-
-	EGIT_REPO_URI="https://github.com/hchunhui/librime-lua"
-else
-	LIBRIME_LUA_GIT_REVISION=""
-fi
-
 DESCRIPTION="Lua module for RIME"
 HOMEPAGE="https://github.com/hchunhui/librime-lua"
-if [[ "${PV}" != "99999999999999" ]]; then
-	SRC_URI="https://github.com/hchunhui/${PN}/archive/${LIBRIME_LUA_GIT_REVISION}.tar.gz -> ${P}.tar.gz"
+
+if [[ "${PV}" == "99999999999999" ]]; then
+	inherit git-r3
+	EGIT_REPO_URI="https://github.com/hchunhui/librime-lua"
+else
+	LIBRIME_LUA_COMMIT="40a921789af817afbd8691a2f2a08b63812f1cc0"
+	SRC_URI="https://github.com/hchunhui/${PN}/archive/${LIBRIME_LUA_COMMIT}.tar.gz -> ${P}.tar.gz"
+	S="${WORKDIR}/${PN}-${LIBRIME_LUA_COMMIT}"
+	KEYWORDS="~amd64 ~ppc ~ppc64 ~x86"
 fi
 
 LICENSE="BSD MIT"
 SLOT="0"
+
 REQUIRED_USE="${LUA_REQUIRED_USE}"
 
-RDEPEND=">=app-i18n/librime-1.6:0=
-	${LUA_DEPS}"
-DEPEND="${RDEPEND}
-	dev-libs/boost:0"
-
-if [[ "${PV}" != "99999999999999" ]]; then
-	S="${WORKDIR}/${PN}-${LIBRIME_LUA_GIT_REVISION}"
-fi
+RDEPEND="
+	${LUA_DEPS}
+	>=app-i18n/librime-1.18:0=
+"
+DEPEND="
+	${RDEPEND}
+	dev-libs/boost:0
+"
 
 src_prepare() {
 	sed \
