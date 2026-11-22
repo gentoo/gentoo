@@ -30,6 +30,7 @@ PATCHES=(
 	"${FILESDIR}"/${P}-fix-shim-name.patch
 	"${FILESDIR}"/${P}-fix-binutils-2.46.patch
 	"${FILESDIR}"/${P}-gnu-efi-4-compat.patch
+	"${FILESDIR}"/${P}-fix-sbat-alignment.patch
 )
 
 checktools() {
