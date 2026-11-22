@@ -1,0 +1,32 @@
+From 95b22035f6151ab465c37fe5e3e340713cb74e23 Mon Sep 17 00:00:00 2001
+From: Matt Turner <mattst88@gmail.com>
+Date: Tue, 24 Mar 2020 18:44:54 -0700
+Subject: [PATCH] Mark gdbus-server-auth test flaky
+
+See https://gitlab.gnome.org/GNOME/glib/-/issues/1954
+---
+ gio/tests/meson.build | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/gio/tests/meson.build b/gio/tests/meson.build
+index 43bb148..e7955bf 100644
+--- a/gio/tests/meson.build
++++ b/gio/tests/meson.build
+@@ -292,6 +292,7 @@ if dbus1_dep.found()
+       'dependencies' : [dbus1_dep],
+       # FIXME: https://gitlab.gnome.org/GNOME/glib/-/issues/1672
+       'can_fail': 'thread' in glib_sanitizers,
++      'suite' : ['flaky'],
+     },
+   }
+ else
+@@ -300,6 +301,7 @@ else
+     'gdbus-server-auth' : {
+       # FIXME: https://gitlab.gnome.org/GNOME/glib/-/issues/1672
+       'can_fail': 'thread' in glib_sanitizers,
++      'suite' : ['flaky'],
+     },
+   }
+ endif
+-- 
+2.56.1
