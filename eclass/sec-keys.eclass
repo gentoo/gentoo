@@ -63,7 +63,8 @@ inherit eapi9-pipestatus edo
 #  - manual -- do not add to SRC_URI, the ebuild will provide a custom
 #    download location
 _sec_keys_set_globals() {
-	local key fingerprint name loc locations=() remote
+	local -A name_loc_fpr=()
+	local key key_id fingerprint name loc locations=() remote
 
 	for key in "${SEC_KEYS_VALIDPGPKEYS[@]}"; do
 		fingerprint=${key%%:*}
@@ -80,6 +81,23 @@ _sec_keys_set_globals() {
 				manual) continue;;
 				*) die "${ECLASS}: unknown PGP key remote: ${loc}";;
 			esac
+
+			# github remote depends only on the user name. Other remotes include the
+			# fingerprint in the URL, so prevent multiple fingerprints from mapping
+			# to the same output file.
+			key_id="${name}:${loc}"
+			case ${loc} in
+				gentoo|openpgp|ubuntu)
+					if [[ -v "name_loc_fpr[${key_id}]" ]] &&
+						[[ ${name_loc_fpr["${key_id}"]} != "${fingerprint}" ]]
+					then
+						die "${ECLASS}: ${key_id} maps to multiple fingerprints: " \
+							"${name_loc_fpr["${key_id}"]} and ${fingerprint}"
+					fi
+					name_loc_fpr["${key_id}"]=${fingerprint}
+					;;
+			esac
+
 			SRC_URI+="
 				${remote} -> openpgp-keys-${name}-${loc}-${PV}.asc
 			"
