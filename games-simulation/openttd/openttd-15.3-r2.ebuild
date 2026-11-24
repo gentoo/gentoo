@@ -72,6 +72,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.11.2_dont_compress_man.patch"
 	"${FILESDIR}/${PN}-15.3-tests-serial.patch"
 	"${FILESDIR}/${PN}-15.3-use-after-free.patch"
+	"${FILESDIR}/${PN}-15.3_fmt-cstdlib.patch"
 )
 
 src_prepare() {
