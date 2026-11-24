@@ -1,0 +1,112 @@
+commit 0c70ec58b4f27aee8abf9c5758179aabb37d2f12
+Author: ingenarel (NeoJesus) <ingenarel_neojesus@disroot.org>
+Date:   Mon Nov 23 22:07:00 2026 +0600
+
+    feat: if tree-sitter-<grammer> exists, don't run extra logic
+    
+    Signed-off-by: ingenarel (NeoJesus) <ingenarel_neojesus@disroot.org>
+
+diff --git a/crates/xtask/src/fetch.rs b/crates/xtask/src/fetch.rs
+index 23586677..5ffdd985 100644
+--- a/crates/xtask/src/fetch.rs
++++ b/crates/xtask/src/fetch.rs
+@@ -90,99 +90,6 @@ pub fn run_fixtures() -> Result<()> {
+                 &command.spawn()?.wait_with_output()?,
+                 &format!("Failed to clone the {grammar} grammar"),
+             )?;
+-        } else {
+-            let (current_ref, current_ref_type) = current_ref_name(&grammar_dir)?;
+-            if current_ref != target_ref.to_string() {
+-                println!(
+-                    "Updating {grammar} grammar from {} {current_ref} to {} {target_ref}...",
+-                    current_ref_type.unwrap_or("<unknown>"),
+-                    target_ref.ref_type(),
+-                );
+-
+-                match target_ref {
+-                    FixtureRef::Branch(branch) => {
+-                        let mut fetch_cmd = Command::new("git");
+-                        fetch_cmd.current_dir(&grammar_dir).args([
+-                            "fetch",
+-                            "--update-shallow",
+-                            "origin",
+-                            &format!("+refs/heads/{branch}:refs/remotes/origin/{branch}"),
+-                        ]);
+-                        bail_on_err(
+-                            &fetch_cmd.spawn()?.wait_with_output()?,
+-                            &format!("Failed to fetch branch {branch}"),
+-                        )?;
+-                        let mut switch_cmd = Command::new("git");
+-                        switch_cmd
+-                            .current_dir(&grammar_dir)
+-                            .args(["switch", branch]);
+-                        bail_on_err(
+-                            &switch_cmd.spawn()?.wait_with_output()?,
+-                            &format!("Failed to checkout branch {branch}"),
+-                        )?;
+-                        let mut set_upstream_cmd = Command::new("git");
+-                        set_upstream_cmd.current_dir(&grammar_dir).args([
+-                            "branch",
+-                            "--set-upstream-to",
+-                            &format!("origin/{branch}"),
+-                            branch,
+-                        ]);
+-                        bail_on_err(
+-                            &set_upstream_cmd.spawn()?.wait_with_output()?,
+-                            &format!("Failed to set upstream for branch {branch}"),
+-                        )?;
+-                        let mut pull_cmd = Command::new("git");
+-                        pull_cmd
+-                            .current_dir(&grammar_dir)
+-                            .args(["pull", "origin", branch]);
+-                        bail_on_err(
+-                            &pull_cmd.spawn()?.wait_with_output()?,
+-                            &format!("Failed to pull latest from branch {branch}"),
+-                        )?;
+-                    }
+-                    FixtureRef::Tag(tag) => {
+-                        let mut fetch_command = Command::new("git");
+-                        fetch_command.current_dir(&grammar_dir).args([
+-                            "fetch",
+-                            "origin",
+-                            &format!("refs/tags/{tag}:refs/tags/{tag}"),
+-                        ]);
+-                        bail_on_err(
+-                            &fetch_command.spawn()?.wait_with_output()?,
+-                            &format!(
+-                                "Failed to fetch {} {target_ref} for {grammar} grammar",
+-                                target_ref.ref_type()
+-                            ),
+-                        )?;
+-                    }
+-                }
+-
+-                let mut reset_command = Command::new("git");
+-                reset_command
+-                    .current_dir(&grammar_dir)
+-                    .args(["reset", "--hard", "HEAD"]);
+-                bail_on_err(
+-                    &reset_command.spawn()?.wait_with_output()?,
+-                    &format!("Failed to reset {grammar} grammar working tree"),
+-                )?;
+-
+-                let mut checkout_command = Command::new("git");
+-                checkout_command
+-                    .current_dir(&grammar_dir)
+-                    .args(["checkout", &target_ref.to_string()]);
+-                bail_on_err(
+-                    &checkout_command.spawn()?.wait_with_output()?,
+-                    &format!(
+-                        "Failed to checkout {} {target_ref} for {grammar} grammar",
+-                        target_ref.ref_type()
+-                    ),
+-                )?;
+-            } else {
+-                println!(
+-                    "{grammar} grammar is already at {} {target_ref}",
+-                    target_ref.ref_type()
+-                );
+-            }
+         }
+     }
+ 
