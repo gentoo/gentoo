@@ -23,6 +23,19 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="nls? ( sys-devel/gettext )"
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-0.17-fix_mkdir_p.patch #985711
+	"${FILESDIR}"/${PN}-0.17-fix_inline.patch #985758
+	"${FILESDIR}"/${PN}-0.17-fix_musl.patch
+)
+
+src_prepare() {
+	default
+
+	# use functions from glibc/musl
+	rm lib/getopt{1.c,.c,.h} lib/fnmatch.{c,h} || die
+}
+
 src_configure() {
 	local myconf=(
 		$(use_enable nls)
