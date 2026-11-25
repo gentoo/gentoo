@@ -128,8 +128,16 @@ sec-keys_src_compile() {
 	no-secmem-warning
 	EOF
 
+	# Disable the usage of gpg-agent. Public keys do not need gpg-agent,
+	# but gpg --import contacts it, and the agent fails if its socket path
+	# in GNUPGHOME is too long (e.g., because of a non-standard
+	# PORTAGE_TMPDIR).  Fix this by invoking gpg with --no-autostart and
+	# redirect the socket to a path that cannot exist, so connecting fails
+	# cleanly rather than with "File name too long".
+	printf '%%Assuan%%\nsocket=/dev/null/S.gpg-agent\n' > "${GNUPGHOME}"/S.gpg-agent || die
+
 	pushd "${DISTDIR}" >/dev/null || die
-	gpg --import ${A} || die
+	gpg --no-autostart --import ${A} || die
 	popd >/dev/null || die
 
 	local line imported_keys=() found=0
@@ -184,7 +192,7 @@ sec-keys_src_test() {
 	for key in "${SEC_KEYS_VALIDPGPKEYS[@]}"; do
 		if [[ ${key##*:} = *github* ]]; then
 			name=${key#*:}; name=${name%%:*}
-			wget -qO- https://github.com/${name}.gpg | gpg --import
+			wget -qO- https://github.com/${name}.gpg | gpg --no-autostart --import
 			pipestatus || die
 		fi
 	done
