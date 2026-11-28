@@ -36,6 +36,10 @@
 
 #--- END OF EXAMPLES ---
 
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-11-29)
+# Masked for expected breakage in slow moving revdeps. Bug #978731
+=dev-libs/libical-4*
+
 # Michael Orlitzky <mjo@gentoo.org> (2026-11-29)
 # GAP packages that pull in sci-mathematics/polymake, which has been
 # unbuildable for months (bug 981139). Is anyone using these?
