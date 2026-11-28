@@ -1,0 +1,12 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0fbe09c9..8ef6cbc2 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -83,6 +83,7 @@ endif()
+ find_package(Threads)
+ 
+ if(ENABLE_LOGGING)
++  find_package(spdlog REQUIRED CONFIG)
+   # Always use the bundled, pinned spdlog so that the library is linked
+   # statically and no new runtime dependency is introduced.
+   if(NOT TARGET spdlog::spdlog)
