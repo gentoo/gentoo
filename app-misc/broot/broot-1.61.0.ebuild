@@ -52,7 +52,7 @@ src_install() {
 
 	doman "${T}"/${PN}.1
 
-	local build_dir=$(dirname $(find "${WORKDIR}" -type f -path '*/target/release/build/'"${PN}"'*/out/_br'))
+	local build_dir=$(dirname $(find "$(cargo_target_dir)" -type f -path '*/build/'"${PN}"'*/out/_br'))
 	cd "${build_dir}" || die
 
 	newbashcomp ${PN}.bash ${PN}
