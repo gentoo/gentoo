@@ -7,7 +7,10 @@ inherit eapi9-ver optfeature secureboot toolchain-funcs
 
 DESCRIPTION="The UEFI Boot Manager by Rod Smith"
 HOMEPAGE="https://www.rodsbooks.com/refind/"
-SRC_URI="https://downloads.sourceforge.net/project/${PN}/${PV}/${PN}-src-${PV}.tar.gz"
+SRC_URI="
+	https://downloads.sourceforge.net/project/${PN}/${PV}/${PN}-src-${PV}.tar.gz
+	https://dev.gentoo.org/~ceamac/sys-boot/refind/refind-extra-icons-20261128.tar.gz
+"
 
 LICENSE="BSD CC-BY-SA-3.0 CC-BY-SA-4.0 FDL-1.3 GPL-2+ GPL-3+ LGPL-3+"
 SLOT="0"
@@ -74,6 +77,9 @@ src_prepare() {
 	sed -e '1 i\.NOTPARALLEL:' -i filesystems/Makefile || die
 
 	cp "${FILESDIR}"/refind-sbat-gentoo-${PV}.csv refind-sbat-gentoo.csv || die
+
+	# Replace or add icons
+	mv -f "${WORKDIR}"/icons/* icons/ || die
 }
 
 src_compile() {
