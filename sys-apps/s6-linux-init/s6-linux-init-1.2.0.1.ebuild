@@ -41,18 +41,18 @@ src_configure() {
 	tc-export AR CC RANLIB
 
 	local myconf=(
-		--bindir=/bin
-		--dynlibdir="/$(get_libdir)"
-		--skeldir=/etc/s6-linux-init/skel
-		--libdir="/usr/$(get_libdir)/${PN}"
-		--libexecdir=/lib/s6
-		--with-dynlib="/$(get_libdir)"
-		--with-lib="/usr/$(get_libdir)/s6"
-		--with-lib="/usr/$(get_libdir)/skalibs"
-		--with-sysdeps="/usr/$(get_libdir)/skalibs"
+		--bindir="${EPREFIX}/bin"
+		--dynlibdir="${EPREFIX}/$(get_libdir)"
+		--skeldir="${EPREFIX}/etc/s6-linux-init/skel"
+		--libdir="${EPREFIX}/usr/$(get_libdir)/${PN}"
+		--libexecdir="${EPREFIX}/lib/s6"
+		--with-dynlib="${EPREFIX}/$(get_libdir)"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/s6"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/skalibs"
+		--with-sysdeps="${EPREFIX}/usr/$(get_libdir)/skalibs"
 
 		--enable-pkgconfig
-		--pkgconfdir="/usr/$(get_libdir)/pkgconfig"
+		--pkgconfdir="${EPREFIX}/usr/$(get_libdir)/pkgconfig"
 
 		--enable-shared
 		--disable-allstatic
@@ -67,7 +67,7 @@ src_install() {
 	default
 
 	if use sysv-utils ; then
-		"${D}/bin/s6-linux-init-maker" -f "${D}/etc/s6-linux-init/skel" "${T}/dir" || die
+		"${ED}/bin/s6-linux-init-maker" -f "${ED}/etc/s6-linux-init/skel" "${T}/dir" || die
 		into /
 		dosbin "${T}/dir/bin"/{halt,poweroff,reboot,shutdown,telinit}
 	fi
