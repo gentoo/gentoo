@@ -20,21 +20,26 @@ fi
 
 LICENSE="GPL-3+"
 SLOT="0"
-IUSE="debug nethack pam selinux utempter multiuser"
-# bug #956963
-RESTRICT="test"
+IUSE="multiuser pam selinux utempter"
 
-DEPEND=">=sys-libs/ncurses-5.2:=
+DEPEND="
+	>=sys-libs/ncurses-5.2:=
 	virtual/libcrypt:=
-	pam? ( sys-libs/pam )"
-RDEPEND="${DEPEND}
+	pam? ( sys-libs/pam )
+"
+RDEPEND="
+	${DEPEND}
 	acct-group/utmp
 	selinux? ( sec-policy/selinux-screen )
-	utempter? ( sys-libs/libutempter:= )"
+	utempter? ( sys-libs/libutempter:= )
+"
 BDEPEND="sys-apps/texinfo"
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-5.0.0-utmp-musl.patch
+	# https://savannah.gnu.org/bugs/index.php?item_id=68978
+	"${FILESDIR}"/${PN}-5.0.3-check-crypt-output-for-SaveStr.patch
+	"${FILESDIR}"/${PN}-5.0.3-NULL-Pointer-Dereference-fix.patch
+	"${FILESDIR}"/${PN}-5.0.3-encoding-Replace-out-of-range-unicode-with-U-F.patch
 )
 
 src_prepare() {
@@ -60,16 +65,12 @@ src_prepare() {
 
 src_configure() {
 	append-lfs-flags
-	append-cppflags "-DMAXWIN=${MAX_SCREEN_WINDOWS:-100}"
 
 	if [[ ${CHOST} == *-solaris* ]]; then
 		# enable msg_header by upping the feature standard compatible
 		# with c99 mode
 		append-cppflags -D_XOPEN_SOURCE=600
 	fi
-
-	use nethack || append-cppflags "-DNONETHACK"
-	use debug && append-cppflags "-DDEBUG"
 
 	local myeconfargs=(
 		--enable-socket-dir="${EPREFIX}/tmp/${PN}"
@@ -85,10 +86,13 @@ src_configure() {
 }
 
 src_compile() {
-	LC_ALL=POSIX emake comm.h term.h
-
 	emake -C doc screen.info
-	default
+	emake
+}
+
+src_test() {
+	# Avoid test-detach-cli as it requires a PTY
+	emake check TESTSTANDALONE=
 }
 
 src_install() {
