@@ -10,7 +10,7 @@ SRC_URI="https://github.com/bh11/${PN}/releases/download/CRISP-${PV}/${P}.tar.gz
 
 LICENSE="BSD-2"
 SLOT="0"
-KEYWORDS="~amd64 ~riscv"
+KEYWORDS="amd64 ~riscv"
 
 GAP_PKG_HTML_DOCDIR="htm"
 gap-pkg_enable_tests
