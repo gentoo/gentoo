@@ -42,8 +42,3 @@ src_prepare() {
 
 	[[ ${PV} == *9999 ]] && eautoreconf
 }
-
-src_configure() {
-	# https://github.com/exfatprogs/exfatprogs/issues/391 wrt tests
-	econf $(use_enable test tests)
-}
