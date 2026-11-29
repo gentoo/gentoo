@@ -28,13 +28,13 @@ src_configure() {
 	tc-export AR CC RANLIB
 
 	local myconf=(
-		--dynlibdir="/$(get_libdir)"
-		--libdir="/usr/$(get_libdir)/${PN}"
-		--sysdepdir="/usr/$(get_libdir)/${PN}"
-		--sysconfdir=/etc
+		--dynlibdir="${EPREFIX}/$(get_libdir)"
+		--libdir="${EPREFIX}/usr/$(get_libdir)/${PN}"
+		--sysdepdir="${EPREFIX}/usr/$(get_libdir)/${PN}"
+		--sysconfdir="${EPREFIX}/etc"
 
 		--enable-pkgconfig
-		--pkgconfdir="/usr/$(get_libdir)/pkgconfig"
+		--pkgconfdir="${EPREFIX}/usr/$(get_libdir)/pkgconfig"
 
 		--disable-static
 		--enable-clock
