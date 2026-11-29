@@ -27,3 +27,10 @@ src_install() {
 	default
 	make_pkagent_autostart_entry "" ${PN}
 }
+
+pkg_postinst() {
+	elog "${PN} no longer autostarts in random sessions and now requires manual setup."
+	elog "Pick your environment (must match DesktopNames value from XDG session file),"
+	elog "and set it via \"OnlyShowIn=<environment>;\" in place of \"Hidden=true\""
+	elog "inside /etc/xdg/autostart/polkit-gnome-authentication-agent-1.desktop"
+}
