@@ -12,7 +12,7 @@ S="${WORKDIR}/AutoDoc-${PV}"
 
 LICENSE="GPL-2+"
 SLOT="0"
-KEYWORDS="~amd64 ~riscv"
+KEYWORDS="amd64 ~riscv"
 
 BDEPEND="test? ( dev-gap/io )"
 gap-pkg_enable_tests
