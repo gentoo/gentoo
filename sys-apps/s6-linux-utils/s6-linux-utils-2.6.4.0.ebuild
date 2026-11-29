@@ -34,12 +34,12 @@ src_configure() {
 	tc-export AR CC RANLIB
 
 	local myconf=(
-		--bindir=/bin
-		--dynlibdir="/$(get_libdir)"
-		--libdir="/usr/$(get_libdir)/${PN}"
-		--with-dynlib="/$(get_libdir)"
-		--with-lib="/usr/$(get_libdir)/skalibs"
-		--with-sysdeps="/usr/$(get_libdir)/skalibs"
+		--bindir="${EPREFIX}/bin"
+		--dynlibdir="${EPREFIX}/$(get_libdir)"
+		--libdir="${EPREFIX}/usr/$(get_libdir)/${PN}"
+		--with-dynlib="${EPREFIX}/$(get_libdir)"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/skalibs"
+		--with-sysdeps="${EPREFIX}/usr/$(get_libdir)/skalibs"
 		--disable-allstatic
 		--disable-static
 		--disable-static-libc
