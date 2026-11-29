@@ -4,7 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
-inherit meson pam python-any-r1 systemd tmpfiles xdg-utils
+inherit meson optfeature pam python-any-r1 systemd tmpfiles xdg-utils
 
 DESCRIPTION="Policy framework for controlling privileges for system-wide services"
 HOMEPAGE="https://github.com/polkit-org/polkit"
@@ -101,6 +101,25 @@ python_check_deps() {
 
 pkg_setup() {
 	use test && python-any-r1_pkg_setup
+
+	if has_version "sys-auth/polkit[gtk]" || has_version "sys-auth/polkit[kde]"; then
+		optfeature_header "${CATEGORY}/${PN} no longer pulls in some polkit-agent. Candidate(s):"
+		if has_version "gui-apps/liquidshell"; then
+			optfeature "KDE Plasma polkit-agent" "kde-plasma/polkit-kde-agent"
+		fi
+		if has_version "lxqt-base/lxqt-session"; then
+			optfeature "LXQt polkit-agent" "lxqt-base/lxqt-policykit"
+		fi
+		if has_version "mate-base/mate-desktop"; then
+			optfeature "MATE polkit-agent" "mate-extra/mate-polkit"
+		fi
+		if has_version "xfce-base/xfwm4"; then
+			optfeature "polkit-agent selection for Xfce4" "xfce-base/xfce4-polkit"
+		fi
+		if has_version "x11-wm/openbox" || has_version "x11-wm/icewm" || has_version "x11-wm/fluxbox"; then
+			optfeature "a polkit-agent via XDG autostart (manual setup required)" "gnome-extra/polkit-gnome"
+		fi
+	fi
 }
 
 src_prepare() {
