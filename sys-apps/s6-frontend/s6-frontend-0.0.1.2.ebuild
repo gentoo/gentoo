@@ -38,16 +38,16 @@ src_configure() {
 	tc-export AR CC RANLIB
 
 	local myconf=(
-		--bindir=/bin
-		--dynlibdir="/$(get_libdir)"
-		--libdir="/usr/$(get_libdir)/${PN}"
-		--libexecdir=/lib/s6
-		--with-dynlib="/$(get_libdir)"
-		--with-lib="/usr/$(get_libdir)/execline"
-		--with-lib="/usr/$(get_libdir)/s6"
-		--with-lib="/usr/$(get_libdir)/s6-rc"
-		--with-lib="/usr/$(get_libdir)/skalibs"
-		--with-sysdeps="/usr/$(get_libdir)/skalibs"
+		--bindir="${EPREFIX}/bin"
+		--dynlibdir="${EPREFIX}/$(get_libdir)"
+		--libdir="${EPREFIX}/usr/$(get_libdir)/${PN}"
+		--libexecdir="${EPREFIX}/lib/s6"
+		--with-dynlib="${EPREFIX}/$(get_libdir)"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/execline"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/s6"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/s6-rc"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/skalibs"
+		--with-sysdeps="${EPREFIX}/usr/$(get_libdir)/skalibs"
 
 		--enable-shared
 		--disable-allstatic
