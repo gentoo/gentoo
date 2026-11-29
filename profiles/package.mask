@@ -36,6 +36,13 @@
 
 #--- END OF EXAMPLES ---
 
+# Michael Orlitzky <mjo@gentoo.org> (2026-11-29)
+# GAP packages that pull in sci-mathematics/polymake, which has been
+# unbuildable for months (bug 981139). Is anyone using these?
+dev-gap/hap
+dev-gap/hapcryst
+dev-gap/polymaking
+
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-11-24)
 # Dead upstream. KDE-bug: https://bugs.kde.org/show_bug.cgi?id=508169
 # Removal on 2026-12-15.
