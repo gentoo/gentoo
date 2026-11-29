@@ -12,7 +12,7 @@ S="${WORKDIR}/${PN}"
 
 LICENSE="|| ( BSD GPL-3 HIDAPI )"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="amd64"
 IUSE="doc"
 
 DEPEND="
