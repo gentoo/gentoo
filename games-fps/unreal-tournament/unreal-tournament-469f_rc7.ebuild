@@ -8,9 +8,9 @@ inherit desktop xdg
 DESCRIPTION="Modern build of the Unreal Tournament (99) engine"
 HOMEPAGE="https://www.oldunreal.com/downloads/unrealtournament/oldunreal-patches-for-unrealtournament-version-469/"
 SRC_URI="
-	amd64? ( https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${PV//_/-}/OldUnreal-UTPatch${PV%_*}-Linux-amd64.tar.bz2 )
-	arm64? ( https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${PV//_/-}/OldUnreal-UTPatch${PV%_*}-Linux-arm64.tar.bz2 )
-	x86? ( https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${PV//_/-}/OldUnreal-UTPatch${PV%_*}-Linux-x86.tar.bz2 )
+	amd64? ( https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${PV//_/-}/OldUnreal-UTPatch${PV%_*}-Linux-amd64.tar.bz2 -> OldUnreal-UTPatch${PV//_/-}-Linux-amd64.tar.bz2 )
+	arm64? ( https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${PV//_/-}/OldUnreal-UTPatch${PV%_*}-Linux-arm64.tar.bz2 -> OldUnreal-UTPatch${PV//_/-}-Linux-arm64.tar.bz2 )
+	x86? ( https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${PV//_/-}/OldUnreal-UTPatch${PV%_*}-Linux-x86.tar.bz2 -> OldUnreal-UTPatch${PV//_/-}-Linux-x86.tar.bz2 )
 	mirror+https://dev.gentoo.org/~chewi/distfiles/${PN}.png
 "
 S="${WORKDIR}"
