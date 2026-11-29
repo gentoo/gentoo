@@ -145,9 +145,6 @@ src_prepare() {
 	# Decompress the docs.
 	gunzip usr/share/doc/${PF}/changelog.gz || die
 
-	# The appdata directory is deprecated.
-	mv usr/share/{appdata,metainfo}/ || die
-
 	# Remove cron job for updating from Debian repos.
 	rm etc/cron.daily/${PN} ${VIVALDI_HOME}/cron/${PN} || die
 	rmdir etc/{cron.daily/,} ${VIVALDI_HOME}/cron/ || die
