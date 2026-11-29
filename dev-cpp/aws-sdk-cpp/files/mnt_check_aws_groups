@@ -1,5 +1,7 @@
 #! /bin/bash
 
+export LANG=C
+
 # Just fake it to allow sourcing the .ebuild file directly into scope.
 inherit() {
 	:
@@ -26,6 +28,7 @@ fi
 
 for eb in "$@"; do
 	unset AWS_GROUPS
+	unset AWS_ALWAYS
 	if [[ "$(basename "${eb}")" != aws-sdk-cpp-*.ebuild ]] ; then
 		eerror "Ebuild name ${eb} looks invalid, skipping."
 		continue
@@ -48,6 +51,7 @@ for eb in "$@"; do
 	fi
 	
 	. "${eb}"
+	[[ -n "${AWS_ALWAYS}" ]] && AWS_GROUPS[always]="${AWS_ALWAYS#core;}" # Don't even look at core :).
 	declare -A listed_names=()
 	for c in "${!AWS_GROUPS[@]}"; do
 		IFS=';' mods=(${AWS_GROUPS[$c]})
