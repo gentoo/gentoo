@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -35,17 +35,17 @@ src_configure() {
 	tc-export AR CC RANLIB
 
 	local myconf=(
-		--bindir=/bin
-		--dynlibdir="/$(get_libdir)"
-		--libdir="/usr/$(get_libdir)/${PN}"
-		--libexecdir=/lib/s6
-		--with-dynlib="/$(get_libdir)"
-		--with-lib="/usr/$(get_libdir)/execline"
-		--with-lib="/usr/$(get_libdir)/skalibs"
-		--with-sysdeps="/usr/$(get_libdir)/skalibs"
+		--bindir="${EPREFIX}/bin"
+		--dynlibdir="${EPREFIX}/$(get_libdir)"
+		--libdir="${EPREFIX}/usr/$(get_libdir)/${PN}"
+		--libexecdir="${EPREFIX}/lib/s6"
+		--with-dynlib="${EPREFIX}/$(get_libdir)"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/execline"
+		--with-lib="${EPREFIX}/usr/$(get_libdir)/skalibs"
+		--with-sysdeps="${EPREFIX}/usr/$(get_libdir)/skalibs"
 
 		--enable-pkgconfig
-		--pkgconfdir="/usr/$(get_libdir)/pkgconfig"
+		--pkgconfdir="${EPREFIX}/usr/$(get_libdir)/pkgconfig"
 
 		--enable-shared
 		--disable-allstatic
