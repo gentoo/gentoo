@@ -50,6 +50,10 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-24.11.80-gentoo-docbundledir.patch # fix hardcoded path
 )
 
+pkg_setup() {
+	ecm_mergeorder_bug967008 qtspeech
+}
+
 src_configure() {
 	local mycmakeargs=(
 		-DCMAKE_DISABLE_FIND_PACKAGE_Doxygen=ON # broken, re-enable w/ ECM_QTHELP
