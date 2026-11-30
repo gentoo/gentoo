@@ -36,6 +36,13 @@
 
 #--- END OF EXAMPLES ---
 
+# David Seifert <soap@gentoo.org> (2026-11-30)
+# Lots of code issues, upstream mostly in maintenance mode, even
+# updating to 2.3.10 would require adding a bunch of dependencies
+# only for this package. The haskell dependency has been painful
+# to maintain. Removal on 2026-12-30. Bug #939044.
+sci-biology/abyss
+
 # Sam James <sam@gentoo.org> (2026-11-30)
 # Fails to build (bug #987616).
 =dev-java/zstd-jni-1.6.0.1
