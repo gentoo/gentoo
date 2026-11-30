@@ -37,7 +37,7 @@ DEPEND="
 RDEPEND="
 	${COMMON_DEPEND}
 	|| (
-		~gui-apps/foot-terminfo-${PV}
+		~gui-terms/foot-terminfo-${PV}
 		>=sys-libs/ncurses-6.3[-minimal]
 	)
 	utempter? ( sys-libs/libutempter )

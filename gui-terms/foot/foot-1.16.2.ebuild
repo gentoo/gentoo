@@ -36,7 +36,7 @@ RDEPEND="
 	${COMMON_DEPEND}
 	|| (
 		>=sys-libs/ncurses-6.3[-minimal]
-		~gui-apps/foot-terminfo-${PV}
+		~gui-terms/foot-terminfo-${PV}
 	)
 "
 BDEPEND="
