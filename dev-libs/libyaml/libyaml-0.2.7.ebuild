@@ -7,8 +7,8 @@ inherit autotools
 
 DESCRIPTION="YAML 1.1 parser and emitter written in C"
 HOMEPAGE="https://github.com/yaml/libyaml"
-SRC_URI="https://github.com/yaml/libyaml/releases/download/${PV}/libyaml-${PV}.tar.gz"
-S="${WORKDIR}"/libyaml-${PV}
+SRC_URI="https://github.com/yaml/${PN}/releases/download/${PV}/yaml-${PV}.tar.gz"
+S="${WORKDIR}"/yaml-${PV}
 
 LICENSE="MIT"
 SLOT="0"
