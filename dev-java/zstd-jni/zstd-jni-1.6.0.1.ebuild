@@ -23,7 +23,10 @@ DEPEND="
 
 RDEPEND=">=virtual/jre-1.8:*"
 
-PATCHES=( "${FILESDIR}/zstd-jni-1.5.7.6-cmake_minimum_required.patch" )
+PATCHES=(
+	"${FILESDIR}"/zstd-jni-1.5.7.6-cmake_minimum_required.patch
+	"${FILESDIR}"/zstd-jni-1.6.0.1-gentoo.patch
+)
 
 JAVA_CLASSPATH_EXTRA="jetbrains-annotations"
 JAVA_INTERMEDIATE_JAR_NAME="com.github.luben.zstd_jni"
