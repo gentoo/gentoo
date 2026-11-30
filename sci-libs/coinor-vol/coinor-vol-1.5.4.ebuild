@@ -83,4 +83,8 @@ src_install() {
 	docompress -x "/usr/share/doc/${PF}/examples/Volume-LP/data.mps.gz"
 	docompress -x "/usr/share/doc/${PF}/examples/VolUfl/data.gz"
 	use examples && dodoc -r examples
+
+	if ! use static-libs; then
+		find "${ED}" -name '*.la' -delete || die
+	fi
 }
