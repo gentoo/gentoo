@@ -168,6 +168,10 @@ PATCHES=(
 	"${FILESDIR}/${P}-devicenotifier-crash.patch" # in 6.7.7; KDE-bug 526537
 )
 
+pkg_setup() {
+	ecm_mergeorder_bug967008 qtspeech
+}
+
 src_prepare() {
 	ecm_src_prepare
 
