@@ -29,6 +29,10 @@ RDEPEND="${DEPEND}
 	>=kde-apps/kate-common-${PV}
 "
 
+pkg_setup() {
+	ecm_mergeorder_bug967008 qtspeech
+}
+
 src_prepare() {
 	ecm_src_prepare
 	ecm_punt_po_install
