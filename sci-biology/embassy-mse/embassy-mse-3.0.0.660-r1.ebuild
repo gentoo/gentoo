@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -13,7 +13,10 @@ RDEPEND="sys-libs/ncurses:="
 DEPEND="${RDEPEND}"
 
 S="${WORKDIR}/MSE-3.0.0.650"
-PATCHES=( "${FILESDIR}"/${PN}-3.0.0.650_fix-build-system.patch )
+PATCHES=(
+	"${FILESDIR}"/${PN}-3.0.0.650_fix-build-system.patch
+	"${FILESDIR}"/${PN}-3.0.0.650-ncurses-opaque.patch
+)
 
 src_prepare() {
 	default
