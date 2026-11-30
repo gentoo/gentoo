@@ -3,8 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..13} )
-DISTUTILS_EXT=1
+PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_USE_PEP517=setuptools
 
 inherit distutils-r1 xdg
@@ -14,7 +13,7 @@ HOMEPAGE="https://github.com/eoyilmaz/displaycal-py3"
 
 MY_PN="DisplayCAL"
 MY_P="${MY_PN}-${PV}"
-MY_COMMIT="9b17f280b132c452396c7af29f2b6d16bdf14128"
+MY_COMMIT="4898080f1e349ce60da37c6f9b83b3910960eb6a"
 SRC_URI="https://github.com/eoyilmaz/displaycal-py3/archive/${MY_COMMIT}.tar.gz -> ${MY_P}.tar.gz"
 
 LICENSE="GPL-3"
@@ -26,22 +25,27 @@ RESTRICT="test"
 
 PATCHES=(
 	"${FILESDIR}"/${P}-Fix-build.patch
-	"${FILESDIR}"/606_gamma_table_type.patch
+	"${FILESDIR}"/${P}-pyglet-no-gstreamer.patch
 )
 
 DEPEND="
 	dev-python/build[${PYTHON_USEDEP}]
+	dev-python/certifi[${PYTHON_USEDEP}]
 	dev-python/dbus-python[${PYTHON_USEDEP}]
+	dev-python/defusedxml[${PYTHON_USEDEP}]
 	dev-python/distro[${PYTHON_USEDEP}]
+	dev-python/installer[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/pillow[${PYTHON_USEDEP}]
+	dev-python/protobuf[${PYTHON_USEDEP}]
+	dev-python/psutil[${PYTHON_USEDEP}]
 	dev-python/pychromecast[${PYTHON_USEDEP}]
+	>=dev-python/pyglet-2.1.6[${PYTHON_USEDEP}]
+	dev-python/pyyaml[${PYTHON_USEDEP}]
 	dev-python/send2trash[${PYTHON_USEDEP}]
-	dev-python/zeroconf[${PYTHON_USEDEP}]
-	>=dev-python/wxpython-4.2.0[${PYTHON_USEDEP}]
-	dev-python/installer[${PYTHON_USEDEP}]
-	dev-python/certifi[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
+	>=dev-python/wxpython-4.2.2[${PYTHON_USEDEP}]
+	dev-python/zeroconf[${PYTHON_USEDEP}]
 	>=media-gfx/argyllcms-3.3.0
 	x11-libs/libXxf86vm"
 
