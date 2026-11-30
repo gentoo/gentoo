@@ -19,7 +19,7 @@ RDEPEND="
 	dev-libs/libltdl:0=
 	dev-qt/qtbase:6[sqlite,widgets]
 	dev-qt/qttools:6[assistant]
-	dev-libs/openssl:*
+	dev-libs/openssl:=
 	doc? ( app-text/linuxdoc-tools )"
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -29,6 +29,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/${PN}-2.8.0-man-page.patch"
+	"${FILESDIR}/${P}-openssl-4.patch"
 )
 
 src_configure() {
@@ -48,7 +49,11 @@ src_compile() {
 }
 
 src_test() {
-	virtx default
+	local CMAKE_SKIP_TESTS=(
+		# expects a "GMT" zone abbreviation for Qt >= 6.7, qtbase-6.12 prints "UTC"
+		test_asn1time
+	)
+	virtx cmake_src_test
 }
 
 src_install() {
