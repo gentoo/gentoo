@@ -45,9 +45,9 @@
 		<flag name="spatial">Speed up AreaStores via <pkg>sci-libs/libspatialindex</pkg></flag>
 	</use>
 	<upstream>
-		<bugs-to>https://github.com/minetest/minetest/issues</bugs-to>
-		<changelog>https://dev.minetest.net/Changelog</changelog>
-		<doc>https://wiki.luanti.org/Main_Page</doc>
-		<remote-id type="github">minetest/minetest</remote-id>
+		<bugs-to>https://github.com/luanti-org/luanti/issues</bugs-to>
+		<changelog>https://docs.luanti.org/Changelog/</changelog>
+		<doc>https://docs.luanti.org/Main_Page/</doc>
+		<remote-id type="github">luanti-org/luanti</remote-id>
 	</upstream>
 </pkgmetadata>
