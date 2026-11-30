@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Matthew Turnbull <sparky@bluefang-logic.com> (2026-12-04)
+# seccomp is only used on amd64/arm64
+gnome-extra/cinnamon-desktop -seccomp
+
 # Florian Schmaus <flow@gentoo.org> (2026-12-01)
 # Xen builds the HVM firmware (hvmloader, OVMF) only on x86. USE=hvm is
 # only masked for >=4.22.0, as older versions require it with their
