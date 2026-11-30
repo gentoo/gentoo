@@ -201,11 +201,6 @@ dev-python/entrypoints
 # Removal on 2026-11-17.  Bug #969753.
 media-tv/linuxtv-dvb-apps
 
-# Michał Górny <mgorny@gentoo.org> (2026-10-13)
-# Part of removed dev-python/pyproject-fmt.  No revdeps left.
-# Removal on 2026-11-12.  Bug #984202.
-dev-python/toml-fmt-common
-
 # Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-10-08)
 # Blocks removal of vulnerable old slot of dev-java/commons-lang:3.6
 # Nothing depends on it.
