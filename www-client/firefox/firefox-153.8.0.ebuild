@@ -3,7 +3,7 @@
 
 EAPI=8
 
-FIREFOX_PATCHSET="firefox-153esr-patches-05.tar.xz"
+FIREFOX_PATCHSET="firefox-153esr-patches-06.tar.xz"
 
 LLVM_COMPAT=( 22 23 )
 
@@ -11,7 +11,7 @@ LLVM_COMPAT=( 22 23 )
 RUST_NEEDS_LLVM=1
 RUST_MIN_VER=1.90.0
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="ncurses,sqlite,ssl"
 
 VIRTUALX_REQUIRED="manual"
