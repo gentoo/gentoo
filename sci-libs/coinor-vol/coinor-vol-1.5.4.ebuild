@@ -36,6 +36,7 @@ RDEPEND="${DEPEND}"
 
 PATCHES=(
 	"${FILESDIR}"/${P}-musl-1.2.3-null.patch
+	"${FILESDIR}"/${P}-implicitConfig.patch
 )
 
 src_prepare() {
