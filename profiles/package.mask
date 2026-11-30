@@ -206,12 +206,6 @@ media-tv/linuxtv-dvb-apps
 # Removal on 2026-11-12.  Bug #984202.
 dev-python/toml-fmt-common
 
-# Michał Górny <mgorny@gentoo.org> (2026-10-13)
-# The package is bloated and hostile to downstream packaging.  The two
-# latest upstream releases don't build because of various issues.
-# Removal on 2026-11-12.  Bug #984201.
-media-gfx/fotema
-
 # Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-10-08)
 # Blocks removal of vulnerable old slot of dev-java/commons-lang:3.6
 # Nothing depends on it.
