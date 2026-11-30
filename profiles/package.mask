@@ -172,12 +172,6 @@ net-irc/hexchat
 # Removal on 2026-11-21.  Bug #952389.
 dev-python/pythondialog
 
-# Michał Górny <mgorny@gentoo.org> (2026-10-22)
-# Not ported to py3.13.  Ton of other bugs reported, including build
-# failures and a version bump request.
-# Removal on 2026-11-21.  Bug #952686.
-sci-mathematics/gsl-shell
-
 # Sam James <sam@gentoo.org> (2026-10-20)
 # Breaks one of its major reverse dependencies, so mask for now as nothing
 # needs a newer version yet (bug #984580).
