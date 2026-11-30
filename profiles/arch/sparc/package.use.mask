@@ -811,10 +811,6 @@ media-libs/libgphoto2 serial
 # stable keywords missing on tagpy/coherence
 media-sound/rhythmbox upnp-av
 
-# Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# depends on mono
->=net-irc/hexchat-2.9.4-r1 theme-manager
-
 # Alexandre Rostovtsev <tetromino@gentoo.org> (2013-01-31)
 # remove mask when net-libs/libqmi is keyworded here
 net-misc/modemmanager qmi

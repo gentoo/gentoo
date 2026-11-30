@@ -920,11 +920,6 @@ net-proxy/haproxy 51degrees
 # bug (none) - WURFL
 net-proxy/haproxy wurfl
 
-# Pacho Ramos <pacho@gentoo.org> (2016-11-27)
-# Not rely on monodevelop, bug #596656
-# dev-dotnet/zeitgeist-sharp is going to be removed, bug #582894
-net-irc/hexchat theme-manager
-
 # Ulrich Müller <ulm@gentoo.org> (2016-10-15)
 # The --with-cairo option is considered as experimental by upstream
 # and causes problems with updating the X window, bug #592238

@@ -582,10 +582,6 @@ media-libs/devil allegro
 # Firmware loader not keyworded yet
 sci-libs/linux-gpib firmware
 
-# Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# depends on mono
->=net-irc/hexchat-2.9.4-r1 theme-manager
-
 # Agostino Sarubbo <ago@gentoo.org> (2013-03-18)
 # Mask java because of bug #461108 comment #7
 dev-libs/xapian-bindings java

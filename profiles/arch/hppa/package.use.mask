@@ -562,10 +562,6 @@ games-fps/duke3d-data gog
 # graphite is not implemented on HPPA
 sys-devel/gcc graphite
 
-# Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# depends on mono
->=net-irc/hexchat-2.9.4-r1 theme-manager
-
 # Jeroen Roovers <jer@gentoo.org> (2013-01-22)
 # dev-python/greenlet has not been ported to HPPA but is needed for
 # dev-python/restkit which is needed for dev-python/pyquery's test phase

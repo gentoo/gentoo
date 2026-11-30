@@ -678,10 +678,6 @@ media-libs/libgphoto2 serial
 # missing keyword on media-libs/tremor, bug #453200
 media-libs/gst-plugins-base ivorbis
 
-# Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# depends on mono
->=net-irc/hexchat-2.9.4-r1 theme-manager
-
 # Alexandre Rostovtsev <tetromino@gentoo.org> (2013-01-22)
 # remove mask if/when media-gfx/argyllcms is keywored here.
 x11-misc/colord argyllcms extra-print-profiles

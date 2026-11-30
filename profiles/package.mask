@@ -161,12 +161,6 @@ dev-php/xdebug-handler
 dev-php/zetacomponents-Base
 dev-php/zetacomponents-ConsoleTools
 
-# David Seifert <soap@gentoo.org> (2026-10-24)
-# Upstream abandoned, GTK+2 based, blocks openssl-4 migration.
-# net-irc/zoitechat is a maintained GTK+3 fork, please switch to that.
-# Removal on 2026-11-23. Bug #977173.
-net-irc/hexchat
-
 # Sam James <sam@gentoo.org> (2026-10-20)
 # Breaks one of its major reverse dependencies, so mask for now as nothing
 # needs a newer version yet (bug #984580).
