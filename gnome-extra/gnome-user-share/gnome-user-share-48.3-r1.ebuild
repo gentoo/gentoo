@@ -150,6 +150,8 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+QA_FLAGS_IGNORED="usr/libexec/gnome-user-share-webdav"
+
 PATCHES=(
 	# Upstream forces to use prefork because of Fedora defaults, but
 	# that is problematic for us (bug #551012)
