@@ -4,7 +4,7 @@
 EAPI=8
 
 WANT_AUTOMAKE="none"
-POSTGRES_COMPAT=( {15..18} )
+POSTGRES_COMPAT=( {15..19} )
 inherit flag-o-matic multilib multiprocessing postgres systemd toolchain-funcs
 
 DESCRIPTION="The PHP language runtime engine"
