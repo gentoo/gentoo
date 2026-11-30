@@ -1,0 +1,11 @@
+--- a/src/topo.c
++++ b/src/topo.c
+@@ -1850,7 +1850,7 @@
+ void  topoSymbol(const float x,float y,char stran,int sym) 
+ {
+     char  str[40] ;
+-    float xhex[7],yhex[7]; /* for drawing hexagons */
++    PLFLT xhex[7],yhex[7]; /* for drawing hexagons */
+ 
+ 
+     str[1]='\0' ;
