@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=7
@@ -9,6 +9,8 @@ DESCRIPTION="COIN-OR volume algorithm linear program solver"
 HOMEPAGE="https://github.com/coin-or/Vol/"
 SRC_URI="https://github.com/coin-or/${MY_PN}/archive/releases/${PV}.tar.gz
 	-> ${P}.tar.gz"
+S="${WORKDIR}/${MY_PN}-releases-${PV}/${MY_PN}"
+
 LICENSE="EPL-1.0"
 
 # major soname component
@@ -32,8 +34,6 @@ DEPEND="sci-libs/coinor-osi:=
 	sci-libs/coinor-utils:="
 RDEPEND="${DEPEND}"
 
-S="${WORKDIR}/${MY_PN}-releases-${PV}/${MY_PN}"
-
 PATCHES=(
 	"${FILESDIR}"/${P}-musl-1.2.3-null.patch
 )
@@ -53,7 +53,7 @@ src_prepare() {
 src_configure() {
 	local myeconfargs=(
 		--enable-dependency-linking
-		--with-coin-instdir="${ED}/usr"
+		--with-coin-instdir="${EPREFIX}/usr"
 		$(use_with doc dot)
 	)
 
