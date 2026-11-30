@@ -423,7 +423,6 @@ www-client/microsoft-edge
 www-client/microsoft-edge-beta
 www-client/microsoft-edge-dev
 www-client/opera
-www-client/opera-beta
 www-client/opera-developer
 www-client/opera-gx
 www-client/vivaldi
