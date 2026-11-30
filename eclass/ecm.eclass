@@ -481,6 +481,36 @@ ecm_punt_po_install() {
 		-i CMakeLists.txt || die
 }
 
+# @FUNCTION: ecm_mergeorder_bug967008
+# @USAGE: <check-pn>
+# @DESCRIPTION:
+# Bail out early on Qt6 module mismatch against dev-qt/qtbase.
+ecm_mergeorder_bug967008() {
+	if [[ ${MERGE_TYPE} != binary ]]; then
+		local pn="${1}"
+		declare -A ver
+
+		local p
+		for p in qtbase "${pn}"; do
+			local chk=$(best_version dev-qt/${p})
+			[[ -n ${chk} ]] || die "Impossible error: dev-qt/${p} is missing!"
+			ver[${p}]=$(ver_cut 1-3 ${chk#dev-qt/${p}-})
+		done
+
+		if ver_test "${ver[${pn}]}" -lt "${ver[qtbase]}"; then
+			eerror "dev-qt/${pn} (${ver[${pn}]}) is older than dev-qt/qtbase (${ver[qtbase]})."
+			eerror "The build of ${PN} would inevitably fail, bailing out early."
+			eerror "Please upgrade dev-qt/${pn} separately before continuing:"
+			eerror ""
+			eerror "    emerge -1 dev-qt/${pn}"
+			eerror ""
+			eerror "This is a known merge order bug with Portage."
+			eerror ""
+			die "Qt6 module version mismatch detected: ${pn} ${ver[${pn}]} vs. qtbase ${ver[qtbase]}"
+		fi
+	fi
+}
+
 if [[ ${EAPI} == 8 ]]; then
 # @FUNCTION: _ecm_deprecated_check_gcc_version
 # @INTERNAL
