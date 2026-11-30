@@ -21,7 +21,7 @@ fi
 
 LICENSE="MIT"
 SLOT="0/11" # libunwind.so.11
-IUSE="debug debug-frame +doc lzma static-libs test zlib"
+IUSE="debug debug-frame doc lzma static-libs test zlib"
 RESTRICT="!test? ( test )"
 
 BDEPEND="
