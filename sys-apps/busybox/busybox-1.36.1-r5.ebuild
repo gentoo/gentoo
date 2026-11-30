@@ -87,6 +87,8 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-1.36.1-kernel-6.8.patch
 
 	"${FILESDIR}"/${PN}-1.36.1-skip-dynamic-relocations.patch
+
+	"${FILESDIR}"/${PN}-1.36.1-finit-module-compressed-file.patch
 )
 
 src_prepare() {
