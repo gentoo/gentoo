@@ -16,7 +16,7 @@ else
 		https://github.com/janmojzis/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz
 		verify-sig? ( https://github.com/janmojzis/tinyssh/releases/download/${PV}/${PV}.tar.gz.asc -> ${P}.tar.gz.asc )
 	"
-	KEYWORDS="~amd64 ~arm64 ~x86"
+	KEYWORDS="~amd64 arm64 ~x86"
 fi
 
 LICENSE="|| ( CC0-1.0 0BSD MIT-0 MIT )"
