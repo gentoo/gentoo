@@ -37,6 +37,7 @@ DEPEND="
 	>=net-print/cups-2.4
 "
 RDEPEND="${DEPEND}
+	!${CATEGORY}/${PN}:5
 	>=kde-frameworks/kdeclarative-${KFMIN}:6
 	>=kde-frameworks/kitemmodels-${KFMIN}:6
 	gtk? ( app-admin/system-config-printer )
