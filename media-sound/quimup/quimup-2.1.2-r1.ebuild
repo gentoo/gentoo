@@ -12,7 +12,7 @@ S="${WORKDIR}/${P/-/_}_source"
 
 LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS="amd64 ~x86"
+KEYWORDS="amd64 x86"
 
 DEPEND="
 	dev-qt/qtbase:6[gui,network,widgets]
