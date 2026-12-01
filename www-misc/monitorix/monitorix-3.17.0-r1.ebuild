@@ -28,7 +28,7 @@ RDEPEND="
 
 src_prepare() {
 	# Put better Gentoo defaults in the configuration file.
-	sed -e "s|/var/log/secure|\1/var/log/auth.log|" \
+	sed -e "s|/var/log/secure|/var/log/auth.log|" \
 		-e "s|nobody|${PN}|g" -i ${PN}.conf || die
 	# Update systemd binary location
 	sed -e "s|/usr/bin|/usr/sbin|g" -i docs/${PN}.service || die
@@ -71,7 +71,7 @@ src_install() {
 	doexe lib/*.pm
 
 	keepdir /var/lib/${PN}/usage
-	insinto /var/lib/${PN}/reports
+	insinto /var/lib/${PN}
 	doins -r reports
 
 	systemd_dounit docs/${PN}.service
