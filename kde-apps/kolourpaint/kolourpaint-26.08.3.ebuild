@@ -32,7 +32,9 @@ DEPEND="
 	>=kde-frameworks/kxmlgui-${KFMIN}:6
 	scanner? ( >=kde-apps/libksane-${PVCUT}:6 )
 "
-RDEPEND="${DEPEND}"
+RDEPEND="${DEPEND}
+	!${CATEGORY}/${PN}:5
+"
 
 src_configure() {
 	local mycmakeargs=(

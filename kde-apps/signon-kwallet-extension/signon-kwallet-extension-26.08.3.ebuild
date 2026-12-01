@@ -17,4 +17,6 @@ DEPEND="
 	>=kde-frameworks/kwallet-${KFMIN}:6
 	>=net-libs/signond-8.61-r100[qt6(+)]
 "
-RDEPEND="${DEPEND}"
+RDEPEND="${DEPEND}
+	!${CATEGORY}/${PN}:5
+"
