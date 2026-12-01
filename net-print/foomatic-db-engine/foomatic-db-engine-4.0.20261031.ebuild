@@ -13,7 +13,7 @@ S=${WORKDIR}/${PN}-$(ver_rs 2 -)
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm ~hppa ~mips ~ppc ~ppc64 ~s390 ~sparc ~x86"
+KEYWORDS="~alpha ~amd64 arm ~hppa ~mips ~ppc ~ppc64 ~s390 ~sparc ~x86"
 
 BDEPEND="
 	net-print/cups
