@@ -1,7 +1,7 @@
 # Copyright 2021-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit toolchain-funcs
 
@@ -22,7 +22,7 @@ HOMEPAGE="https://harelang.org/"
 LICENSE="GPL-3"
 SLOT="0"
 
-DEPEND=">=sys-devel/qbe-1.2"
+DEPEND=">=sys-devel/qbe-1.3"
 RDEPEND="${DEPEND}"
 
 src_prepare() {
