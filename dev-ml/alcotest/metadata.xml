@@ -12,4 +12,9 @@
 	<upstream>
 		<remote-id type="github">mirage/alcotest</remote-id>
 	</upstream>
+	<use>
+		<flag name="async">Installs async-based helpers</flag>
+		<flag name="lwt">Installs lwt-based helpers</flag>
+		<flag name="mirage">Mirage implementation for Alcotest</flag>
+	</use>
 </pkgmetadata>
