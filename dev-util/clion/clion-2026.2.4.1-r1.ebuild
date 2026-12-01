@@ -51,10 +51,7 @@ RDEPEND="
 	net-print/cups
 	>=sys-apps/baselayout-java-0.1.0-r1
 	sys-apps/dbus
-	|| (
-		sys-apps/systemd
-		sys-apps/systemd-utils[udev]
-	)
+	virtual/libudev
 	x11-libs/cairo
 	x11-libs/libdrm
 	x11-libs/libX11
