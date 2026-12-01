@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -10,7 +10,7 @@ S="${WORKDIR}"
 
 LICENSE="metapackage"
 SLOT="2.0" # Cannot be installed at the same time as gnome-2
-KEYWORDS="amd64"
+KEYWORDS="amd64 ~arm64"
 
 IUSE="accessibility +bluetooth +classic cups +extras"
 
