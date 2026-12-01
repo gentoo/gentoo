@@ -1,0 +1,59 @@
+--- a/tools/v8_gypfiles/simdutf.gyp	2026-12-01 15:05:25.783270594 -0500
++++ b/tools/v8_gypfiles/simdutf.gyp	2026-12-01 15:07:23.523578435 -0500
+@@ -3,19 +3,21 @@
+   'targets': [
+     {
+       'target_name': 'simdutf',
+-      'type': 'static_library',
++      'type': 'shared_library',
+       'toolsets': ['host', 'target'],
++			'link_settings': {
++				'libraries': ['-lsimdutf', ],
++			},
+       'variables': {
+         'SIMDUTF_ROOT': '../../deps/v8/third_party/simdutf',
+       },
+       'all_dependent_settings': {
+         'include_dirs': [
+-          '<(SIMDUTF_ROOT)',
+         ],
+       },
+       'include_dirs': ['.'],
++			'include_dirs': ['/usr/include'],
+       'sources': [
+-        '<(SIMDUTF_ROOT)/simdutf.cpp',
+       ],
+     },  # simdutf
+   ],
+--- a/deps/v8/src/objects/string.h	2026-12-01 15:08:54.794627785 -0500
++++ b/deps/v8/src/objects/string.h	2026-12-01 15:09:19.578332591 -0500
+@@ -8,7 +8,7 @@
+ #include <memory>
+ #include <optional>
+ 
+-#include "simdutf.h"
++#include <simdutf.h>
+ #include "src/base/bits.h"
+ #include "src/base/export-template.h"
+ #include "src/base/small-vector.h"
+--- a/deps/v8/src/builtins/builtins-typed-array.cc	2026-12-01 15:10:01.214388181 -0500
++++ b/deps/v8/src/builtins/builtins-typed-array.cc	2026-12-01 15:10:32.797826427 -0500
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
+-#include "simdutf.h"
++#include <simdutf.h>
+ #include "src/base/logging.h"
+ #include "src/base/macros.h"
+ #include "src/builtins/builtins-utils-inl.h"
+--- a/deps/merve/merve.gyp	2026-12-01 15:10:54.097470291 -0500
++++ b/deps/merve/merve.gyp	2026-12-01 15:11:38.032719678 -0500
+@@ -8,6 +8,7 @@
+       'type': 'static_library',
+       'include_dirs': [
+         '.',
++				'/usr/include',
+       ],
+       'direct_dependent_settings': {
+         'include_dirs': ['.'],
