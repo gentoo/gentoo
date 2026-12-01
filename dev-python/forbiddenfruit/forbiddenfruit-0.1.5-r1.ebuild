@@ -4,8 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_TESTED=( python3_{12..15} )
-PYTHON_COMPAT=( "${PYTHON_TESTED[@]}" python3_{14,15}t )
+PYTHON_COMPAT=( python3_{12..15} python3_{14,15}t )
 
 inherit distutils-r1 pypi
 
@@ -18,31 +17,20 @@ HOMEPAGE="
 LICENSE="|| ( GPL-3 MIT )"
 SLOT="0"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
-IUSE="test"
-RESTRICT="!test? ( test )"
-
-BDEPEND="
-	test? (
-		$(python_gen_cond_dep '
-			dev-python/pytest[${PYTHON_USEDEP}]
-		' "${PYTHON_TESTED[@]}")
-	)
-"
 
 PATCHES=(
 	# https://github.com/clarete/forbiddenfruit/pull/87
 	"${FILESDIR}/${P}-py313.patch"
+	# https://github.com/clarete/forbiddenfruit/pull/89
+	"${FILESDIR}/${P}-ft.patch"
 )
 
-python_test() {
-	if ! has "${EPYTHON/./_}" "${PYTHON_TESTED[@]}"; then
-		einfo "Skipping tests on ${EPYTHON}, as they are broken"
-		return
-	fi
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
 
+python_test() {
 	local -x FFRUIT_EXTENSION=true
 	esetup.py build_ext -b tests/unit
 
-	local EPYTEST_PLUGINS=()
 	epytest
 }
