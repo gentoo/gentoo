@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -91,7 +91,13 @@ src_prepare() {
 	# error: package org.mockito.junit.jupiter does not exist
 	rm src/test/java/org/apache/commons/compress/compressors/deflate64/Deflate64CompressorInputStreamTest.java || die
 
-	JAVA_TEST_EXTRA_ARGS=( -Djava.library.path=$(java-config -i zstd-jni) )
+	JAVA_TEST_EXTRA_ARGS=(
+		-Djava.library.path=$(java-config -i zstd-jni)
+
+		# JDK-8393262
+		# Caused by: java.lang.UnsupportedOperationException:
+		-Djdk.reflect.allowNonSerializableConstruction=true
+	)
 	local vm_version="$(java-config -g PROVIDES_VERSION)"
 	if ver_test "${vm_version}" -ge 17; then
 		JAVA_TEST_EXTRA_ARGS+=( --add-opens=java.base/java.io=ALL-UNNAMED )
