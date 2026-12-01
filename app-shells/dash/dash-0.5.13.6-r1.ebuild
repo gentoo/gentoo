@@ -26,6 +26,10 @@ DEPEND="
 	libedit? ( static? ( dev-libs/libedit[static-libs] ) )
 "
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-0.5.13.6-expand-Drop-incorrect-CTLESC-cast-in-argstr.patch
+)
+
 src_prepare() {
 	default
 
