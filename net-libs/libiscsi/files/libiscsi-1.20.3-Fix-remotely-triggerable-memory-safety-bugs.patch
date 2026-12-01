@@ -1,0 +1,712 @@
+From 2eaf64e0512f668c36202a2bef4ee9f93b9e928f Mon Sep 17 00:00:00 2001
+From: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Date: Sun, 9 Aug 2026 15:13:12 +1000
+Subject: [PATCH] Fix remotely triggerable memory-safety bugs
+
+Memory safety fixes for malformed data coming from an iSCSI target:
+
+* iscsi-command.c: the sense data parser trusted the lengths that the
+  target sends. A SCSI Response with CHECK CONDITION and a short or empty
+  data segment made scsi_parse_sense_data() read past the end of the heap
+  buffer, and parse_sense_descriptors() advanced by the descriptor length
+  instead of that length plus its two byte header, walking out of the
+  buffer and as far as an unmapped page. Both now take the size of the
+  data we actually received. This also fixes descriptor format sense
+  parsing: only the first descriptor was ever looked at, so the sense key
+  specific data was silently lost.
+* iscsi-command.c: iscsi_get_scsi_task_iovector_in() dereferenced
+  pdu->scsi_cbdata.task without a NULL check. It runs from the read path
+  before the opcode is validated, so a data-in carrying the itt of an
+  in-flight login, text or nop pdu crashed us.
+* iser.c: the data segment length was taken from the pdu header without
+  bounding it against the buffer we posted, which is only 128 bytes for
+  normal pdus. Also fixed a container_of() on a NULL pdu when the itt
+  matches nothing, and an uninitialised struct iscsi_in_pdu.
+* scsi-lowlevel.c: REPORT SUPPORTED OPERATION CODES and GET LBA STATUS
+  fed a target supplied length into their allocation arithmetic without
+  clamping it to the data we received.
+* iscsi_process_r2t(): validate the offset and length against the expected
+  transfer length before queueing data-out pdus for them.
+* login.c: reject a CHAP_C that is not an even number of hex digits. The
+  decoder walks two characters at a time and stepped past the string
+  terminator, folding stale bytes into the CHAP response.
+* nop.c: check iscsi->waitpdu for NULL.
+* init.c: iscsi_parse_url() dereferenced NULL for url arguments given
+  without a value, and left its stack buffer unterminated for urls longer
+  than MAX_STRING_SIZE. iscsi_decode_url_string() skipped two characters
+  after every %XX escape.
+* A data-in with an empty data segment no longer tears down the connection.
+
+pdu.c: both drain loops in iscsi_timeout_scan() iterated on a next_pdu
+that the loop body never assigns, so only the first timed out pdu of each
+queue got its timeout callback and was freed. The rest were leaked.
+
+Signed-off-by: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+---
+ .gitignore                |   7 ++
+ Makefile.am               |   5 +-
+ README.md                 |  41 ++++++++++++
+ lib/init.c                |  19 ++++++
+ lib/iscsi-command.c       | 136 +++++++++++++++++++++++++++++++++-----
+ lib/iser.c                |  45 ++++++++++++-
+ lib/login.c               |  44 ++++++++++--
+ lib/nop.c                 |  19 ++++--
+ lib/pdu.c                 |   4 +-
+ lib/scsi-lowlevel.c       |  21 +++++-
+ test-tool/iscsi-support.c |   1 +
+ 11 files changed, 304 insertions(+), 38 deletions(-)
+
+diff --git a/.gitignore b/.gitignore
+index cf5973c..bdea8d9 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -56,3 +56,10 @@ TAGS
+ /libiscsi.pc
+ /.cproject
+ /.project
++
++# CMake build directories
++/build/
++/build-*/
++CMakeCache.txt
++CMakeFiles/
++cmake_install.cmake
+diff --git a/Makefile.am b/Makefile.am
+index bc1e08b..f0b73a4 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -21,7 +21,10 @@ EXTRA_DIST = autogen.sh COPYING LICENCE-GPL-2.txt LICENCE-LGPL-2.1.txt README.md
+ 	     aros/Makefile.AROS test-tool/iscsi-multipath.h \
+ 	     win32/win32_compat.c win32/win32_compat.h \
+ 	     patches/mtx-iscsi.diff patches/README patches/sg3_utils-1.32.patch \
+-	     lib/libiscsi.syms.in
++	     lib/libiscsi.syms.in \
++	     CMakeLists.txt cmake/config.h.cmake cmake/libiscsi-config.cmake.in \
++	     lib/CMakeLists.txt doc/CMakeLists.txt utils/CMakeLists.txt \
++	     test-tool/CMakeLists.txt tests/CMakeLists.txt examples/CMakeLists.txt
+ 
+ pkgconfigdir = $(libdir)/pkgconfig
+ pkgconfig_DATA = libiscsi.pc
+diff --git a/README.md b/README.md
+index e091cb7..8886677 100644
+--- a/README.md
++++ b/README.md
+@@ -29,6 +29,47 @@ make
+ sudo make install
+ 
+ 
++Building with CMake
++===================
++CMake can be used instead of autotools. It performs the same feature tests,
++uses the same compiler warnings and produces a library with the same soname
++and the same set of exported symbols.
++
++cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
++cmake --build build
++sudo cmake --install build
++
++In-source builds are refused, because they would overwrite the config.h and
++Makefile of the autotools build. Use a separate build directory as above.
++
++The options below mirror the ./configure switches. Pass them to the first
++cmake invocation, for example -DENABLE_WERROR=OFF.
++
++    BUILD_SHARED_LIBS   ON     build a shared instead of a static library
++    ENABLE_WERROR       ON     build with -Werror
++    ENABLE_MANPAGES     OFF    regenerate the manpages with xsltproc
++    ENABLE_TEST_TOOL    ON     build test-tool (needs libcunit)
++    ENABLE_TESTS        ON     build the programs used by the test suite
++    ENABLE_EXAMPLES     ON     build the examples
++    ENABLE_ISER         ON     use iSER (RDMA) when the headers are present
++    WITH_GNUTLS         auto   use gnutls to compute MD5 (auto/yes/no)
++    WITH_LIBGCRYPT      auto   use libgcrypt to compute MD5 (auto/yes/no)
++
++Unlike libtool, CMake builds either a shared or a static library, not both.
++Use -DBUILD_SHARED_LIBS=OFF for a static libiscsi.
++
++"cmake --build build --target check" is the equivalent of "make test" in the
++tests directory and needs tgtd and tgtadm on the PATH.
++
++The install includes a pkg-config file and CMake package files, so dependent
++projects can use either of:
++
++    pkg_check_modules(ISCSI REQUIRED libiscsi)
++
++    find_package(libiscsi REQUIRED)
++    target_link_libraries(myapp PRIVATE libiscsi::iscsi)
++
++
+ Build RPM
+ =========
+ To build RPMs run the following script from the libiscsi root directory
+diff --git a/lib/init.c b/lib/init.c
+index bd843ca..d74bfed 100644
+--- a/lib/init.c
++++ b/lib/init.c
+@@ -131,6 +131,7 @@ iscsi_srand_init(struct iscsi_context *iscsi) {
+ 
+ 	err = pthread_mutex_lock(&rd_mutex);
+ 	assert(err == 0);
++	(void)err;	/* assert() compiles away when NDEBUG is defined */
+ 
+ 	if (rd_set) {
+ 		/* another thread initialized it in the meantime */
+@@ -159,6 +160,7 @@ out:
+ 	rd_set = true;
+ 	err = pthread_mutex_unlock(&rd_mutex);
+ 	assert(err == 0);
++	(void)err;	/* assert() compiles away when NDEBUG is defined */
+ }
+ 
+ struct iscsi_context *
+@@ -508,6 +510,10 @@ iscsi_decode_url_string(char *str)
+ 		*tmp++ = c;
+ 		memmove(tmp, str, strlen(str));
+ 		tmp[strlen(str)] = 0;
++		/* The remainder of the string just moved back to tmp, so
++		 * continue scanning from there and not from the old position.
++		 */
++		str = tmp;
+ 	}
+ }
+ 
+@@ -516,6 +522,10 @@ iscsi_parse_url(struct iscsi_context *iscsi, const char *url, int full)
+ {
+ 	struct iscsi_url *iscsi_url;
+ 	char str[MAX_STRING_SIZE+1];
++	/* Used for url arguments that are given without a value. It must
++	 * live as long as the values we parse out of the url.
++	 */
++	char no_value[] = "";
+ 	char *portal;
+ 	char *user = NULL;
+ 	char *passwd = NULL;
+@@ -555,6 +565,10 @@ iscsi_parse_url(struct iscsi_context *iscsi, const char *url, int full)
+         if (!strncmp(url, "iscsi://", 8)) {
+                 strncpy(str, url + 8, MAX_STRING_SIZE);
+         }
++	/* strncpy() does not terminate the destination if the source was
++	 * too long, so make sure that it always is terminated.
++	 */
++	str[MAX_STRING_SIZE] = '\0';
+ 	portal = str;
+ 
+ 	user          = getenv("LIBISCSI_CHAP_USERNAME");
+@@ -575,6 +589,11 @@ iscsi_parse_url(struct iscsi_context *iscsi, const char *url, int full)
+ 			value = strchr(key, '=');
+ 			if (value != NULL) {
+ 				*value++ = 0;
++			} else {
++				/* A key without a value. Use an empty string
++				 * so that we do not dereference NULL below.
++				 */
++				value = no_value;
+ 			}
+ 			if (!strcmp(key, "auth")) {
+ 				if (!strcmp(value, "md5")) {
+diff --git a/lib/iscsi-command.c b/lib/iscsi-command.c
+index 6c133fe..86c7023 100644
+--- a/lib/iscsi-command.c
++++ b/lib/iscsi-command.c
+@@ -309,16 +309,24 @@ static void parse_sense_spec(struct scsi_sense *sense, const uint8_t inf[3])
+ 	sense->field_pointer = scsi_get_uint16(&inf[1]);
+ }
+ 
+-/* Parse descriptor format sense data */
++/* Parse descriptor format sense data.
++ * sb_len is the number of bytes that are actually available at sb, so
++ * that a malformed descriptor can not make us read outside the buffer.
++ */
+ static void parse_sense_descriptors(struct scsi_sense *sense, const uint8_t *sb,
+-				    unsigned sb_len)
++				    size_t sb_len)
+ {
+-	const unsigned char *p, *const end = sb + sb_len;
++	size_t off;
+ 
+-	for (p = sb; p < end; p += p[1]) {
++	for (off = 0; off + 2 <= sb_len; off += (size_t)sb[off + 1] + 2) {
++		const unsigned char *p = &sb[off];
+ 		uint8_t addl_len = p[1];
++
+ 		if (addl_len < 4)
+ 			break;
++		/* the descriptor must fit in the data we received */
++		if ((size_t)addl_len + 2 > sb_len - off)
++			break;
+ 		switch (p[0]) {
+ 		case 0:
+ 			/* Information descriptor with VALID flag */
+@@ -336,29 +344,75 @@ static void parse_sense_descriptors(struct scsi_sense *sense, const uint8_t *sb,
+ 	}
+ }
+ 
+-void scsi_parse_sense_data(struct scsi_sense *sense, const uint8_t *sb)
++/* Parse sense data, never reading more than sb_len bytes from sb. */
++static void scsi_parse_sense_data_size(struct scsi_sense *sense,
++				       const uint8_t *sb, size_t sb_len)
+ {
++	if (sb_len < 1) {
++		return;
++	}
++
+ 	sense->error_type = sb[0] & 0x7f;
+ 	switch (sense->error_type) {
+ 	case 0x70:
+ 	case 0x71:
+ 		/* Fixed format */
++		if (sb_len < 3) {
++			break;
++		}
+ 		sense->key  = sb[2] & 0x0f;
+-		if (sb[0] & 0x80) {	/* VALID */
++		if ((sb[0] & 0x80) && sb_len >= 7) {	/* VALID */
+ 			sense->info_valid = 1;
+ 			sense->information = scsi_get_uint32(sb + 3);
+ 		}
+-		sense->ascq = scsi_get_uint16(&sb[12]);
+-		parse_sense_spec(sense, sb + 15);
++		if (sb_len >= 14) {
++			sense->ascq = scsi_get_uint16(&sb[12]);
++		}
++		if (sb_len >= 18) {
++			parse_sense_spec(sense, sb + 15);
++		}
+ 		break;
+ 	case 0x72:
+ 	case 0x73:
+ 		/* Descriptor format */
++		if (sb_len < 2) {
++			break;
++		}
+ 		sense->key  = sb[1] & 0x0f;
++		if (sb_len < 4) {
++			break;
++		}
+ 		sense->ascq = scsi_get_uint16(&sb[2]);
+-		parse_sense_descriptors(sense, sb + 8, sb[7]);
++		if (sb_len < 8) {
++			break;
++		}
++		parse_sense_descriptors(sense, sb + 8, MIN(sb[7], sb_len - 8));
++		break;
++	}
++}
++
++void scsi_parse_sense_data(struct scsi_sense *sense, const uint8_t *sb)
++{
++	size_t sb_len;
++
++	/* This entry point is not told how much data the caller has, so the
++	 * best we can do is to trust the length that the sense data itself
++	 * declares. Callers that know the real size should use
++	 * scsi_parse_sense_data_size() instead.
++	 */
++	switch (sb[0] & 0x7f) {
++	case 0x70:
++	case 0x71:
++	case 0x72:
++	case 0x73:
++		sb_len = (size_t)sb[7] + 8;
++		break;
++	default:
++		sb_len = 1;
+ 		break;
+ 	}
++
++	scsi_parse_sense_data_size(sense, sb, sb_len);
+ }
+ 
+ int
+@@ -437,15 +491,32 @@ iscsi_process_scsi_reply(struct iscsi_context *iscsi, struct iscsi_pdu *pdu,
+ 		break;
+ 	case SCSI_STATUS_CHECK_CONDITION:
+ 		task->datain.size = in->data_pos;
+-		task->datain.data = malloc(task->datain.size);
+-		if (task->datain.data == NULL) {
+-			iscsi_set_error(iscsi, "failed to allocate blob for "
+-					"sense data");
+-			break;
++		if (task->datain.size > 0) {
++			task->datain.data = malloc(task->datain.size);
++			if (task->datain.data == NULL) {
++				task->datain.size = 0;
++				iscsi_set_error(iscsi, "failed to allocate "
++						"blob for sense data");
++				break;
++			}
++			memcpy(task->datain.data, in->data, task->datain.size);
+ 		}
+-		memcpy(task->datain.data, in->data, task->datain.size);
+ 
+-		scsi_parse_sense_data(&task->sense, &task->datain.data[2]);
++		/* The data segment holds a two byte sense length followed by
++		 * the sense data itself. A malicious or broken target can
++		 * send a truncated or empty segment, so only parse what we
++		 * actually received.
++		 */
++		if (task->datain.size > 2) {
++			size_t sense_len = task->datain.size - 2;
++
++			if (scsi_get_uint16(task->datain.data) < sense_len) {
++				sense_len = scsi_get_uint16(task->datain.data);
++			}
++			scsi_parse_sense_data_size(&task->sense,
++						   &task->datain.data[2],
++						   sense_len);
++		}
+ 		iscsi_set_error(iscsi, "SENSE KEY:%s(%d) ASCQ:%s(0x%04x)",
+ 				scsi_sense_key_str(task->sense.key),
+ 				task->sense.key,
+@@ -527,8 +598,11 @@ iscsi_process_scsi_data_in(struct iscsi_context *iscsi, struct iscsi_pdu *pdu,
+ 	}
+ 	dsl = scsi_get_uint32(&in->hdr[4]) & 0x00ffffff;
+ 
+-	/* Don't add to reassembly buffer if we already have a user buffer */
+-	if (task->iovector_in.iov == NULL) {
++	/* Don't add to reassembly buffer if we already have a user buffer.
++	 * A data-in with an empty data segment is legal, and there is
++	 * nothing to reassemble for it.
++	 */
++	if (task->iovector_in.iov == NULL && dsl > 0) {
+ 		if (iscsi_add_data(iscsi, &pdu->indata, in->data, dsl, 0) != 0) {
+ 		    iscsi_set_error(iscsi, "Out-of-memory: failed to add data "
+ 				"to pdu in buffer.");
+@@ -591,11 +665,25 @@ iscsi_process_r2t(struct iscsi_context *iscsi, struct iscsi_pdu *pdu,
+ 			 struct iscsi_in_pdu *in)
+ {
+ 	uint32_t ttt, offset, len;
++	struct scsi_task *task = pdu->scsi_cbdata.task;
+ 
+ 	ttt    = scsi_get_uint32(&in->hdr[20]);
+ 	offset = scsi_get_uint32(&in->hdr[40]);
+ 	len    = scsi_get_uint32(&in->hdr[44]);
+ 
++	/* Never let the target make us send more data than the command
++	 * carries, or from beyond the end of the buffer. Without this a
++	 * target can make us queue an unbounded number of data-out pdus.
++	 */
++	if (task == NULL || task->expxferlen < 0
++	    || offset > (uint32_t)task->expxferlen
++	    || len > (uint32_t)task->expxferlen - offset) {
++		iscsi_set_error(iscsi, "Invalid R2T. offset:%u len:%u is "
++				"outside the %d bytes of this command",
++				offset, len, task ? task->expxferlen : 0);
++		return -1;
++	}
++
+ 	pdu->datasn = 0;
+ 	iscsi_send_data_out(iscsi, pdu, ttt, offset, len);
+ 	return 0;
+@@ -2417,6 +2505,14 @@ iscsi_get_scsi_task_iovector_in(struct iscsi_context *iscsi, struct iscsi_in_pdu
+ 		return NULL;
+ 	}
+ 
++	/* The itt may well belong to a pdu that has no scsi task attached,
++	 * for example a login, text or nop-out pdu. A target that sends us
++	 * a data-in for such an itt must not crash us.
++	 */
++	if (pdu->scsi_cbdata.task == NULL) {
++		return NULL;
++	}
++
+ 	if (pdu->scsi_cbdata.task->iovector_in.iov == NULL) {
+ 		return NULL;
+ 	}
+@@ -2427,6 +2523,10 @@ iscsi_get_scsi_task_iovector_in(struct iscsi_context *iscsi, struct iscsi_in_pdu
+ struct scsi_iovector *
+ iscsi_get_scsi_task_iovector_out(struct iscsi_context *iscsi, struct iscsi_pdu *pdu)
+ {
++	if (pdu->scsi_cbdata.task == NULL) {
++		return NULL;
++	}
++
+ 	if (pdu->scsi_cbdata.task->iovector_out.iov == NULL) {
+ 		return NULL;
+ 	}
+diff --git a/lib/iser.c b/lib/iser.c
+index 71a0c8f..168613e 100644
+--- a/lib/iser.c
++++ b/lib/iser.c
+@@ -1300,18 +1300,49 @@ iser_post_recvm(struct iser_conn *iser_conn, int count)
+  */
+ static int
+ iser_rcv_completion(struct iser_rx_desc *rx_desc,
+-		    struct iser_conn *iser_conn)
++		    struct iser_conn *iser_conn,
++		    uint32_t byte_len)
+ {
+ 	struct iscsi_in_pdu in;
+ 	int empty, err;
+ 	struct iscsi_context *iscsi = iser_conn->cma_id->context;
+ 	struct iscsi_pdu *iscsi_pdu;
+ 	struct iser_pdu *iser_pdu;
++	size_t max_data;
++
++	memset(&in, 0, sizeof(in));
++	crc32c_init(&in.calculated_data_digest);
+ 
+ 	in.hdr = (unsigned char*)rx_desc->iscsi_header;
+-	in.data_pos = iscsi_get_pdu_data_size(&in.hdr[0]);
+ 	in.data = (unsigned char*)rx_desc->data;
+ 
++	/* The data segment length in the header is under the control of the
++	 * target. Only ever trust it as far as the size of the buffer we
++	 * posted and as far as the number of bytes that were really received.
++	 */
++	if ((unsigned char *)rx_desc == iser_conn->login_resp_buf) {
++		max_data = ISER_RX_LOGIN_SIZE - ISER_HEADERS_LEN;
++	} else {
++		max_data = ISER_RECV_DATA_SEG_LEN;
++	}
++	if (byte_len < ISER_HEADERS_LEN) {
++		iscsi_set_error(iscsi, "Received truncated iSER pdu. Got %u "
++				"bytes but need at least %u",
++				byte_len, (unsigned int)ISER_HEADERS_LEN);
++		return -1;
++	}
++	if (byte_len - ISER_HEADERS_LEN < max_data) {
++		max_data = byte_len - ISER_HEADERS_LEN;
++	}
++
++	in.data_pos = iscsi_get_pdu_data_size(&in.hdr[0]);
++	if (in.data_pos < 0 || (size_t)in.data_pos > max_data) {
++		iscsi_set_error(iscsi, "Invalid datasegmentlen received from "
++				"target (%d). Only %d bytes were received",
++				(int)in.data_pos, (int)max_data);
++		return -1;
++	}
++
+ 	enum iscsi_opcode opcode = in.hdr[0] & 0x3f;
+ 	uint32_t itt = scsi_get_uint32(&in.hdr[16]);
+ 
+@@ -1328,6 +1359,13 @@ iser_rcv_completion(struct iser_rx_desc *rx_desc,
+ 	}
+         iscsi_mt_spin_unlock(&iscsi->iscsi_lock);
+ 
++	/* No pdu is waiting for this itt. Let iscsi_process_pdu() report it
++	 * as an unsolicited response instead of dereferencing NULL here.
++	 */
++	if (iscsi_pdu == NULL) {
++		goto no_waitpdu;
++	}
++
+ 	iser_pdu = container_of(iscsi_pdu, struct iser_pdu, iscsi_pdu);
+ 
+ 	/* in case of read completion we need to copy data     *
+@@ -1417,7 +1455,8 @@ static int iser_handle_wc(struct ibv_wc *wc,struct iser_conn *iser_conn)
+ 		if (wc->opcode == IBV_WC_RECV) {
+ 			rx_desc = (struct iser_rx_desc *)(uintptr_t)wc->wr_id;
+ 
+-			return iser_rcv_completion(rx_desc, iser_conn);
++			return iser_rcv_completion(rx_desc, iser_conn,
++						   wc->byte_len);
+ 		} else
+ 		if (wc->opcode == IBV_WC_SEND) {
+ 			tx_desc = (struct iser_tx_desc *)(uintptr_t)wc->wr_id;
+diff --git a/lib/login.c b/lib/login.c
+index 0dbe3de..450610f 100644
+--- a/lib/login.c
++++ b/lib/login.c
+@@ -697,6 +697,28 @@ h2i(int h)
+ 	return h - '0';
+ }
+ 
++/* A CHAP challenge is a hex string that we decode two digits at a time.
++ * Verify that it really is one before we store it.
++ */
++static int
++chap_c_is_valid(const char *chap_c, int len)
++{
++	int i;
++
++	if (len < 2 || (len & 0x01)) {
++		return 0;
++	}
++	for (i = 0; i < len; i++) {
++		if (!((chap_c[i] >= '0' && chap_c[i] <= '9')
++		      || (chap_c[i] >= 'a' && chap_c[i] <= 'f')
++		      || (chap_c[i] >= 'A' && chap_c[i] <= 'F'))) {
++			return 0;
++		}
++	}
++
++	return 1;
++}
++
+ static int
+ i2h(int i)
+ {
+@@ -777,7 +799,7 @@ static void compute_chap_r_md5(struct iscsi_context *iscsi, int chap_i,
+ 	md5_write(ctx, passwd, strlen((char *)passwd));
+ 
+ 	strp = chap_c;
+-	while (*strp != 0) {
++	while (strp[0] != 0 && strp[1] != 0) {
+ 		c = (h2i(strp[0]) << 4) | h2i(strp[1]);
+ 		strp += 2;
+ 		md5_putc(ctx, c);
+@@ -801,7 +823,7 @@ static void compute_chap_r_sha1(struct iscsi_context *iscsi, int chap_i,
+         SHA1Input(&ctx, passwd, strlen((char *)passwd));
+ 
+ 	strp = chap_c;
+-	while (*strp != 0) {
++	while (strp[0] != 0 && strp[1] != 0) {
+ 		c = (h2i(strp[0]) << 4) | h2i(strp[1]);
+ 		strp += 2;
+                 SHA1Input(&ctx, &c, 1);
+@@ -824,7 +846,7 @@ static void compute_chap_r_sha3_256(struct iscsi_context *iscsi, int chap_i,
+         sha3_update(&ctx, passwd, strlen((char *)passwd));
+ 
+ 	strp = chap_c;
+-	while (*strp != 0) {
++	while (strp[0] != 0 && strp[1] != 0) {
+ 		c = (h2i(strp[0]) << 4) | h2i(strp[1]);
+ 		strp += 2;
+                 sha3_update(&ctx, &c, 1);
+@@ -847,7 +869,7 @@ static void compute_chap_r_sha256(struct iscsi_context *iscsi, int chap_i,
+         SHA256Input(&ctx, passwd, strlen((char *)passwd));
+ 
+ 	strp = chap_c;
+-	while (*strp != 0) {
++	while (strp[0] != 0 && strp[1] != 0) {
+ 		c = (h2i(strp[0]) << 4) | h2i(strp[1]);
+ 		strp += 2;
+                 SHA256Input(&ctx, &c, 1);
+@@ -1418,6 +1440,20 @@ iscsi_process_login_reply(struct iscsi_context *iscsi, struct iscsi_pdu *pdu,
+ 				}
+ 				return 0;
+ 			}
++			/* The challenge is decoded two hex digits at a time, so
++			 * anything that is not an even number of hex digits
++			 * would make us read past the end of the buffer.
++			 */
++			if (!chap_c_is_valid(ptr + 9, len - 9)) {
++				iscsi_set_error(iscsi, "Invalid CHAP_C received "
++						"from target. Must be an even "
++						"number of hex digits.");
++				if (pdu->callback) {
++					pdu->callback(iscsi, SCSI_STATUS_ERROR, NULL,
++					              pdu->private_data);
++				}
++				return 0;
++			}
+ 			*iscsi->chap_c = '\0';
+ 			strncat(iscsi->chap_c,ptr+9,len-9);
+ 			iscsi->secneg_phase = ISCSI_LOGIN_SECNEG_PHASE_SEND_RESPONSE;
+diff --git a/lib/nop.c b/lib/nop.c
+index e648f46..759a6a5 100644
+--- a/lib/nop.c
++++ b/lib/nop.c
+@@ -141,16 +141,21 @@ iscsi_process_nop_out_reply(struct iscsi_context *iscsi, struct iscsi_pdu *pdu,
+ 	          "NOP-In received (pdu->itt %08x, pdu->ttt %08x, iscsi->maxcmdsn %08x, iscsi->expcmdsn %08x, iscsi->statsn %08x)",
+ 	          pdu->itt, 0xffffffff, iscsi->maxcmdsn, iscsi->expcmdsn, iscsi->statsn); 
+ 
+-	if (iscsi->waitpdu->cmdsn == iscsi->min_cmdsn_waiting) {
+-		ISCSI_LOG(iscsi, 2, "Oldest element in waitqueue is unchanged since last NOP-In (iscsi->min_cmdsn_waiting %08x)",
+-		          iscsi->min_cmdsn_waiting); 
+-		if (getenv("LIBISCSI_IGNORE_NOP_OUT_ON_STUCK_WAITPDU_QUEUE") == NULL) {
++	if (iscsi->waitpdu == NULL) {
++		/* Nothing is outstanding anymore */
++		iscsi->nops_in_flight = 0;
++	} else {
++		if (iscsi->waitpdu->cmdsn == iscsi->min_cmdsn_waiting) {
++			ISCSI_LOG(iscsi, 2, "Oldest element in waitqueue is unchanged since last NOP-In (iscsi->min_cmdsn_waiting %08x)",
++			          iscsi->min_cmdsn_waiting);
++			if (getenv("LIBISCSI_IGNORE_NOP_OUT_ON_STUCK_WAITPDU_QUEUE") == NULL) {
++				iscsi->nops_in_flight = 0;
++			}
++		} else {
+ 			iscsi->nops_in_flight = 0;
+ 		}
+-	} else {
+-		iscsi->nops_in_flight = 0;
++		iscsi->min_cmdsn_waiting = iscsi->waitpdu->cmdsn;
+ 	}
+-	iscsi->min_cmdsn_waiting = iscsi->waitpdu->cmdsn;
+         iscsi_mt_spin_unlock(&iscsi->iscsi_lock);
+ 
+ 	if (pdu->callback == NULL) {
+diff --git a/lib/pdu.c b/lib/pdu.c
+index 087d08d..c8bd7ee 100644
+--- a/lib/pdu.c
++++ b/lib/pdu.c
+@@ -940,7 +940,7 @@ iscsi_timeout_scan(struct iscsi_context *iscsi)
+ 		ISCSI_LIST_ADD_END(&tmp, pdu);
+         }
+         iscsi_mt_spin_unlock(&iscsi->iscsi_lock);
+-	for (pdu = tmp; pdu; pdu = next_pdu) {
++	while ((pdu = tmp) != NULL) {
+ 		ISCSI_LIST_REMOVE(&tmp, pdu);
+ 		iscsi_set_error(iscsi, "command timed out from outqueue");
+ 		iscsi_dump_pdu_header(iscsi, pdu->outdata.data);
+@@ -971,7 +971,7 @@ iscsi_timeout_scan(struct iscsi_context *iscsi)
+ 		ISCSI_LIST_ADD_END(&tmp, pdu);
+         }
+         iscsi_mt_spin_unlock(&iscsi->iscsi_lock);
+-	for (pdu = tmp; pdu; pdu = next_pdu) {
++	while ((pdu = tmp) != NULL) {
+ 		ISCSI_LIST_REMOVE(&tmp, pdu);
+ 		iscsi_set_error(iscsi, "command timed out from waitqueue");
+ 		iscsi_dump_pdu_header(iscsi, pdu->outdata.data);
+diff --git a/lib/scsi-lowlevel.c b/lib/scsi-lowlevel.c
+index 96312d9..5070058 100644
+--- a/lib/scsi-lowlevel.c
++++ b/lib/scsi-lowlevel.c
+@@ -938,8 +938,16 @@ scsi_serviceactionin_datain_unmarshall(struct scsi_task *task)
+ 			return NULL;
+ 		}
+ 
+-		if (len > task->datain.size - 4) {
+-			len = task->datain.size - 4;
++		/* The descriptors start at offset 8. Clamp the length the
++		 * target reported to the data we actually received so that
++		 * we neither overflow the allocation size nor report
++		 * descriptors that are not there.
++		 */
++		if (task->datain.size < 8) {
++			return NULL;
++		}
++		if (len < 0 || len > task->datain.size - 8) {
++			len = task->datain.size - 8;
+ 		}
+ 		len = len / 16;
+ 
+@@ -1272,6 +1280,13 @@ scsi_maintenancein_datain_unmarshall(struct scsi_task *task)
+ 			}
+ 
+ 			len = task_get_uint32(task, 0);
++			/* Never trust the length the target reports. If it is
++			 * bigger than the data we received we would compute a
++			 * bogus, possibly overflowing, allocation size.
++			 */
++			if (len < 0 || len > task->datain.size - 4) {
++				len = task->datain.size - 4;
++			}
+ 			/* len / 8 is not always correct since if CTDP==1 then
+ 			 * the descriptor is 20 bytes in size intead of 8.
+ 			 * It doesnt matter here though since it just means
+@@ -3835,7 +3850,7 @@ scsi_datain_getfullsize(struct scsi_task *task)
+ void *
+ scsi_datain_unmarshall(struct scsi_task *task)
+ {
+-	if (!task || !task->datain.size)
++	if (!task || !task->datain.data || !task->datain.size)
+ 		return NULL;
+ 
+ 	switch (task->cdb[0]) {
+diff --git a/test-tool/iscsi-support.c b/test-tool/iscsi-support.c
+index 54bc427..abee67e 100644
+--- a/test-tool/iscsi-support.c
++++ b/test-tool/iscsi-support.c
+@@ -3172,5 +3172,6 @@ test_get_clock_sec(void)
+ 	secs = tv.tv_sec;
+ #endif
+ 	assert(res == 0);
++	(void)res;	/* assert() compiles away when NDEBUG is defined */
+ 	return secs;
+ }
+-- 
+2.56.1
+
