@@ -1,6 +1,18 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Florian Schmaus <flow@gentoo.org> (2026-12-01)
+# Xen builds the HVM firmware (hvmloader, OVMF) only on x86. USE=hvm is
+# only masked for >=4.22.0, as older versions require it with their
+# default USE=rombios. Bug #680292
+>=app-emulation/xen-tools-4.22.0 hvm
+app-emulation/xen-tools ovmf
+
+# Florian Schmaus <flow@gentoo.org> (2026-12-02)
+# Requires app-emulation/qemu[qemu_softmmu_targets_x86_64], which is
+# masked on arm.
+>=app-emulation/xen-tools-4.22.1 system-qemu
+
 # Sam James <sam@gentoo.org> (2026-11-28)
 # dev-util/tree-sitter-cli not marked stable on arm
 llvm-core/lldb tree-sitter

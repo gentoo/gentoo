@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Florian Schmaus <flow@gentoo.org> (2026-12-01)
+# Xen builds OVMF only for x86_64. Bug #680292
+app-emulation/xen-tools ovmf
+
 # Sam James <sam@gentoo.org> (2026-11-28)
 # dev-util/tree-sitter-cli not keyworded on arm
 llvm-core/lldb tree-sitter
