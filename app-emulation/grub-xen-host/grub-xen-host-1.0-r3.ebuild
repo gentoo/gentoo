@@ -20,7 +20,9 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 
-RESTRICT="binchecks strip test"
+# Xen PV/PVH boot images assembled by grub-mkimage, not regular binaries
+QA_PREBUILT="usr/libexec/xen/bin/grub-*.bin"
+RESTRICT="strip test"
 
 src_configure() {
 	:
