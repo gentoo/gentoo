@@ -47,6 +47,10 @@ src_prepare() {
 	sed -e "s:lib/pkgconfig:$(get_libdir)/pkgconfig:g" \
 		-i configure \
 		|| die "failed to fix the pkgconfig path in ${S}/configure"
+	sed -i \
+		-e 's|register ||g' \
+		src/VolVolume.hpp \
+		|| die
 
 	default
 }
