@@ -10,7 +10,7 @@ S=${WORKDIR}
 
 LICENSE="metapackage"
 SLOT="3.0"
-KEYWORDS="~amd64 ~arm64 ~riscv ~x86"
+KEYWORDS="amd64 ~arm64 ~riscv ~x86"
 
 IUSE="+bluetooth cups"
 
