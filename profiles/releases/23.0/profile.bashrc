@@ -1,59 +1,37 @@
+# These checks need only be performed once for each package, and are thus
+# confined to a single phase. Alas, portage employs an astonishingly crude
+# heuristic, whereby it searches this file for the names of phases, comments
+# included, and assumes that any phase so named has work to do. It then runs
+# that phase serially for every package, which these read-only checks do not
+# require. Ergo, one must never name a phase verbatim here. This constraint is
+# satisfied below by the use of a bracket expression.
+#
+# Note that /bin is absent while baselayout is being installed for a stage1.
 
-__gentoo_get_disk_splitmerge() {
-	# does /bin exist? important for baselayout
-	if [[ -e "${EROOT%/}/bin" ]] ; then
-		# is /bin a symlink?
-		if [[ -h "${EROOT%/}/bin" ]] ; then
-			echo -n merged
-		else
-			echo -n split
-		fi
-	else
-		echo -n unknown
-	fi
-}
-
-__gentoo_get_profile_splitmerge() {
-	# does /etc/portage/make.profile exist and is a symlink?
-	if [[ -h "${EROOT%/}/etc/portage/make.profile" ]] ; then
-		local linktarget=$(readlink "${EROOT%/}/etc/portage/make.profile")
-
-		# 23.0 profile?
-		if [[ "${linktarget}" == */23.0* ]] ; then
-			if [[ "${linktarget}" == *split-usr* ]] ; then
-				echo -n split
-			else
-				echo -n merged
-			fi
-		else
-			echo -n unknown
-		fi
-	else
-		echo -n unknown
-	fi
-}
-
-# Skip unmerge phases. Don't name a phase here: Portage would
-# serialize it for every package.
-if [[ "${EBUILD_PHASE}" != *rm ]] ; then
-	if [[ $(__gentoo_get_disk_splitmerge) == "split" ]] && [[ $(__gentoo_get_profile_splitmerge) == "merged" ]] ; then
-		eerror ""
-		eerror "Your profile is of type merged-usr, but your directories"
-		eerror "on-disk are of type split-usr."
-		eerror "Please switch back to your last valid profile setting and"
-		eerror "read the documentation about merged-usr and profile changes."
-		eerror ""
-		die "ERROR: 23.0 merged-usr profile, but disk is split-usr"
-	fi
-	if [[ $(__gentoo_get_disk_splitmerge) == "merged" ]] && [[ $(__gentoo_get_profile_splitmerge) == "split" ]] ; then
-		eerror ""
-		eerror "Your profile is of type split-usr, but your directories"
-		eerror "on-disk are of type merged-usr."
-		eerror "Please switch back to your last valid profile setting and"
-		eerror "read the documentation about merged-usr and profile changes."
-		eerror ""
-		die "ERROR: 23.0 split-usr profile, but disk is merged-usr"
-	fi
+if [[ ${EBUILD_PHASE} != [s]etup || ! -e ${EROOT%/}/bin || ! -L ${EROOT%/}/etc/portage/make.profile ]]; then
+	return
 fi
 
-unset -f __gentoo_get_disk_splitmerge __gentoo_get_profile_splitmerge
+case $(readlink -- "${EROOT%/}/etc/portage/make.profile")/ in
+	*/23.0/split-usr/* | */23.0/*/split-usr/*)
+		if [[ -L ${EROOT%/}/bin ]]; then
+			eerror ""
+			eerror "Your profile is of type split-usr, but your directories"
+			eerror "on-disk are of type merged-usr."
+			eerror "Please switch back to your last valid profile setting and"
+			eerror "read the documentation about merged-usr and profile changes."
+			eerror ""
+			die "ERROR: 23.0 split-usr profile, but disk is merged-usr"
+		fi
+		;;
+	*/23.0/*)
+		if [[ ! -L ${EROOT%/}/bin ]]; then
+			eerror ""
+			eerror "Your profile is of type merged-usr, but your directories"
+			eerror "on-disk are of type split-usr."
+			eerror "Please switch back to your last valid profile setting and"
+			eerror "read the documentation about merged-usr and profile changes."
+			eerror ""
+			die "ERROR: 23.0 merged-usr profile, but disk is split-usr"
+		fi
+esac
