@@ -76,7 +76,6 @@ COMMON_DEPEND="
 	serialterminal? ( >=dev-qt/qtserialport-${QT_PV} )
 	svg? ( >=dev-qt/qtsvg-${QT_PV} )
 	tracing? (
-		app-arch/zstd:=
 		dev-libs/elfutils
 		>=dev-qt/qtcanvaspainter-${QT_PV}
 		>=dev-qt/qtcharts-${QT_PV}
@@ -148,7 +147,6 @@ src_configure() {
 		# plugins can be disabled at runtime. So optional flags are limited
 		# to plugins with additional build-time dependencies.
 		-DBUILD_LIBRARY_TRACING=$(usex tracing) # qml+perfprofiler,ctfvisual
-		-DBUILD_EXECUTABLE_PERFPARSER=$(usex tracing)
 		-DBUILD_PLUGIN_APPSTATISTICSMONITOR=$(usex tracing)
 
 		-DBUILD_PLUGIN_CLANGCODEMODEL=$(usex clang)
