@@ -9,7 +9,7 @@ DESCRIPTION="An obfuscating proxy supporting Tor's pluggable transport protocol 
 HOMEPAGE="https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird"
 SRC_URI="https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/${PN}/-/archive/${PV}/${PN}-${P}.tar.bz2"
 SRC_URI+=" https://github.com/gentoo-golang-dist/${PN}/releases/download/${PV}/${P}-deps.tar.xz"
-S="${WORKDIR}/${P}-59ac7e400c384773f5584dbe366516ad04a33d9f"
+S="${WORKDIR}/${P}-0332f937b7406783ce894a9e2d300333a82b4790"
 
 LICENSE="BSD CC0-1.0 BZIP2 GPL-3+ MIT public-domain"
 # Dependent licenses
