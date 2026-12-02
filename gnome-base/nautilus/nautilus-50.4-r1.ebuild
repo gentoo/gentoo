@@ -61,6 +61,7 @@ PDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/43.0-optional-gstreamer.patch # Allow controlling audio-video-properties build
+	"${FILESDIR}"/${PN}-50.4-test-thumbnails.patch
 )
 
 src_prepare() {
