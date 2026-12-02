@@ -26,7 +26,7 @@ RESTRICT="mirror test"
 DEPEND="
 	acct-group/ollama
 	acct-user/ollama
-	>=sci-ml/ggml-0.29.0:=
+	>=sci-ml/ggml-1.1.0:=
 "
 RDEPEND="
 	${DEPEND}
