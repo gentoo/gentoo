@@ -29,6 +29,7 @@ DEPEND="${COMMON_DEPEND}
 	test? ( >=dev-libs/unittest++-2.0.0-r4 )
 "
 BDEPEND="
+	app-text/doxygen
 	sys-apps/groff
 	virtual/pkgconfig
 "
