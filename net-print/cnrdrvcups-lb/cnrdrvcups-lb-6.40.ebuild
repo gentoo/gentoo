@@ -50,6 +50,7 @@ DEPEND="dev-libs/atk
 RDEPEND="${DEPEND}
 	!net-print/cndrvcups-common-lb
 	!net-print/cndrvcups-lb"
+BDEPEND="sys-devel/gettext"
 
 HTML_DOCS=(
 	"${WORKDIR}"/linux-UFRII-drv-v${MY_PV}-m17n/Documents/uk_eng/README-ufr2-${PV//0}xUK.html
