@@ -81,6 +81,8 @@ CHECKREQS_DISK_BUILD="22G"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-24.21.0-32-bit.patch
+	"${FILESDIR}"/${P}-include-EACCES-in-mkdir-test.patch
+
 )
 
 pkg_pretend() {
