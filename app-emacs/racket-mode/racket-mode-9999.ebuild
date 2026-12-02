@@ -13,12 +13,11 @@ if [[ "${PV}" == *9999* ]] ; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/greghendershott/${PN}"
 else
-	[[ "${PV}" == *p20260303 ]] && COMMIT=e5f22ad408740ec517a436ec19b74ce1398e61bc
+	[[ "${PV}" == *p20261128 ]] && COMMIT=e129a55709d5a00dbb13af72ba296061920c93aa
 
 	SRC_URI="https://github.com/greghendershott/${PN}/archive/${COMMIT}.tar.gz
 		-> ${P}.snapshot.gh.tar.gz"
 	S="${WORKDIR}/${PN}-${COMMIT}"
-
 	KEYWORDS="~amd64 ~x86"
 fi
 
@@ -26,6 +25,7 @@ LICENSE="GPL-3+"
 SLOT="0"
 
 RDEPEND="
+	>=app-emacs/compat-30.0.2
 	dev-scheme/racket:=[-minimal]
 "
 BDEPEND="
