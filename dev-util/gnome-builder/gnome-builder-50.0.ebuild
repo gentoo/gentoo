@@ -246,6 +246,10 @@ src_configure() {
 	meson_src_configure
 }
 
+src_test() {
+	virtx dbus-run-session meson test -C "${BUILD_DIR}" --print-errorlogs || die
+}
+
 src_install() {
 	meson_src_install
 	python_optimize
@@ -281,8 +285,4 @@ pkg_postinst() {
 pkg_postrm() {
 	xdg_pkg_postrm
 	gnome2_schemas_update
-}
-
-src_test() {
-	virtx dbus-run-session meson test -C "${BUILD_DIR}" --print-errorlogs || die
 }
