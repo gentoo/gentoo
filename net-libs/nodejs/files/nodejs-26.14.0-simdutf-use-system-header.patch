@@ -19,7 +19,7 @@
          ],
        },
        'include_dirs': ['.'],
-+			'include_dirs': ['/usr/include'],
++			'include_dirs': ['@EPREFIX@/usr/include'],
        'sources': [
 -        '<(SIMDUTF_ROOT)/simdutf.cpp',
        ],
