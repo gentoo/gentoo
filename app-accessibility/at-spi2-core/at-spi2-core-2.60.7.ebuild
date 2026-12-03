@@ -53,6 +53,11 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=(
+	# https://gitlab.gnome.org/GNOME/at-spi2-core/-/issues/250
+	"${FILESDIR}"/${P}-test-race.patch
+)
+
 multilib_src_configure() {
 	python_setup
 
