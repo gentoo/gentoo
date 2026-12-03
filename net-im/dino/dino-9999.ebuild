@@ -34,7 +34,6 @@ RDEPEND="
 	net-libs/glib-networking
 	net-libs/gnutls:=
 	>=net-libs/libnice-0.1.22-r1
-	net-libs/libomemo-c
 	net-libs/libsrtp:2=
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
@@ -43,6 +42,7 @@ RDEPEND="
 	net-libs/libsoup:3.0
 	notification-sound? ( media-libs/libcanberra:0[sound(+)] )
 	omemo? (
+		net-libs/libomemo-c
 		dev-libs/libgcrypt:=
 		media-gfx/qrencode:=
 	)
