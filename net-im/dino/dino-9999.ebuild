@@ -68,10 +68,10 @@ BDEPEND="
 src_configure() {
 	vala_setup
 	local emesonargs=(
-		$(meson_feature gpg plugin-openpgp)
+		$(meson_feature gpg openpgp)
 		$(meson_feature notification-sound plugin-notification-sound)
-		$(meson_feature omemo plugin-omemo)
-		$(meson_feature rtp plugin-rtp)
+		$(meson_feature omemo)
+		$(meson_feature rtp)
 	)
 	meson_src_configure
 }
