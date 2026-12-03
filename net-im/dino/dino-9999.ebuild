@@ -19,7 +19,7 @@ fi
 
 LICENSE="GPL-3"
 SLOT="0"
-IUSE="+gpg notification-sound +omemo +rtp test"
+IUSE="openssl +gpg notification-sound +omemo +rtp test"
 RESTRICT="!test? ( test )"
 
 # webrtc-audio-processing order follows upstream meson...
@@ -32,7 +32,11 @@ RDEPEND="
 	>=gui-libs/libadwaita-1.5.0:1[vala]
 	media-libs/graphene
 	net-libs/glib-networking
-	net-libs/gnutls:=
+	!openssl? (
+		net-libs/gnutls:=
+		dev-libs/libgcrypt:=
+	)
+	openssl? ( dev-libs/openssl:= )
 	>=net-libs/libnice-0.1.22-r1
 	net-libs/libsrtp:2=
 	x11-libs/cairo
@@ -43,7 +47,6 @@ RDEPEND="
 	notification-sound? ( media-libs/libcanberra:0[sound(+)] )
 	omemo? (
 		net-libs/libomemo-c
-		dev-libs/libgcrypt:=
 		media-gfx/qrencode:=
 	)
 	rtp? (
@@ -69,6 +72,7 @@ src_configure() {
 		$(meson_feature notification-sound plugin-notification-sound)
 		$(meson_feature omemo)
 		$(meson_feature rtp)
+		-Dcrypto-backend=$(usex openssl openssl gnu)
 	)
 	meson_src_configure
 }
