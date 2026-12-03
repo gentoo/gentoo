@@ -1,6 +1,24 @@
 # Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# M. Muddassar Sarfraz (2026-12-03)
+# net-libs/webkit-gtk casualties
+app-editors/emacs gtk xwidgets
+app-office/gnucash gui doc
+app-text/libgepub webkit
+dev-java/swt webkit
+dev-util/geany-plugins markdown webhelper
+dev-util/glade webkit
+gnome-extra/evolution-data-server oauth-gtk3 oauth-gtk4
+gnome-extra/zenity webkit
+mail-client/claws-mail webkit
+net-vpn/networkmanager-openconnect gtk
+x11-libs/wxGTK webkit
+dev-python/wxpython webkit
+media-sound/easyeffects doc
+sci-mathematics/wxmaxima webkit
+sci-misc/boinc gui
+
 # Nowa Ammerlaan <nowa@gentoo.org> (2025-02-03)
 # QtWebView is masked here
 dev-python/pyside webview
