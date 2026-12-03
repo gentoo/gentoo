@@ -96,8 +96,15 @@ src_compile() {
 }
 
 src_test() {
+	local CARGO_SKIP_TESTS=(
+		# detects the system-installed atuin in /usr/bin
+		on_path_2_OnPath__Nothing
+		# proxy hangs on piped input, reworked upstream in 18.25
+		piped_input_runs_through_the_shell_and_then_ends_it
+	)
+
 	local postgres_dir="${T}"/postgres
-	initdb "${postgres_dir}" || die
+	initdb --auth-local=trust --auth-host=scram-sha-256 "${postgres_dir}" || die
 
 	local port=11123
 	# -h '' --> only socket connections allowed.
@@ -111,7 +118,7 @@ src_test() {
 			'until printf "" >/dev/tcp/${0}/${1} 2>> "${T}/portlog"; do sleep 1; done' \
 			localhost "${port}" || die "Timeout waiting for postgres port ${port} to become available"
 
-	psql -h localhost -p "${port}" -d postgres <<-EOF || die "Failed to configure postgres"
+	psql -h "${postgres_dir}" -p "${port}" -d postgres <<-EOF || die "Failed to configure postgres"
 	create database atuin;
 	create user atuin with encrypted password 'pass';
 	grant all privileges on database atuin to atuin;
