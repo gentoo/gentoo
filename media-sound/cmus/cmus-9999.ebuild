@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{11..15} )
 inherit flag-o-matic python-single-r1 shell-completion toolchain-funcs
 
 DESCRIPTION="Ncurses based music player with plugin support for many formats"
@@ -13,7 +13,7 @@ if [[ ${PV} == "9999" ]] ; then
 	inherit git-r3
 else
 	SRC_URI="https://github.com/cmus/cmus/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="~amd64 ~arm64 ~ppc ~ppc64 ~riscv ~sparc ~x86"
+	KEYWORDS="~amd64 ~arm64 ~ppc ~ppc64 ~riscv ~x86"
 fi
 
 LICENSE="GPL-2"
@@ -54,6 +54,7 @@ DEPEND="
 	mp4? (
 		media-libs/faad2
 		media-libs/libmp4v2:0
+		ffmpeg? ( media-video/ffmpeg:=[fdk] )
 	)
 	musepack? ( media-sound/musepack-tools )
 	opus? ( media-libs/opusfile )
