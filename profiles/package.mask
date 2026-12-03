@@ -36,6 +36,61 @@
 
 #--- END OF EXAMPLES ---
 
+# David Seifert <soap@gentoo.org> (2026-11-30)
+# Lots of code issues, upstream mostly in maintenance mode, even
+# updating to 2.3.10 would require adding a bunch of dependencies
+# only for this package. The haskell dependency has been painful
+# to maintain. Removal on 2026-12-30. Bug #939044.
+sci-biology/abyss
+
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-11-29)
+# Masked for expected breakage in slow moving revdeps. Bug #978731
+=dev-libs/libical-4*
+
+# Michael Orlitzky <mjo@gentoo.org> (2026-11-29)
+# GAP packages that pull in sci-mathematics/polymake, which has been
+# unbuildable for months (bug 981139). Is anyone using these?
+dev-gap/hap
+dev-gap/hapcryst
+dev-gap/polymaking
+
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-11-24)
+# Dead upstream. KDE-bug: https://bugs.kde.org/show_bug.cgi?id=508169
+# Removal on 2026-12-15.
+kde-misc/kio-gdrive
+
+# Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-11-20)
+# Unused sec-keys.
+# Removal on 2026-12-20.
+sec-keys/openpgp-keys-apache-xmlgraphics-batik
+sec-keys/openpgp-keys-apache-xmlgraphics-commons
+sec-keys/openpgp-keys-apache-xmlgraphics-fop
+
+# Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-11-19)
+# Unused Java library
+# Removal on 2026-12-19.
+dev-java/bcmail
+
+# Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-11-16)
+# Unused sec-keys.
+# Removal on 2026-12-16.
+sec-keys/openpgp-keys-sjaranowski
+sec-keys/apache-tomcat-jakartaee-migration
+sec-keys/apache-creadur
+
+# Jonas Stein <jstein@gentoo.org> (2026-11-14)
+# Removal on 2026-12-14.  Bug #986570.
+x11-themes/gentoo-artwork
+
+# Michał Górny <mgorny@gentoo.org> (2026-11-09)
+# Regressions causing test failures:
+# https://github.com/gorakhargosh/watchdog/issues/1432
+=dev-python/watchdog-7.1.0
+
+# Ulrich Müller <ulm@gentoo.org> (2026-11-08)
+# Pretest versions, masked for testing.
+<app-editors/emacs-31.1.9999:31-vcs
+
 # Michał Górny <mgorny@gentoo.org> (2026-11-03)
 # Low quality, unmaintained package.  No revdeps.
 # Removal on 2026-12-03.  Bug #985546.
@@ -68,118 +123,10 @@ dev-ruby/io-event:1.1
 dev-ruby/rantly:2
 net-misc/mikutter
 
-# Michael Orlitzky <mjo@gentoo.org> (2026-10-24)
-# dev-php packages that were added to support composer, phpunit,
-# etc. and are now abandoned. All are outdated and several have known
-# security issues. Removal on 2026-12-01 if no one complains.
-dev-php/File_Iterator
-dev-php/SabreAMF
-dev-php/Text_Template
-dev-php/ca-bundle
-dev-php/cli-prompt
-dev-php/doctrine
-dev-php/doctrine-instantiator
-dev-php/fedora-autoloader
-dev-php/jsonlint
-dev-php/json-schema
-dev-php/metadata-minifier
-dev-php/mmslib
-dev-php/myclabs-deepcopy
-dev-php/nikic-php-parser
-dev-php/phar-io-manifest
-dev-php/phar-io-version
-dev-php/phar-utils
-dev-php/psr-log
-dev-php/reactphp-promise
-dev-php/sebastian-code-unit-reverse-lookup
-dev-php/sebastian-complexity
-dev-php/sebastian-diff
-dev-php/sebastian-environment
-dev-php/sebastian-lines-of-code
-dev-php/sebastian-resource-operations
-dev-php/sebastian-type
-dev-php/sebastian-version
-dev-php/semver
-dev-php/spdx-licenses
-dev-php/symfony-filesystem
-dev-php/symfony-finder
-dev-php/symfony-process
-dev-php/theseer-Autoload
-dev-php/theseer-DirectoryScanner
-dev-php/theseer-tokenizer
-dev-php/twig
-dev-php/webmozart-assert
-dev-php/xdebug-handler
-dev-php/zetacomponents-Base
-dev-php/zetacomponents-ConsoleTools
-
-# David Seifert <soap@gentoo.org> (2026-10-24)
-# Upstream abandoned, GTK+2 based, blocks openssl-4 migration.
-# net-irc/zoitechat is a maintained GTK+3 fork, please switch to that.
-# Removal on 2026-11-23. Bug #977173.
-net-irc/hexchat
-
-# David Seifert <soap@gentoo.org> (2026-10-24)
-# Unmaintained, blocks openssl-4 transition, tons of bugs, X.509 + HPN
-# patches are a lost cause. For X.509, use net-misc/pkixssh. HPN-SSH is
-# not packaged as a separate fork, and requires a dedicated commitment.
-# Removal on 2026-11-23. Bug #978473.
-net-misc/openssh-contrib
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-22)
-# Not ported to py3.13.  No revdeps.
-# Removal on 2026-11-21.  Bug #952389.
-dev-python/pythondialog
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-22)
-# Not ported to py3.13.  Ton of other bugs reported, including build
-# failures and a version bump request.
-# Removal on 2026-11-21.  Bug #952686.
-sci-mathematics/gsl-shell
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-22)
-# Not ported to py3.13.  Indirectly depends on dev-python/sphinx that
-# dropped py3.12 support.
-# Removal on 2026-11-21.  Bug #956588.
-mail-client/alot
-
-# Sam James <sam@gentoo.org> (2026-10-22)
-# Replaced by importlib, no reverse dependencies (bug #984696). Removal
-# on 2026-11-22.
-dev-python/entrypoints
-
 # Sam James <sam@gentoo.org> (2026-10-20)
 # Breaks one of its major reverse dependencies, so mask for now as nothing
 # needs a newer version yet (bug #984580).
 >=app-text/podofo-1
-
-# Eli Schwartz <eschwartz@gentoo.org> (2026-10-18)
-# Unmaintained in gentoo, formally abandoned upstream in favor of
-# media-libs/libv4l[dvb]. Sources no longer available upstream.
-# Fails to build with modern gcc.
-# Removal on 2026-11-17.  Bug #969753.
-media-tv/linuxtv-dvb-apps
-
-# Arthur Zamarin <arthurzam@gentoo.org> (2026-10-18)
-# The built from source package, app-admin/awscli, can be used now.
-# Removal on 2026-11-17.  Bug #984525.
-app-admin/awscli-bin
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-13)
-# Part of removed dev-python/pyproject-fmt.  No revdeps left.
-# Removal on 2026-11-12.  Bug #984202.
-dev-python/toml-fmt-common
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-13)
-# The package is bloated and hostile to downstream packaging.  The two
-# latest upstream releases don't build because of various issues.
-# Removal on 2026-11-12.  Bug #984201.
-media-gfx/fotema
-
-# Matt Jolly <kangie@gentoo.org> (2026-10-09)
-# Dropped upstream, use www-client/opera or www-client/opera-developer.
-# Removal on 2026-11-09. Bug #983935.
-www-client/opera-beta
 
 # Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-10-08)
 # Blocks removal of vulnerable old slot of dev-java/commons-lang:3.6
@@ -196,14 +143,6 @@ dev-lang/tuprolog
 # Removal on 2027-01-04. Bug #962880, and many more.
 net-misc/ntp
 
-# Mike Pagano <mpagano@gentoo.org> (2026-10-06)
-# Unmaintained, abandoned by maintainer.
-# Keeping vulnerable dependencies in the tree.
-# Removal on 2026-11-06. Bug #983813 .
-acct-group/kibana
-acct-user/kibana
-www-apps/kibana-bin
-
 # Ionen Wolkens <ionen@gentoo.org> (2026-10-01)
 # Masked for testing the new .0 version and leave time for packages
 # to catch up on support. Will likely be kept masked until 6.12.1
@@ -211,18 +150,6 @@ www-apps/kibana-bin
 #
 # If wanted, feel welcome to add `dev-qt/*:6/6.12.0` to package.unmask
 # and report issues.
-#
-# Note: qtwebengine was "split" from Qt's main packaging and is now
-# versioned as 6.<chromium-major>.<patch> (6.140.0 here), for now it is
-# included in this mask (unmask with dev-qt/qtwebengine:6/6.140.0), but
-# in the future it will be treated separately given it is not pinned and
-# e.g. 6.140.0 can be used with Qt 6.11.x (aka not just 6.12.x).
-#
-# !!! ... however, 6.140.0 was not released yet, if you need qtwebengine
-#     either do not unmask this or use qtwebengine-6.140.9999 for now.
-=dev-python/pyqt6-6.12*
-=dev-python/pyqt6-pdf-6.140*
-=dev-python/pyqt6-webengine-6.140*
 =dev-python/pyside-6.12.0*
 =dev-qt/qt-docs-6.12.0*
 =dev-qt/qt3d-6.12.0*
@@ -255,7 +182,6 @@ www-apps/kibana-bin
 =dev-qt/qtvirtualkeyboard-6.12.0*
 =dev-qt/qtwayland-6.12.0*
 =dev-qt/qtwebchannel-6.12.0*
-=dev-qt/qtwebengine-6.140.0*
 =dev-qt/qtwebsockets-6.12.0*
 =dev-qt/qtwebview-6.12.0*
 
@@ -310,25 +236,6 @@ www-apps/drupal:11.2.14
 # and tagged onto bug #981565 too).
 ~net-print/libcupsfilters-2.2.1
 
-# Michał Górny <mgorny@gentoo.org> (2026-09-16)
-# Used only by dev-python/jupyter-server with Python < 3.12.
-# No revdeps left.  Removal on 2026-10-16.  Bug #982608.
-dev-python/overrides
-
-# Arthur Zamarin <arthurzam@gentoo.org> (2026-09-11)
-# EAPI=7, old PYTHON_COMPAT, doesn't work with spotify for a long time,
-# upstream inactive for a decade.
-# Removal on 2026-10-11.  Bugs #982278, #952501.
-gnome-extra/gnome-integration-spotify
-
-# Alexey Sokolov <alexey+gentoo@asokolov.org> (2026-09-09)
-# Upstream abandoned the project, suggests www-servers/gatling
-# by the same upstream instead.
-# Removal on 2026-10-09. Bugs #783666, #944275.
-www-servers/fnord
-acct-user/fnord
-acct-user/fnordlog
-
 # Sam James <sam@gentoo.org> (2026-09-08)
 # Changes ctest(1) behaviour to exit non-zero if no tests, which
 # may break many ebuilds. Needs some assessment.
@@ -343,47 +250,10 @@ sci-physics/espresso
 # Snapshot versions, masked for testing.
 <app-editors/emacs-32.0.9999:32-vcs
 
-# Sam James <sam@gentoo.org> (2026-08-21)
-# Grave security vulnerabilities which either haven't been
-# fixed upstream or fixed insufficiently. Our version is out-of-date as
-# well though the latest version wouldn't fix all of these. Other distributions
-# have removed croc because of its poor security posture already.
-# Use net-misc/wormhole-william or net-misc/magic-wormhole-rust instead.
-# Removal on 2026-09-20.  Bug #980854 and the older bug #918091.
-acct-group/croc
-acct-user/croc
-net-misc/croc
-
-# Brett A C Sheffield <bacs@librecast.net> (2026-08-09)
-# Unmaintained by upstream for 16 years. Two unpatched security bugs
-# (Bug #906111 and Bug #916866) and many more unpatched issues upstream.
-# Removal on 2026-09-09.
-app-text/catdoc
-
 # Nowa Ammerlaan <nowa@gentoo.org> (2026-08-06)
 # This version was pulled from upstream. The reason for this is
 # unclear. But masked just as a precaution. Bug #980367.
 =sys-boot/shim-16.1_p8
-
-# Alfred Wingate <parona@protonmail.com> (2026-07-24)
-# Renamed to libgedit-tepl upstream.
-# Unbuildable for half a year. Last revdep moved to libgedit-tepl.
-# Removal on 2026-07-27. Bug #949068.
-gui-libs/tepl
-
-# Sam James <sam@gentoo.org> (2026-07-16)
-# Stub since Bind 9.18. Maintaining a separate build just for the client
-# binaries proved brittle and unsustainable (see discussion in
-# bug #832218 for details). Please use net-dns/bind instead. Other options
-# include net-dns/cares-tools, net-libs/ldns's drill, and net-dns/doggo.
-# Removal on 2026-08-15.  Bug #977172.
-net-dns/bind-tools
-
-# Sam James <sam@gentoo.org> (2026-07-16)
-# Outdated and replaced by app-arch/7zip. Many unfixed bugs including
-# severe vulnerabilities.
-# Removal on 2026-08-15.  Bug #942397.
-app-arch/p7zip
 
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-07-07)
 # dev-embedded/ponyprog destabilisation mask, bug #978907
@@ -427,12 +297,6 @@ media-libs/svgalib
 # Paul Zander <negril.nx+gentoo@gmail.com> (2025-10-17)
 # to many breakages
 dev-cpp/eigen:3/5.0
-
-# Matt Turner <mattst88@gentoo.org> (2026-05-22)
-# Deprecated upstream. Relies on removed XA support in Mesa. Use the built-in
-# modesetting driver instead. Bug #957955.
-# Removal on 2026-06-21.
-x11-drivers/xf86-video-vmware
 
 # Sam James <sam@gentoo.org> (2026-05-17)
 # Tries to delete many files (bug #975236)
@@ -551,12 +415,6 @@ x11-drivers/xf86-video-vmware
 # not just network. See bug #963106.
 =sys-kernel/linux-firmware-20250917
 =sys-kernel/linux-firmware-20251011
-
-# Michał Górny <mgorny@gentoo.org> (2025-06-29)
-# File collision against gnome-base/gnome-keyring[pam], which is
-# required via pambase.  Masked until the maintainer determines a good
-# solution.  Bug #959274.
-=app-crypt/libsecret-0.21.7-r1
 
 # Sam James <sam@gentoo.ogr> (2025-06-08)
 # Masked for testing (bug #957583).

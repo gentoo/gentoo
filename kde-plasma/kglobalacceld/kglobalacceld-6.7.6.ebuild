@@ -12,7 +12,7 @@ DESCRIPTION="Daemon providing Global Keyboard Shortcut (Accelerator) functionali
 
 LICENSE="LGPL-2+"
 SLOT="6"
-KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 arm64 ~ppc64 ~riscv ~x86"
 IUSE="X"
 
 REQUIRED_USE="test? ( X )"
@@ -37,6 +37,7 @@ DEPEND="
 	)
 "
 RDEPEND="${DEPEND}
+	!${CATEGORY}/${PN}:5
 	!<kde-frameworks/kglobalaccel-5.116.0-r2:5[-kf6compat(-)]
 "
 BDEPEND=">=dev-qt/qttools-${QTMIN}:6[linguist]"

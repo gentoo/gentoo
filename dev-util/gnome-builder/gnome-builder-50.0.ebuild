@@ -16,7 +16,7 @@ HOMEPAGE="https://apps.gnome.org/Builder/ https://gitlab.gnome.org/GNOME/gnome-b
 # FIXME: Review licenses at some point
 LICENSE="GPL-3+ GPL-2+ LGPL-3+ LGPL-2+ MIT CC-BY-SA-3.0 CC0-1.0"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="amd64 ~arm64"
 IUSE="clang doc +d-spy flatpak +git gtk-doc spell +sysprof test +webkit"
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
@@ -246,6 +246,10 @@ src_configure() {
 	meson_src_configure
 }
 
+src_test() {
+	virtx dbus-run-session meson test -C "${BUILD_DIR}" --print-errorlogs || die
+}
+
 src_install() {
 	meson_src_install
 	python_optimize
@@ -281,8 +285,4 @@ pkg_postinst() {
 pkg_postrm() {
 	xdg_pkg_postrm
 	gnome2_schemas_update
-}
-
-src_test() {
-	virtx dbus-run-session meson test -C "${BUILD_DIR}" --print-errorlogs || die
 }

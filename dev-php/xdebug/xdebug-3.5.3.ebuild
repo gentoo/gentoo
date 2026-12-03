@@ -23,7 +23,7 @@ S="${WORKDIR}/${PN}-${MY_PV}"
 LICENSE="Xdebug"
 SLOT="0"
 
-KEYWORDS="~amd64 ~hppa ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 ~hppa ppc64 ~riscv ~x86"
 IUSE="test"
 
 RESTRICT="!test? ( test )"

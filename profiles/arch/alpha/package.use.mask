@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Mike Gilbert <floppym@gentoo.org> (2026-11-07)
+# dev-ruby/asciidoctor is not keyworded.
+sys-kernel/dracut asciidoctor
+
 # Lukas Schmelting <lschmelting@posteo.com> (2026-09-10)
 # dev-util/bpftool not keyworded here
 net-misc/networkmanager clat
@@ -673,10 +677,6 @@ media-libs/libgphoto2 serial
 # Gilles Dartiguelongue <eva@gentoo.org> (2013-04-01)
 # missing keyword on media-libs/tremor, bug #453200
 media-libs/gst-plugins-base ivorbis
-
-# Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# depends on mono
->=net-irc/hexchat-2.9.4-r1 theme-manager
 
 # Alexandre Rostovtsev <tetromino@gentoo.org> (2013-01-22)
 # remove mask if/when media-gfx/argyllcms is keywored here.

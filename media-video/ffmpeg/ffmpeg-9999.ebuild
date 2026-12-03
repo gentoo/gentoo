@@ -295,7 +295,7 @@ COMMON_DEPEND="
 	vpx? ( media-libs/libvpx:=[${MULTILIB_USEDEP}] )
 	vulkan? ( media-libs/vulkan-loader[${MULTILIB_USEDEP}] )
 	webp? ( media-libs/libwebp:=[${MULTILIB_USEDEP}] )
-	x264? ( media-libs/x264:=[${MULTILIB_USEDEP}] )
+	x264? ( media-libs/x264:=[interlaced,${MULTILIB_USEDEP}] )
 	x265? ( media-libs/x265:=[${MULTILIB_USEDEP}] )
 	xml? ( dev-libs/libxml2:=[${MULTILIB_USEDEP}] )
 	xvid? ( media-libs/xvid[${MULTILIB_USEDEP}] )
@@ -312,12 +312,12 @@ COMMON_DEPEND="
 "
 RDEPEND="
 	${COMMON_DEPEND}
-	amf? ( media-video/amdgpu-pro-amf )
+	amf? ( virtual/amdgpu-pro-amf )
 "
 DEPEND="
 	${COMMON_DEPEND}
 	X? ( x11-base/xorg-proto )
-	amf? ( >=media-libs/amf-headers-1.5.2 )
+	amf? ( >=media-libs/amf-headers-1.5.3 )
 	kernel_linux? ( >=sys-kernel/linux-headers-6 )
 	ladspa? ( media-libs/ladspa-sdk )
 	nvenc? ( >=media-libs/nv-codec-headers-12.1.14.0 )

@@ -1,6 +1,16 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Michael Orlitzky <mjo@gentoo.org> (2026-11-21)
+# Requires app-antivirus/clamav.
+app-antivirus/clamtk
+dev-perl/File-Scan-ClamAV
+sys-fs/clamfs
+
+# Michał Górny <mgorny@gentoo.org> (2025-11-10)
+# Requires dev-python/pydantic.
+dev-python/typer
+
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-10-20)
 # kde-plasma/union requires dev-build/corrosion, iow rust/cargo.
 >=kde-plasma/kscreenlocker-6.8.0
@@ -103,6 +113,7 @@ dev-python/aiosmtpd
 dev-python/atpublic
 dev-python/authheaders
 dev-python/behave
+=dev-python/cachecontrol-0.15.0
 dev-python/crispy-bootstrap3
 dev-python/crispy-bootstrap4
 dev-python/crispy-bootstrap5
@@ -144,7 +155,6 @@ dev-python/sphinxcontrib-doxylink
 dev-python/sphinxcontrib-httpdomain
 dev-python/sybil
 dev-python/testfixtures
-dev-python/toml-fmt-common
 dev-python/trakit
 dev-python/untangle
 dev-python/uv-build
@@ -157,6 +167,8 @@ net-analyzer/fail2ban
 net-analyzer/linkchecker
 net-mail/b4
 net-voip/sipvicious
+sci-astronomy/pysiril
+sci-astronomy/siril
 sci-libs/cartopy
 sci-libs/pcl
 sci-visualization/pythonprop
@@ -220,7 +232,7 @@ dev-python/textile
 
 # matoro <matoro_gentoo@matoro.tk> (2024-07-27)
 # Additional entries exposed by correcting musl, #936643
-x11-terms/alacritty
+gui-terms/alacritty
 www-client/firefox
 www-client/firefox-l10n
 www-misc/buku

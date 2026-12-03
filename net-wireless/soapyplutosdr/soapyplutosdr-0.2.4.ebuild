@@ -12,7 +12,7 @@ if [ "${PV}" = "9999" ]; then
 	EGIT_REPO_URI="https://github.com/pothosware/SoapyPlutoSDR.git"
 	inherit git-r3
 else
-	KEYWORDS="~amd64 ~arm ~riscv ~x86"
+	KEYWORDS="amd64 ~arm ~riscv ~x86"
 	SRC_URI="https://github.com/pothosware/SoapyPlutoSDR/archive/soapy-plutosdr-${PV}.tar.gz -> ${P}.tar.gz"
 	S="${WORKDIR}"/SoapyPlutoSDR-soapy-plutosdr-${PV}
 fi

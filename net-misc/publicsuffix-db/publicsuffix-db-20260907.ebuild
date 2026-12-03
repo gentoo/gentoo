@@ -17,7 +17,7 @@ S="${WORKDIR}/list-${COMMIT}"
 
 LICENSE="MPL-2.0"
 SLOT="0/${PV}"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86"
+KEYWORDS="~alpha amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc x86"
 
 # Can't run the tests without libpsl, and its useless to us anyway
 RESTRICT="test"

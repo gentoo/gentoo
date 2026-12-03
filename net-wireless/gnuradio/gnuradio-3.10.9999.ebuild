@@ -20,7 +20,7 @@ else
 	KEYWORDS="~amd64 ~arm ~riscv ~x86"
 fi
 
-IUSE="+audio +alsa +analog +digital channels ctrlport doc dtv examples fec +filter grc iio jack modtool network oss performance-counters portaudio sdl soapy test trellis uhd vocoder +utils wavelet zeromq"
+IUSE="+audio +alsa +analog +digital channels ctrlport doc dtv examples fec +filter grc iio jack llvm-libunwind modtool network oss performance-counters portaudio sdl soapy test trellis uhd vocoder +utils wavelet zeromq"
 
 #RESTRICT="!test? ( test )"
 # Tests are pulling in the installed python libs and breaking
@@ -47,7 +47,7 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}
 
 RDEPEND="${PYTHON_DEPS}
 	$(python_gen_cond_dep 'dev-libs/boost:=[python,${PYTHON_USEDEP}]')
-	dev-libs/gmp:=
+	dev-libs/gmp:=[cxx]
 	dev-libs/log4cpp:=
 	$(python_gen_cond_dep 'dev-python/jsonschema[${PYTHON_USEDEP}]')
 	dev-libs/spdlog:=
@@ -55,7 +55,8 @@ RDEPEND="${PYTHON_DEPS}
 	sci-libs/fftw:3.0=
 	sci-libs/volk:=
 	media-libs/libsndfile
-	sys-libs/libunwind
+	llvm-libunwind? ( llvm-runtimes/libunwind )
+	!llvm-libunwind? ( sys-libs/libunwind )
 	alsa? ( media-libs/alsa-lib:= )
 	ctrlport? (
 		$(python_gen_cond_dep 'dev-python/thrift[${PYTHON_USEDEP}]')
@@ -91,7 +92,6 @@ RDEPEND="${PYTHON_DEPS}
 	)
 	utils? (
 		$(python_gen_cond_dep 'dev-python/click[${PYTHON_USEDEP}]
-		dev-python/click-plugins[${PYTHON_USEDEP}]
 		dev-python/mako[${PYTHON_USEDEP}]
 		dev-python/matplotlib[${PYTHON_USEDEP}]')
 	)

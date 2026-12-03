@@ -12,7 +12,7 @@ DESCRIPTION="Manage CUPS print jobs and printers in Plasma"
 
 LICENSE="GPL-2" # TODO: CHECK
 SLOT="6"
-KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 arm64 ~ppc64 ~riscv ~x86"
 IUSE="+gtk test"
 RESTRICT="!test? ( test )"
 
@@ -37,6 +37,7 @@ DEPEND="
 	>=net-print/cups-2.4
 "
 RDEPEND="${DEPEND}
+	!${CATEGORY}/${PN}:5
 	>=kde-frameworks/kdeclarative-${KFMIN}:6
 	>=kde-frameworks/kitemmodels-${KFMIN}:6
 	gtk? ( app-admin/system-config-printer )

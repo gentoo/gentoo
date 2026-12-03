@@ -74,192 +74,49 @@ if $(ver_test -gt 24.01.75) && $(ver_test -lt 26.08.1); then
 		akonadi-search | \
 		akonadiconsole | \
 		akregator | \
-		analitza | \
-		ark | \
-		audiocd-kio | \
-		baloo-widgets | \
-		blinken | \
-		bomber | \
-		bovo | \
 		calendarjanitor | \
 		calendarsupport | \
-		colord-kde | \
-		dolphin | \
-		dolphin-plugins-dropbox | \
-		dolphin-plugins-git | \
-		dolphin-plugins-mercurial | \
-		dolphin-plugins-mountiso | \
-		dolphin-plugins-subversion | \
-		dragon | \
-		elisa | \
 		eventviews | \
-		filelight | \
-		granatier | \
 		grantlee-editor | \
 		grantleetheme | \
-		gwenview | \
 		incidenceeditor | \
-		isoimagewriter | \
-		juk | \
-		kaccounts-integration | \
-		kaccounts-providers | \
 		kaddressbook | \
-		kajongg | \
-		kalarm | \
-		kalgebra | \
-		kamera | \
-		kanagram | \
-		kapman | \
-		kapptemplate | \
-		kate | \
-		kate-addons | \
-		kate-lib | \
-		katomic | \
-		kbackup | \
-		kblackbox | \
-		kblocks | \
-		kbounce | \
-		kbreakout | \
-		kbruch | \
-		kcachegrind | \
-		kcalc | \
 		kcalutils | \
-		kcharselect | \
-		kcolorchooser | \
-		kcron | \
-		kde-dev-utils | \
-		kdebugsettings | \
-		kdeconnect | \
-		kdenetwork-filesharing | \
-		kdenlive | \
 		kdepim-addons | \
 		kdepim-runtime | \
-		kdf | \
-		kdialog | \
-		kdiamond | \
-		keditbookmarks | \
-		kfind | \
-		kfourinline | \
-		kgeography | \
-		kget | \
-		kgoldrunner | \
-		kgpg | \
-		khangman | \
-		khelpcenter | \
 		kidentitymanagement | \
-		kigo | \
-		killbots | \
 		kimap | \
-		kiriki | \
-		kiten | \
-		kitinerary | \
-		kjumpingcube | \
 		kldap | \
-		kleopatra | \
-		klettres | \
-		klickety | \
-		klines | \
-		kmag | \
-		kmahjongg | \
 		kmail | \
 		kmail-account-wizard | \
 		kmailtransport | \
-		kmbox | \
 		kmime | \
-		kmines | \
-		kmousetool | \
-		kmouth | \
-		knavalbattle | \
-		knetwalk | \
-		knights | \
-		kolf | \
-		kollision | \
-		konqueror | \
-		konquest | \
-		konsole | \
 		konsolekalendar | \
 		kontact | \
 		kontactinterface | \
-		kontrast | \
-		konversation | \
 		korganizer | \
-		kopeninghours | \
-		kosmindoormap | \
-		kpat | \
 		kpimtextedit | \
-		kpkpass | \
-		kpmcore | \
-		kpublictransport | \
-		kreversi | \
-		krfb | \
-		kruler | \
-		kshisen | \
-		ksirk | \
 		ksmtp | \
-		ksnakeduel | \
-		kspaceduel | \
-		ksquares | \
-		ksudoku | \
-		ksystemlog | \
-		kteatime | \
-		ktimer | \
-		ktorrent | \
-		ktuberling | \
-		kturtle | \
-		kubrick | \
-		kwalletmanager | \
-		kweather | \
-		kwordquiz | \
-		kwrite | \
 		libgravatar | \
-		libkeduvocdocument | \
-		libkdegames | \
 		libkdepim | \
-		libkleo | \
-		libkmahjongg | \
 		libksieve | \
 		libktnef | \
-		libktorrent | \
-		lskat | \
 		mailcommon | \
 		mailimporter | \
-		markdownpart | \
 		mbox-importer | \
 		merkuro | \
 		messagelib | \
-		okular | \
-		palapeli | \
-		parley | \
-		partitionmanager | \
-		picmi | \
 		pim-data-exporter | \
 		pim-sieve-editor | \
 		pimcommon | \
-		skanpage | \
-		spectacle | \
-		svgpart | \
-		sweeper | \
-		yakuake | \
 		zanshin)
 			RDEPEND+=" !${CATEGORY}/${PN}:5" ;;
 		*) ;;
 	esac
 fi
 
-# list of applications ported to KF6 post-24.02 having to block SLOT=5
-if $(ver_test -gt 24.04.75); then
-	case ${PN} in
-		audex | \
-		kio-perldoc | \
-		kolourpaint | \
-		signon-kwallet-extension)
-			RDEPEND+=" !${CATEGORY}/${PN}:5" ;;
-		*) ;;
-	esac
-fi
-
 # list of applications ported to KF6 post-24.05 having to block SLOT=5
-if $(ver_test -gt 24.07.75); then
+if $(ver_test -gt 24.07.75) && $(ver_test -lt 26.12.0); then
 	case ${PN} in
 		k3b | \
 		kde-dev-scripts | \
@@ -282,7 +139,7 @@ if $(ver_test -gt 24.07.75); then
 fi
 
 # list of applications ported to KF6 post-24.08 having to block SLOT=5
-if $(ver_test -gt 24.11.75); then
+if $(ver_test -gt 24.11.75) && $(ver_test -lt 26.12.2); then
 	case ${PN} in
 		cantor | \
 		kalzium | \

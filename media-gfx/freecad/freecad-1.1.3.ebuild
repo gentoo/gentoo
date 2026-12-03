@@ -152,6 +152,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.1.3-skip-unicode-test.patch"
 	"${FILESDIR}/${PN}-1.1.3-geoelementid-less.patch"
 	"${FILESDIR}/${PN}-1.1.3-techdraw-abs.patch"
+	"${FILESDIR}/${PN}-1.1.3-pyside-6.12.patch" # backported to 26.3
 )
 
 DOCS=( CODE_OF_CONDUCT.md README.md )

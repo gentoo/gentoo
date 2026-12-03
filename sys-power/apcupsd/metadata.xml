@@ -5,7 +5,7 @@
 		<email>john.einar@gmail.com</email>
 		<name>John Einar Reitan</name>
 	</maintainer>
-	<maintainer type="person">
+	<maintainer type="person" proxied="maintainer-and-proxy">
 		<email>conikost@gentoo.org</email>
 		<name>Conrad Kostecki</name>
 	</maintainer>

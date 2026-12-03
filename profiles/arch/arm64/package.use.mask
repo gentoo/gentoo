@@ -1,6 +1,30 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Florian Schmaus <flow@gentoo.org> (2026-12-01)
+# Xen builds the HVM firmware (hvmloader, OVMF) only on x86. USE=hvm is
+# only masked for >=4.22.0, as older versions require it with their
+# default USE=rombios. Bug #680292
+>=app-emulation/xen-tools-4.22.0 hvm
+app-emulation/xen-tools ovmf
+
+# Matt Turner <mattst88@gentoo.org> (2026-11-21)
+# media-libs/venus-protocol is keyworded here. Bug #986923
+>=media-libs/mesa-26.3.0_rc1 -video_cards_virgl
+
+# Brett A C Sheffield <bacs@librecast.net> (2026-11-12)
+# dev-scheme/racket not keyworded here
+app-editors/vim-classic racket
+app-editors/gvim-classic racket
+
+# Eli Schwartz <eschwartz@gentoo.org> (2026-11-07)
+# sys-block/libfabric not keyworded here
+sys-cluster/openmpi libfabric
+
+# Jimi Huotari <chiitoo@gentoo.org> (2026-11-06)
+# Tested working on arm64.
+lxqt-base/lxqt-meta -clip
+
 # Matt Jolly <kangie@gentoo.org> (2026-10-18)
 # We can bootstrap with mrustc on arm64.
 dev-lang/rust -mrustc-bootstrap
@@ -350,12 +374,6 @@ sys-libs/zlib-ng -cpu_flags_arm_neon
 # Requires unkeyworded dev-libs/pmdk, mask until keyworded
 sys-cluster/ceph pmdk rbd-rwl
 
-# Roy Bamford <neddyseagoon@gentoo.org> (2021-02-24)
-# Invert the theme-manager mask as it bouilds and tests here
-# Originaly set by Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# but it's in base now.
-net-irc/hexchat -theme-manager
-
 # Roy Bamford <neddyseagoon@gentoo.org> (2021-02-20)
 # sci-libs/hdf does not build on arm64 bug #771648
 sci-libs/netcdf hdf
@@ -430,9 +448,11 @@ sys-block/fio -io-uring
 # for imagemagick.
 media-gfx/inkscape dia
 
+# Jimi Huotari <chiitoo@gentoo.org> (2026-11-06)
+# Unmask for '2.5.0' and later.
 # Jimi Huotari <chiitoo@gentoo.org> (2020-05-17)
 # Mask until 'app-arch/lxqt-archiver' is keyworded.
-lxqt-base/lxqt-meta archiver
+<lxqt-base/lxqt-meta-2.5.0 archiver
 
 # Georgy Yakovlev <gyakovlev@gentoo.org> (2020-04-26)
 # static-pie works on arm64, #719444

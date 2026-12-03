@@ -19,7 +19,7 @@ depend() {
 }
 
 start_pre() {
-	checkpath -d -o $command_user "$directory"
+	checkpath -d -o $command_user -m 0700 "$directory"
 	checkpath -f -o $command_user "$error_log"
 }
 

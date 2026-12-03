@@ -6,6 +6,15 @@
 
 # New entries go on top.
 
+# Alfredo Tupone <tupone@gentoo.org> (2026-11-8)
+# only for specific arch
+sci-libs/coinor-cbc asl
+sci-libs/coinor-clp asl
+
+# Michał Górny <mgorny@gentoo.org> (2026-11-06)
+# Needs clang-19.
+<dev-util/nvidia-cuda-toolkit-13 clang
+
 # Michał Górny <mgorny@gentoo.org> (2026-10-30)
 # Packages needing dev-python/sphinx on py3.12.
 <dev-lang/ghc-9.8 doc
@@ -151,10 +160,6 @@ dev-python/scipy index64
 # Alfred Wingate <parona@protonmail.com> (2025-08-12)
 # Marked Beta tier upstream. Tests don't work with it.
 dev-games/ogre vulkan
-
-# Alfred Wingate (2025-07-31)
-# Missing dependency
-sci-libs/gdal mongodb
 
 # Andreas Sturmlechner <asturm@gentoo.org> (2025-06-26)
 # >=kde-plasma/drkonqi-6.3.90 requires systemd, so specifically
@@ -692,13 +697,6 @@ net-misc/openssh debug
 # PCRE JIT support via dev-libs/libpcre2[jit] is only available for certain architectures
 dev-lang/php jit
 
-# Sam James <sam@gentoo.org> (2021-02-07)
-# Fails to build with USE=doc for now.
-# Needs rework to use Python eclasses
-# for conditional doc dependencies.
-# bug #759523
-sci-libs/gdal doc
-
 # Lars Wendler <polynomial-c@gentoo.org> (2021-01-26)
 # Upstream considers this module being a high security risk
 # http://httpd.apache.org/docs/current/mod/mod_lua.html
@@ -921,11 +919,6 @@ net-fs/samba system-heimdal
 net-proxy/haproxy 51degrees
 # bug (none) - WURFL
 net-proxy/haproxy wurfl
-
-# Pacho Ramos <pacho@gentoo.org> (2016-11-27)
-# Not rely on monodevelop, bug #596656
-# dev-dotnet/zeitgeist-sharp is going to be removed, bug #582894
-net-irc/hexchat theme-manager
 
 # Ulrich Müller <ulm@gentoo.org> (2016-10-15)
 # The --with-cairo option is considered as experimental by upstream

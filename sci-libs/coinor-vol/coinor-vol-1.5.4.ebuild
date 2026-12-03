@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=7
@@ -9,6 +9,8 @@ DESCRIPTION="COIN-OR volume algorithm linear program solver"
 HOMEPAGE="https://github.com/coin-or/Vol/"
 SRC_URI="https://github.com/coin-or/${MY_PN}/archive/releases/${PV}.tar.gz
 	-> ${P}.tar.gz"
+S="${WORKDIR}/${MY_PN}-releases-${PV}/${MY_PN}"
+
 LICENSE="EPL-1.0"
 
 # major soname component
@@ -32,10 +34,9 @@ DEPEND="sci-libs/coinor-osi:=
 	sci-libs/coinor-utils:="
 RDEPEND="${DEPEND}"
 
-S="${WORKDIR}/${MY_PN}-releases-${PV}/${MY_PN}"
-
 PATCHES=(
 	"${FILESDIR}"/${P}-musl-1.2.3-null.patch
+	"${FILESDIR}"/${P}-implicitConfig.patch
 )
 
 src_prepare() {
@@ -46,6 +47,10 @@ src_prepare() {
 	sed -e "s:lib/pkgconfig:$(get_libdir)/pkgconfig:g" \
 		-i configure \
 		|| die "failed to fix the pkgconfig path in ${S}/configure"
+	sed -i \
+		-e 's|register ||g' \
+		src/VolVolume.hpp \
+		|| die
 
 	default
 }
@@ -53,7 +58,7 @@ src_prepare() {
 src_configure() {
 	local myeconfargs=(
 		--enable-dependency-linking
-		--with-coin-instdir="${ED}/usr"
+		--with-coin-instdir="${EPREFIX}/usr"
 		$(use_with doc dot)
 	)
 
@@ -83,4 +88,8 @@ src_install() {
 	docompress -x "/usr/share/doc/${PF}/examples/Volume-LP/data.mps.gz"
 	docompress -x "/usr/share/doc/${PF}/examples/VolUfl/data.gz"
 	use examples && dodoc -r examples
+
+	if ! use static-libs; then
+		find "${ED}" -name '*.la' -delete || die
+	fi
 }

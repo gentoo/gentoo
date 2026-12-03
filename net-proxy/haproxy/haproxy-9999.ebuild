@@ -144,7 +144,7 @@ src_compile() {
 
 	if use tools ; then
 		emake CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" CC="$(tc-getCC)" EXTRA_OBJS="${EXTRA_OBJS}" \
-			TARGET_LDFLAGS="${TARGET_LDFLAGS}" PCRE_LIB="${ESYSROOT}"/usr/$(get_libdir) ${args[@]} haterm
+			TARGET_LDFLAGS="${TARGET_LDFLAGS}" PCRE_LIB="${ESYSROOT}"/usr/$(get_libdir) ${args[@]} haterm haload
 		for extra in ${EXTRAS[@]} ; do
 			if [ "${extra}" = "admin/halog" ]; then
 				emake CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" CC="$(tc-getCC)" \
@@ -213,8 +213,8 @@ src_install() {
 		dosbin admin/cli/haproxy-dump-certs
 		dosbin admin/cli/haproxy-reload
 
-		dobin haterm
-		use doc && dodoc doc/haterm.txt
+		dobin haterm haload
+		use doc && dodoc doc/haterm.txt doc/haload.txt
 	fi
 
 	if use examples ; then

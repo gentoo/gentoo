@@ -11,7 +11,7 @@ if [[ ${PV} == 9999 ]]; then
 else
 	S="${WORKDIR}/${P}"
 	SRC_URI="https://github.com/transmission/transmission/releases/download/${PV}/${P}.tar.xz"
-	KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~x86"
+	KEYWORDS="amd64 ~arm ~arm64 ppc ppc64 ~riscv x86"
 fi
 
 DESCRIPTION="A fast, easy, and free BitTorrent client"
@@ -63,6 +63,10 @@ DEPEND="${COMMON_DEPEND}
 RDEPEND="${COMMON_DEPEND}
 	${ACCT_DEPEND}
 "
+
+PATCHES=(
+	"${FILESDIR}/transmission-4.1.4-qt-6.12.patch"
+)
 
 src_prepare() {
 	# Avoid <cmake-4 compat in cmake.eclass

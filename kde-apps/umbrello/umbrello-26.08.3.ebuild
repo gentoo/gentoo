@@ -15,7 +15,7 @@ HOMEPAGE="https://apps.kde.org/umbrello/"
 
 LICENSE="GPL-2" # TODO: CHECK
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~x86"
+KEYWORDS="amd64 arm64 ~x86"
 IUSE="php"
 
 RDEPEND="
@@ -49,6 +49,10 @@ DEPEND="${RDEPEND}"
 PATCHES=(
 	"${FILESDIR}"/${PN}-24.11.80-gentoo-docbundledir.patch # fix hardcoded path
 )
+
+pkg_setup() {
+	ecm_mergeorder_bug967008 qtspeech
+}
 
 src_configure() {
 	local mycmakeargs=(

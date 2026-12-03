@@ -14,7 +14,7 @@ HOMEPAGE="https://apps.kde.org/kwrite/"
 
 LICENSE="GPL-2" # TODO: CHECK
 SLOT="6"
-KEYWORDS="~amd64 ~arm64 ~loong ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 arm64 ~loong ~ppc64 ~riscv ~x86"
 IUSE=""
 
 DEPEND="
@@ -28,6 +28,10 @@ DEPEND="
 RDEPEND="${DEPEND}
 	>=kde-apps/kate-common-${PV}
 "
+
+pkg_setup() {
+	ecm_mergeorder_bug967008 qtspeech
+}
 
 src_prepare() {
 	ecm_src_prepare

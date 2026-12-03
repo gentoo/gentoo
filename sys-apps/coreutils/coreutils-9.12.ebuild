@@ -122,6 +122,8 @@ src_prepare() {
 	local PATCHES=(
 		"${FILESDIR}"/${PN}-9.5-skip-readutmp-test.patch
 		# Upstream patches
+		"${FILESDIR}"/${PN}-9.12-tests-ls-replace-LD_PRELOAD-of-getxattr-speedup.sh-w.patch
+		"${FILESDIR}"/${PN}-9.12-tests-avoid-skipping-a-test-on-non-SELinux-builds.patch
 	)
 
 	if ! use vanilla && [[ -d "${WORKDIR}"/${MY_PATCH} ]] ; then

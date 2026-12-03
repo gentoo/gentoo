@@ -1,4 +1,4 @@
-# Copyright 1999-2023 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -27,10 +27,7 @@ DEPEND="
 	dev-libs/openssl:=
 "
 RDEPEND="${DEPEND}
-	|| (
-		>=net-misc/openssh-9.3_p1-r1
-		>=net-misc/openssh-contrib-9.3_p1[-X509]
-	)
+	>=net-misc/openssh-9.3_p1-r1
 "
 
 src_prepare() {

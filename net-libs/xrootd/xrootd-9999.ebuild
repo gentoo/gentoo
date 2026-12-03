@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..14} python3_14t )
+PYTHON_COMPAT=( python3_{12..15} )
 DISTUTILS_EXT=1
 DISTUTILS_OPTIONAL=1
 DISTUTILS_USE_PEP517="setuptools"
@@ -63,6 +63,7 @@ BDEPEND="
 	python? (
 		${PYTHON_DEPS}
 		${DISTUTILS_DEPS}
+		dev-python/pip[${PYTHON_USEDEP}]
 		test? ( dev-python/pytest[${PYTHON_USEDEP}] )
 	)
 	test? (
@@ -96,6 +97,7 @@ src_prepare() {
 src_configure() {
 	local mycmakeargs=(
 		$(usex python "-DINSTALL_PYTHON_BINDINGS=FALSE" "")
+		$(usex python "-DPython_EXECUTABLE=${PYTHON}" "")
 		-DXRDCEPH_SUBMODULE=$(usex ceph)
 		-DCMAKE_DISABLE_FIND_PACKAGE_LibXml2=$(usex libxml2 "no" "yes")
 		-DCMAKE_DISABLE_FIND_PACKAGE_systemd=$(usex systemd "no" "yes")
@@ -124,9 +126,28 @@ src_configure() {
 	fi
 }
 
+python_compile() {
+	(
+		BUILD_DIR=${PYTHON_BUILD_DIR}
+		cmake -U '_Python_*' -DPython_EXECUTABLE="${PYTHON}" "${BUILD_DIR}" || die
+		cmake_build client
+	)
+
+	local suffix=$("${PYTHON}" -c \
+		'import sysconfig; print(sysconfig.get_config_var("EXT_SUFFIX"))' || die)
+	local extension=${PYTHON_BUILD_DIR}/python/extension
+
+	rm -rf "${extension}" || die
+	mkdir "${extension}" || die
+	cp "${PYTHON_BUILD_DIR}/lib/client${suffix}" "${extension}" || die
+
+	distutils-r1_python_compile
+}
+
 src_compile() {
 	cmake_src_compile
 	if use python; then
+		local PYTHON_BUILD_DIR=${BUILD_DIR}
 		pushd "${BUILD_DIR}"/python > /dev/null || die
 		distutils-r1_src_compile
 		popd > /dev/null || die
@@ -140,39 +161,13 @@ src_compile() {
 }
 
 python_test() {
-	epytest
+	# Python bindings tests run in src_test() via CTest
+	:
 }
 
 src_test() {
 	export CTEST_OUTPUT_ON_FAILURE=1
-
-	local CMAKE_SKIP_TESTS=(
-		# bug 937090, these fail on tmpfs, as they require
-		# a filesystem with extended attributes
-		$(usev server '
-			XrdCl::LocalFileHandlerTest.XAttrTest
-			XrdCl::FileTest.XAttrTest
-			XrdCl::FileCopyTest.ThirdPartyCopyTest
-			XrdCl::FileCopyTest.NormalCopyTest
-			XrdCl::FileSystemTest.XAttrTest
-			XrdCl::WorkflowTest.XAttrWorkflowTest
-			XrdCl::WorkflowTest.CheckpointTest
-			XRootD::authenticated_cluster
-			XRootD::httpnoclient
-			XRootD::xcachewithcsi
-			XRootD::badredir
-			XRootD::posix
-		')
-		# server fails to start due to long path to unix domain socket
-		$(usev scitokens '
-			XRootD::scitokens
-			XRootD::tpc
-		')
-	)
 	cmake_src_test
-	# Python tests currently require manual configuration and start-up of an xrootd server.
-	# TODO: get this to run properly.
-	#use python && distutils-r1_src_test
 }
 
 src_install() {

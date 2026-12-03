@@ -19,9 +19,6 @@ RESTRICT="!test? ( test )"
 
 BDEPEND="test? ( ${PYTHON_DEPS} )"
 
-# The "fix-non-x86-test" patch has been applied upstream in commit
-# ce50300b3d40ca4d5ad410c8b4f096d7add6fb8e (just *after* 1.8.6 was released)
-# so we can drop this patch for the next release
 PATCHES=(
 	"${FILESDIR}/${PN}-1.5.3-backport-pr405.patch"
 	"${FILESDIR}/${PN}-1.8.2-x32.patch"

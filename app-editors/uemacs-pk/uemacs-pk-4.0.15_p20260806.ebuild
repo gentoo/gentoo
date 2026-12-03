@@ -12,7 +12,7 @@ if [[ ${PV##*.} = 9999 ]]; then
 else
 	# git archive --prefix=${PN}/ HEAD | xz > ${P}.tar.xz
 	SRC_URI="https://distfiles.gentoo.org/pub/proj/emacs/${P}.tar.xz"
-	KEYWORDS="~amd64 ~riscv ~x86"
+	KEYWORDS="amd64 ~riscv x86"
 fi
 
 DESCRIPTION="uEmacs/PK is an enhanced version of MicroEMACS"
