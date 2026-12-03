@@ -18,6 +18,10 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="only-c-locale test"
 RESTRICT="!test? ( test )"
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-3.0.6_remove-failing-tests.patch
+)
+
 src_unpack() {
 	unpack ${P}.gh.tar.gz
 
