@@ -14,6 +14,7 @@
 		<remote-id type="github">dino/dino</remote-id>
 	</upstream>
 	<use>
+		<flag name="openssl">Use dev-libs/openssl instead of net-libs/gnutls as crypto backend</flag>
 		<flag name="gpg">Enable OpenPGP encryption</flag>
 		<flag name="http">Enable HTTP file upload plugin</flag>
 		<flag name="notification-sound">notification sounds plugin</flag>
