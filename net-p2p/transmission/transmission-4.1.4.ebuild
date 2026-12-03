@@ -64,6 +64,10 @@ RDEPEND="${COMMON_DEPEND}
 	${ACCT_DEPEND}
 "
 
+PATCHES=(
+	"${FILESDIR}/transmission-4.1.4-qt-6.12.patch"
+)
+
 src_prepare() {
 	# Avoid <cmake-4 compat in cmake.eclass
 	find third-party/{lib{event,natpmp,psl},rapidjson,utfcpp} -name CMakeLists.txt -delete || die

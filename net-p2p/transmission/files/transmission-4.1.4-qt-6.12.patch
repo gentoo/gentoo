@@ -1,0 +1,37 @@
+https://bugs.gentoo.org/987646
+https://github.com/transmission/transmission/pull/9303
+
+From c8376e4b33be559d81578b02b5cd5fd6e97462ff Mon Sep 17 00:00:00 2001
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Wed, 2 Dec 2026 20:52:26 -0500
+Subject: [PATCH] fix(qt): DetailsDialog: include <QFile>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Fixes build with Qt 6.12.
+
+```
+qt/DetailsDialog.cc:1669:21: error: incomplete type ‘QFile’ used in nested name specifier
+ 1669 |         if (!QFile::exists(local_file_path))
+      |                     ^~~~~~
+```
+---
+ qt/DetailsDialog.cc | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/qt/DetailsDialog.cc b/qt/DetailsDialog.cc
+index 977611627cfb..276b3759b76f 100644
+--- a/qt/DetailsDialog.cc
++++ b/qt/DetailsDialog.cc
+@@ -15,6 +15,7 @@
+ #include <QDateTime>
+ #include <QDesktopServices>
+ #include <QEvent>
++#include <QFile>
+ #include <QFont>
+ #include <QFontMetrics>
+ #include <QHeaderView>
+-- 
+2.56.1
+
