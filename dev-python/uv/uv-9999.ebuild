@@ -3,9 +3,9 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.97.0"
+RUST_MIN_VER="1.98.0"
 
-inherit cargo check-reqs git-r3
+inherit cargo check-reqs git-r3 shell-completion
 
 DESCRIPTION="A Python package installer and resolver, written in Rust"
 HOMEPAGE="
@@ -18,11 +18,9 @@ LICENSE="|| ( Apache-2.0 MIT )"
 SLOT="0"
 IUSE="test"
 RESTRICT="test"
-PROPERTIES="test_network"
+PROPERTIES="test? ( test_network )"
 
 DEPEND="
-	app-arch/bzip2:=
-	app-arch/xz-utils:=
 	app-arch/zstd:=
 "
 RDEPEND="
@@ -31,6 +29,7 @@ RDEPEND="
 BDEPEND="
 	virtual/pkgconfig
 	test? (
+		>=dev-vcs/git-2.56.0-r1
 		dev-lang/python:3.9
 		dev-lang/python:3.10
 		dev-lang/python:3.11
@@ -128,5 +127,15 @@ src_install() {
 		#
 		# https://docs.astral.sh/uv/reference/settings/#python-preference
 		python-preference = "system"
+
+		# Always use system certificates.
+		#
+		# https://docs.astral.sh/uv/reference/settings/#system-certs
+		system-certs = true
 	EOF
+
+	local uv_bin=$(cargo_target_dir)/uv
+	newbashcomp - uv < <("${uv_bin}" generate-shell-completion bash)
+	newfishcomp - uv < <("${uv_bin}" generate-shell-completion fish)
+	newzshcomp - uv < <("${uv_bin}" generate-shell-completion zsh)
 }

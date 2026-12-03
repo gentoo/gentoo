@@ -7,14 +7,14 @@ CMAKE_REMOVE_MODULES_LIST=( FindMbedTLS )
 LUA_COMPAT=( luajit )
 # For the time being upstream supports up to Python 3.12 only.
 # Any issues found with 3.13+ should be reported as a Gentoo bug.
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake flag-o-matic lua-single optfeature python-single-r1 xdg
 
-CEF_AMD64="cef_binary_7871_linux_x86_64"
-CEF_ARM64="cef_binary_7871_linux_aarch64"
-OBS_BROWSER_COMMIT="3f0a2cdf378939ebe3c6f9ab36d4ea100c25aac2"
-OBS_WEBSOCKET_COMMIT="1ef34bf48110c2a18184e50e41cd0b1a855e2147"
+CEF_AMD64="cef_binary_7871_linux_x86_64_v2"
+CEF_ARM64="cef_binary_7871_linux_aarch64_v2"
+OBS_BROWSER_COMMIT="08a0ada1d77b7003735823ff07cf1be1fb427ac1"
+OBS_WEBSOCKET_COMMIT="e28f84975984340e84fc4879cfc05741cc0afde1"
 
 DESCRIPTION="Software for Recording and Streaming Live Video Content"
 HOMEPAGE="https://obsproject.com"
@@ -75,7 +75,7 @@ DEPEND="
 	media-libs/libva
 	media-libs/rnnoise
 	media-libs/x264:=
-	>=media-video/ffmpeg-6.1:=[nvenc?,opus,x264]
+	>=media-video/ffmpeg-8:=[nvenc?,opus,x264]
 	net-misc/curl
 	net-libs/mbedtls:3=
 	sys-apps/dbus
@@ -149,14 +149,12 @@ DEPEND="
 RDEPEND="${DEPEND}"
 
 QA_PREBUILT="
-	usr/lib*/obs-plugins/chrome-sandbox
-	usr/lib*/obs-plugins/libcef.so
-	usr/lib*/obs-plugins/libEGL.so
-	usr/lib*/obs-plugins/libGLESv2.so
-	usr/lib*/obs-plugins/libvk_swiftshader.so
-	usr/lib*/obs-plugins/libvulkan.so.1
-	usr/lib*/obs-plugins/swiftshader/libEGL.so
-	usr/lib*/obs-plugins/swiftshader/libGLESv2.so
+	usr/lib*/obs-modules/core/chrome-sandbox
+	usr/lib*/obs-modules/core/libcef.so
+	usr/lib*/obs-modules/core/libEGL.so
+	usr/lib*/obs-modules/core/libGLESv2.so
+	usr/lib*/obs-modules/core/libvk_swiftshader.so
+	usr/lib*/obs-modules/core/libvulkan.so.1
 "
 
 pkg_setup() {
@@ -215,6 +213,7 @@ src_configure() {
 		-DENABLE_V4L2=$(usex v4l)
 		-DENABLE_VLC=$(usex vlc)
 		-DENABLE_VST=ON
+		-DENABLE_VST3=OFF
 		-DENABLE_WAYLAND=$(usex wayland)
 		-DENABLE_WEBRTC=OFF # Requires libdatachannel.
 		-DENABLE_WEBSOCKET=$(usex websocket)

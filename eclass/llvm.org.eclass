@@ -72,11 +72,14 @@ if [[ -z ${_LLVM_SOURCE_TYPE+1} ]]; then
 			_LLVM_SOURCE_TYPE=snapshot
 
 			case ${PV} in
-				24.0.0_pre20261010)
-					EGIT_COMMIT=53310c92e86e1c285b1fe3aaf76158addd0a2036
+				24.0.0_pre20261128)
+					EGIT_COMMIT=765cd7a687f1325e8f7c2b1dc46de9c1facf578e
 					;;
-				24.0.0_pre20260929)
-					EGIT_COMMIT=9fe649af67007493c02108b484c8b9259e3d522e
+				24.0.0_pre20261121)
+					EGIT_COMMIT=0c41652846ac0771141157712a31b6ff29e78a0c
+					;;
+				24.0.0_pre20261115)
+					EGIT_COMMIT=5c34792296df2e9e880198205282b17f4d210fbe
 					;;
 				*)
 					die "Unknown snapshot: ${PV}"
@@ -307,6 +310,9 @@ llvm.org_set_globals() {
 					;;
 				22*)
 					LLVM_MANPAGE_DIST="llvm-${LLVM_MAJOR}.1.0-r2-manpages.tar.xz"
+					;;
+				23*)
+					LLVM_MANPAGE_DIST="llvm-${LLVM_MAJOR}.1.6-manpages.tar.xz"
 					;;
 			esac
 		fi

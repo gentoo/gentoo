@@ -35,12 +35,13 @@ BDEPEND="
 RDEPEND="
 	acct-group/deluge
 	acct-user/deluge
-	net-libs/libtorrent-rasterbar:=[python,${PYTHON_SINGLE_USEDEP}]
+	<net-libs/libtorrent-rasterbar-2.1:=[python,${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		gui? (
 			sound? ( dev-python/pygame[${PYTHON_USEDEP}] )
 			dev-python/pygobject:3[cairo,${PYTHON_USEDEP}]
 		)
+		dev-python/pyasn1[${PYTHON_USEDEP}]
 		dev-python/chardet[${PYTHON_USEDEP}]
 		dev-python/distro[${PYTHON_USEDEP}]
 		dev-python/pillow[${PYTHON_USEDEP}]

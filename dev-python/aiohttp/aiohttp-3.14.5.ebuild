@@ -18,7 +18,7 @@ HOMEPAGE="
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="~alpha amd64 ~arm ~arm64 ~hppa ~loong ~mips ppc ~ppc64 ~riscv ~s390 ~sparc x86"
 IUSE="+native-extensions test-rust"
 
 DEPEND="
@@ -81,6 +81,7 @@ src_prepare() {
 	# increase the timeout a little
 	sed -e '/abs=/s/0.001/0.01/' -i tests/test_helpers.py || die
 	sed -i -e 's:-Werror::' Makefile || die
+	sed -i -e '/pytest_cov/d' -e '/-cov/d' pytest.ini || die
 	# remove vendored llhttp
 	rm -r vendor || die
 }

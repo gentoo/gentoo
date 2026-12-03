@@ -12,6 +12,7 @@
 		<flag name="captcha">Support for CAPTCHA Forms (XEP-158) on registration</flag>
 		<flag name="full-xml">Use XML features in XMPP stream (ex: CDATA),
 			requires XML compliant clients</flag>
+		<flag name="lua">Enable Lua support via <pkg>dev-erlang/luerl</pkg>, used to import data from Prosody</flag>
 		<flag name="mssql">Enable Microsoft SQL Server support (via ODBC) for
 			data storage</flag>
 		<flag name="mysql">Enable MySQL support for data storage</flag>
@@ -23,7 +24,6 @@
 		<flag name="sip">Enable SIP support</flag>
 		<flag name="stun">Enable STUN/TURN support</flag>
 		<flag name="zlib">Enable Stream Compression (XEP-0138) using zlib</flag>
-		<!-- TODO Add later: flag name="tools">Build development tools</flag -->
 	</use>
 	<upstream>
 		<doc>https://docs.ejabberd.im</doc>

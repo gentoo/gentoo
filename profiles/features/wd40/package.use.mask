@@ -1,6 +1,27 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Michael Orlitzky <mjo@gentoo.org> (2026-11-21)
+# Pulls in app-antivirus/clamav.
+mail-client/claws-mail clamav
+mail-filter/MailScanner clamav
+mail-filter/amavisd-new clamav
+mail-filter/mimedefang clamav
+net-ftp/frox clamav
+net-ftp/proftpd clamav
+net-mail/cyrus-imapd clamav
+net-proxy/havp clamav
+
+# Pacho Ramos <pacho@gentoo.org> (2026-10-31)
+# tests need rustified librsvg
+>=gui-libs/gtk-4.22 test
+
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-10-20)
+# Requires dev-build/corrosion, iow rust/cargo.
+kde-plasma/kdeplasma-addons led
+>=kde-plasma/kwin-6.8.0 lock
+virtual/notification-daemon kde
+
 # Michał Górny <mgorny@gentoo.org> (2025-10-09)
 # Need dev-python/dnspython -> uv-build.
 dev-python/psycopg test
@@ -8,6 +29,7 @@ dev-python/wtforms test
 
 # Thibaud CANALE <thican@thican.net> (2026-05-17)
 # Tests require dev-python/trio
+app-crypt/certbot test
 dev-python/cloudflare test
 dev-python/httpx-aiohttp test
 
@@ -65,8 +87,11 @@ dev-python/rfc3986-validator test
 dev-python/scipy test
 dev-python/srt test
 dev-python/sympy test
+dev-python/terminaltables3 test
 dev-python/textdistance test
 dev-python/time-machine test
+dev-python/tornado test
+dev-python/url-normalize test
 dev-python/wcag-contrast-ratio test
 dev-python/xarray test
 dev-python/yarl test
@@ -101,11 +126,6 @@ dev-python/tldextract test
 # Requires >= on gtk/libadwaita, which is masked for librsvg
 # reasons.
 >=dev-util/sysprof-50.0 gtk
-
-# Andreas Sturmlechner <asturm@gentoo.org> (2026-06-08)
-# Requires dev-build/corrosion, iow rust/cargo.
-kde-plasma/kdeplasma-addons led
-kde-plasma/plasma-integration union
 
 # Michał Górny <mgorny@gentoo.org> (2025-05-23)
 # dev-python/pytest-socket now requires dev-python/uv-build.
@@ -229,6 +249,7 @@ dev-python/opentelemetry-sdk test
 dev-python/sphinx-autodoc-typehints test
 >=sci-libs/gdal-3.11.3 python
 >=app-admin/awscli-2 test
+dev-python/jupyter-builder test
 
 # Michał Górny <mgorny@gentoo.org> (2024-02-01)
 # Need dev-python/trio.

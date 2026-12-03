@@ -1,6 +1,7 @@
 net-im/ejabberd
 dev-erlang/cache_tab
 dev-erlang/eimp
+dev-erlang/erlydtl
 dev-erlang/esip
 dev-erlang/ezlib
 dev-erlang/fast_tls

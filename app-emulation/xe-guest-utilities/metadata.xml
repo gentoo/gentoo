@@ -21,6 +21,9 @@
 	<name>Gentoo Xen Project</name>
 </maintainer>
 <use>
-	<flag name="xenstore">Use xenstore binaries bundled by Citrix instead of building <pkg>app-emulation/xen-tools</pkg></flag>
+	<flag name="xenstore">Install the bundled xenstore command line client (xenstore-read, xenstore-write, ...) instead of using the one from <pkg>app-emulation/xen-tools</pkg></flag>
 </use>
+<upstream>
+	<remote-id type="github">xenserver/xe-guest-utilities</remote-id>
+</upstream>
 </pkgmetadata>

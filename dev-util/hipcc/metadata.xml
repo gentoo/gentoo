@@ -6,10 +6,6 @@
 		<name>Sv. Lockal</name>
 		<description>Primary maintainer</description>
 	</maintainer>
-	<maintainer type="person" proxied="yes">
-		<email>xgreenlandforwyy@gmail.com</email>
-		<name>Yiyang Wu</name>
-	</maintainer>
 	<maintainer type="person">
 		<email>patrick@gentoo.org</email>
 		<name>Patrick Lauer</name>

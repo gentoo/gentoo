@@ -1,5 +1,7 @@
 #! /bin/bash
 
+export LANG=C
+
 # Just fake it to allow sourcing the .ebuild file directly into scope.
 inherit() {
 	:
@@ -26,6 +28,7 @@ fi
 
 for eb in "$@"; do
 	unset AWS_GROUPS
+	unset AWS_ALWAYS
 	if [[ "$(basename "${eb}")" != aws-sdk-cpp-*.ebuild ]] ; then
 		eerror "Ebuild name ${eb} looks invalid, skipping."
 		continue
@@ -41,11 +44,14 @@ for eb in "$@"; do
 		eerror "Error fetching dist files."
 		avail_mods=()
 	else
-		distname="$(portageq metadata / ebuild dev-cpp/aws-sdk-cpp-1.11.887 SRC_URI | sed -nre 's/.* -> aws/aws/p')"
-		avail_mods=($(tar tf "$(portageq envvar DISTDIR)/${distname}" --wildcards "*/generated/src/*" | sed -nre 's:.*/generated/src/aws-cpp-sdk-([^/]+)$:\1:p'))
+		distname="$(portageq metadata / ebuild "$(readlink -f "${eb}" | sed -re 's:.*/([^/]+)/[^/]+/([^/]+)[.]ebuild$:\1/\2:')" SRC_URI | sed -nre 's/.* -> aws/aws/p')"
+		avail_mods=($(tar tf "$(portageq envvar DISTDIR)/${distname}" --wildcards "*/generated/src/*" | sed -nre 's:.*/generated/src/aws-cpp-sdk-([^/]+)/?$:\1:p'))
+
+		[[ "${#avail_mods[@]}" -eq 0 ]] && echo "Error calculating available mods from ${distname}" >&2 && exit 1
 	fi
 	
 	. "${eb}"
+	[[ -n "${AWS_ALWAYS}" ]] && AWS_GROUPS[always]="${AWS_ALWAYS#core;}" # Don't even look at core :).
 	declare -A listed_names=()
 	for c in "${!AWS_GROUPS[@]}"; do
 		IFS=';' mods=(${AWS_GROUPS[$c]})

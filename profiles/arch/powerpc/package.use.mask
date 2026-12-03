@@ -1,8 +1,13 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Eli Schwartz <eschwartz@gentoo.org> (2026-11-07)
+# sys-block/libfabric not keyworded here
+sys-cluster/openmpi libfabric
+
 # Thibaud CANALE <thican@thican.net> (2026-05-17)
 # Tests require dev-python/respx
+app-crypt/certbot test
 dev-python/cloudflare test
 
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-08-31)
@@ -46,10 +51,6 @@ virtual/lapacke -flexiblas
 # Andreas Sturmlechner <asturm@gentoo.org> (2025-08-16)
 # dev-games/ogre is not keyworded here
 >=dev-games/mygui-3.4.1 ogre
-
-# Alfred Wingate <parona@protonmail.com> (2025-07-31)
-# mongodb not keyworded here
-sci-libs/gdal mongodb
 
 # Alfredo Tupone <tupone@gentoo.org> (2025-07-02)
 # sci-ml/pytorch is not keyworded here
@@ -408,10 +409,6 @@ app-shells/mksh static
 # Agostino Sarubbo <ago@gentoo.org> (2013-04-23)
 # dev-db/spatialite fails to compile on ppc*
 sci-libs/gdal spatialite
-
-# Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# depends on mono/monodevelop
->=net-irc/hexchat-2.9.4-r1 theme-manager
 
 # Alexandre Rostovtsev <tetromino@gentoo.org> (2013-01-22)
 # remove mask if/when media-gfx/argyllcms is keywored here.

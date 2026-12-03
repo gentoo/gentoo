@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person">
+<maintainer type="person" proxied="maintainer-and-proxy">
 	<email>fordfrog@gentoo.org</email>
 	<name>Miroslav Šulc</name>
 </maintainer>
@@ -9,14 +9,6 @@
 	<email>waebbl-gentoo@posteo.net</email>
 	<name>Bernd Waibel</name>
 </maintainer>
-<use>
-	<flag name="quarter">
-		Use <pkg>media-libs/quarter</pkg> for GUI bindings
-	</flag>
-	<flag name="soqt">
-		Use <pkg>media-libs/SoQt</pkg> for GUI bindings
-	</flag>
-</use>
 <upstream>
 	<remote-id type="github">coin3d/pivy</remote-id>
 </upstream>

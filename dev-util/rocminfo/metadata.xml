@@ -7,10 +7,6 @@
 		<description>Primary maintainer</description>
 	</maintainer>
 	<maintainer type="person" proxied="yes">
-		<email>xgreenlandforwyy@gmail.com</email>
-		<name>Yiyang Wu</name>
-	</maintainer>
-	<maintainer type="person" proxied="yes">
 		<email>negril.nx+gentoo@gmail.com</email>
 		<name>Paul Zander</name>
 		<description>General GPGPU stuff</description>

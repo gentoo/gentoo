@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 MULTILIB_ABIS="amd64 x86" # allow usage on /no-multilib/
 MULTILIB_COMPAT=( abi_x86_{32,64} )
 inherit eapi9-ver flag-o-matic meson-multilib python-any-r1
@@ -132,6 +132,10 @@ multilib_src_install_all() {
 	dodoc README.md dxvk.conf
 
 	find "${ED}" -type f -name '*.a' -delete || die
+
+	# libdisplay-info currently installs stray include and .pc files
+	# even though the library itself is not installed
+	rm -rf "${ED}"/usr/lib/dxvk/{include,x*/pkgconfig} || die
 }
 
 pkg_postinst() {

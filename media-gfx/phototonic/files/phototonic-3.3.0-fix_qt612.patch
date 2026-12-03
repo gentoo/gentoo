@@ -1,0 +1,13 @@
+PR pending https://github.com/luebking/phototonic/pull/92.patch
+Subject: [PATCH] Fix Qt-6.12: add QFileInfo
+qfileiconprovider.h no longer includes qfileinfo.h
+--- a/IconProvider.h
++++ b/IconProvider.h
+@@ -4,6 +4,7 @@
+ 
+ #pragma once
+ #include <QFileIconProvider>
++#include <QFileInfo>
+ #include <QMimeDatabase>
+ 
+ class IconProvider : public QFileIconProvider

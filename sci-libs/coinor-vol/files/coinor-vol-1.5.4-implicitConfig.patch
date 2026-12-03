@@ -1,0 +1,10 @@
+--- a/configure	2026-11-30 22:14:40.643776509 +0100
++++ b/configure	2026-11-30 22:15:52.394930033 +0100
+@@ -6337,6 +6337,7 @@
+ cat >>conftest.$ac_ext <<_ACEOF
+ /* end confdefs.h.  */
+ #include <ctype.h>
++extern void exit(int);
+ #if ((' ' & 0x0FF) == 0x020)
+ # define ISLOWER(c) ('a' <= (c) && (c) <= 'z')
+ # define TOUPPER(c) (ISLOWER(c) ? 'A' + ((c) - 'a') : (c))

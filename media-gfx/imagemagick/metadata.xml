@@ -23,6 +23,5 @@
 		<bugs-to>https://github.com/ImageMagick/ImageMagick/issues</bugs-to>
 		<remote-id type="cpe">cpe:/a:imagemagick:imagemagick</remote-id>
 		<remote-id type="github">ImageMagick/ImageMagick</remote-id>
-		<remote-id type="github">ImageMagick/ImageMagick6</remote-id>
 	</upstream>
 </pkgmetadata>

@@ -1,0 +1,31 @@
+From 6f473c94b898f6d43a8e85d9c184a7fa5409a183 Mon Sep 17 00:00:00 2001
+Message-ID: <6f473c94b898f6d43a8e85d9c184a7fa5409a183.1795916095.git.sam@gentoo.org>
+In-Reply-To: <416760ff7fc109de2d486baac0a8ad7197ed6824.1795916095.git.sam@gentoo.org>
+References: <416760ff7fc109de2d486baac0a8ad7197ed6824.1795916095.git.sam@gentoo.org>
+From: Alexander Naumov <alexander_naumov@opensuse.org>
+Date: Sun, 22 Jan 2023 22:11:40 +0200
+Subject: [PATCH 2/3] NULL Pointer Dereference fix
+
+Link: https://savannah.gnu.org/bugs/index.php?item_id=68978
+Signed-off-by: Alexander Naumov <alexander_naumov@opensuse.org>
+(cherry picked from commit cd8c16e995ceebdbbf6408b3a5754eadc22021ad)
+---
+ screen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/screen.c b/screen.c
+index 93d5a9f..616c1de 100644
+--- a/screen.c
++++ b/screen.c
+@@ -373,7 +373,7 @@ int main(int argc, char **argv)
+ 
+ 	av0 = *argv;
+ 	/* if this is a login screen, assume -RR */
+-	if (*av0 == '-') {
++	if (av0 && *av0 == '-') {
+ 		rflag = 4;
+ 		xflag = true;
+ 		ShellProg = SaveStr(DefaultShell);	/* to prevent nasty circles */
+-- 
+2.56.1
+

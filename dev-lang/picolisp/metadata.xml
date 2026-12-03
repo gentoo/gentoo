@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+
+<pkgmetadata>
+  <maintainer type="person">
+    <email>xgqt@gentoo.org</email>
+    <name>Maciej Barć</name>
+  </maintainer>
+  <longdescription>
+    PicoLisp is quite different from other Lisps. The main reason is its
+    focus on data.  Most Lisps focus on code. They stress functions and
+    macros this way and that, and an efficient compilation to machine
+    code. This results in many different data types, handled in
+    non-orthogonal ways, often with different sets of functions. And the
+    result of the compilation (the machine code) is no longer Lisp and thus
+    breaks the equivalence of code and data.
+  </longdescription>
+  <upstream>
+    <bugs-to>https://github.com/picolisp/pil21/issues/</bugs-to>
+    <remote-id type="github">picolisp/pil21</remote-id>
+  </upstream>
+</pkgmetadata>

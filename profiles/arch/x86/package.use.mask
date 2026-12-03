@@ -1,6 +1,19 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Florian Schmaus <flow@gentoo.org> (2026-12-01)
+# Xen builds OVMF only for x86_64. Bug #680292
+app-emulation/xen-tools ovmf
+
+# Sam James <sam@gentoo.org> (2026-11-28)
+# dev-util/tree-sitter-cli not keyworded on arm
+llvm-core/lldb tree-sitter
+
+# Alfredo Tupone <tupone@gentoo.org> (2026-11-8)
+# sci-libs/coinasl only available on amd64/x86
+sci-libs/coinor-cbc -asl
+sci-libs/coinor-clp -asl
+
 # Matthias Maier <tamiko@gentoo.org> (2026-10-12)
 # 64 bit global ordinals do not work on 32 bit
 # architectures, bug #928017
@@ -97,10 +110,6 @@ sci-libs/flexiblas -blis -openblas
 # Sam James <sam@gentoo.org> (2025-08-29)
 # net-misc/passt not yet keyworded here
 app-emulation/qemu passt
-
-# Alfred Wingate <parona@protonmail.com> (2025-07-31)
-# mongodb not keyworded here
-sci-libs/gdal mongodb
 
 # Robin H. Johnson <robbat2@gentoo.org> (2025-07-04)
 # Deeper test dependencies with Ruby 3.3 are no longer yet keyworded keyword;

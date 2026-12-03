@@ -5,7 +5,7 @@
     <email>igor.v.kovalenko@gmail.com</email>
     <name>Igor V. Kovalenko</name>
   </maintainer>
-  <maintainer type="person">
+  <maintainer type="person" proxied="maintainer-and-proxy">
     <email>sam@gentoo.org</email>
     <name>Sam James</name>
   </maintainer>

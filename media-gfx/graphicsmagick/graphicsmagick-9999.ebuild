@@ -52,7 +52,7 @@ RDEPEND="
 	postscript? ( app-text/ghostscript-gpl:= )
 	png? ( media-libs/libpng:= )
 	tcmalloc? ( dev-util/google-perftools:= )
-	tiff? ( media-libs/tiff:= )
+	tiff? ( >=media-libs/tiff-4.0.0:= )
 	truetype? (
 		media-fonts/urw-fonts
 		>=media-libs/freetype-2

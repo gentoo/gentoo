@@ -22,7 +22,7 @@ else
 		verify-sig? ( https://znc.in/releases/archive/${MY_P}.tar.gz.sig )
 		test? ( ${GTEST_URL} )
 	"
-	KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
+	KEYWORDS="amd64 arm arm64 ~ppc64 ~riscv x86"
 	S=${WORKDIR}/${MY_P}
 fi
 
@@ -80,6 +80,7 @@ VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/alexeysokolov.asc
 
 PATCHES=(
 	"${FILESDIR}/${PN}-1.7.1-inttest-dir.patch"
+	"${FILESDIR}/${PN}-1.10.3-openssl-4.patch"
 )
 
 pkg_setup() {

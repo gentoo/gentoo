@@ -4,6 +4,10 @@
 # NOTE: When masking a USE flag due to missing keywords, please file a keyword
 # request bug for the hppa arch.
 
+# David Seifert <soap@gentoo.org> (2026-11-07)
+# app-i18n/ibus is not keyworded here.
+app-i18n/uim ibus
+
 # Lukas Schmelting <lschmelting@posteo.com> (2026-09-10)
 # dev-util/bpftool not keyworded here
 net-misc/networkmanager clat
@@ -557,10 +561,6 @@ games-fps/duke3d-data gog
 # Jeroen Roovers <jer@gentoo.org> (2013-07-23)
 # graphite is not implemented on HPPA
 sys-devel/gcc graphite
-
-# Julian Ospald <hasufell@gentoo.org> (2013-03-31)
-# depends on mono
->=net-irc/hexchat-2.9.4-r1 theme-manager
 
 # Jeroen Roovers <jer@gentoo.org> (2013-01-22)
 # dev-python/greenlet has not been ported to HPPA but is needed for

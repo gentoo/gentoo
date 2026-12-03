@@ -13,7 +13,7 @@ S="${WORKDIR}/openrgbvisualmapplugin"
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="amd64"
 
 RDEPEND="
 	>=app-misc/openrgb-1.0:=

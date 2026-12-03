@@ -3,9 +3,9 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {17..23} )
+LLVM_COMPAT=( {20..23} )
 LLVM_OPTIONAL=1
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit cmake flag-o-matic llvm-r2 python-any-r1 readme.gentoo-r1 xdg
 
 if [[ ${PV} == 9999 ]]; then
@@ -76,8 +76,8 @@ COMMON_DEPEND="
 	serialterminal? ( >=dev-qt/qtserialport-${QT_PV} )
 	svg? ( >=dev-qt/qtsvg-${QT_PV} )
 	tracing? (
-		app-arch/zstd:=
 		dev-libs/elfutils
+		>=dev-qt/qtcanvaspainter-${QT_PV}
 		>=dev-qt/qtcharts-${QT_PV}
 		>=dev-qt/qtshadertools-${QT_PV}
 	)
@@ -147,7 +147,6 @@ src_configure() {
 		# plugins can be disabled at runtime. So optional flags are limited
 		# to plugins with additional build-time dependencies.
 		-DBUILD_LIBRARY_TRACING=$(usex tracing) # qml+perfprofiler,ctfvisual
-		-DBUILD_EXECUTABLE_PERFPARSER=$(usex tracing)
 		-DBUILD_PLUGIN_APPSTATISTICSMONITOR=$(usex tracing)
 
 		-DBUILD_PLUGIN_CLANGCODEMODEL=$(usex clang)
@@ -194,6 +193,10 @@ src_test() {
 	local -x QT_QPA_PLATFORM=offscreen
 
 	local CMAKE_SKIP_TESTS=(
+		# uses debuggers which can be messy/hang depending on setup
+		tst_debugger_backends
+		# fails with sandbox
+		tst_process
 		# skipping same tests+label as upstream's CI by default
 		# `grep ctest .github/workflows/build_cmake.yml`
 		tst_perfdata

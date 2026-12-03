@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -52,6 +52,9 @@ src_prepare() {
 multilib_src_configure() {
 	# Ancient configure and relies on imake, not worth it
 	append-cflags -std=gnu89
+
+	# fails with clang22, not worth investigating pointer type mismatches
+	tc-is-clang && append-cflags $(test-flags-CC -Wno-error=incompatible-pointer-types)
 
 	# -Werror=lto-type-mismatch
 	# https://bugs.gentoo.org/859934

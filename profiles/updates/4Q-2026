@@ -1,2 +1,10 @@
 move app-backup/kup kde-plasma/kup
 slotmove kde-plasma/kup 0 6
+move x11-misc/sddm gui-apps/sddm
+move app-portage/gentoo-reminders app-portage/gentoodo
+move x11-terms/alacritty gui-terms/alacritty
+move x11-terms/ghostty gui-terms/ghostty
+move x11-terms/ghostty-terminfo gui-terms/ghostty-terminfo
+move x11-terms/ptyxis gui-terms/ptyxis
+move gui-apps/foot gui-terms/foot
+move gui-apps/foot-terminfo gui-terms/foot-terminfo

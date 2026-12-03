@@ -1,0 +1,94 @@
+PR pending: https://github.com/notroj/sitecopy/pull/74
+see https://bugs.gentoo.org/985711
+replace deprecated mkdir_p (AM_PROG_MKDIR_P)
+use MKDIR_P instead (AC_PROG_MKDIR_P through po.m4 - gettext)
+--- a/po/Makefile.in.in
++++ b/po/Makefile.in.in
+@@ -32,17 +32,7 @@ gettextsrcdir = $(datadir)/gettext/po
+ INSTALL = @INSTALL@
+ INSTALL_DATA = @INSTALL_DATA@
+ 
+-# We use $(mkdir_p).
+-# In automake <= 1.9.x, $(mkdir_p) is defined either as "mkdir -p --" or as
+-# "$(mkinstalldirs)" or as "$(install_sh) -d". For these automake versions,
+-# @install_sh@ does not start with $(SHELL), so we add it.
+-# In automake >= 1.10, @mkdir_p@ is derived from ${MKDIR_P}, which is defined
+-# either as "/path/to/mkdir -p" or ".../install-sh -c -d". For these automake
+-# versions, $(mkinstalldirs) and $(install_sh) are unused.
+-mkinstalldirs = $(SHELL) @install_sh@ -d
+-install_sh = $(SHELL) @install_sh@
+ MKDIR_P = @MKDIR_P@
+-mkdir_p = @mkdir_p@
+ 
+ # When building gettext-tools, we prefer to use the built programs
+ # rather than installed programs.  However, we can't do that when we
+@@ -268,7 +258,7 @@ install: install-exec install-data
+ install-exec:
+ install-data: install-data-@USE_NLS@
+ 	if test "$(PACKAGE)" = "gettext-tools"; then \
+-	  $(mkdir_p) $(DESTDIR)$(gettextsrcdir); \
++	  $(MKDIR_P) $(DESTDIR)$(gettextsrcdir); \
+ 	  for file in $(DISTFILES.common) Makevars.template; do \
+ 	    $(INSTALL_DATA) $(srcdir)/$$file \
+ 			    $(DESTDIR)$(gettextsrcdir)/$$file; \
+@@ -286,7 +276,7 @@ install-data-yes: all
+ 	  cat=`basename $$cat`; \
+ 	  lang=`echo $$cat | sed -e 's/\.gmo$$//'`; \
+ 	  dir=$(localedir)/$$lang/LC_MESSAGES; \
+-	  $(mkdir_p) $(DESTDIR)$$dir; \
++	  $(MKDIR_P) $(DESTDIR)$$dir; \
+ 	  if test -r $$cat; then realcat=$$cat; else realcat=$(srcdir)/$$cat; fi; \
+ 	  $(INSTALL_DATA) $$realcat $(DESTDIR)$$dir/$(DOMAIN).mo; \
+ 	  echo "installing $$realcat as $(DESTDIR)$$dir/$(DOMAIN).mo"; \
+@@ -295,7 +285,7 @@ install-data-yes: all
+ 	      if (cd $(DESTDIR)$(localedir)/$$lang && LC_ALL=C ls -l -d $$lc 2>/dev/null) | grep ' -> ' >/dev/null; then \
+ 	        link=`cd $(DESTDIR)$(localedir)/$$lang && LC_ALL=C ls -l -d $$lc | sed -e 's/^.* -> //'`; \
+ 	        mv $(DESTDIR)$(localedir)/$$lang/$$lc $(DESTDIR)$(localedir)/$$lang/$$lc.old; \
+-	        mkdir $(DESTDIR)$(localedir)/$$lang/$$lc; \
++	        $(MKDIR_P) $(DESTDIR)$(localedir)/$$lang/$$lc; \
+ 	        (cd $(DESTDIR)$(localedir)/$$lang/$$lc.old && \
+ 	         for file in *; do \
+ 	           if test -f $$file; then \
+@@ -308,7 +298,7 @@ install-data-yes: all
+ 	          :; \
+ 	        else \
+ 	          rm -f $(DESTDIR)$(localedir)/$$lang/$$lc; \
+-	          mkdir $(DESTDIR)$(localedir)/$$lang/$$lc; \
++	          $(MKDIR_P) $(DESTDIR)$(localedir)/$$lang/$$lc; \
+ 	        fi; \
+ 	      fi; \
+ 	      rm -f $(DESTDIR)$(localedir)/$$lang/$$lc/$(DOMAIN).mo; \
+@@ -326,7 +316,7 @@ installdirs: installdirs-exec installdirs-data
+ installdirs-exec:
+ installdirs-data: installdirs-data-@USE_NLS@
+ 	if test "$(PACKAGE)" = "gettext-tools"; then \
+-	  $(mkdir_p) $(DESTDIR)$(gettextsrcdir); \
++	  $(MKDIR_P) $(DESTDIR)$(gettextsrcdir); \
+ 	else \
+ 	  : ; \
+ 	fi
+@@ -337,13 +327,13 @@ installdirs-data-yes:
+ 	  cat=`basename $$cat`; \
+ 	  lang=`echo $$cat | sed -e 's/\.gmo$$//'`; \
+ 	  dir=$(localedir)/$$lang/LC_MESSAGES; \
+-	  $(mkdir_p) $(DESTDIR)$$dir; \
++	  $(MKDIR_P) $(DESTDIR)$$dir; \
+ 	  for lc in '' $(EXTRA_LOCALE_CATEGORIES); do \
+ 	    if test -n "$$lc"; then \
+ 	      if (cd $(DESTDIR)$(localedir)/$$lang && LC_ALL=C ls -l -d $$lc 2>/dev/null) | grep ' -> ' >/dev/null; then \
+ 	        link=`cd $(DESTDIR)$(localedir)/$$lang && LC_ALL=C ls -l -d $$lc | sed -e 's/^.* -> //'`; \
+ 	        mv $(DESTDIR)$(localedir)/$$lang/$$lc $(DESTDIR)$(localedir)/$$lang/$$lc.old; \
+-	        mkdir $(DESTDIR)$(localedir)/$$lang/$$lc; \
++	        $(MKDIR_P) $(DESTDIR)$(localedir)/$$lang/$$lc; \
+ 	        (cd $(DESTDIR)$(localedir)/$$lang/$$lc.old && \
+ 	         for file in *; do \
+ 	           if test -f $$file; then \
+@@ -356,7 +346,7 @@ installdirs-data-yes:
+ 	          :; \
+ 	        else \
+ 	          rm -f $(DESTDIR)$(localedir)/$$lang/$$lc; \
+-	          mkdir $(DESTDIR)$(localedir)/$$lang/$$lc; \
++	          $(MKDIR_P) $(DESTDIR)$(localedir)/$$lang/$$lc; \
+ 	        fi; \
+ 	      fi; \
+ 	    fi; \

@@ -1,8 +1,13 @@
 # Copyright 2019-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Thibaud CANALE <thican@thican.net> (2026-10-04)
+# dev-python/cloudflare doesn’t have ~riscv keyword.
+app-crypt/certbot certbot-dns-cloudflare
+
 # Thibaud CANALE <thican@thican.net> (2026-05-17)
 # Tests require dev-python/respx
+app-crypt/certbot test
 dev-python/cloudflare test
 
 # Michael Orlitzky <mjo@gentoo.org> (2026-09-19)
@@ -55,10 +60,6 @@ virtual/lapacke -flexiblas
 # Michał Górny <mgorny@gentoo.org> (2025-09-12)
 # These BLAS/LAPACK providers are keyworded here.
 sci-libs/flexiblas -openblas
-
-# Alfred Wingate <parona@protonmail.com> (2025-07-31)
-# mongodb not keyworded here
-sci-libs/gdal mongodb
 
 # Paul Zander <negril.nx+gentoo@gmail.com> (2025-05-02)
 # Broken bundled Eigen, fails to compile. See bug #865191.

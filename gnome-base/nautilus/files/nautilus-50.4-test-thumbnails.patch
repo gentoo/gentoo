@@ -1,0 +1,31 @@
+https://bugs.gentoo.org/987716
+https://gitlab.gnome.org/GNOME/nautilus/-/commit/f7b2450206309800e451e7a2ac07d9e7e9dd35e3
+
+diff --git a/test/automated/display/meson.build b/test/automated/display/meson.build
+index 366c54509..93375e32a 100644
+--- a/test/automated/display/meson.build
++++ b/test/automated/display/meson.build
+@@ -14,6 +14,7 @@ tests = {
+   'test-portal-file-chooser': {
+     'is_parallel' : false,
+   },
++  'test-thumbnails': {},
+ }
+ 
+ foreach test_name, extra_args : tests
+diff --git a/test/automated/displayless/test-thumbnails.c b/test/automated/display/test-thumbnails.c
+similarity index 100%
+rename from test/automated/displayless/test-thumbnails.c
+rename to test/automated/display/test-thumbnails.c
+diff --git a/test/automated/displayless/meson.build b/test/automated/displayless/meson.build
+index c0228b81b..c1873d90b 100644
+--- a/test/automated/displayless/meson.build
++++ b/test/automated/displayless/meson.build
+@@ -24,7 +24,6 @@ tests = {
+   'test-nautilus-search-engine-model': {},
+   'test-nautilus-search-engine-simple': {},
+   'test-ui-utilities': {},
+-  'test-thumbnails': {},
+ }
+ 
+ foreach test_name, extra_args : tests

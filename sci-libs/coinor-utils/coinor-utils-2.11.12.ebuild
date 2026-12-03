@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,9 +11,9 @@ DESCRIPTION="COIN-OR Matrix, Vector and other utility classes"
 HOMEPAGE="https://github.com/coin-or/CoinUtils/"
 SRC_URI="https://github.com/coin-or/${MY_PN}/archive/releases/${PV}.tar.gz
 	-> ${P}.tar.gz"
-LICENSE="EPL-1.0"
-
 S="${WORKDIR}/${MY_PN}-releases-${PV}/${MY_PN}"
+
+LICENSE="EPL-1.0"
 
 # major soname component
 SLOT="0/3"
@@ -54,7 +54,7 @@ src_prepare() {
 src_configure() {
 	local myeconfargs=(
 		--enable-dependency-linking
-		--with-coin-instdir="${ED}/usr"
+		--with-coin-instdir="${EPREFIX}/usr"
 		$(use_enable zlib)
 		$(use_enable bzip2 bzlib)
 		$(use_with doc dot)
@@ -98,4 +98,8 @@ src_install() {
 
 	# Duplicate junk, and in the wrong location.
 	rm -r "${ED}/usr/share/coin/doc/${MY_PN}" || die
+
+	if ! use static-libs; then
+		find "${ED}" -name '*.la' -delete || die
+	fi
 }
