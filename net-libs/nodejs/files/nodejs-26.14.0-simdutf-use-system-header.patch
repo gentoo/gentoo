@@ -53,7 +53,7 @@
        'type': 'static_library',
        'include_dirs': [
          '.',
-+				'/usr/include',
++				'@EPREFIX@/usr/include',
        ],
        'direct_dependent_settings': {
          'include_dirs': ['.'],
