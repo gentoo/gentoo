@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -19,7 +19,7 @@ fi
 
 LICENSE="GPL-3"
 SLOT="0"
-IUSE="+gpg +http +notification-sound +omemo +rtp test"
+IUSE="+gpg +notification-sound +omemo +rtp test"
 RESTRICT="!test? ( test )"
 
 # webrtc-audio-processing order follows upstream meson...
@@ -40,7 +40,7 @@ RDEPEND="
 	x11-libs/gdk-pixbuf:2
 	x11-libs/pango
 	gpg? ( app-crypt/gpgme:= )
-	http? ( net-libs/libsoup:3.0 )
+	net-libs/libsoup:3.0
 	notification-sound? ( media-libs/libcanberra:0[sound(+)] )
 	omemo? (
 		dev-libs/libgcrypt:=
@@ -69,7 +69,6 @@ src_configure() {
 	vala_setup
 	local emesonargs=(
 		$(meson_feature gpg plugin-openpgp)
-		$(meson_feature http plugin-http-files)
 		$(meson_feature notification-sound plugin-notification-sound)
 		$(meson_feature omemo plugin-omemo)
 		$(meson_feature rtp plugin-rtp)
