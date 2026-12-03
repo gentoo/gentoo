@@ -56,10 +56,7 @@ RDEPEND="
 		)
 	)
 "
-DEPEND="${RDEPEND}
-	media-libs/gst-plugins-base
-	media-libs/gstreamer
-"
+DEPEND="${RDEPEND}"
 BDEPEND="
 	sys-devel/gettext
 	$(vala_depend)
