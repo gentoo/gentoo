@@ -11,4 +11,4 @@ LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="~alpha amd64 arm ~arm64 ~hppa ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 
-printf -v RDEPEND '~app-doc/phrack-%02i ' {1..72}
+printf -v RDEPEND '~app-doc/phrack-%02i ' {1..73}
