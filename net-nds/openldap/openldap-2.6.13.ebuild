@@ -559,7 +559,6 @@ src_configure_cxx() {
 	# This needs the libraries built by the first build run.
 	# we have to run it AFTER the main build, not just after the main configure
 	local myconf_ldapcpp=(
-		--with-libldap="${E}/lib"
 		--with-ldap-includes="${S}/include"
 	)
 
