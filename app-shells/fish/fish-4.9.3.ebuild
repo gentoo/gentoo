@@ -20,7 +20,7 @@ fi
 
 RUST_MIN_VER="1.87.0"
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit cargo cmake python-any-r1 readme.gentoo-r1 xdg
 
@@ -81,6 +81,10 @@ python_check_deps() {
 	fi
 }
 
+PATCHES=(
+	"${FILESDIR}"/${P}-tmux-completion.patch
+)
+
 pkg_setup() {
 	if use doc || use test; then
 		python-any-r1_pkg_setup
@@ -132,6 +136,7 @@ src_test() {
 		tests/checks/tmux-wrapping.fish \
 		tests/checks/tmux-commandline.fish \
 		tests/checks/tmux-prompt.fish \
+		tests/checks/tmux-abbr.fish \
 		tests/pexpects/terminal.py \
 		|| :
 
