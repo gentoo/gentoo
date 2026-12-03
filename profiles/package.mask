@@ -36,6 +36,10 @@
 
 #--- END OF EXAMPLES ---
 
+# M. Muddassar Sarfraz <zyx@envs.net> (2026-12-03)
+# CVE infested versions but the last ones that still work on big endian
+<net-libs/webkit-gtk-2.54.0
+
 # David Seifert <soap@gentoo.org> (2026-11-30)
 # Lots of code issues, upstream mostly in maintenance mode, even
 # updating to 2.3.10 would require adding a bunch of dependencies
