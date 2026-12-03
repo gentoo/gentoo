@@ -149,14 +149,12 @@ DEPEND="
 RDEPEND="${DEPEND}"
 
 QA_PREBUILT="
-	usr/lib*/obs-plugins/chrome-sandbox
-	usr/lib*/obs-plugins/libcef.so
-	usr/lib*/obs-plugins/libEGL.so
-	usr/lib*/obs-plugins/libGLESv2.so
-	usr/lib*/obs-plugins/libvk_swiftshader.so
-	usr/lib*/obs-plugins/libvulkan.so.1
-	usr/lib*/obs-plugins/swiftshader/libEGL.so
-	usr/lib*/obs-plugins/swiftshader/libGLESv2.so
+	usr/lib*/obs-modules/core/chrome-sandbox
+	usr/lib*/obs-modules/core/libcef.so
+	usr/lib*/obs-modules/core/libEGL.so
+	usr/lib*/obs-modules/core/libGLESv2.so
+	usr/lib*/obs-modules/core/libvk_swiftshader.so
+	usr/lib*/obs-modules/core/libvulkan.so.1
 "
 
 pkg_setup() {
