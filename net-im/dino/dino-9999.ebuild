@@ -19,7 +19,7 @@ fi
 
 LICENSE="GPL-3"
 SLOT="0"
-IUSE="+gpg +notification-sound +omemo +rtp test"
+IUSE="+gpg notification-sound +omemo +rtp test"
 RESTRICT="!test? ( test )"
 
 # webrtc-audio-processing order follows upstream meson...
