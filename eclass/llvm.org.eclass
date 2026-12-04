@@ -197,7 +197,7 @@ case ${LLVM_MAJOR} in
 		;;
 	*)
 		ALL_LLVM_EXPERIMENTAL_TARGETS=(
-			ARC CSKY M68k Xtensa
+			ARC CSKY M68k PISA Xtensa
 		)
 		ALL_LLVM_PRODUCTION_TARGETS=(
 			AArch64 AMDGPU ARM AVR BPF DirectX Hexagon Lanai LoongArch
