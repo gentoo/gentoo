@@ -94,7 +94,7 @@ src_test() {
 src_install() {
 	use doc && HTML_DOC=("${BUILD_DIR}/doxydocs/html/")
 
-	emake DESTDIR="${ED}" install
+	emake DESTDIR="${D}" install
 
 	# Duplicate junk, and in the wrong location.
 	rm -r "${ED}/usr/share/coin/doc/${MY_PN}" || die
