@@ -53,7 +53,12 @@ BDEPEND+="
 		sys-process/procps
 	)
 "
-DEPEND="${COMMON_DEPEND}"
+DEPEND="
+	${COMMON_DEPEND}
+	test? (
+		dev-util/cmocka[${MULTILIB_USEDEP}]
+	)
+"
 RDEPEND="${COMMON_DEPEND}"
 PDEPEND="app-misc/ca-certificates"
 
@@ -218,9 +223,7 @@ openssl_src_configure() {
 		$(use_ssl sctp)
 
 		$(use test || echo "no-tests")
-		# TODO: Wire this up (w/ cmocka dep). Some fail as of 4.1.0
-		# and may be sandbox-related.
-		#$(use test && echo "enable-unit-tests")
+		$(use test && echo "enable-unit-tests")
 
 		$(use_ssl tls-compression zlib)
 		$(use_ssl weak-ssl-ciphers)
