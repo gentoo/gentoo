@@ -104,6 +104,10 @@ QA_PREBUILT="
 	usr/share/kismet/firmware/morse/mm8108b2-rl.bin
 "
 
+PATCHES=(
+	"${FILESDIR}"/${P}-wch-needs-libusb.patch
+)
+
 src_prepare() {
 	rm -r boost || die
 	rm -r fmt || die
@@ -112,8 +116,8 @@ src_prepare() {
 
 	if [ "${PV}" = "9999" ]; then
 		sed -i -e 's#-Wno-dangling-reference##g' configure.ac || die
-		eautoreconf
 	fi
+	eautoreconf
 }
 
 src_configure() {
