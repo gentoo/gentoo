@@ -148,7 +148,7 @@ src_configure() {
 	)
 
 	use arm64 && scons_opts+=( --use-hardware-crc32=off ) # Bug 701300
-	use amd64 && scons_opts+=( --experimental-optimization=-sandybridge ) # Bug 890294
+	use cpu_flags_x86_avx || scons_opts+=( --experimental-optimization=-sandybridge ) # Bug 890294
 	use debug && scons_opts+=( --dbg=on )
 	use kerberos && scons_opts+=( --use-sasl-client )
 
@@ -171,6 +171,13 @@ src_configure() {
 		filter-flags '-m*'
 		filter-flags '-O?'
 	fi
+
+	# bug 967273
+	# -mavx2 is incorrectly forced for all of mozjs
+	# disable runtime cpu detection in favor of compile-time detection
+	sed -i '/-mavx2/d' src/third_party/mozjs/SConscript || die
+	sed -i '/HAVE_CPUID_H/d' src/third_party/mozjs/platform/x86_64/linux/build/js-confdefs.h \
+		src/third_party/mozjs/platform/x86_64/linux/include/js-confdefs.h || die
 
 	default
 }
