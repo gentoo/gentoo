@@ -55,6 +55,8 @@ BDEPEND="
 	>=dev-util/wayland-scanner-1.19.0
 "
 
+PATCHES=( "${FILESDIR}/${P}-bogus-include.patch" )
+
 src_configure() {
 	local mycmakeargs=(
 		-DENABLE_ACTIVITIES=$(usex activities)
