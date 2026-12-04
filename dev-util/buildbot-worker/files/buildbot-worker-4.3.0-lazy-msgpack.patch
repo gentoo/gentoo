@@ -1,0 +1,34 @@
+Import the msgpack/websocket protocol (and so dev-python/autobahn) only
+when it is used: PB workers do not need it.
+
+--- a/buildbot_worker/pb.py
++++ b/buildbot_worker/pb.py
+@@ -37,9 +37,6 @@
+ from buildbot_worker.base import WorkerForBuilderBase
+ from buildbot_worker.compat import bytes2unicode
+ from buildbot_worker.compat import unicode2bytes
+-from buildbot_worker.msgpack import BuildbotWebSocketClientFactory
+-from buildbot_worker.msgpack import BuildbotWebSocketClientProtocol
+-from buildbot_worker.msgpack import ProtocolCommandMsgpack
+ from buildbot_worker.pbutil import AutoLoginPBFactory
+ from buildbot_worker.pbutil import decode
+ from buildbot_worker.tunnel import HTTPTunnelEndpoint
+@@ -477,6 +474,8 @@
+         def on_command_complete():
+             del self.protocol_commands[command_id]
+ 
++        from buildbot_worker.msgpack import ProtocolCommandMsgpack
++
+         protocol_command = ProtocolCommandMsgpack(
+             self.unicode_encoding,
+             self.basedir,
+@@ -712,6 +711,9 @@
+             )
+             bf.startLogin(credentials.UsernamePassword(name, passwd), client=self.bot)
+         elif protocol == 'msgpack_experimental_v7':
++            from buildbot_worker.msgpack import BuildbotWebSocketClientFactory
++            from buildbot_worker.msgpack import BuildbotWebSocketClientProtocol
++
+             if connection_string is None:
+                 ws_conn_string = f"ws://{buildmaster_host}:{port}"
+             else:
