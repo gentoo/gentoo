@@ -44,7 +44,7 @@ IUSE="acl alsa aqua athena cairo dbus dynamic-loading games gfile gif +gmp gpm g
 
 X_DEPEND="x11-libs/libICE
 	x11-libs/libSM
-	x11-libs/libX11
+	>=x11-libs/libX11-1.8.14
 	x11-libs/libXcomposite
 	x11-libs/libXext
 	x11-libs/libXfixes
@@ -344,21 +344,9 @@ src_configure() {
 				"USE flag \"m17n-lib\" has no effect if \"xft\" is not set."
 		fi
 
-		local f line
+		local f
 		if use gtk; then
 			einfo "Configuring to build with GIMP Toolkit (GTK+)"
-			while read line; do ewarn "${line}"; done <<-EOF
-				There is a long-standing bug in GTK+ that prevents Emacs
-				from recovering from X disconnects:
-				<https://gitlab.gnome.org/GNOME/gtk/-/issues/221> and
-				<https://gitlab.gnome.org/GNOME/gtk/-/issues/2315>.
-				This is not a problem if you use only one display, but if
-				you use more than one and close one of them, Emacs may crash.
-				If you intend to use more than one display or to run Emacs
-				as a daemon, then it is strongly recommended that you compile
-				it with the Athena/Lucid or the Motif toolkit instead,
-				i.e. with USE="athena Xaw3d -gtk -motif" or USE="motif -gtk".
-			EOF
 			myconf+=( --with-x-toolkit=gtk3 $(use_with xwidgets) )
 			for f in motif Xaw3d athena; do
 				use ${f} && ewarn \
