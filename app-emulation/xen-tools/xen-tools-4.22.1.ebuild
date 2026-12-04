@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..14} )
 PYTHON_REQ_USE='ncurses,xml(+),threads(+)'
 
 inherit flag-o-matic greadme mount-boot multilib python-single-r1 shell-completion toolchain-funcs
@@ -14,7 +14,7 @@ if [[ ${PV} == *9999 ]]; then
 	EGIT_REPO_URI="https://xenbits.xen.org/git-http/${REPO}"
 	S="${WORKDIR}/${REPO}"
 else
-	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+	KEYWORDS="amd64 ~arm ~arm64 ~x86"
 
 	EDK2_BROTLI_COMMIT="028fb5a23661f123017c060daa546b55cf4bde29"
 	EDK2_COMMIT="1c74842bd07a48070d1cf3458f0b6b377e3ec8b9"
