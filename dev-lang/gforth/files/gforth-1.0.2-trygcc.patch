@@ -1,0 +1,13 @@
+# Use results of test runs to correct discovered errors
+diff --git a/unix/trygcc b/unix/trygcc
+index 4fbc1a7..d98ec13 100755
+--- a/unix/trygcc
++++ b/unix/trygcc
+@@ -42,6 +42,7 @@ else
+ 	    echo "------------compilation output end------------"
+ 	else
+ 	    echo "Compiled $input on second attempt, no warnings"
++	    cp ${input%.c}-fixed.c $input
+ 	fi
+     else
+ 	echo "Failed $input on second attempt"

@@ -1,0 +1,35 @@
+# comment out functions with prototypes in headerfile but without exports in related libraries
+diff --git a/unix/glx-fsi.c b/unix/glx-fsi.c
+index df8ae31..56fc5a3 100644
+--- a/unix/glx-fsi.c
++++ b/unix/glx-fsi.c
+@@ -725,10 +725,10 @@ int main( int argc, char **argv )
+ /* 	swigFunction( "c-function glXBeginFrameTrackingMESA glXBeginFrameTrackingMESA a n -- n", "FUNCTION: glXBeginFrameTrackingMESA ( dpy drawable -- n )", "EXTERN: \"C\" int glXBeginFrameTrackingMESA( void * dpy, int drawable );", "	( dpy drawable -- )" ); */
+ /* 	swigFunction( "c-function glXEndFrameTrackingMESA glXEndFrameTrackingMESA a n -- n", "FUNCTION: glXEndFrameTrackingMESA ( dpy drawable -- n )", "EXTERN: \"C\" int glXEndFrameTrackingMESA( void * dpy, int drawable );", "	( dpy drawable -- )" ); */
+ /* 	swigFunction( "c-function glXQueryFrameTrackingMESA glXQueryFrameTrackingMESA a n a a a -- n", "FUNCTION: glXQueryFrameTrackingMESA ( dpy drawable swapCount missedFrames lastMissedUsage -- n )", "EXTERN: \"C\" int glXQueryFrameTrackingMESA( void * dpy, int drawable, void * swapCount, void * missedFrames, void * lastMissedUsage );", "	( dpy drawable swapCount missedFrames lastMissedUsage -- )" ); */
+-	swigFunction( "c-function glXSwapIntervalMESA glXSwapIntervalMESA u -- n", "FUNCTION: glXSwapIntervalMESA ( interval -- n )", "EXTERN: \"C\" int glXSwapIntervalMESA( int interval );", "	( interval -- )" );
+-	swigFunction( "c-function glXGetSwapIntervalMESA glXGetSwapIntervalMESA  -- n", "FUNCTION: glXGetSwapIntervalMESA (  -- n )", "EXTERN: \"C\" int glXGetSwapIntervalMESA(  );", "	( -- )" );
+-	swigFunction( "c-function glXBindTexImageEXT glXBindTexImageEXT a n n a -- void", "FUNCTION: glXBindTexImageEXT ( dpy drawable buffer attrib_list -- void )", "EXTERN: \"C\" void glXBindTexImageEXT( void * dpy, int drawable, int buffer, void * attrib_list );", "	( dpy drawable buffer attrib_list -- )" );
+-	swigFunction( "c-function glXReleaseTexImageEXT glXReleaseTexImageEXT a n n -- void", "FUNCTION: glXReleaseTexImageEXT ( dpy drawable buffer -- void )", "EXTERN: \"C\" void glXReleaseTexImageEXT( void * dpy, int drawable, int buffer );", "	( dpy drawable buffer -- )" );
++//	swigFunction( "c-function glXSwapIntervalMESA glXSwapIntervalMESA u -- n", "FUNCTION: glXSwapIntervalMESA ( interval -- n )", "EXTERN: \"C\" int glXSwapIntervalMESA( int interval );", "	( interval -- )" );
++//	swigFunction( "c-function glXGetSwapIntervalMESA glXGetSwapIntervalMESA  -- n", "FUNCTION: glXGetSwapIntervalMESA (  -- n )", "EXTERN: \"C\" int glXGetSwapIntervalMESA(  );", "	( -- )" );
++//	swigFunction( "c-function glXBindTexImageEXT glXBindTexImageEXT a n n a -- void", "FUNCTION: glXBindTexImageEXT ( dpy drawable buffer attrib_list -- void )", "EXTERN: \"C\" void glXBindTexImageEXT( void * dpy, int drawable, int buffer, void * attrib_list );", "	( dpy drawable buffer attrib_list -- )" );
++//	swigFunction( "c-function glXReleaseTexImageEXT glXReleaseTexImageEXT a n n -- void", "FUNCTION: glXReleaseTexImageEXT ( dpy drawable buffer -- void )", "EXTERN: \"C\" void glXReleaseTexImageEXT( void * dpy, int drawable, int buffer );", "	( dpy drawable buffer -- )" );
+ 
+ 	swigNewline();
+ 
+diff --git a/unix/gps-fsi.c b/unix/gps-fsi.c
+index 227ecd2..cd8ae77 100644
+--- a/unix/gps-fsi.c
++++ b/unix/gps-fsi.c
+@@ -3643,8 +3643,8 @@ typedef struct {
+ 	swigFunction( "c-function timespec_to_iso8601 timespec_to_iso8601 t{timespec_t} a n -- a", "FUNCTION: timespec_to_iso8601 ( t  len -- a )", "EXTERN: \"C\" void * timespec_to_iso8601( long long t, void * , long len );", "	( t <noname> len -- )" );
+ 	swigFunction( "c-function earth_distance earth_distance r r r r -- r", "FUNCTION: earth_distance (     -- r )", "EXTERN: \"C\" double earth_distance( double , double , double , double  );", "	( <noname> <noname> <noname> <noname> -- )" );
+ 	swigFunction( "c-function earth_distance_and_bearings earth_distance_and_bearings r r r r a a -- r", "FUNCTION: earth_distance_and_bearings (       -- r )", "EXTERN: \"C\" double earth_distance_and_bearings( double , double , double , double , void * , void *  );", "	( <noname> <noname> <noname> <noname> <noname> <noname> -- )" );
+-	swigFunction( "c-function wgs84_separation wgs84_separation r r -- r", "FUNCTION: wgs84_separation (   -- r )", "EXTERN: \"C\" double wgs84_separation( double , double  );", "	( <noname> <noname> -- )" );
+-	swigFunction( "c-function mag_var mag_var r r -- r", "FUNCTION: mag_var (   -- r )", "EXTERN: \"C\" double mag_var( double , double  );", "	( <noname> <noname> -- )" );
++//	swigFunction( "c-function wgs84_separation wgs84_separation r r -- r", "FUNCTION: wgs84_separation (   -- r )", "EXTERN: \"C\" double wgs84_separation( double , double  );", "	( <noname> <noname> -- )" );
++//	swigFunction( "c-function mag_var mag_var r r -- r", "FUNCTION: mag_var (   -- r )", "EXTERN: \"C\" double mag_var( double , double  );", "	( <noname> <noname> -- )" );
+ 	swigFunction( "c-function datum_code_string datum_code_string n a n -- void", "FUNCTION: datum_code_string ( code buffer len -- void )", "EXTERN: \"C\" void datum_code_string( int code, void * buffer, long len );", "	( code buffer len -- )" );
+ 	swigFunction( "c-function ubx2_to_prn ubx2_to_prn n n -- n", "FUNCTION: ubx2_to_prn ( gnssId svId -- n )", "EXTERN: \"C\" short ubx2_to_prn( int gnssId, int svId );", "	( gnssId svId -- )" );
+ 
