@@ -97,12 +97,12 @@ pkg_pretend() {
 	fi
 
 	if [[ -n ${REPLACING_VERSIONS} ]]; then
-		if ver_replacing -lt 4.4; then
-			ewarn "To upgrade from a version earlier than the 4.4-series, you must"
+		if ver_replacing -lt 6.0; then
+			ewarn "To upgrade from a version earlier than the 6.0-series, you must"
 			ewarn "successively upgrade major releases until you have upgraded"
-			ewarn "to 4.4-series. Then upgrade to 5.0 series."
-		else
-			ewarn "Be sure to set featureCompatibilityVersion to 4.4 before upgrading."
+			ewarn "to 6.0-series. Then upgrade to 7.0 series."
+		elif ver_replacing -lt 7.0; then
+			ewarn "Be sure to set featureCompatibilityVersion to 6.0 before upgrading."
 		fi
 	fi
 }

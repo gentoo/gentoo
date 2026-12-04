@@ -144,7 +144,7 @@ pkg_pretend() {
 			ewarn "To upgrade from a version earlier than 7.0, you must"
 			ewarn "successively upgrade major releases until you have upgraded"
 			ewarn "to 7.0. Then upgrade to 8.0."
-		else
+		elif ver_replacing -lt 8.0; then
 			ewarn "Be sure to set featureCompatibilityVersion to 7.0 before upgrading."
 		fi
 	fi
