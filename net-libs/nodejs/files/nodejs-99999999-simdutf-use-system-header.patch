@@ -1,5 +1,5 @@
---- a/tools/v8_gypfiles/simdutf.gyp	2026-10-18 11:01:08.074827675 -0400
-+++ b/tools/v8_gypfiles/simdutf.gyp	2026-10-18 11:02:10.958057881 -0400
+--- a/tools/v8_gypfiles/simdutf.gyp	2026-12-03 10:58:33.927170352 -0500
++++ b/tools/v8_gypfiles/simdutf.gyp	2026-12-03 11:00:14.346683375 -0500
 @@ -3,19 +3,21 @@
    'targets': [
      {
@@ -8,7 +8,7 @@
 +      'type': 'shared_library',
        'toolsets': ['host', 'target'],
 +      'link_settings': {
-+	      'libraries': ['-lsimdutf', ],
++        'libraries': ['-lsimdutf', ],
 +      },
        'variables': {
          'SIMDUTF_ROOT': '../../deps/v8/third_party/simdutf',
@@ -19,14 +19,14 @@
          ],
        },
        'include_dirs': ['.'],
-+			'include_dirs': ['/usr/include'],
++			'include_dirs': ['@EPREFIX@/usr/include'],
        'sources': [
 -        '<(SIMDUTF_ROOT)/simdutf.cpp',
        ],
      },  # simdutf
    ],
---- a/deps/v8/src/objects/string.h	2026-10-18 11:02:38.397817312 -0400
-+++ b/deps/v8/src/objects/string.h	2026-10-18 11:03:08.368600596 -0400
+--- a/deps/v8/src/objects/string.h	2026-12-03 10:58:33.938122123 -0500
++++ b/deps/v8/src/objects/string.h	2026-12-03 11:00:34.659002439 -0500
 @@ -9,7 +9,7 @@
  #include <optional>
  
@@ -36,8 +36,8 @@
  #include "src/base/bits.h"
  #include "src/base/export-template.h"
  #include "src/base/small-vector.h"
---- a/deps/v8/src/builtins/builtins-typed-array.cc	2026-10-18 11:04:02.638778507 -0400
-+++ b/deps/v8/src/builtins/builtins-typed-array.cc	2026-10-18 11:05:10.686404944 -0400
+--- a/deps/v8/src/builtins/builtins-typed-array.cc	2026-12-03 10:58:33.948879024 -0500
++++ b/deps/v8/src/builtins/builtins-typed-array.cc	2026-12-03 11:00:58.275374381 -0500
 @@ -2,7 +2,7 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -47,14 +47,14 @@
  #include "src/base/logging.h"
  #include "src/base/macros.h"
  #include "src/builtins/builtins-utils-inl.h"
---- a/deps/merve/merve.gyp	2026-10-18 11:04:33.484959422 -0400
-+++ b/deps/merve/merve.gyp	2026-10-18 11:05:47.170073352 -0400
-@@ -8,7 +8,7 @@
-       'type': 'static_library',
-       'include_dirs': [
-         '.',
--        '../v8/third_party/simdutf',
-+				'/usr/include',
+--- a/deps/merve/merve.gyp	2026-12-03 10:58:33.959378930 -0500
++++ b/deps/merve/merve.gyp	2026-12-03 11:01:35.907969132 -0500
+@@ -30,7 +30,7 @@
+         }],
+         ['node_shared_simdutf=="false"', {
+           'include_dirs': [
+-            '../v8/third_party/simdutf',
++            '@EPREFIX@/usr/include',
+           ],
+         }],
        ],
-       'direct_dependent_settings': {
-         'include_dirs': ['.'],

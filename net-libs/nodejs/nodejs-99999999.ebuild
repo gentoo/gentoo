@@ -25,7 +25,7 @@ else
 	S="${WORKDIR}/node-v${PV}"
 fi
 
-IUSE="cpu_flags_x86_sse2 debug doc +icu +inspector lto +npm pax-kernel +snapshot +ssl system-icu +system-ssl test"
+IUSE="cpu_flags_x86_sse2 debug doc +icu +inspector lto +npm pax-kernel quic +snapshot +ssl system-icu +system-ssl test"
 REQUIRED_USE="inspector? ( icu ssl )
 	npm? ( ssl )
 	system-icu? ( icu )
@@ -36,7 +36,8 @@ RESTRICT="!test? ( test )"
 
 COMMON_DEPEND=">=app-arch/brotli-1.1.0:=
 	dev-db/sqlite:3
-	>=dev-cpp/ada-4.0.0:=
+	>=dev-cpp/abseil-cpp-20250814.1
+	>=dev-cpp/ada-4.1.1:=
 	>=dev-cpp/simdutf-9.2.1-r1:=[atomic-base64(+)]
 	>=dev-libs/libuv-1.52.1:=
 	>=dev-libs/simdjson-5.0.3:=
@@ -147,13 +148,14 @@ src_configure() {
 
 	local myconf=(
 		--ninja
+		--shared-abseil
 		--shared-ada
 		--shared-brotli
 		--shared-cares
 		--shared-libuv
 		--shared-nghttp2
-		--shared-nghttp3
-		--shared-ngtcp2
+		$(usex quic '--shared-nghttp3' '')
+		$(usex quic '--shared-ngtcp2' '')
 		--shared-simdjson
 		--shared-simdutf
 		--shared-sqlite
@@ -173,6 +175,7 @@ src_configure() {
 	fi
 	use inspector || myconf+=( --without-inspector )
 	use npm || myconf+=( --without-npm )
+	use quic && myconf+=( --experimental-quic )
 	use snapshot || myconf+=( --without-node-snapshot )
 	if use ssl; then
 		use system-ssl && myconf+=( --shared-openssl --openssl-use-def-ca-store )
