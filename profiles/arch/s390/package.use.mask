@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Eray Aslan <eras@gentoo.org> (2026-12-04)
+# net-mail/dovecot is not keyworded here
+mail-filter/maildrop dovecot
+
 # Mike Gilbert <floppym@gentoo.org> (2026-11-07)
 # dev-ruby/asciidoctor is not keyworded.
 sys-kernel/dracut asciidoctor
@@ -76,10 +80,6 @@ dev-ruby/minitest-hooks test
 # NRK <nrk@disroot.org> (2025-05-18)
 # app-arch/plzip is not keyworded
 app-alternatives/lzip plzip
-
-# Eray Aslan <eras@gentoo.org> (2025-05-08)
-# dev-db/tinycdb is not keyworded here
-net-mail/dovecot cdb
 
 # NRK <nrk@disroot.org> (2025-04-07)
 # media-libs/libyuv is not keyworded
@@ -355,10 +355,6 @@ net-analyzer/rrdtool rados
 # Lars Wendler <polynomial-c@gentoo.org> (2016-11-17)
 # jit not supported on s390
 dev-libs/libpcre2 jit
-
-# Sergey Popov <pinkbyte@gentoo.org> (2015-10-24)
-# Not tested
-net-mail/dovecot lz4
 
 # Mikle Kolyada <zlogene@gentoo.org> (2014-01-11)
 # too much unkeyworded dependencies (bug #497068)
