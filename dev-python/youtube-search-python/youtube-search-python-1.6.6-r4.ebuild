@@ -20,3 +20,5 @@ RDEPEND="
 	dev-python/httpx[${PYTHON_USEDEP}]
 	net-misc/yt-dlp[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/youtube-search-python-1.6.6-httpx.patch" )
