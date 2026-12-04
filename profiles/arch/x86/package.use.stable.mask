@@ -17,6 +17,10 @@
 
 #--- END OF EXAMPLES ---
 
+# Rick Farina <zerochaos@gentoo.org> (2026-12-04)
+# net-wireless/soapysdr and its modules are not stable here, bug #970301
+net-wireless/rtl_433 soapysdr
+
 # Ionen Wolkens <ionen@gentoo.org> (2026-04-16)
 # media-libs/opencolorio is not stable here and has many dependencies.
 # Not overly worth extra stabilizations over new still scarcely used
