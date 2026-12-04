@@ -1121,6 +1121,17 @@ toolchain_setup_ada() {
 	# do it as CBUILD vs CHOST will get mixed up then.
 	! tc-is-cross-compiler && _toolchain_make_gnat_wrappers
 
+	# with CC=clang the Ada sources reach clang's C frontend and the build
+	# fails immediately:
+	#     clang: error: unknown argument: '-gnatpg'
+	#     clang: error: unknown argument: '-gnatwns'
+	#     make[3]: *** [.../Make-lang.in:144: ada/libgnat/a-charac.o] Error 1
+	# So force gcc instead
+	if tc-is-clang ; then
+		export CC=${CHOST}-gcc
+		export CXX=${CHOST}-g++
+	fi
+
 	export CC="$(tc-getCC) -specs=${T}/ada.spec"
 	export CXX="$(tc-getCXX) -specs=${T}/ada.spec"
 
