@@ -123,7 +123,7 @@ RDEPEND="${COMMONDEPEND}
 PATCHES=(
 	"${FILESDIR}/${PN}-3.17.5-enchant-2_default.patch"
 	"${FILESDIR}/${PN}-4.1.1-fix_lto.patch"
-
+	"${FILESDIR}/${P}-libical-4.patch"
 )
 
 pkg_setup() {
