@@ -5,7 +5,8 @@ EAPI=8
 
 MULTILIB_ABIS="amd64 x86" # allow usage on /no-multilib/
 MULTILIB_COMPAT=( abi_x86_{32,64} )
-inherit eapi9-ver flag-o-matic meson-multilib toolchain-funcs
+PYTHON_COMPAT=( python3_{12..15} )
+inherit eapi9-ver flag-o-matic meson-multilib python-any-r1 toolchain-funcs
 
 if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
@@ -24,6 +25,7 @@ SLOT="0"
 IUSE="+abi_x86_32 crossdev-mingw debug extras +strip"
 
 BDEPEND="
+	${PYTHON_DEPS}
 	dev-util/glslang
 	!crossdev-mingw? ( dev-util/mingw64-toolchain[${MULTILIB_USEDEP}] )
 "
