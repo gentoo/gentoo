@@ -15,7 +15,7 @@ else
 	SRC_URI="https://codeberg.org/joostkremers/${PN}/archive/${PV}.tar.gz
 		-> ${P}.tar.gz"
 	S="${WORKDIR}/${PN}"
-	KEYWORDS="~amd64 ~x86"
+	KEYWORDS="amd64 ~x86"
 fi
 
 LICENSE="GPL-3+"
