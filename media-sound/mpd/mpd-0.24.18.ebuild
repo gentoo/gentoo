@@ -359,15 +359,9 @@ src_install() {
 pkg_postinst() {
 	xdg_pkg_postinst
 
-	if ver_replacing -lt 0.24.8-r1; then
-		ewarn "The 'group' parameter is no longer used by default, because it"
-		ewarn "overrides the group(s) defined in the user database."
-		ewarn "Since the user 'mpd' is already part of the 'audio' group, please"
-		ewarn "consider removing 'group' parameter in ${EROOT}/etc/mpd.conf ."
-	fi
 	if ver_replacing -lt 0.24.15; then
-		ewarn "The daemon is now started directly as an unprivileged user."
+		ewarn "The system OpenRC service is now started directly as an unprivileged user."
 		ewarn "Update MPD_USER in ${EROOT}/etc/conf.d/mpd to override the default user 'mpd'."
-		ewarn "'user' and 'pid_file' must no longer be set in ${EROOT}/etc/mpd.conf ."
+		ewarn "'group', 'user' and 'pid_file' must no longer be set in ${EROOT}/etc/mpd.conf ."
 	fi
 }
