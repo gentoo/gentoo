@@ -253,6 +253,12 @@ src_configure() {
 	# missing library reference in link stage
 	append-libs -lresolv
 
+	# bug 985619
+	# debug build fails to link with standard -g flag
+	if use debug; then
+	        append-flags -g1
+	fi
+
 	# the only valid options for --linker are auto, lld, and mold
 	# auto is default and will set linker to lld on linux
 	# it explicitly passes -fuse-ld and there is no option
