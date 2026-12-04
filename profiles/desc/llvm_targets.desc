@@ -8,10 +8,10 @@ ARM - ARM CPU target
 AVR - 8-bit Atmel AVR microcontroller target
 BPF - Berkeley Packet Filter target
 CSKY - C-SKY CPU target [EXPERIMENTAL]
-DirectX - DirectX target [EXPERIMENTAL]
+DirectX - DirectX target
 Hexagon - Qualcomm Hexagon DSP target
 Lanai - Lanai CPU target
-LoongArch - LoongArch CPU support [EXPERIMENTAL]
+LoongArch - LoongArch CPU support
 M68k - Motorola 68000 target [EXPERIMENTAL]
 Mips - MIPS CPU target (includes MIPS64)
 MSP430 - MSP430 CPU target (experimental)
