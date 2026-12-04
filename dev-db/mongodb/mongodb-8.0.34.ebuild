@@ -98,6 +98,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-8.0.29-restore-syscall_h-includes.patch"
 	"${FILESDIR}/${PN}-8.0.29-use-system-python.patch"
 	"${FILESDIR}/${PN}-8.0.34-rules_js-tar-fix.patch"
+	"${FILESDIR}/${PN}-8.3.13-openssl4.patch"
 )
 
 python_check_deps() {

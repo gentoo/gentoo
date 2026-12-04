@@ -95,6 +95,7 @@ PATCHES=(
 	"${FILESDIR}/${P}-remove-mtune-march-cflags.patch"
 	"${FILESDIR}/${P}-restore-syscall_h-includes.patch"
 	"${FILESDIR}/${P}-use-system-python.patch"
+	"${FILESDIR}/${PN}-8.3.13-openssl4.patch"
 )
 
 python_check_deps() {
