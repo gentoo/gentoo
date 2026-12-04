@@ -1,0 +1,25 @@
+From 39ba1c0ff589cc13165be5488f2da53fd510f91d Mon Sep 17 00:00:00 2001
+From: Alex Xu <alex_y_xu@yahoo.ca>
+Date: Tue, 3 Nov 2026 00:13:50 +0000
+Subject: [PATCH] plasmaquick/dialog.cpp: remove #include KWindowInfo
+
+missed in 98c50c3 ("Cleanup X11 bits")
+---
+ src/plasmaquick/dialog.cpp | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/plasmaquick/dialog.cpp b/src/plasmaquick/dialog.cpp
+index ce0add48e..b0246b70f 100644
+--- a/src/plasmaquick/dialog.cpp
++++ b/src/plasmaquick/dialog.cpp
+@@ -23,7 +23,6 @@
+ #include <QScreen>
+ 
+ #include <KWindowEffects>
+-#include <KWindowInfo>
+ #include <KWindowSystem>
+ #include <Plasma/Corona>
+ 
+-- 
+2.56.1
+
