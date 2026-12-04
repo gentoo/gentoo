@@ -3,7 +3,7 @@
 
 # M. Muddassar Sarfraz (2026-12-03)
 # net-libs/webkit-gtk casualties
-app-editors/emacs gtk xwidgets
+app-editors/emacs xwidgets
 app-office/gnucash gui doc
 app-text/libgepub webkit
 dev-java/swt webkit
