@@ -1,4 +1,4 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 AArch64 - AArch64 CPU target (arm64 in Gentoo)
@@ -16,6 +16,7 @@ M68k - Motorola 68000 target [EXPERIMENTAL]
 Mips - MIPS CPU target (includes MIPS64)
 MSP430 - MSP430 CPU target (experimental)
 NVPTX - NVIDIA PTX (GPU) target (32-bit and 64-bit)
+PISA - Intel Portable Instruction Set Architecture target for Intel GPUs [EXPERIMENTAL]
 PowerPC - PowerPC CPU target (PPC32 and PPC64)
 RISCV - RISC-V CPU target
 Sparc - Sparc CPU target
