@@ -47,6 +47,13 @@ src_prepare() {
 	sed -e "s:lib/pkgconfig:$(get_libdir)/pkgconfig:g" \
 		-i configure \
 		|| die "failed to fix the pkgconfig path in ${S}/configure"
+	sed -i \
+		-e 's|register ||g' \
+		-e 's|COIN_REGISTER ||g' \
+		src/CoinOslC.h \
+		src/CoinOslFactorization2.cpp \
+		src/CoinOslFactorization3.cpp \
+		|| die
 
 	default
 }
