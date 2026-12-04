@@ -19,7 +19,7 @@ else
 	SRC_URI="https://github.com/zevlg/${PN}.el/archive/${COMMIT}.tar.gz
 		-> ${P}.gh.tar.gz"
 	S="${WORKDIR}/${PN}.el-${COMMIT}"
-	KEYWORDS="~amd64"
+	KEYWORDS="amd64"
 fi
 
 LICENSE="GPL-3+"
