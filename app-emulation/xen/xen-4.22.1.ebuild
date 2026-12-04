@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..14} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit flag-o-matic mount-boot python-any-r1 secureboot toolchain-funcs
 
@@ -11,7 +11,7 @@ if [[ ${PV} == *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://xenbits.xen.org/git-http/xen.git"
 else
-	KEYWORDS="~amd64 ~arm -x86"
+	KEYWORDS="amd64 ~arm -x86"
 
 	XEN_GENTOO_PATCHSET_NUM=0
 	XEN_GENTOO_PATCHSET_BASE=4.22.0
