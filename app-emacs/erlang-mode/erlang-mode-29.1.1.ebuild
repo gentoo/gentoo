@@ -20,7 +20,7 @@ else
 		-> erlang-${PV}.tar.gz"
 	S="${WORKDIR}/otp-OTP-${PV}/lib/tools/emacs"
 
-	KEYWORDS="~amd64 ~x86"
+	KEYWORDS="amd64 ~x86"
 fi
 
 LICENSE="Apache-2.0"
