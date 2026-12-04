@@ -1,0 +1,38 @@
+https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/570
+
+From 7f567e527593e4535c93e8158cbf4c08357e9ce7 Mon Sep 17 00:00:00 2001
+From: "Z. Liu" <zhixu.liu@gmail.com>
+Date: Fri, 4 Dec 2026 19:44:02 +0800
+Subject: [PATCH] scannerlexer.l: add C23 typeof
+
+giscanner's lexer already knows the GNU spellings "__typeof__" and
+"__typeof", but it has no rule for the standard C23 spelling "typeof".
+As a result, building anything with
+
+    CC="clang -std=c23"
+
+makes <stddef.h> pull in <__stddef_nullptr_t.h>, whose line 26 is
+
+    typedef typeof(nullptr) nullptr_t;
+
+and g-ir-scanner dies with
+
+    __stddef_nullptr_t.h:26: syntax error, unexpected identifier, ... at 'nullptr_t'
+
+Signed-off-by: Z. Liu <zhixu.liu@gmail.com>
+
+diff --git a/giscanner/scannerlexer.l b/giscanner/scannerlexer.l
+index 0dfa4cbe..9a5be7ed 100644
+--- a/giscanner/scannerlexer.l
++++ b/giscanner/scannerlexer.l
+@@ -182,6 +182,7 @@ stringtext				([^\\\"])|(\\.)
+ "__restrict__"				{ return RESTRICT; }
+ "thread_local"				{ return THREAD_LOCAL; }
+ "_Thread_local"				{ return THREAD_LOCAL; }
++"typeof"				{ if (parse_ignored_macro()) return VOID; else REJECT; }
+ "__typeof__"				{ if (parse_ignored_macro()) return VOID; else REJECT; }
+ "__typeof"				{ if (parse_ignored_macro()) return VOID; else REJECT; }
+ "__volatile"	        	        { return VOLATILE; }
+-- 
+2.49.1
+
