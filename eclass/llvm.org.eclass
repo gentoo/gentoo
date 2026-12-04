@@ -290,15 +290,6 @@ llvm.org_set_globals() {
 		LLVM_MANPAGE_DIST=
 		if [[ ${_LLVM_SOURCE_TYPE} == tar && ${PV} != *_rc* ]]; then
 			case ${PV} in
-				16*)
-					LLVM_MANPAGE_DIST="llvm-16.0.4-manpages.tar.bz2"
-					;;
-				17*)
-					LLVM_MANPAGE_DIST="llvm-17.0.1-manpages.tar.bz2"
-					;;
-				1[89]*)
-					LLVM_MANPAGE_DIST="llvm-${LLVM_MAJOR}.1.0-manpages.tar.bz2"
-					;;
 				2[0-1]*)
 					LLVM_MANPAGE_DIST="llvm-${LLVM_MAJOR}.1.0-manpages.tar.xz"
 					;;
