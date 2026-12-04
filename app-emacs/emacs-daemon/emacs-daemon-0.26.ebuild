@@ -32,7 +32,7 @@ pkg_setup() {
 	local has_gtk line
 	has_gtk=$(${EMACS} ${EMACSFLAGS} --eval "(princ (featurep 'gtk))")
 
-	if [[ ${has_gtk} == t ]]; then
+	if [[ ${has_gtk} == t ]] && ver_test "$(elisp-emacs-version)" -lt 32; then
 		while read line; do ewarn "${line}"; done <<-EOF
 		Your current Emacs is compiled with GTK+. There is a long-standing bug
 		in GTK+ that prevents Emacs from recovering from X disconnects:
