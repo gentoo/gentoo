@@ -32,6 +32,7 @@ PATCHES=(
 	"${FILESDIR}"/${P}-fno-common.patch
 	"${FILESDIR}"/wmcalendar-c99.patch
 	"${FILESDIR}"/0001-fix-obvious-typo-causing-out-of-bounds-memory-access.patch
+	"${FILESDIR}"/${P}-libical-4.patch
 )
 
 src_compile() {
