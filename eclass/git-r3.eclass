@@ -35,6 +35,9 @@ esac
 
 PROPERTIES+=" live"
 
+# Stop git search for a repository above the build directory
+export GIT_CEILING_DIRECTORIES="${WORKDIR%/*}${GIT_CEILING_DIRECTORIES:+:${GIT_CEILING_DIRECTORIES}}"
+
 BDEPEND=">=dev-vcs/git-1.8.2.1[curl]"
 [[ ${EGIT_LFS} ]] && BDEPEND+=" dev-vcs/git-lfs"
 
