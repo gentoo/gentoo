@@ -28,12 +28,13 @@ else
 fi
 
 LICENSE="|| ( GPL-2 BSD-2 )"
-SLOT="0/1"
+# https://github.com/smuellerDD/leancrypto/issues/102
+SLOT="0/$(ver_cut 1-2)"
 IUSE="+asm test tools"
 RESTRICT="!test? ( test )"
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-1.8.0-respect-flags.patch
+	"${FILESDIR}"/${PN}-1.9.1-respect-flags.patch
 )
 
 src_configure() {
@@ -83,6 +84,8 @@ multilib_src_configure() {
 }
 
 multilib_src_test() {
+	# https://github.com/smuellerDD/leancrypto/issues/111
+	EMESON_SKIP_TESTS=( "Status JSON" )
 	# Only run the regression tests rather than the performance ones
 	meson_src_test --timeout-multiplier=16 --suite=regression
 }
