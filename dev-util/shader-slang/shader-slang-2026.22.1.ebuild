@@ -20,7 +20,7 @@ KEYWORDS="~amd64 ~arm64 ~riscv ~x86"
 # needs an annoying submodule that fetches many things, tests seem to
 # do runtime compilation that fail due to missing headers, and they
 # also need special care and be fed a list of expected failures
-# (currently only needed to build x11-terms/kitty, do it as a test)
+# (currently only needed for x11-terms/kitty, run its tests instead)
 RESTRICT="test"
 
 RDEPEND="
