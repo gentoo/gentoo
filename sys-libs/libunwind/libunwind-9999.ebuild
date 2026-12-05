@@ -80,3 +80,9 @@ multilib_src_configure() {
 
 	meson_src_configure
 }
+
+multilib_src_test() {
+	# libabigail ABI tests aren't relevant for us downstream, we already
+	# do that ourselves with iwdevtools in a way that works better for us.
+	meson_src_test --no-suite abi
+}
