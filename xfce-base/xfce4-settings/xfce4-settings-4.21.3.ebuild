@@ -17,7 +17,7 @@ SRC_URI="https://archive.xfce.org/src/xfce/${PN}/${PV%.*}/${P}.tar.xz"
 LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
-IUSE="X colord libnotify upower wayland +xklavier"
+IUSE="X colord libnotify wayland +xklavier"
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
 	|| ( X wayland )
@@ -32,7 +32,6 @@ RDEPEND="
 	>=xfce-base/libxfce4util-4.20.0:=
 	>=xfce-base/xfconf-4.19.3:=
 	colord? ( >=x11-misc/colord-1.0.2:= )
-	upower? ( >=sys-power/upower-0.99.10 )
 
 	X? (
 		>=media-libs/fontconfig-2.6.0
@@ -75,7 +74,8 @@ src_configure() {
 		$(meson_feature X xcursor)
 		$(meson_feature X xrandr)
 		$(meson_feature wayland gtk-layer-shell)
-		$(meson_feature upower)
+		# https://bugs.gentoo.org/987865
+		-Dupower=disabled
 		$(meson_feature colord)
 		-Dsound-settings=true
 	)
