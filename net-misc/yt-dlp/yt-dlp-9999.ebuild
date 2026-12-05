@@ -37,7 +37,7 @@ IUSE="+deno"
 # (should "typically" be updated in Gentoo within 24h if willing to wait)
 RDEPEND="
 	dev-python/pycryptodome[${PYTHON_USEDEP}]
-	=dev-python/yt-dlp-ejs-0.8*[${PYTHON_USEDEP}]
+	=dev-python/yt-dlp-ejs-0.9*[${PYTHON_USEDEP}]
 	deno? ( >=dev-lang/deno-bin-2.9.8 )
 "
 BDEPEND="
