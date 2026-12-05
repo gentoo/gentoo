@@ -52,6 +52,11 @@ BDEPEND="
 EPYTEST_PLUGINS=( anyio )
 distutils_enable_tests pytest
 
+PATCHES=(
+	# https://github.com/psycopg/psycopg/commit/7325cab1e2582b2b667efb6697272b46e2c723f9
+	"${FILESDIR}"/${P}-32bit-test.patch
+)
+
 python_compile() {
 	# Python code + ctypes backend
 	cd psycopg || die
