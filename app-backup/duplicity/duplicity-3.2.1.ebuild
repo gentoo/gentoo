@@ -58,7 +58,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-3.0.5-dont-repeat-standard-paths.patch
 )
 
-EPYTEST_PLUGINS=( mock )
+EPYTEST_PLUGINS=( pytest-mock )
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
