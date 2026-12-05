@@ -178,7 +178,12 @@ kernel-build_pkg_setup() {
 				openssl_args+=( -inform PEM -in "${MODULES_SIGN_KEY}" )
 			fi
 			if [[ ${MODULES_SIGN_KEY} == pkcs11:* ]]; then
-				openssl_args+=( -engine pkcs11 -keyform ENGINE -key "${MODULES_SIGN_KEY}" )
+				# OpenSSL 4 removed the ENGINE API
+				if has_version -b ">=dev-libs/openssl-4"; then
+					openssl_args+=( -provider default -provider pkcs11 -key "${MODULES_SIGN_KEY}" )
+				else
+					openssl_args+=( -engine pkcs11 -keyform ENGINE -key "${MODULES_SIGN_KEY}" )
+				fi
 			else
 				openssl_args+=( -keyform PEM -key "${MODULES_SIGN_KEY}" )
 			fi
@@ -196,6 +201,16 @@ kernel-build_pkg_setup() {
 		fi
 
 		if [[ ${KERNEL_IUSE_GENERIC_UKI} ]] && use generic-uki; then
+			# ukify can only pass an engine to sbsign, which
+			# sbsigntools-0.9.5_p1 replaced with providers
+			if use secureboot &&
+				[[ ${SECUREBOOT_SIGN_KEY} == pkcs11:* &&
+					${SECUREBOOT_SIGN_TOOL} == sbsign ]] &&
+				has_version -b ">=app-crypt/sbsigntools-0.9.5_p1"
+			then
+				die "USE=generic-uki with a PKCS#11 SECUREBOOT_SIGN_KEY requires SECUREBOOT_SIGN_TOOL=systemd-sbsign"
+			fi
+
 			if [[ -n ${MEASUREDBOOT_SIGN_KEY} ]]; then
 				if [[ -z ${MEASUREDBOOT_SIGN_CERT} ]]; then
 					ewarn "A MEASUREDBOOT_SIGN_KEY was specified but no MEASUREDBOOT_SIGN_CERT"
@@ -209,7 +224,12 @@ kernel-build_pkg_setup() {
 					-noout -nocert
 				)
 				if [[ ${MEASUREDBOOT_SIGN_KEY} == pkcs11:* ]]; then
-					openssl_args+=( -engine pkcs11 -keyform ENGINE -key "${MEASUREDBOOT_SIGN_KEY}" )
+					# OpenSSL 4 removed the ENGINE API
+					if has_version -b ">=dev-libs/openssl-4"; then
+						openssl_args+=( -provider default -provider pkcs11 -key "${MEASUREDBOOT_SIGN_KEY}" )
+					else
+						openssl_args+=( -engine pkcs11 -keyform ENGINE -key "${MEASUREDBOOT_SIGN_KEY}" )
+					fi
 				else
 					openssl_args+=( -keyform PEM -key "${MEASUREDBOOT_SIGN_KEY}" )
 				fi
@@ -682,9 +702,16 @@ kernel-build_src_install() {
 
 			if use secureboot; then
 				if [[ ${SECUREBOOT_SIGN_KEY} == pkcs11:* ]]; then
-					ukify_args+=(
-						--signing-engine="pkcs11"
-					)
+					# OpenSSL 4 removed the ENGINE API
+					if has_version -b ">=dev-libs/openssl-4"; then
+						ukify_args+=(
+							--signing-provider="pkcs11"
+						)
+					else
+						ukify_args+=(
+							--signing-engine="pkcs11"
+						)
+					fi
 				fi
 				# systemd-sbsign does not support --sign-kernel.
 				# Disable unconditionally since we know the kernel
