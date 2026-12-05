@@ -56,6 +56,9 @@ python_install_all() {
 	doinitd "${FILESDIR}/kernel-bootcfg-boot-successful"
 	systemd_dounit systemd/kernel-bootcfg-boot-successful.service
 
+	exeinto /usr/libexec
+	doexe systemd/uki-boot-successful
+
 	# Use our own provided by sys-kernel/installkernel[efistub,systemd]
 	#exeinto /usr/lib/kernel/install.d
 	#doexe systemd/99-uki-uefi-setup.install
