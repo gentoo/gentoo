@@ -53,17 +53,22 @@ src_prepare() {
 	# does not work if $KERNEL is defined outside of the script
 	sed -i -e "s/KERNEL/GKERNEL/g" libforth.in || die
 
-	# do not rebuild already provided documentation
-	sed -i -e "s/^doc:/doc: # /" Makefile.in || die
-	# above change triggers rebuild of prim.b and kernel/aliases.fs
-	# so drop dependency on Makefile.in
-	sed -i -e "s/0.vmg Makefile.in pre/0.vmg pre/" Makefile.in || die
-
 	# drop automatic installation of *.el files but keep them
 	# for elisp-... commands
 	sed -i -e "s/install-man install-elc/install-man/" Makefile.in || die
 	sed -i -e "s/gforth.fi.install start-gforth.el/gforth.fi.install/" \
 		Makefile.in || die
+	if ! use emacs; then
+		# do not try to generate start-gforth.el file - requires emacs
+		sed -i -e "s/doc start-gforth.el ch/doc ch/" Makefile.in || die
+		sed -i -e "s/.fi start-gforth.el @b/.fi @b/" Makefile.in || die
+	fi
+
+	# do not rebuild already provided documentation
+	sed -i -e "s/^doc:/doc: # /" Makefile.in || die
+	# above change triggers rebuild of prim.b and kernel/aliases.fs
+	# so drop dependency on Makefile.in
+	sed -i -e "s/0.vmg Makefile.in pre/0.vmg pre/" Makefile.in || die
 }
 
 src_configure() {
