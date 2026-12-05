@@ -45,6 +45,7 @@ EPYTEST_DESELECT=(
 	tests/test_appearance_stream.py::test_appearance_stream_rtl
 	# speed test, uses tons of memory
 	tests/test_filters.py::test_flatedecode__decode_png_prediction__speed
+	tests/text_extraction/test_layout_mode.py::test_add_tm__matrix_multiplications
 	# apparently we get half the limit somehow?
 	tests/generic/test_data_structures.py::test_dictionary_object__read_from_stream__missing_length__limit
 	tests/generic/test_data_structures.py::test_dictionary_object__read_from_stream__read_unsized__limit
