@@ -236,6 +236,11 @@ fi
 # eclass unsets the variable after use to mitigate the issue (notably
 # for shared binary packages), but use this with care.
 #
+# With OpenSSL 3 and newer, sign-file loads PKCS#11 keys through the
+# "pkcs11" provider (dev-libs/pkcs11-provider) and ignores
+# KBUILD_SIGN_PIN for them.  Pass the PIN in the URI (pin-value= or
+# pin-source=) or in the provider configuration instead.
+#
 # Default if unset: kernel CONFIG_MODULE_SIG_KEY's value which itself
 # defaults to certs/signing_key.pem
 
