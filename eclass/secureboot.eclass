@@ -91,6 +91,41 @@ _SECUREBOOT_ECLASS=1
 
 inherit linux-info
 
+# @FUNCTION: _secureboot_check_keypair
+# @USAGE: <key> <cert>
+# @INTERNAL
+# @DESCRIPTION:
+# Check that <key>, a PEM file or PKCS#11 URI, and the PEM certificate
+# <cert> exist and belong together.  Compares public keys instead of
+# signing anything, which would cost a PIN or touch on a hardware token.
+_secureboot_check_keypair() {
+	local key=${1} cert=${2} key_args=() key_pub cert_pub
+
+	if [[ ${key} == pkcs11:* ]]; then
+		# OpenSSL 4 removed the ENGINE API
+		if has_version -b ">=dev-libs/openssl-4"; then
+			# Load default first: without a property query, OpenSSL uses
+			# the first registered implementation, and pkcs11-provider
+			# also offers digests if the PKCS#11 module does, which would
+			# route hashing through the module.
+			key_args=( -provider default -provider pkcs11 )
+		else
+			key_args=( -engine pkcs11 -inform ENGINE )
+		fi
+	else
+		# Without it, pkey also accepts DER, which signing tools reject
+		key_args=( -inform PEM )
+	fi
+
+	# Re-encode with the default provider only: pkcs11-provider exports
+	# PKCS#1 instead of SubjectPublicKeyInfo, and libp11's ENGINE may
+	# print diagnostics to stdout, which the PEM reader skips.
+	key_pub=$(openssl pkey "${key_args[@]}" -in "${key}" -pubout |
+		openssl pkey -pubin -pubout) || return 1
+	cert_pub=$(openssl x509 -inform PEM -in "${cert}" -noout -pubkey) || return 1
+	[[ ${key_pub} == "${cert_pub}" ]]
+}
+
 # @FUNCTION: secureboot_pkg_setup
 # @DESCRIPTION:
 # Checks if required user variables are set before starting the build
@@ -197,23 +232,8 @@ secureboot_pkg_setup() {
 		fi
 
 		# Sanity check: fail early if key/cert in DER format or does not exist
-		local openssl_args=(
-			-inform PEM -in "${SECUREBOOT_SIGN_CERT}"
-			-noout -nocert
-		)
-		if [[ ${SECUREBOOT_SIGN_KEY} == pkcs11:* ]]; then
-			# OpenSSL 4 removed the ENGINE API
-			if has_version -b ">=dev-libs/openssl-4"; then
-				openssl_args+=( -provider default -provider pkcs11 -key "${SECUREBOOT_SIGN_KEY}" )
-			else
-				openssl_args+=( -engine pkcs11 -keyform ENGINE -key "${SECUREBOOT_SIGN_KEY}" )
-			fi
-		else
-			openssl_args+=( -keyform PEM -key "${SECUREBOOT_SIGN_KEY}" )
-		fi
-
-		openssl x509 "${openssl_args[@]}" ||
-			die "Secure Boot signing certificate or key not found or not PEM format."
+		_secureboot_check_keypair "${SECUREBOOT_SIGN_KEY}" "${SECUREBOOT_SIGN_CERT}" ||
+			die "Secure Boot signing certificate or key not found, not PEM format, or not matching."
 	fi
 }
 
