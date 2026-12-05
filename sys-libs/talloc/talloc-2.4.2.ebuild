@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -46,8 +46,7 @@ MULTILIB_WRAPPED_HEADERS=(
 )
 
 pkg_setup() {
-	# Try to turn off distcc and ccache for people that have a problem with it
-	export DISTCC_DISABLE=1
+	# Try to turn off ccache for people that have a problem with it
 	export CCACHE_DISABLE=1
 
 	python-single-r1_pkg_setup

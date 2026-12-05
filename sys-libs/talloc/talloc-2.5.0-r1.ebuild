@@ -51,8 +51,7 @@ MULTILIB_WRAPPED_HEADERS=(
 )
 
 pkg_setup() {
-	# Try to turn off distcc and ccache for people that have a problem with it
-	export DISTCC_DISABLE=1
+	# Try to turn off ccache for people that have a problem with it
 	export CCACHE_DISABLE=1
 
 	python-single-r1_pkg_setup
