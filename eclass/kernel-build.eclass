@@ -150,6 +150,18 @@ REQUIRED_USE="secureboot? ( modules-sign )"
 # MOK.  With USE=secureboot, also set SECUREBOOT_SIGN_KEY, as the
 # discarded key cannot serve as the Secure Boot signing key fallback.
 
+# @ECLASS_VARIABLE: MODULES_SIGN_GNUPGHOME
+# @USER_VARIABLE
+# @DEFAULT_UNSET
+# @DESCRIPTION:
+# Used with USE=modules-sign and a PKCS#11 MODULES_SIGN_KEY provided by
+# a module that talks to gpg-agent, such as app-crypt/scute.  Can be set
+# to the GnuPG home directory of an already running gpg-agent, see
+# SECUREBOOT_SIGN_GNUPGHOME in secureboot.eclass for details.
+#
+# With USE=secureboot, it must match SECUREBOOT_SIGN_GNUPGHOME, as the
+# modules and the EFI images are signed in the same phase.
+
 # @ECLASS_VARIABLE: KERNEL_GENERIC_UKI_CMDLINE
 # @USER_VARIABLE
 # @DESCRIPTION:
@@ -182,6 +194,14 @@ kernel-build_pkg_setup() {
 		secureboot_pkg_setup
 
 		if use modules-sign && [[ -n ${MODULES_SIGN_KEY} ]]; then
+			# GNUPGHOME is a single environment variable
+			if use secureboot && [[ -n ${MODULES_SIGN_GNUPGHOME} &&
+				${MODULES_SIGN_GNUPGHOME} != "${SECUREBOOT_SIGN_GNUPGHOME}" ]]
+			then
+				die "MODULES_SIGN_GNUPGHOME and SECUREBOOT_SIGN_GNUPGHOME must match with USE=secureboot"
+			fi
+			_secureboot_setup_gnupghome MODULES_SIGN_GNUPGHOME
+
 			# Sanity check: fail early if key/cert in DER format or does not exist.
 			# If no cert specified, we assume the pem key also contains the cert
 			_secureboot_check_keypair "${MODULES_SIGN_KEY}" "${MODULES_SIGN_CERT:-${MODULES_SIGN_KEY}}" ||

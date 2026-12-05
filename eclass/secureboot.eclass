@@ -86,6 +86,34 @@ BDEPEND="
 # Default if unset: sbsign
 : "${SECUREBOOT_SIGN_TOOL:=sbsign}"
 
+# @ECLASS_VARIABLE: SECUREBOOT_SIGN_GNUPGHOME
+# @USER_VARIABLE
+# @DEFAULT_UNSET
+# @DESCRIPTION:
+# Used with USE=secureboot and a PKCS#11 SECUREBOOT_SIGN_KEY provided
+# by a module that talks to gpg-agent, such as app-crypt/scute.  Can be
+# set to the GnuPG home directory of a gpg-agent that the user started
+# before the build.  The agent keeps the token unlocked, so the PIN is
+# only entered once instead of once per signing process.
+#
+# The eclass exports it as GNUPGHOME and allows writes to it in the
+# sandbox.  Signing in pkg_setup and src_install runs as root, so the
+# agent must be reachable for root, either by running it as root with
+# this home directory, or via an Assuan socket redirection file named
+# S.gpg-agent in this directory.  kernel-build.eclass also signs the
+# in-tree modules in src_test, which runs as the portage user with
+# FEATURES=userpriv; the agent must then be reachable for that user
+# too, and the directory writable by it, as gpgsm takes lock files
+# there.
+#
+# While the token is unlocked, any process that can reach the agent can
+# sign without entering the PIN.  scute also sends "SCD LEARN --force"
+# to the agent, which may rewrite the agent's card stubs, so a dedicated
+# agent is preferable to the user's own one.
+#
+# Default if unset: MODULES_SIGN_GNUPGHOME
+: "${SECUREBOOT_SIGN_GNUPGHOME:=${MODULES_SIGN_GNUPGHOME}}"
+
 if [[ -z ${_SECUREBOOT_ECLASS} ]]; then
 _SECUREBOOT_ECLASS=1
 
@@ -126,6 +154,22 @@ _secureboot_check_keypair() {
 	[[ ${key_pub} == "${cert_pub}" ]]
 }
 
+# @FUNCTION: _secureboot_setup_gnupghome
+# @USAGE: <variable name>
+# @INTERNAL
+# @DESCRIPTION:
+# If the named variable is set, export its value as GNUPGHOME and allow
+# writes to it in the sandbox, see SECUREBOOT_SIGN_GNUPGHOME.
+_secureboot_setup_gnupghome() {
+	local var=${1}
+	[[ -n ${!var} ]] || return 0
+
+	[[ -d ${!var} ]] || die "${var}=${!var} is not a directory"
+	export GNUPGHOME=${!var}
+	# gpgsm takes lock files there; carried over into later phases
+	addwrite "${GNUPGHOME}"
+}
+
 # @FUNCTION: secureboot_pkg_setup
 # @DESCRIPTION:
 # Checks if required user variables are set before starting the build
@@ -136,6 +180,8 @@ secureboot_pkg_setup() {
 	# If we are merging a binary then the files in this binary
 	# are already signed, no need to check the variables.
 	if [[ ${MERGE_TYPE} != binary ]]; then
+		_secureboot_setup_gnupghome SECUREBOOT_SIGN_GNUPGHOME
+
 		if [[ -z ${SECUREBOOT_SIGN_KEY} ]]; then
 			# No key specified, try some usual suspects
 			linux-info_pkg_setup
