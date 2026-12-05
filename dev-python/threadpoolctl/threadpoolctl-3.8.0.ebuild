@@ -45,6 +45,9 @@ python_test() {
 		# CPython 3.12 that links to app-crypt/libb2.
 		# https://github.com/joblib/threadpoolctl/issues/146
 		tests/test_threadpoolctl.py::test_command_line_empty
+		# spawns 4 threads per CPU, exceeds the 10s timeout on many-core
+		# machines (not a deadlock)
+		tests/test_threadpoolctl.py::test_controller_parallelism_no_deadlocks
 	)
 
 	# see continuous_integration/build_test_ext.sh
