@@ -72,6 +72,9 @@ if [[ -z ${_LLVM_SOURCE_TYPE+1} ]]; then
 			_LLVM_SOURCE_TYPE=snapshot
 
 			case ${PV} in
+				24.0.0_pre20261203)
+					EGIT_COMMIT=1e1744cb39891aa5410bb6c48ebcac74505d7acc
+					;;
 				24.0.0_pre20261128)
 					EGIT_COMMIT=765cd7a687f1325e8f7c2b1dc46de9c1facf578e
 					;;
