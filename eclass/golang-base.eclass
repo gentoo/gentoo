@@ -34,6 +34,9 @@ QA_FLAGS_IGNORED='.*'
 # force GO111MODULE to be auto for bug https://bugs.gentoo.org/771129
 export GO111MODULE=auto
 
+# Stop go.work parent traversal of the build directory.
+export GOWORK=off
+
 # @ECLASS_VARIABLE: EGO_PN
 # @REQUIRED
 # @DESCRIPTION:

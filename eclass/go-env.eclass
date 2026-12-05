@@ -138,6 +138,16 @@ go-env_set_compile_environment() {
 		386|amd64|arm*|ppc64le|s390*) GOFLAGS+=" -buildmode=pie" ;;
 	esac
 
+	if [[ ! -v GOWORK || ${_GO_ENV_GOWORK} ]]; then
+		if [[ -f ${S}/go.work ]]; then
+			GOWORK=${S}/go.work
+		else
+			GOWORK=off
+		fi
+		_GO_ENV_GOWORK=1
+		export GOWORK
+	fi
+
 	case ${GOARCH} in
 		386) export GO386=$(go-env_go386) ;;
 		arm|armbe) export GOARM=$(go-env_goarm) ;;
