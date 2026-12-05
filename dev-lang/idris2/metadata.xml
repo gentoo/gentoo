@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
-
 <pkgmetadata>
-  <maintainer type="project">
+  <maintainer type="person" proxied="yes">
+    <email>fogti@posteo.net</email>
+    <name>Ellen Emilia Anna Zscheile</name>
+  </maintainer>
+  <maintainer type="project" proxied="maintainer-and-proxy">
     <email>scheme@gentoo.org</email>
     <name>Gentoo Scheme Project</name>
   </maintainer>

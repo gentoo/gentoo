@@ -1,0 +1,22 @@
+diff --git i/src/Compiler/RefC/CC.idr w/src/Compiler/RefC/CC.idr
+index ec425e0eba..6d05ec3081 100644
+--- i/src/Compiler/RefC/CC.idr
++++ w/src/Compiler/RefC/CC.idr
+@@ -75,7 +75,7 @@ compileCObjectFile {asLibrary} sourceFile objectFile =
+      let libraryFlag = if asLibrary then ["-fpic"] else []
+ 
+      let runccobj = (escapeCmd $
+-         [cc, "-Werror", "-c"] ++ libraryFlag ++ [sourceFile,
++         [cc, "-c"] ++ libraryFlag ++ [sourceFile,
+               "-o", objectFile,
+               "-I" ++ refcDir,
+               "-I" ++ cDir])
+@@ -107,7 +107,7 @@ compileCFile {asShared} objectFile outFile =
+      let sharedFlag = if asShared then ["-shared"] else []
+ 
+      let runcc = (escapeCmd $
+-         [cc, "-Werror"] ++ sharedFlag ++ [objectFile,
++         [cc] ++ sharedFlag ++ [objectFile,
+               "-o", outFile,
+               supportFile,
+               "-lidris2_refc",

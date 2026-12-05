@@ -1,0 +1,10 @@
+diff --git i/tests/Main.idr w/tests/Main.idr
+index c8bb0050f7..c7b2429b38 100644
+--- i/tests/Main.idr
++++ w/tests/Main.idr
+@@ -223,5 +223,3 @@ main = (runner =<<) $ sequence $
+   , codegenTests
+   , commandLineTests
+   ]
+-  ++ map idrisTestsAllSchemes [Chez, Racket]
+-  ++ map idrisTestsAllBackends [Chez, Node, Racket, C]

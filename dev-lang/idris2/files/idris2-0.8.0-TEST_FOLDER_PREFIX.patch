@@ -1,0 +1,26 @@
+diff --git i/tests/idris2/pkg/pkg006/run w/tests/idris2/pkg/pkg006/run
+index 6c2a29c9c1..34529e2b33 100755
+--- i/tests/idris2/pkg/pkg006/run
++++ w/tests/idris2/pkg/pkg006/run
+@@ -7,7 +7,7 @@ for folder in ./depends/*; do
+   mkdir -p "${folder}/${TTC_VERSION}"
+ done
+ 
+-TEST_FOLDER_PREFIX="$(cd ../../../.. && pwd | windows_path_tweaks | sed "s#/d#D:#g")"
++TEST_FOLDER_PREFIX="$(cd ../../../.. && pwd | windows_path_tweaks)"
+ 
+ fix_path() {
+   windows_path_tweaks | sed "s#$TEST_FOLDER_PREFIX#[...]#g"
+diff --git i/tests/idris2/pkg/pkg015/run w/tests/idris2/pkg/pkg015/run
+index 88c753587d..1019ad23e4 100644
+--- i/tests/idris2/pkg/pkg015/run
++++ w/tests/idris2/pkg/pkg015/run
+@@ -7,7 +7,7 @@ for folder in ./depends/*; do
+   mkdir -p "${folder}/${TTC_VERSION}"
+ done
+ 
+-TEST_FOLDER_PREFIX="$(cd ../../../.. && pwd | windows_path_tweaks | sed "s#/d#D:#g")"
++TEST_FOLDER_PREFIX="$(cd ../../../.. && pwd | windows_path_tweaks)"
+ 
+ fix_path() {
+   windows_path_tweaks | sed "s#$TEST_FOLDER_PREFIX#[...]#g"
