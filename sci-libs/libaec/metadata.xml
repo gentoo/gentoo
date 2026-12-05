@@ -14,4 +14,7 @@
  supported, they can also be efficiently coded by grouping exponents
  and mantissa.
 </longdescription>
+<upstream>
+  <remote-id type="github">Deutsches-Klimarechenzentrum/libaec</remote-id>
+</upstream>
 </pkgmetadata>
