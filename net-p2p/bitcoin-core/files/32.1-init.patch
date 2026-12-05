@@ -1,0 +1,234 @@
+From ebfc55d16e24bf5f28e7dd26f2f2b185d760d7b5 Mon Sep 17 00:00:00 2001
+From: Matt Whitlock <bitcoin@mattwhitlock.name>
+Date: Sun, 17 Sep 2023 10:02:20 -0400
+Subject: [PATCH] contrib/init: improve OpenRC scripts and systemd service unit
+
+---
+ contrib/init/bitcoind.openrc     | 123 ++++++++++++++++---------------
+ contrib/init/bitcoind.openrcconf |  28 +++----
+ contrib/init/bitcoind.service    |   5 ++
+ 3 files changed, 84 insertions(+), 72 deletions(-)
+
+diff --git a/contrib/init/bitcoind.openrc b/contrib/init/bitcoind.openrc
+index ae9dbf46e6..14424f830e 100644
+--- a/contrib/init/bitcoind.openrc
++++ b/contrib/init/bitcoind.openrc
+@@ -1,77 +1,84 @@
+ #!/sbin/openrc-run
+ 
+-# backward compatibility for existing gentoo layout
++# You can create an additional instance of this bitcoind service by adding a
++# symlink in /etc/init.d/, creating a conf file in /etc/conf.d/ with suitable
++# values for BITCOIND_CONFIGFILE, BITCOIND_DATADIR, and BITCOIND_LOGDIR, and
++# creating a suitable config file in /etc/bitcoin/.
+ #
+-if [ -d "/var/lib/bitcoin/.bitcoin" ]; then
+-	BITCOIND_DEFAULT_DATADIR="/var/lib/bitcoin/.bitcoin"
+-else
+-	BITCOIND_DEFAULT_DATADIR="/var/lib/bitcoind"
+-fi
++# For example, to create a new service instance to run Testnet:
++#   # ln -fnrs /etc/init.d/bitcoind{,.testnet}
++#   # cat >/etc/conf.d/bitcoind.testnet <<-EOF
++#         BITCOIND_CONFIGFILE="/etc/bitcoin/testnet.conf"
++#         BITCOIND_DATADIR="/var/lib/bitcoind/testnet"
++#         BITCOIND_LOGDIR="/var/log/bitcoind/testnet"
++#     EOF
++#   # echo 'chain=test' >/etc/bitcoin/testnet.conf
+ 
+-BITCOIND_CONFIGFILE=${BITCOIND_CONFIGFILE:-/etc/bitcoin/bitcoin.conf}
+-BITCOIND_PIDDIR=${BITCOIND_PIDDIR:-/var/run/bitcoind}
+-BITCOIND_PIDFILE=${BITCOIND_PIDFILE:-${BITCOIND_PIDDIR}/bitcoind.pid}
+-BITCOIND_DATADIR=${BITCOIND_DATADIR:-${BITCOIND_DEFAULT_DATADIR}}
+-BITCOIND_USER=${BITCOIND_USER:-${BITCOIN_USER:-bitcoin}}
+-BITCOIND_GROUP=${BITCOIND_GROUP:-bitcoin}
+-BITCOIND_BIN=${BITCOIND_BIN:-/usr/bin/bitcoind}
+-BITCOIND_NICE=${BITCOIND_NICE:-${NICELEVEL:-0}}
+-BITCOIND_OPTS="${BITCOIND_OPTS:-${BITCOIN_OPTS}}"
++: "${BITCOIND_CONFIGFILE:=/etc/bitcoin/bitcoin.conf}"
++: "${BITCOIND_PIDFILE:=${BITCOIND_PIDDIR:-/run/bitcoind}/${SVCNAME}.pid}"
++: "${BITCOIND_DATADIR:=/var/lib/bitcoind}"
++: "${BITCOIND_LOGDIR:=/var/log/bitcoind}"
++: "${BITCOIND_USER:=${BITCOIN_USER:-bitcoin}}"
++: "${BITCOIND_GROUP:=bitcoin}"
++: "${BITCOIND_SIGTERM_TIMEOUT:=600}"
+ 
+-name="Bitcoin Core Daemon"
++name="Bitcoin Core daemon"
+ description="Bitcoin cryptocurrency P2P network daemon"
+ 
+-command="${BITCOIND_BIN}"
+-command_args="-pid=\"${BITCOIND_PIDFILE}\" \
+-		-conf=\"${BITCOIND_CONFIGFILE}\" \
+-		-datadir=\"${BITCOIND_DATADIR}\" \
+-		-daemon \
+-		${BITCOIND_OPTS}"
+-
+ required_files="${BITCOIND_CONFIGFILE}"
+-start_stop_daemon_args="-u ${BITCOIND_USER} \
+-			-g ${BITCOIND_GROUP} \
+-			-N ${BITCOIND_NICE} -w 2000"
+ pidfile="${BITCOIND_PIDFILE}"
+-
+-# The retry schedule to use when stopping the daemon. Could be either
+-# a timeout in seconds or multiple signal/timeout pairs (like
+-# "SIGKILL/180 SIGTERM/300")
+-retry="${BITCOIND_SIGTERM_TIMEOUT}"
++in_background_fake="start"
+ 
+ depend() {
+-	need localmount net
++	need localmount
++	use net
+ }
+ 
+-# verify
+-# 1) that the datadir exists and is writable (or create it)
+-# 2) that a directory for the pid exists and is writable
+-# 3) ownership and permissions on the config file
+ start_pre() {
+-	checkpath \
+-	-d \
+-	--mode 0750 \
+-	--owner "${BITCOIND_USER}:${BITCOIND_GROUP}" \
+-	"${BITCOIND_DATADIR}"
+-
+-	checkpath \
+-	-d \
+-	--mode 0755 \
+-	--owner "${BITCOIND_USER}:${BITCOIND_GROUP}" \
+-	"${BITCOIND_PIDDIR}"
+-
+-	checkpath -f \
+-	-o "${BITCOIND_USER}:${BITCOIND_GROUP}" \
+-	-m 0660 \
+-	"${BITCOIND_CONFIGFILE}"
+-
+-	checkconfig || return 1
++	checkpath -f --mode 0660 --owner "${BITCOIND_USER}:${BITCOIND_GROUP}" "${BITCOIND_CONFIGFILE}"
++	checkpath -d --mode 0750 --owner "${BITCOIND_USER}:${BITCOIND_GROUP}" "${BITCOIND_DATADIR}"
++	checkpath -d --mode 0755 --owner "${BITCOIND_USER}:${BITCOIND_GROUP}" "${BITCOIND_LOGDIR}"
++	checkpath -d --mode 0755 --owner "${BITCOIND_USER}:${BITCOIND_GROUP}" "${BITCOIND_PIDFILE%/*}"
++	checkconfig
+ }
+ 
+-checkconfig()
+-{
+-	if grep -qs '^rpcuser=' "${BITCOIND_CONFIGFILE}" && \
+-		! grep -qs '^rpcpassword=' "${BITCOIND_CONFIGFILE}" ; then
++start() {
++	ebegin "Starting ${name}"
++	mark_service_inactive
++	if start-stop-daemon \
++		--pidfile="${BITCOIND_PIDFILE}" \
++		--chdir="${BITCOIND_DATADIR}" \
++		--user="${BITCOIND_USER}:${BITCOIND_GROUP}" \
++		--nice="${SSD_NICELEVEL:-${BITCOIND_NICE:-${NICELEVEL:-0}}}"
++		--exec="${BITCOIND_BIN:-/usr/bin/bitcoind}" \
++		-- \
++		-daemonwait \
++		-pid="${BITCOIND_PIDFILE}" \
++		-conf="${BITCOIND_CONFIGFILE}" \
++		-datadir="${BITCOIND_DATADIR}" \
++		-debuglogfile="${BITCOIND_LOGDIR}/debug.log" \
++		${BITCOIND_OPTS-${BITCOIN_OPTS}}
++	then
++		chmod g+r "${BITCOIND_DATADIR}/.cookie"
++		IN_BACKGROUND=yes rc-service "${SVCNAME}" --quiet start
++	else
++		rc-service "${SVCNAME}" --quiet zap
++	fi &
++}
++
++stop() {
++	ebegin "Stopping ${name}"
++	start-stop-daemon --stop \
++		--pidfile="${BITCOIND_PIDFILE}" \
++		--retry="${BITCOIND_SIGTERM_TIMEOUT}" \
++		--exec="${BITCOIND_BIN}"
++	eend $?
++}
++
++checkconfig() {
++	if grep -qs '^rpcuser=' "${BITCOIND_CONFIGFILE}" &&
++		! grep -qs '^rpcpassword=' "${BITCOIND_CONFIGFILE}"
++	then
+ 		eerror ""
+ 		eerror "ERROR: You must set a secure rpcpassword to run bitcoind."
+ 		eerror "The setting must appear in ${BITCOIND_CONFIGFILE}"
+diff --git a/contrib/init/bitcoind.openrcconf b/contrib/init/bitcoind.openrcconf
+index c8a22a08d9..b9b63219f1 100644
+--- a/contrib/init/bitcoind.openrcconf
++++ b/contrib/init/bitcoind.openrcconf
+@@ -3,31 +3,31 @@
+ # Config file location
+ #BITCOIND_CONFIGFILE="/etc/bitcoin/bitcoin.conf"
+ 
+-# What directory to write pidfile to?  (created and owned by $BITCOIND_USER)
+-#BITCOIND_PIDDIR="/var/run/bitcoind"
+-
+-# What filename to give the pidfile
+-#BITCOIND_PIDFILE="${BITCOIND_PIDDIR}/bitcoind.pid"
++# Where to write the bitcoind pidfile.
++# The containing directory will be created and owned by $BITCOIND_USER.
++#BITCOIND_PIDFILE="/run/bitcoind/${SVCNAME}.pid"
+ 
+ # Where to write bitcoind data (be mindful that the blockchain is large)
+ #BITCOIND_DATADIR="/var/lib/bitcoind"
+ 
++# Where to write the debug.log file
++#BITCOIND_LOGDIR="/var/log/bitcoind"
++
+ # User and group to own bitcoind process
+ #BITCOIND_USER="bitcoin"
+ #BITCOIND_GROUP="bitcoin"
+ 
+-# Path to bitcoind executable
+-#BITCOIND_BIN="/usr/bin/bitcoind"
+-
+-# Nice value to run bitcoind under
+-#BITCOIND_NICE=0
+-
+-# Additional options (avoid -conf and -datadir, use flags above)
++# Additional options (avoid -conf and -datadir; use variables above)
+ #BITCOIND_OPTS=""
+ 
+ # The timeout in seconds OpenRC will wait for bitcoind to terminate
+ # after a SIGTERM has been raised.
+ # Note that this will be mapped as argument to start-stop-daemon's
+ # '--retry' option, which means you can specify a retry schedule
+-# here. For more information see man 8 start-stop-daemon.
+-BITCOIND_SIGTERM_TIMEOUT=600
++# here. For more information see 'man 8 start-stop-daemon'.
++#BITCOIND_SIGTERM_TIMEOUT=600
++
++# Standard variables for adjusting nice levels and OOM score
++#export SSD_IONICELEVEL=0
++#export SSD_NICELEVEL=0
++#export SSD_OOM_SCORE_ADJ=0
+diff --git a/contrib/init/bitcoind.service b/contrib/init/bitcoind.service
+index 1845208cbb..6f678c96ff 100644
+--- a/contrib/init/bitcoind.service
++++ b/contrib/init/bitcoind.service
+@@ -20,6 +20,7 @@ Wants=network-online.target
+ [Service]
+ ExecStart=/usr/bin/bitcoind -pid=/run/bitcoind/bitcoind.pid \
+                             -conf=/etc/bitcoin/bitcoin.conf \
++                            -debuglogfile=/var/log/bitcoind/debug.log \
+                             -datadir=/var/lib/bitcoind \
+                             -startupnotify='systemd-notify --ready' \
+                             -shutdownnotify='systemd-notify --stopping'
+@@ -52,6 +53,10 @@ RuntimeDirectoryMode=0710
+ ConfigurationDirectory=bitcoin
+ ConfigurationDirectoryMode=0710
+ 
++# /var/log/bitcoind
++LogsDirectory=bitcoind
++LogsDirectoryMode=0755
++
+ # /var/lib/bitcoind
+ StateDirectory=bitcoind
+ StateDirectoryMode=0710
+-- 
+2.56.1
+
