@@ -14,10 +14,11 @@
 		<remote-id type="github">dino/dino</remote-id>
 	</upstream>
 	<use>
-		<flag name="gpg">Enable OpenPGP encryption plugin</flag>
+		<flag name="openssl">Use dev-libs/openssl instead of net-libs/gnutls as crypto backend</flag>
+		<flag name="gpg">Enable OpenPGP encryption</flag>
 		<flag name="http">Enable HTTP file upload plugin</flag>
 		<flag name="notification-sound">notification sounds plugin</flag>
-		<flag name="omemo">Enable OMEMO encryption plugin</flag>
+		<flag name="omemo">Enable OMEMO encryption</flag>
 		<flag name="rtp">Enable Audio/Video calls over XMPP using RTP</flag>
 	</use>
 </pkgmetadata>
