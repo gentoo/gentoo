@@ -42,6 +42,7 @@ RDEPEND="
 	dev-libs/fribidi
 	dev-libs/openssl:=
 	dev-libs/xxhash
+	dev-util/shader-slang:=
 	media-fonts/symbols-nerd-font
 	media-libs/fontconfig
 	media-libs/freetype
@@ -152,7 +153,7 @@ src_prepare() {
 }
 
 src_compile() {
-	tc-export CC
+	tc-export CC CXX
 	local -x PKGCONFIG_EXE=$(tc-getPKG_CONFIG)
 	go-env_set_compile_environment
 
