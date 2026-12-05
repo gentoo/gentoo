@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -30,11 +30,6 @@ PATCHES=(
 	"${FILESDIR}/${PN}-0.1.9998.3499-fix-CC.patch"
 	"${FILESDIR}/${PN}-0.1.9998.3660-gcc-15.patch"
 )
-
-pkg_setup() {
-	# Package fails with distcc (bug #255371)
-	export DISTCC_DISABLE=1
-}
 
 src_prepare() {
 	default

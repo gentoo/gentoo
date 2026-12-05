@@ -37,11 +37,6 @@ PATCHES=(
 	"${WORKDIR}/${PN}-0.1.9998.3660-r1-fix-clang-16.patch"
 )
 
-pkg_setup() {
-	# Package fails with distcc (bug #255371)
-	export DISTCC_DISABLE=1
-}
-
 src_prepare() {
 	default
 
