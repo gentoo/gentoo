@@ -72,6 +72,6 @@ BDEPEND+="
 	')
 "
 
-EPYTEST_PLUGINS=( pytest-trio freezegun requests-mock )
+EPYTEST_PLUGINS=( pytest-trio requests-mock )
 
 distutils_enable_tests pytest

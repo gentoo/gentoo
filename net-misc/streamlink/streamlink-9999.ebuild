@@ -32,7 +32,7 @@ else
 		verify-sig? ( https://github.com/streamlink/${PN}/releases/download/${PV}/${P}.tar.gz.asc )
 	"
 
-	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+	KEYWORDS="amd64 ~arm ~arm64 ~x86"
 
 	BDEPEND+=" verify-sig? ( sec-keys/openpgp-keys-streamlink )"
 fi
@@ -72,6 +72,6 @@ BDEPEND+="
 	')
 "
 
-EPYTEST_PLUGINS=( pytest-trio freezegun requests-mock )
+EPYTEST_PLUGINS=( pytest-trio requests-mock )
 
 distutils_enable_tests pytest
