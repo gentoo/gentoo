@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+output_log="/dev/null"
+error_log="/var/log/alertmanager-irc-relay_error.log"
+
+name="alertmanager-irc-relay"
+command="/usr/bin/alertmanager-irc-relay"
+command_args="--config=/etc/alertmanager-irc-relay/config.yml"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+required_files="/etc/alertmanager-irc-relay/config.yml"
+retry="${retry:-TERM/60/KILL/5}"
+start_stop_daemon_args="${SSD_OPTS}"
+
+depend() {
+	need localmount
+	after net.lo loopback
+}

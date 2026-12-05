@@ -1,0 +1,37 @@
+[Unit]
+Description=Send Prometheus Alerts to IRC using Webhooks
+Documentation=https://github.com/google/alertmanager-irc-relay
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+LoadCredential=config.yml:/etc/alertmanager-irc-relay/config.yml
+ExecStart=/usr/bin/alertmanager-irc-relay --config=%d/config.yml
+Restart=on-failure
+RestartSec=30s
+
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
