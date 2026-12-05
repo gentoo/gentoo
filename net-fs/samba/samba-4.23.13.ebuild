@@ -162,8 +162,6 @@ WAF_BINARY="${S}/buildtools/bin/waf"
 SHAREDMODS=""
 
 pkg_setup() {
-	# Package fails to build with distcc
-	export DISTCC_DISABLE=1
 	export PYTHONHASHSEED=1
 
 	python-single-r1_pkg_setup
