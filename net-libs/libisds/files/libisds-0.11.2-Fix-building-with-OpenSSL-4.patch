@@ -1,0 +1,96 @@
+From c00490bb95a78de6a62ce2969049b501b5ed4c35 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Petr=20P=C3=ADsa=C5=99?= <petr.pisar@atlas.cz>
+Date: Sat, 5 Dec 2026 17:49:51 +0100
+Subject: [PATCH] Fix building with OpenSSL >= 4
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+When configured with --enable-openssl-backend and having OpenSSL 4 installed, the compilation failed with:
+
+    crypto_openssl.c: In function ‘_isds_extract_cms_data’:
+    crypto_openssl.c:231:26: error: invalid use of incomplete typedef ‘ASN1_OCTET_STRING’ {aka ‘struct asn1_string_st’}
+      231 |     *data = malloc((*pos)->length);
+	  |                          ^~
+    crypto_openssl.c:236:26: error: invalid use of incomplete typedef ‘ASN1_OCTET_STRING’ {aka ‘struct asn1_string_st’}
+      236 |     *data_length = (*pos)->length;
+	  |                          ^~
+    crypto_openssl.c:237:25: error: invalid use of incomplete typedef ‘ASN1_OCTET_STRING’ {aka ‘struct asn1_string_st’}
+      237 |     memcpy(*data, (*pos)->data, (*pos)->length);
+	  |                         ^~
+    crypto_openssl.c:237:39: error: invalid use of incomplete typedef ‘ASN1_OCTET_STRING’ {aka ‘struct asn1_string_st’}
+      237 |     memcpy(*data, (*pos)->data, (*pos)->length);
+	  |                                       ^~
+
+The cause is that OpenSSL 4 made ASN1_OCTET_STRING structure opaque and
+supplied functions for accessing its content. This patch adapts to the
+change.
+
+Note that OpenSSL 4.1.0 deprecated ASN1_STRING_length() which this patch
+also addresses.
+---
+ src/crypto_openssl.c | 29 ++++++++++++++++++++++++++---
+ 1 file changed, 26 insertions(+), 3 deletions(-)
+
+diff --git a/src/crypto_openssl.c b/src/crypto_openssl.c
+index 1485f69..441db0d 100644
+--- a/src/crypto_openssl.c
++++ b/src/crypto_openssl.c
+@@ -8,6 +8,9 @@
+ #include <openssl/evp.h>
+ #include <openssl/pkcs7.h>
+ #include <openssl/x509.h>
++#if OPENSSL_VERSION_NUMBER < 0x40100000L
++#include <stdint.h>
++#endif
+ 
+ #include "isds_priv.h"
+ #include "utils.h"
+@@ -17,7 +20,25 @@
+ #  define SHA1_DIGEST_LENGTH 20
+ #endif /* !SHA1_DIGEST_LENGTH */
+ 
++#if OPENSSL_VERSION_NUMBER < 0x40100000L
++static size_t ASN1_STRING_get_length(const ASN1_STRING *x) {
++    int length;
++#if OPENSSL_VERSION_NUMBER < 0x40000000L
++    length = x->length;
++#else
++    length = ASN1_STRING_length(x);
++#endif
++    if (length < 0 || length > SIZE_MAX)
++        return 0;
++    return (size_t)length;
++}
++#endif
++
+ #if OPENSSL_VERSION_NUMBER < 0x10100000L
++static const char *ASN1_STRING_get0_data(const ASN1_STRING *x) {
++    return x->data;
++}
++
+ static EVP_MD_CTX *EVP_MD_CTX_new(void) {
+     EVP_MD_CTX *mdctx = malloc(sizeof(*mdctx));
+     if (NULL != mdctx) {
+@@ -228,13 +249,15 @@ _hidden isds_error _isds_extract_cms_data(struct isds_ctx *context,
+         goto fail;
+     }
+ 
+-    *data = malloc((*pos)->length);
++    *data_length = ASN1_STRING_get_length(*pos);
++    if (0 != *data_length)
++        *data = malloc(*data_length);
+     if (NULL == *data) {
++        *data_length = 0;
+         retval = IE_NOMEM;
+         goto fail;
+     }
+-    *data_length = (*pos)->length;
+-    memcpy(*data, (*pos)->data, (*pos)->length);
++    memcpy(*data, ASN1_STRING_get0_data(*pos), *data_length);
+ 
+     CMS_ContentInfo_free(cms_ci); cms_ci = NULL;
+ 
+-- 
+2.56.1
+
