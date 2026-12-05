@@ -1,0 +1,21 @@
+[Unit]
+Description=Prometheus exporter for apache metrics
+Documentation=https://github.com/Lusitaniae/apache_exporter
+Wants=network-online.target
+After=network-online.target apache2.service
+
+[Service]
+Type=simple
+User=apache_exporter
+Group=apache_exporter
+Restart=on-failure
+ExecStart=/usr/bin/apache_exporter
+
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
