@@ -45,13 +45,14 @@ RDEPEND="
 "
 # Clang needed for bindgen
 BDEPEND="
+	dev-libs/capnproto
+	virtual/pkgconfig
 	$(llvm_gen_dep '
 		llvm-core/clang:${LLVM_SLOT}
 	')
 	test? (
 		app-crypt/sequoia-sq
 	)
-	virtual/pkgconfig
 "
 
 QA_FLAGS_IGNORED="usr/bin/gpg-sq usr/bin/gpgv-sq"
