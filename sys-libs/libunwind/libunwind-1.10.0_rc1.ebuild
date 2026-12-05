@@ -57,6 +57,10 @@ MULTILIB_WRAPPED_HEADERS=(
 	/usr/include/libunwind-x86_64.h
 )
 
+PATCHES=(
+	"${FILESDIR}"/${P}-check-namespace-absolute-syms.patch
+)
+
 multilib_src_configure() {
 	local emesonargs=(
 		# cxx_exceptions: always enable it, headers provide the interface

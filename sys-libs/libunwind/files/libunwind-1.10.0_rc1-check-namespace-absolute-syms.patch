@@ -1,0 +1,42 @@
+https://github.com/libunwind/libunwind/pull/1130
+
+From f3ae1c7bf320ecea779b71949627e6a70ace380d Mon Sep 17 00:00:00 2001
+From: Matt Turner <mattst88@gmail.com>
+Date: Fri, 4 Dec 2026 22:50:59 -0500
+Subject: [PATCH] tests: ignore absolute symbols in check-namespace.sh
+
+Linking with -Wl,--defsym=__gentoo_check_ldflags__=0 in LDFLAGS, as
+Gentoo's tinderbox does to check that LDFLAGS are respected, adds an
+absolute symbol to the libraries, which check-namespace.sh reports:
+
+    ERROR: Extraneous symbols:
+  0000000000000000 A __gentoo_check_ldflags__
+
+libunwind defines no absolute symbols, so any it exports come from the
+link command line rather than the sources. Leave them out of the check.
+
+Bug: https://bugs.gentoo.org/987679
+---
+ tests/check-namespace.sh.in | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/tests/check-namespace.sh.in b/tests/check-namespace.sh.in
+index be63298e..661f413d 100644
+--- a/tests/check-namespace.sh.in
++++ b/tests/check-namespace.sh.in
+@@ -78,6 +78,12 @@ fetch_symtab () {
+ 	symtab=`echo "$symtab" | grep -v "^${line}"\$`
+     done;
+     IFS="$saved_IFS"
++
++    #
++    # libunwind defines no absolute symbols; any present come from the
++    # link command line, e.g. -Wl,--defsym=foo=0 in LDFLAGS.
++    #
++    symtab=`echo "$symtab" | grep -v '^[0-9a-fA-F]* A '`
+ }
+ 
+ ignore () {
+-- 
+2.56.1
+
