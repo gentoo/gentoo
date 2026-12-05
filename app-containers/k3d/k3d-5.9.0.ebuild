@@ -24,7 +24,7 @@ src_compile() {
 		-X "github.com/k3d-io/k3d/v5/version.Version=v${PV}"
 		-X "github.com/k3d-io/k3d/v5/version.K3sVersion=${K3D_K3S_TAG}"
 	)
-	local -x GOWORK="" CGO_ENABLED=1
+	local -x GOWORK=off CGO_ENABLED=1
 	ego build -ldflags "${ldflags[*]}" -o bin/k3d
 
 	einfo "generating shell completion files"
