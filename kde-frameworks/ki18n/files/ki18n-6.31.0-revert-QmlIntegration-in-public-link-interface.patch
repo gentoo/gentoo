@@ -1,0 +1,49 @@
+Source: https://invent.kde.org/frameworks/ki18n/-/merge_requests/190
+
+From 314d4de2804fd2a69c2d896db7fe34985589ef93 Mon Sep 17 00:00:00 2001
+From: "Friedrich W. H. Kossebau" <kossebau@kde.org>
+Date: Mon, 30 Nov 2026 15:48:22 +0100
+Subject: [PATCH] Revert "KF6I18nQml: list Qt6::QmlIntegration in public link
+ interface"
+
+This reverts commit ae77c7139ccd75d508efccee2eff1db203457b75.
+
+(cherry picked from commit 480c3a3799bc738d2f7423c1916a7085de018aa2)
+---
+ src/i18n-qml/CMakeLists.txt | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/src/i18n-qml/CMakeLists.txt b/src/i18n-qml/CMakeLists.txt
+index 2b3d08a..2ad7aa8 100644
+--- a/src/i18n-qml/CMakeLists.txt
++++ b/src/i18n-qml/CMakeLists.txt
+@@ -44,7 +44,13 @@ target_include_directories(KF6I18nQml
+ target_link_libraries(KF6I18nQml
+     PUBLIC
+         Qt6::Core
+-        Qt6::QmlIntegration
++        # Qt6::QmlIntegration not in public link interface on purpose for now,
++        # as KF6I18nQml shares the CMake config file with KF6I18n and many consumers only use the latter,
++        # which then would have to also provide Qt6QmlIntegration development files for the build just for this.
++        # Listing it in the public interface without ensuring the target by the CMake config file can
++        # trigger CMake failing over "target was not found" when checking for linked libraries their
++        # targets as listed in IMPORTED_LINK_DEPENDENT_LIBRARIES_<build>.
++        # TODO: introduce separate CMake config file for KF6I18nQml
+     PRIVATE
+         KF6I18n
+         Qt6::Qml
+@@ -71,10 +77,8 @@ install(FILES
+ ecm_add_installed_library_check(KF6I18nQml
+     PACKAGE_NAME "KF6I18n"
+     PACKAGE_TARGET_NAMESPACE "KF6::"
+-    # CMake config file shared with KF6I18n, many consumers only use that
+-    # would not prefer to have CMake config file still check for Qt6QmlIntegration
+-    # TODO: itnroduce separate CMake config file for KF6I18nQml
+     EXTRA_DEPENDENCIES Qt6QmlIntegration ${REQUIRED_QT_VERSION}
++    EXTRA_LINK_LIBRARIES Qt6::QmlIntegration
+ )
+ 
+ ecm_installed_library_check_include_strings(KF6I18nQml
+-- 
+2.56.1
+
