@@ -1,11 +1,11 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..13} )
+PYTHON_COMPAT=( python3_{12..15} )
 
-inherit autotools eapi9-ver git-r3 python-any-r1
+inherit autotools git-r3 python-any-r1
 
 DESCRIPTION="Programmable Completion for bash"
 HOMEPAGE="https://github.com/scop/bash-completion"
@@ -20,6 +20,7 @@ RDEPEND="
 	>=app-shells/bash-4.3_p30-r1:0
 	sys-apps/miscfiles
 	!<app-text/tree-2.1.1-r1
+	!!<=net-fs/mc-2025.04.16.18.13.26-r0
 "
 BDEPEND="
 	test? (
@@ -35,10 +36,6 @@ PDEPEND="
 	>=app-shells/gentoo-bashcomp-20140911
 "
 
-PATCHES=(
-	"${FILESDIR}"/${PN}-2.14.0-optimize-kernel-modules.patch
-)
-
 strip_completions() {
 	# Remove unwanted completions.
 	local strip_completions=(
@@ -52,17 +49,16 @@ strip_completions() {
 		# Installed in app-editors/vim-core
 		xxd
 
-		# Now-dead symlinks to deprecated completions
-		hd ncal
-
-		# Now installed by patchutils
-		interdiff
+		# For GNU mailman, which isn't packaged. If mailman isn't installed,
+		# it triggers a QA warning.
+		arch
 	)
 
-	rm -v "${strip_completions[@]/#/${ED}/usr/share/bash-completion/completions/}" || die
-
-	# remove deprecated completions (moved to other packages)
-	rm "${ED}"/usr/share/bash-completion/completions/_* || die
+	local file
+	for file in "${strip_completions[@]}"; do
+		rm "${ED}"/usr/share/bash-completion/completions-core/${file}.bash ||
+			die "stripping ${file} failed"
+	done
 }
 
 python_check_deps() {
@@ -105,6 +101,11 @@ src_test() {
 		test/t/test_vi.py::TestVi::test_2
 		test/t/test_xmlwf.py::TestXmlwf::test_2 #bug 886159
 		test/t/test_xrandr.py::TestXrandr::test_output_filter
+		test/t/unit/test_unit_dequote.py
+		test/t/test_sudo.py::TestSudo::test_1 #bug 935400
+		test/t/test_xfreerdp.py::TestXfreerdp::test_6 #bug 935400
+		test/t/unit/test_unit_command_offset.py::TestUnitCommandOffset::test_cmd_quoted #bug 931744
+		test/t/test_make.py::TestMake::test_6 #bug 931744
 	)
 	local EPYTEST_IGNORE=(
 		# stupid test that async tests work
@@ -119,6 +120,9 @@ src_test() {
 	local -x NETWORK=none
 	local -x PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 	local -x PYTEST_PLUGINS=xdist.plugin
+	# set by profiles/base/make.defaults,  "grep _comp" matches in
+	# test_unit_load.py::TestCompLoad::test_allexport
+	export -n gl_cv_compiler_check_decl_option
 	emake -C completions check
 	epytest
 }
@@ -136,8 +140,8 @@ src_install() {
 	# install the python completions for all targets, bug #622892
 	local TARGET
 	for TARGET in "${PYTHON_COMPAT[@]}"; do
-		if [[ ! -e "${ED}"/usr/share/bash-completion/completions/${TARGET/_/.} ]]; then
-			dosym python "${ED}"/usr/share/bash-completion/completions/${TARGET/_/.}
+		if [[ ! -e "${ED}"/usr/share/bash-completion/completions-core/${TARGET/_/.}.bash ]]; then
+			dosym python.bash /usr/share/bash-completion/completions-core/${TARGET/_/.}.bash
 		fi
 	done
 
@@ -149,19 +153,6 @@ src_install() {
 }
 
 pkg_postinst() {
-	if ver_replacing -lt 2.1-r90; then
-		ewarn "For bash-completion autoloader to work, all completions need to"
-		ewarn "be installed in /usr/share/bash-completion/completions. You may"
-		ewarn "need to rebuild packages that installed completions in the old"
-		ewarn "location. You can do this using:"
-		ewarn
-		ewarn "$ find ${EPREFIX}/usr/share/bash-completion -maxdepth 1 -type f '!' -name 'bash_completion' -exec emerge -1v {} +"
-		ewarn
-		ewarn "After the rebuild, you should remove the old setup symlinks:"
-		ewarn
-		ewarn "$ find ${EPREFIX}/etc/bash_completion.d -type l -delete"
-	fi
-
 	if has_version 'app-shells/zsh'; then
 		elog
 		elog "If you are interested in using the provided bash completion functions with"
