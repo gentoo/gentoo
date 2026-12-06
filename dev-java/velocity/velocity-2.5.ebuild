@@ -24,7 +24,6 @@ CP_DEPEND="
 
 DEPEND="
 	${CP_DEPEND}
-	>=dev-java/commons-io-2.17.0:1
 	>=virtual/jdk-1.8:*
 	test? (
 		>=dev-db/hsqldb-2.4.1:0
@@ -40,7 +39,6 @@ RDEPEND="
 JAVACC_SLOT="7.0.13"
 BDEPEND="dev-java/javacc:${JAVACC_SLOT}"
 
-JAVA_CLASSPATH_EXTRA="commons-io-1"
 PATCHES=( "${FILESDIR}"/velocity-2.5-skipFailingTests.patch )
 
 JAVA_RESOURCE_DIRS="src/main/resources"
