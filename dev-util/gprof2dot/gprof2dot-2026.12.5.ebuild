@@ -17,7 +17,7 @@ HOMEPAGE="
 
 LICENSE="LGPL-3+"
 SLOT="0"
-KEYWORDS="amd64"  # ~x86 dropped for dev-python/jsonschema
+KEYWORDS="amd64 ~x86"
 IUSE="test"
 
 DEPEND="
