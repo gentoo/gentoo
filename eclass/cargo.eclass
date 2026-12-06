@@ -594,14 +594,16 @@ cargo_src_unpack() {
 }
 
 # @FUNCTION: cargo_live_src_unpack
+# @USAGE: <path/to/Cargo.toml>
 # @DESCRIPTION:
-# Runs 'cargo fetch' and vendors downloaded crates for offline use, used in live ebuilds.
+# Runs 'cargo fetch --manifest-path ${S}/Cargo.toml' and vendors downloaded crates for offline use, used in live ebuilds.
 # NOTE: might require passing --frozen to cargo_src_configure if git dependencies are used.
 cargo_live_src_unpack() {
 	debug-print-function ${FUNCNAME} "$@"
 
 	[[ "${PV}" == *9999* ]] || die "${FUNCNAME} only allowed in live/9999 ebuilds"
 	[[ "${EBUILD_PHASE}" == unpack ]] || die "${FUNCNAME} only allowed in src_unpack"
+	[[ $# -gt 1 ]] && die "Usage: cargo_live_src_unpack [path_to_Cargo.toml]"
 
 	_cargo_check_initialized
 
@@ -652,13 +654,16 @@ cargo_live_src_unpack() {
 	addwrite "${ECARGO_REGISTRY_DIR}"
 	export CARGO_HOME="${ECARGO_REGISTRY_DIR}"
 
+	local path=${1:-"${S}/Cargo.toml"}
+	[[ -f ${path} ]] || die "${path} does not exist"
+
 	# Absence of quotes around offline arg is intentional, as cargo bails out if it encounters ''
 	einfo "${CARGO} fetch ${offline:+--offline}"
-	"${CARGO}" fetch ${offline:+--offline} || die #nowarn
+	"${CARGO}" fetch ${offline:+--offline} --manifest-path ${path} || die #nowarn
 
 	# Let cargo copy all required crates to "${WORKDIR}" for offline use in later phases.
 	einfo "${CARGO} vendor ${offline:+--offline} ${ECARGO_VENDOR}"
-	"${CARGO}" vendor ${offline:+--offline} "${ECARGO_VENDOR}" || die #nowarn
+	"${CARGO}" vendor ${offline:+--offline} "${ECARGO_VENDOR}" --manifest-path ${path} || die #nowarn
 
 	# Users may have git checkouts made by cargo.
 	# While cargo vendors the sources, it still needs git checkout to be present.
