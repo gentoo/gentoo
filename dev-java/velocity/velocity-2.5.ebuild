@@ -76,7 +76,7 @@ src_prepare() {
 		-NODE_PACKAGE=org.apache.velocity.runtime.parser.node \
 		-NODE_USES_PARSER=true \
 		-STATIC=false \
-		-OUTPUT_DIRECTORY="${JAVA_SRC_DIR}/org/apache/velocity/runtime/parser/node" \
+		-OUTPUT_DIRECTORY="jjtree-out" \
 		"${S}/src/main/parser/Parser.jjt" \
 		|| die "Code generation via jjtree failed"
 
@@ -88,13 +88,12 @@ src_prepare() {
 		-DEBUG_TOKEN_MANAGER=false \
 		-BUILD_PARSER=true \
 		-TOKEN_MANAGER_USES_PARSER=true \
-		-OUTPUT_DIRECTORY="${JAVA_SRC_DIR}" \
-		"${JAVA_SRC_DIR}/org/apache/velocity/runtime/parser/node/Parser.jj" \
+		-OUTPUT_DIRECTORY="javacc-out" \
+		"jjtree-out/Parser.jj" \
 		|| die "Parser.java code generation via javacc failed"
 
-	# Avoid "error: duplicate class: org.apache.velocity.runtime.parser...."
-	rm -v "${JAVA_SRC_DIR}/CharStream.java" || die "cannot remove 'CharStream.java'"
-	rm -v "${JAVA_SRC_DIR}/ParseException.java" || die "cannot remove 'ParseException.java'"
+	cp --update=none -v jjtree-out/*.java src/main/java/org/apache/velocity/runtime/parser/node || die
+	cp --update=none -v javacc-out/*.java src/main/java/org/apache/velocity/runtime/parser || die
 }
 
 src_test() {
