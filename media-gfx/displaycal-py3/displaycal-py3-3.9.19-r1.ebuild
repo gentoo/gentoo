@@ -24,17 +24,29 @@ KEYWORDS="~amd64"
 RESTRICT="test"
 
 PATCHES=(
-	"${FILESDIR}"/${P}-Fix-build.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/918
+	"${FILESDIR}"/${P}-spdx-license.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/919
+	"${FILESDIR}"/${P}-pep517-setup-py.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/921
+	"${FILESDIR}"/${P}-drop-duplicated-metadata.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/1026
 	"${FILESDIR}"/${P}-pyglet-no-gstreamer.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/1101
+	"${FILESDIR}"/${P}-xrandr-edid-output-name.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/1102
+	"${FILESDIR}"/${P}-nonblocking-xdg-open.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/1124
+	"${FILESDIR}"/${P}-colord-gio-not-found-exception.patch
+	# https://github.com/eoyilmaz/displaycal-py3/pull/1125
+	"${FILESDIR}"/${P}-wheel-duplicate-scripts.patch
 )
 
-DEPEND="
-	dev-python/build[${PYTHON_USEDEP}]
+RDEPEND="
 	dev-python/certifi[${PYTHON_USEDEP}]
 	dev-python/dbus-python[${PYTHON_USEDEP}]
 	dev-python/defusedxml[${PYTHON_USEDEP}]
 	dev-python/distro[${PYTHON_USEDEP}]
-	dev-python/installer[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/pillow[${PYTHON_USEDEP}]
 	dev-python/protobuf[${PYTHON_USEDEP}]
@@ -42,14 +54,15 @@ DEPEND="
 	dev-python/pychromecast[${PYTHON_USEDEP}]
 	>=dev-python/pyglet-2.1.6[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
+	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/send2trash[${PYTHON_USEDEP}]
-	dev-python/wheel[${PYTHON_USEDEP}]
 	>=dev-python/wxpython-4.2.2[${PYTHON_USEDEP}]
 	dev-python/zeroconf[${PYTHON_USEDEP}]
 	>=media-gfx/argyllcms-3.3.0
-	x11-libs/libXxf86vm"
-
-RDEPEND="${DEPEND}"
+	x11-apps/xrandr
+	x11-libs/libX11
+	x11-libs/libXrandr
+"
 
 src_unpack() {
 	default
@@ -62,8 +75,6 @@ src_prepare() {
 	sed -i 's|x-world/x-vrml;||g' \
 		misc/displaycal-vrml-to-x3d-converter.desktop || die
 
-	echo ${PV} >VERSION || die
-
 	distutils-r1_src_prepare
 }
 
@@ -72,12 +83,4 @@ src_install() {
 
 	# Use Gentoo package name for doc folder
 	mv "${ED}/usr/share/doc/${MY_P}" "${ED}/usr/share/doc/${PF}" || die
-}
-
-pkg_postinst() {
-	xdg_pkg_postinst
-}
-
-pkg_postrm() {
-	xdg_pkg_postrm
 }

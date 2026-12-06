@@ -1,0 +1,301 @@
+Stop setup.py from executing packaging/freeze logic on every PEP 517 build.
+
+Backport of the [#911] commits of the upstream PR, without the version bump
+and the CI-only setuptools pin commit.
+
+Upstream PR: https://github.com/eoyilmaz/displaycal-py3/pull/919
+
+diff --git a/.github/workflows/nightly_builds.yml b/.github/workflows/nightly_builds.yml
+index 27a2e4c6..889b2a0a 100644
+--- a/.github/workflows/nightly_builds.yml
++++ b/.github/workflows/nightly_builds.yml
+@@ -83,7 +83,7 @@ jobs:
+       - name: Build DisplayCAL
+         run: |
+           uv build
+-          $version = Get-Content VERSION
++          $version = Get-Content DisplayCAL\VERSION
+           echo "VERSION=$version" >> $env:GITHUB_ENV
+           $wheel_file = Get-ChildItem dist\*.whl | Select-Object -First 1
+           uv pip install --system $wheel_file
+@@ -96,7 +96,7 @@ jobs:
+ 
+       - name: Create INNO script
+         run: |
+-          python setup.py inno
++          python native_build.py inno
+           $iss_file = Get-ChildItem dist\*.iss
+           echo "iss_file=$iss_file"
+ 
+@@ -189,7 +189,7 @@ jobs:
+       - name: Build DisplayCAL
+         run: |
+           uv build --no-build-isolation;
+-          version=$(cat VERSION)
++          version=$(cat DisplayCAL/VERSION)
+           echo "VERSION=${version}" >> $GITHUB_ENV
+           uv pip install --system ./dist/displaycal-${version}-*.whl --force-reinstall;
+ 
+@@ -202,7 +202,7 @@ jobs:
+         run: |
+           # Use x86_64 for Intel or arm64 for Apple Silicon
+           TARGET_ARCH="${{ matrix.architecture == 'x64' && 'x86_64' || 'arm64' }}"
+-          python setup.py py2app --arch=$TARGET_ARCH
++          python native_build.py py2app --arch=$TARGET_ARCH
+ 
+       - name: Force Ad-Hoc Signing
+         run: |
+@@ -222,7 +222,7 @@ jobs:
+ 
+       - name: Build macOS DMG
+         run: |
+-          version=$(cat VERSION)
++          version=$(cat DisplayCAL/VERSION)
+           build_folder=$(ls dist | grep -i py2app.macosx)
+           TARGET_ARCH="${{ matrix.architecture == 'x64' && 'x86_64' || 'arm64' }}"
+ 
+@@ -294,7 +294,7 @@ jobs:
+       - name: Build DisplayCAL wheel
+         run: |
+           uv build
+-          VERSION=$(cat VERSION)
++          VERSION=$(cat DisplayCAL/VERSION)
+           echo "VERSION=${VERSION}" >> $GITHUB_ENV
+ 
+       - name: Create package staging directory
+diff --git a/.github/workflows/release_builds.yml b/.github/workflows/release_builds.yml
+index d01e25c6..14f86f52 100644
+--- a/.github/workflows/release_builds.yml
++++ b/.github/workflows/release_builds.yml
+@@ -78,7 +78,7 @@ jobs:
+       - name: Build DisplayCAL
+         run: |
+           uv build
+-          $version = Get-Content VERSION
++          $version = Get-Content DisplayCAL\VERSION
+           $wheel_file = Get-ChildItem dist\*.whl | Select-Object -First 1
+           uv pip install --system $wheel_file
+           copy misc/net.displaycal.DisplayCAL.appdata.xml dist/net.displaycal.DisplayCAL.appdata.xml
+@@ -87,7 +87,7 @@ jobs:
+         run: python DisplayCAL\freeze.py
+ 
+       - name: Create INNO script
+-        run: python setup.py inno
++        run: python native_build.py inno
+ 
+       - name: Build Windows Installer
+         run: |
+@@ -152,7 +152,7 @@ jobs:
+       - name: Build DisplayCAL
+         run: |
+           uv build --no-build-isolation
+-          version=$(cat VERSION)
++          version=$(cat DisplayCAL/VERSION)
+           uv pip install --system ./dist/displaycal-${version}-*.whl --force-reinstall
+ 
+       - name: Build macOS APP
+@@ -161,7 +161,7 @@ jobs:
+           ARCHFLAGS: "-arch ${{ matrix.architecture == 'x64' && 'x86_64' || 'arm64' }}"
+         run: |
+           TARGET_ARCH="${{ matrix.architecture == 'x64' && 'x86_64' || 'arm64' }}"
+-          python setup.py py2app --arch=$TARGET_ARCH
++          python native_build.py py2app --arch=$TARGET_ARCH
+ 
+       - name: Force Ad-Hoc Signing
+         run: |
+@@ -175,7 +175,7 @@ jobs:
+ 
+       - name: Build macOS DMG
+         run: |
+-          version=$(cat VERSION)
++          version=$(cat DisplayCAL/VERSION)
+           build_folder=$(ls dist | grep -i py2app.macosx)
+           TARGET_ARCH="${{ matrix.architecture == 'x64' && 'x86_64' || 'arm64' }}"
+ 
+@@ -231,7 +231,7 @@ jobs:
+       - name: Build DisplayCAL wheel
+         run: |
+           uv build
+-          VERSION=$(cat VERSION)
++          VERSION=$(cat DisplayCAL/VERSION)
+           echo "VERSION=${VERSION}" >> $GITHUB_ENV
+ 
+       - name: Create package staging directory
+diff --git a/DisplayCAL/setup.py b/DisplayCAL/setup.py
+index 99768ae1..217a6a19 100644
+--- a/DisplayCAL/setup.py
++++ b/DisplayCAL/setup.py
+@@ -15,8 +15,11 @@ preferably use py2exe. Please note that bdist_bbfreeze and py2app
+ 
+ IMPORTANT NOTE:
+ If called from within the installed package, should only be used to
+-uninstall (setup.py uninstall --record=INSTALLED_FILES), otherwise use
+-the wrapper script in the root directory of the source tar.gz/zip
++uninstall (setup.py uninstall --record=INSTALLED_FILES). Otherwise, a
++plain `pip install .`/`python -m build` in the root directory of the
++source tar.gz/zip already routes here through the thin root `setup.py`;
++for native-packaging/freeze commands (py2app, py2exe, bdist_deb, inno,
++0install, ...) use `native_build.py` there instead.
+ 
+ """
+ 
+@@ -1592,6 +1595,7 @@ def setup() -> None:
+                 f"include {NAME}*.pyw",
+                 f"include {NAME}-*.pyw",
+                 f"include {NAME}-*.py",
++                "include native_build.py",
+             ]
+         )
+         for _datadir, datafiles in attrs.get("data_files", []):
+diff --git a/Makefile b/Makefile
+index 145acd02..00a72a6e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -63,12 +63,12 @@ clean-all: clean
+ 	-rm -Rf $(VIRTUALENV_DIR)
+ 
+ html:
+-	./setup.py readme
++	./native_build.py readme
+ 
+ py2app:
+ 	@printf "\n\033[36m--- $@: Generating macOS APP ---\033[0m\n"
+ 	@source ./$(VIRTUALENV_DIR)/bin/activate; \
+-	ACOSX_DEPLOYMENT_TARGE=11.0 ARCHFLAGS="-arch $(TARGET_ARCH)" python setup.py py2app --arch=$(TARGET_ARCH); \
++	ACOSX_DEPLOYMENT_TARGE=11.0 ARCHFLAGS="-arch $(TARGET_ARCH)" python native_build.py py2app --arch=$(TARGET_ARCH); \
+ 	for APP_PATH in dist/*/DisplayCAL-*/*.app; do \
+ 		echo "Signing $$APP_PATH..."; \
+ 		find "$$APP_PATH" -type f -name "*.dylib" -exec codesign --remove-signature {} +; \
+diff --git a/docs/install_instructions_macos.md b/docs/install_instructions_macos.md
+index cc421f32..b72cb846 100644
+--- a/docs/install_instructions_macos.md
++++ b/docs/install_instructions_macos.md
+@@ -162,7 +162,7 @@ source ./.venv/bin/activate
+ Now you can generate the app:
+ 
+ ```shell
+-python setup.py py2app
++python native_build.py py2app
+ ```
+ 
+ That should generate a folder under `dist` with a name similar to
+diff --git a/docs/install_instructions_windows.md b/docs/install_instructions_windows.md
+index 67f122ed..d595c143 100644
+--- a/docs/install_instructions_windows.md
++++ b/docs/install_instructions_windows.md
+@@ -186,7 +186,7 @@ To build the installer for your own use you can follow these steps:
+ 4- Generate the Inno Setup script:
+ 
+    ```shell
+-   python setup.py inno
++   python native_build.py inno
+    ```
+ 
+    This will generate a file called `DisplayCAL-Setup-py2exe.win-amd64-py3.11.iss`
+diff --git a/misc/flatpak/net.displaycal.DisplayCAL.yml b/misc/flatpak/net.displaycal.DisplayCAL.yml
+index f61b6ad3..3262e084 100644
+--- a/misc/flatpak/net.displaycal.DisplayCAL.yml
++++ b/misc/flatpak/net.displaycal.DisplayCAL.yml
+@@ -116,15 +116,7 @@ modules:
+         - --share=network
+     build-commands:
+       - pip3 install --prefix=/app -r requirements.txt
+-      # A direct `pip install .` invokes setup.py's bdist_wheel path only, but
+-      # setup.py's data_files logic (DisplayCAL/setup.py's doc/copyright/
+-      # appdata entries) is only populated as a side effect of the `sdist`
+-      # command (see setup.py's `buildservice`/`create_appdata` flags), which
+-      # bdist_wheel alone never triggers. `python -m build`'s default
+-      # (sdist-then-wheel-from-sdist) two-phase build is what actually
+-      # generates and bundles dist/copyright and the appdata.xml first, same
+-      # as `uv build` does for the other CI jobs.
+-      - python3 -m build --no-isolation --outdir dist .
++      - python3 -m build --wheel --no-isolation --outdir dist .
+       - pip3 install --prefix=/app --no-build-isolation dist/displaycal-*.whl
+       # displaycal-apply-profiles has no pip console-script entry point (it's
+       # dispatched via argv[0] sniffing in DisplayCAL/main.py, wired up only
+diff --git a/setup.py b/native_build.py
+similarity index 100%
+rename from setup.py
+rename to native_build.py
+diff --git a/pyproject.toml b/pyproject.toml
+index 26948b2a..1a325c73 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -127,7 +127,7 @@ DisplayCAL = [
+ [tool.setuptools.dynamic]
+ dependencies = { file = ["requirements.txt"] }
+ optional-dependencies.test = { file = ["requirements-dev.txt"] }
+-version = { file = ["VERSION"] }
++version = { file = ["DisplayCAL/VERSION"] }
+ 
+ [tool.black]
+ line-length = 88
+diff --git a/setup.py b/setup.py
+new file mode 100644
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,64 @@
++#!/usr/bin/env python3
++"""Thin PEP 517 entry point.
++
++setuptools' `build_meta` backend execs whatever file is literally named
++`setup.py` on every build hook call, so this file has to exist and has to
++route to the real, distutils-based `DisplayCAL.setup.setup()`: that is
++where `data_files` (desktop entries, icons, man pages, the appdata.xml
++and copyright templates, ...) is actually assembled, pyproject.toml has
++no declarative equivalent for it.
++
++Unlike the old `setup.py` (now `native_build.py`), this file does not
++sniff `sys.argv` for native-packaging/freeze commands (`py2app`,
++`py2exe`, `bdist_deb`, `inno`, `0install`, ...), those are only reachable
++by invoking `native_build.py` directly. Its only other job is making
++sure the couple of `dist/` files that `DisplayCAL/setup.py`'s
++`data_files` unconditionally references (`dist/copyright` and the
++appdata.xml) exist before the real build runs.
++
++`native_build.py`'s `buildservice` flag also generates the copyright
++file, but as a side effect of a much bigger "create RPM/DEB/PKGBUILD
++control files" block that needs template files not worth requiring
++here, so the copyright file is generated directly instead, reusing
++`native_build.py`'s own `replace_placeholders()`. Only the `appdata`
++flag (safe on its own, no extra template requirements) is reused for
++the appdata.xml.
++"""
++
++import sys
++import time
++from pathlib import Path
++
++pydir = Path(__file__).resolve().parent
++
++sys.path.insert(0, str(pydir / "DisplayCAL"))
++sys.path.insert(1, str(pydir))
++
++
++def setup() -> None:
++    """Ensure the dist/ template files exist, then run the real build."""
++    import native_build
++
++    argv = sys.argv
++    try:
++        sys.argv = [argv[0], "appdata"]
++        native_build.setup()
++    finally:
++        sys.argv = argv
++
++    # native_build.setup() just populated NAME/DOMAIN/AUTHOR/... as module
++    # globals (used by replace_placeholders()'s template mapping), so this
++    # has to run after it, not before.
++    native_build.replace_placeholders(
++        pydir / "misc" / "debian.copyright",
++        pydir / "dist" / "copyright",
++        int(time.time()),
++    )
++
++    from DisplayCAL.setup import setup as real_setup
++
++    real_setup()
++
++
++if __name__ == "__main__":
++    setup()

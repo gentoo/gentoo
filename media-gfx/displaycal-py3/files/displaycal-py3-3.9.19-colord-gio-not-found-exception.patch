@@ -1,0 +1,121 @@
+Recognize colord `NotFound` errors raised by Gio as `CDObjectNotFoundError`.
+
+Tests are omitted. The `contextlib` import is kept, as 3.9.19 still uses it.
+
+Upstream PR: https://github.com/eoyilmaz/displaycal-py3/pull/1124
+
+diff --git a/DisplayCAL/colord.py b/DisplayCAL/colord.py
+index a279ef9d..4be2c7dc 100644
+--- a/DisplayCAL/colord.py
++++ b/DisplayCAL/colord.py
+@@ -29,7 +29,12 @@ else:
+     cancellable = Gio.Cancellable.new()
+ 
+ from DisplayCAL import localization as lang
+-from DisplayCAL.util_dbus import BUSTYPE_SYSTEM, DBusException, DBusObject
++from DisplayCAL.util_dbus import (
++    BUSTYPE_SYSTEM,
++    DBusException,
++    DBusObject,
++    get_dbus_error_name,
++)
+ from DisplayCAL.util_os import which
+ from DisplayCAL.util_str import safe_str
+ 
+@@ -276,6 +281,8 @@ def device_id_from_edid_hash(edid: dict, query: bool = False) -> None | str:
+         try:
+             device = Device(find("device-by-property", ["OutputEdidMd5", edid["hash"]]))
+             device_id = device.properties.get("DeviceId")
++        except CDObjectNotFoundError:
++            pass
+         except CDError as exception:
+             warnings.warn(safe_str(exception), Warning, stacklevel=2)
+         else:
+@@ -310,8 +317,8 @@ def find(what: str, search: str | list) -> str:
+     try:
+         return getattr(Colord, "find_" + method_name)(*search)
+     except Exception as exception:
+-        if hasattr(exception, "get_dbus_name"):
+-            if exception.get_dbus_name() == "org.freedesktop.ColorManager.NotFound":
++        if dbus_name := get_dbus_error_name(exception):
++            if dbus_name == "org.freedesktop.ColorManager.NotFound":
+                 raise CDObjectNotFoundError(safe_str(exception)) from exception
+             raise CDObjectQueryError(safe_str(exception)) from exception
+         raise CDError(safe_str(exception)) from exception
+@@ -559,9 +566,14 @@ def install_profile_with_dbus(
+     cdprofile = None
+ 
+     # Query colord for profile
+-    with contextlib.suppress(CDObjectQueryError):
++    try:
+         cdprofile = get_object_path(profile_id, "profile")
+-        # If profile not found, it will raise a CDObjectQueryError
++    except CDObjectNotFoundError:
++        # Profile not registered yet, it will be imported below
++        pass
++    except CDObjectQueryError as exception:
++        # Importing may still work, but don't hide the actual problem
++        logfn(exception)
+ 
+     if not (colormgr := which("colormgr")):
+         raise CDError("'colormgr' helper program not found!")
+diff --git a/DisplayCAL/icc_profile.py b/DisplayCAL/icc_profile.py
+index 965d9153..9793ad8a 100644
+--- a/DisplayCAL/icc_profile.py
++++ b/DisplayCAL/icc_profile.py
+@@ -2256,7 +2256,7 @@ def _colord_get_display_profile(
+         try:
+             profile = colord.get_default_profile(device_id)
+             profile_path = profile.properties.get("Filename")
+-        except colord.CDObjectQueryError:
++        except colord.CDObjectNotFoundError:
+             # Device ID was not found, try next one
+             continue
+         except colord.CDError as exception:
+diff --git a/DisplayCAL/util_dbus.py b/DisplayCAL/util_dbus.py
+index fe762da2..cc8ef0e2 100644
+--- a/DisplayCAL/util_dbus.py
++++ b/DisplayCAL/util_dbus.py
+@@ -211,6 +211,20 @@ class DBusObject:
+         return XMLDict(xml)
+ 
+ 
++def get_dbus_error_name(exception: Exception) -> None | str:
++    """Return the remote D-Bus error name for an exception, if available."""
++    if hasattr(exception, "get_dbus_name"):
++        return exception.get_dbus_name()
++    if (
++        sys.platform not in ("darwin", "win32")
++        and USE_GI
++        and isinstance(exception, GLib.Error)
++        and Gio.dbus_error_is_remote_error(exception)
++    ):
++        return Gio.dbus_error_get_remote_error(exception)
++    return None
++
++
+ class DBusObjectError(DBusException):
+     """Custom exception class for D-Bus object errors.
+ 
+@@ -220,7 +234,7 @@ class DBusObjectError(DBusException):
+     """
+ 
+     def __init__(self, exception: Exception, bus_name: None | str = None) -> None:
+-        self._dbus_error_name = getattr(exception, "get_dbus_name", lambda: None)()
++        self._dbus_error_name = get_dbus_error_name(exception)
+         if self._dbus_error_name == "org.freedesktop.DBus.Error.ServiceUnknown":
+             exception = f"{exception}: {bus_name}"
+         DBusException.__init__(self, safe_str(exception))
+diff --git a/DisplayCAL/worker.py b/DisplayCAL/worker.py
+index 9dd4e8f2..8bd0f407 100644
+--- a/DisplayCAL/worker.py
++++ b/DisplayCAL/worker.py
+@@ -11048,7 +11048,7 @@ BEGIN_DATA
+             # Check if profile already exists in database
+             try:
+                 colord.get_object_path("icc-" + hexlify(profile.ID).decode(), "profile")
+-            except colord.CDObjectQueryError:
++            except colord.CDObjectNotFoundError:
+                 # Profile not in database
+                 pass
+             except colord.CDError as exception:
