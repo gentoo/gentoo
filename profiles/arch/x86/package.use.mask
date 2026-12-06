@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Matthew Turnbull <sparky@bluefang-logic.com> (2026-12-13)
+# gui-libs/gtk4-layer-shell is not keyworded here
+gnome-extra/cinnamon wayland
+
 # Florian Schmaus <flow@gentoo.org> (2026-12-01)
 # Xen builds OVMF only for x86_64. Bug #680292
 app-emulation/xen-tools ovmf
