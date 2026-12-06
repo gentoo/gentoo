@@ -4,6 +4,8 @@
 EAPI=8
 
 CRATES="
+	addr2line@0.25.1
+	adler2@2.0.1
 	aho-corasick@1.1.4
 	android_system_properties@0.1.5
 	anstream@1.0.0
@@ -15,10 +17,10 @@ CRATES="
 	arbitrary@1.4.2
 	ascii@1.1.0
 	autocfg@1.5.1
+	backtrace@0.3.76
 	bindgen@0.72.1
-	bitfield@0.14.0
-	bitflags@1.3.2
 	bitflags@2.13.0
+	block-buffer@0.12.1
 	bumpalo@3.19.1
 	bytemuck@1.25.0
 	bytemuck_derive@1.10.2
@@ -26,8 +28,10 @@ CRATES="
 	cexpr@0.6.0
 	cfg-if@1.0.4
 	cfg_aliases@0.2.1
+	chacha20@0.10.2
 	chrono@0.4.45
 	chunked_transfer@1.5.0
+	cipher@0.5.2
 	clang-sys@1.8.1
 	clap@4.6.1
 	clap_builder@4.6.0
@@ -35,10 +39,16 @@ CRATES="
 	clap_derive@4.6.1
 	clap_lex@1.1.0
 	clipboard-win@5.4.1
+	cmov@0.5.4
 	colorchoice@1.0.5
 	core-foundation-sys@0.8.7
+	cpufeatures@0.3.1
+	crc32c@0.6.9
 	crossterm@0.29.0
+	crypto-common@0.2.2
+	ctutils@0.4.2
 	derive_arbitrary@1.4.2
+	digest@0.11.3
 	dissimilar@1.0.11
 	document-features@0.2.12
 	either@1.16.0
@@ -48,27 +58,32 @@ CRATES="
 	errno@0.3.14
 	error-code@3.3.2
 	fd-lock@4.0.4
-	fiemap@0.2.0
 	find-msvc-tools@0.1.9
-	fuser@0.17.0
 	getrandom@0.4.3
+	gimli@0.32.3
 	glob@0.3.3
 	hashbrown@0.17.1
 	heck@0.5.0
 	hermit-abi@0.3.9
+	hmac@0.13.0
 	home@0.5.11
 	httpdate@1.0.3
+	hybrid-array@0.4.15
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
 	indexmap@2.14.0
+	inout@0.2.6
 	io-lifetimes@1.0.11
+	io-uring@0.7.16
 	is_terminal_polyfill@1.70.2
 	itertools@0.12.1
 	itoa@1.0.18
 	js-sys@0.3.85
 	libc@0.2.189
 	libloading@0.8.5
+	libm@0.2.16
 	libudev-sys@0.1.4
+	linux-keyutils@0.2.5
 	linux-raw-sys@0.12.1
 	litrs@1.0.0
 	lock_api@0.4.14
@@ -76,13 +91,14 @@ CRATES="
 	memchr@2.8.3
 	memoffset@0.9.1
 	minimal-lexical@0.2.1
+	miniz_oxide@0.8.9
 	mio@1.2.1
 	nibble_vec@0.1.0
 	nix@0.30.1
 	nom@7.1.3
-	num-traits@0.2.19
 	num_enum@0.7.5
 	num_enum_derive@0.7.5
+	object@0.37.3
 	once_cell@1.21.4
 	once_cell_polyfill@1.70.2
 	owo-colors@4.1.0
@@ -90,8 +106,9 @@ CRATES="
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
 	paste-test-suite@0.0.0
-	paste@1.0.15
+	pbkdf2@0.13.0
 	pkg-config@0.3.33
+	poly1305@0.9.1
 	prettyplease@0.2.37
 	proc-macro-crate@3.5.0
 	proc-macro2@1.0.106
@@ -106,16 +123,21 @@ CRATES="
 	regex@1.12.4
 	rustc-demangle@0.1.27
 	rustc-hash@2.1.2
+	rustc_version@0.4.1
 	rustix@1.1.4
 	rustversion@1.0.22
 	rustyline@17.0.2
+	salsa20@0.11.0
 	scopeguard@1.2.0
+	scrypt@0.12.0
+	semver@1.0.28
 	serde@1.0.228
 	serde_core@1.0.228
 	serde_derive@1.0.228
 	serde_json@1.0.150
 	serde_spanned@1.1.1
 	serde_test@1.0.177
+	sha2@0.11.0
 	shlex@1.3.0
 	shlex@2.0.1
 	signal-hook-mio@0.2.5
@@ -136,10 +158,13 @@ CRATES="
 	toml_parser@1.1.2+spec-1.1.0
 	toml_writer@1.1.1+spec-1.1.0
 	trybuild@1.0.116
+	twox-hash@2.1.5
+	typenum@1.20.1
 	udev@0.9.3
 	unicode-ident@1.0.24
 	unicode-segmentation@1.13.3
 	unicode-width@0.2.2
+	universal-hash@0.6.1
 	utf8parse@0.2.2
 	uuid@1.23.4
 	wasi@0.11.1+wasi-snapshot-preview1
@@ -196,7 +221,7 @@ CRATES="
 	zmij@1.0.21
 "
 
-LLVM_COMPAT=( {17..21} )
+LLVM_COMPAT=( {17..23} )
 MODULES_INITRAMFS_IUSE=+initramfs
 MODULES_KERNEL_MIN=6.16
 MODULES_OPTIONAL_IUSE=+modules
@@ -223,7 +248,7 @@ fi
 
 LICENSE="GPL-2"
 # Dependent crate licenses
-LICENSE+=" Apache-2.0 BSD ISC MIT Unicode-DFS-2016"
+LICENSE+=" Apache-2.0 BSD Boost-1.0 ISC MIT Unicode-3.0"
 SLOT="0"
 IUSE="debug llvm-libunwind verify-sig"
 RESTRICT="test"
@@ -264,8 +289,6 @@ BDEPEND="
 "
 
 PATCHES=(
-	# https://github.com/koverstreet/bcachefs-tools/pull/894
-	"${FILESDIR}/${PN}-1.39.3-probe-rust-src.patch"
 )
 
 QA_FLAGS_IGNORED="/sbin/bcachefs"
@@ -316,7 +339,7 @@ pkg_setup() {
 src_unpack() {
 	if [[ ${PV} == "9999" ]]; then
 		git-r3_src_unpack
-		S="${S}/src" cargo_live_src_unpack
+		cargo_live_src_unpack
 	else
 		# Upstream signs the uncompressed tarball
 		if use verify-sig; then
