@@ -36,6 +36,12 @@
 
 #--- END OF EXAMPLES ---
 
+# Conrad Kostecki <conikost@gentoo.org> (2026-12-06)
+# Currently missing some dependencies.
+# Masked until further investigation.
+# Bug #987365
+>=dev-lua/luaposix-39
+
 # Florian Schmaus <flow@gentoo.org> (2026-12-06)
 # lager is longer used since net-im/ejabberd stopped depending on lager
 # with 26.04, and goldrush is only a dependency of lager.
