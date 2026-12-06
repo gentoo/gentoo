@@ -63,7 +63,6 @@ PATCHES=(
 RESTRICT="strip"
 QA_FLAGS_IGNORED="
 	usr/lib/idris2/bin/idris2_app/idris2
-	usr/lib/idris2/bin/idris2_app/idris2-boot
 "
 QA_PRESTRIPPED="${QA_FLAGS_IGNORED}"
 
@@ -134,6 +133,9 @@ src_test() {
 }
 
 src_install() {
+	# prevent updating of IdrisPaths.idr to image directory
+	sed -e "/src.IdrisPaths\\.idr/s/: FORCE/:/g" -i Makefile
+
 	emake DESTDIR="${ED}" install
 	dosym "../lib/${PN}/bin/${PN}" "/usr/bin/${PN}"
 
@@ -142,14 +144,13 @@ src_install() {
 	if ! use minimal ; then
 		emake IDRIS2_PREFIX="${ED}/usr/lib/idris2" install-with-src-api
 		emake IDRIS2_PREFIX="${ED}/usr/lib/idris2" install-with-src-libs
-
-		sed -e "s|${D}||g" \
-			-i "${ED}/usr/lib/${PN}/${P}/${P}/IdrisPaths.idr" \
-			|| die
 	fi
 
 	# bug #958431
 	strip-lto-bytecode
+
+	# fix dangling references to build directory
+	rm -f "${ED}/usr/lib/${PN}/bin/${PN}_app/"{compileChez,idris2-boot*} || die
 
 	cat <<EOF > "${ED}/usr/lib/${PN}/gentoo-build-info.txt"
 Package: ${P}
