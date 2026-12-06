@@ -54,9 +54,6 @@ multilib_src_compile() {
 }
 
 multilib_src_test() {
-	# Deadlocks with sandbox
-	local -x SANDBOX_ON=0
-
 	multilib_is_native_abi && emake -Onone CC="$(tc-getCC)" test
 }
 
