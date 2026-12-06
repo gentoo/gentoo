@@ -10,7 +10,6 @@ dev-erlang/fast_yaml
 dev-erlang/idna
 dev-erlang/jiffy
 dev-erlang/jose
-dev-erlang/lager
 dev-erlang/luerl
 dev-erlang/mqtree
 dev-erlang/p1_acme
