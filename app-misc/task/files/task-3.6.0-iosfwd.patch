@@ -1,0 +1,31 @@
+https://github.com/GothenburgBitFactory/taskwarrior/pull/4253
+
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Matt Turner <mattst88@gmail.com>
+Date: Tue, 8 Dec 2026 16:32:45 -0500
+Subject: [PATCH] Include <iosfwd> in CmdContext.h
+
+CmdContext.h takes std::stringstream& but relies on <string> to declare
+it. GCC 17's <string> no longer includes <iosfwd>, so the build fails
+with "'std::stringstream' has not been declared".
+
+See GCC commit 396ad1175450 ("libstdc++: Split <iosfwd> and only
+include it in <ios> [PR125371]").
+
+Bug: https://bugs.gentoo.org/976679
+---
+ src/commands/CmdContext.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/commands/CmdContext.h b/src/commands/CmdContext.h
+index a14197ccb..92a30140e 100644
+--- a/src/commands/CmdContext.h
++++ b/src/commands/CmdContext.h
+@@ -30,6 +30,7 @@
+ #include <CLI2.h>
+ #include <Command.h>
+ 
++#include <iosfwd>
+ #include <string>
+ 
+ class CmdContext : public Command {

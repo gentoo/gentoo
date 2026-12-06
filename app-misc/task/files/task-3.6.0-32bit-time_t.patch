@@ -1,0 +1,31 @@
+https://github.com/GothenburgBitFactory/taskwarrior/pull/4254
+
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Matt Turner <mattst88@gmail.com>
+Date: Tue, 8 Dec 2026 16:32:45 -0500
+Subject: [PATCH] Skip the "delta > 32bit" test when time_t is 32 bits
+
+0x100000000 converts to 0 when time_t is 32 bits, so
+checked_add_datetime() accepts it and the test fails.
+
+Bug: https://bugs.gentoo.org/977417
+---
+ test/util_test.cpp | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/test/util_test.cpp b/test/util_test.cpp
+index 43a9c9bcd..f5c71540e 100644
+--- a/test/util_test.cpp
++++ b/test/util_test.cpp
+@@ -94,7 +94,10 @@ int TEST_NAME(int, char**) {
+   Datetime dt(1234526400);
+   Datetime max(std::numeric_limits<time_t>::max());
+   t.ok(checked_add_datetime(dt, 10).has_value(), "small delta");
+-  t.ok(!checked_add_datetime(dt, 0x100000000).has_value(), "delta > 32bit");
++  if (sizeof(time_t) > 4)
++    t.ok(!checked_add_datetime(dt, static_cast<time_t>(0x100000000)).has_value(), "delta > 32bit");
++  else
++    t.skip("delta > 32bit");
+   t.ok(!checked_add_datetime(max, 1).has_value(), "huge base time");
+ 
+   return 0;
