@@ -71,9 +71,6 @@ src_prepare() {
 	# enable system libraries where supported
 	export ZSTD_SYS_USE_PKG_CONFIG=1
 	# TODO: unbundle tikv-jemalloc-sys?
-
-	# remove unbundled sources, just in case
-	find "${ECARGO_VENDOR}"/zstd-sys-*/ -name '*.c' -delete || die
 }
 
 src_configure() {
