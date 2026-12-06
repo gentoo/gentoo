@@ -24,4 +24,7 @@ DEPEND="
 	test? ( dev-python/jsonschema[${PYTHON_USEDEP}] )
 "
 
+# Disable plugin autoloading
+EPYTEST_PLUGINS=()
+
 distutils_enable_tests pytest
