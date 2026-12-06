@@ -39,6 +39,7 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
+	test? ( >=dev-util/cmocka-1.0.1[${MULTILIB_USEDEP}] )
 	test-full? ( sys-libs/libseccomp )
 	systemtap? ( dev-debug/systemtap )
 "
