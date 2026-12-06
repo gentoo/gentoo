@@ -5,10 +5,17 @@ EAPI=8
 
 DESCRIPTION="Client library for accessing ISDS Soap services"
 HOMEPAGE="http://xpisar.wz.cz/libisds/"
-SRC_URI="http://xpisar.wz.cz/${PN}/dist/${P}.tar.xz"
-LICENSE="LGPL-3"
-KEYWORDS="~amd64 ~mips ~x86"
 
+if [[ ${PV} == 9999 ]] ; then
+	EGIT_REPO_URI="https://repo.or.cz/${PN}.git"
+	inherit autotools git-r3
+else
+	SRC_URI="http://xpisar.wz.cz/${PN}/dist/${P}.tar.xz"
+
+	KEYWORDS="~amd64 ~mips ~x86"
+fi
+
+LICENSE="LGPL-3"
 SLOT="0"
 IUSE="+curl debug doc nls openssl test"
 RESTRICT="!test? ( test )"
@@ -37,6 +44,12 @@ PATCHES=(
 	"${FILESDIR}/${PN}-0.11.1-Fix-building-with-libxml2-2.12.0.patch"
 	"${FILESDIR}/${PN}-0.11.2-Fix-building-with-OpenSSL-4.patch"
 )
+
+src_prepare() {
+	default
+
+	[[ ${PV} == 9999 ]] && eautoreconf
+}
 
 src_configure() {
 	local myeconfargs=(

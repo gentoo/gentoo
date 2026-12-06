@@ -1,12 +1,19 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
-inherit autotools git-r3
 DESCRIPTION="Client library for accessing ISDS Soap services"
 HOMEPAGE="http://xpisar.wz.cz/libisds/"
-EGIT_REPO_URI="https://repo.or.cz/${PN}.git"
+
+if [[ ${PV} == 9999 ]] ; then
+	EGIT_REPO_URI="https://repo.or.cz/${PN}.git"
+	inherit autotools git-r3
+else
+	SRC_URI="http://xpisar.wz.cz/${PN}/dist/${P}.tar.xz"
+
+	KEYWORDS="~amd64 ~mips ~x86"
+fi
 
 LICENSE="LGPL-3"
 SLOT="0"
@@ -35,7 +42,8 @@ BDEPEND="
 
 src_prepare() {
 	default
-	eautoreconf
+
+	[[ ${PV} == 9999 ]] && eautoreconf
 }
 
 src_configure() {
