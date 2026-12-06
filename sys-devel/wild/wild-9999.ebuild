@@ -299,7 +299,7 @@ pkg_setup() {
 src_unpack() {
 	if [[ ${PV} == *9999* ]]; then
 		git-r3_src_unpack
-		S="${S}/rust-src" cargo_live_src_unpack
+		cargo_live_src_unpack
 	else
 		unpacker ${P}.tar.gz
 		cargo_src_unpack
