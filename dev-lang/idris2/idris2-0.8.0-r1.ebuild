@@ -21,7 +21,7 @@ else
 fi
 
 LICENSE="BSD"
-SLOT="0"
+SLOT="0/${PV%%_*}"
 IUSE="+chez doc minimal racket test-full"
 REQUIRED_USE="^^ ( chez racket )"
 

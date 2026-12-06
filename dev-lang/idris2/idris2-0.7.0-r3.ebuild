@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -21,7 +21,7 @@ else
 fi
 
 LICENSE="BSD"
-SLOT="0"
+SLOT="0/${PV%%_*}"
 IUSE="+chez doc minimal racket test-full"
 REQUIRED_USE="^^ ( chez racket )"
 
