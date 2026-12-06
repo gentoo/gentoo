@@ -1,0 +1,3 @@
+[org.cinnamon]
+calendar-backend='eds'
+favorite-apps=[ 'org.gnome.Calculator.desktop', 'org.gnome.Calendar.desktop', 'org.gnome.TextEditor.desktop', 'cinnamon-settings.desktop' ]
