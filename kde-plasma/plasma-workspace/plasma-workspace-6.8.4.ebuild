@@ -91,8 +91,8 @@ COMMON_DEPEND="
 	appstream? ( >=dev-libs/appstream-1[qt6] )
 	flatpak? ( sys-apps/flatpak )
 	ksysguard? ( >=kde-plasma/libksysguard-${KDE_CATV}:6 )
-	policykit? ( virtual/libcrypt:= )
 	networkmanager? ( >=kde-frameworks/networkmanager-qt-${KFMIN}:6 )
+	policykit? ( virtual/libcrypt:= )
 	semantic-desktop? ( >=kde-frameworks/baloo-${KFMIN}:6 )
 	systemd? ( sys-apps/systemd:= )
 	telemetry? ( >=kde-frameworks/kuserfeedback-${KFMIN}:6 )
@@ -108,11 +108,11 @@ COMMON_DEPEND="
 		x11-libs/libXfixes
 		x11-libs/libXtst
 		x11-libs/xcb-util
+		x11-libs/xcb-util-image
 		fontconfig? (
 			media-libs/fontconfig
 			media-libs/freetype
 			x11-libs/libXft
-			x11-libs/xcb-util-image
 		)
 	)
 "
@@ -174,7 +174,6 @@ src_prepare() {
 	fi
 
 	if ! use fontconfig; then
-		ecm_punt_bogus_dep XCB IMAGE
 		sed -e "s/check_X11_lib(Xft)/#&/" -i CMakeLists.txt || die
 	fi
 
@@ -189,6 +188,7 @@ src_prepare() {
 
 src_configure() {
 	local mycmakeargs=(
+		-DBUILD_xembed-sni-proxy=$(usex X)
 		-DWITH_X11=$(usex X) # remember to submit patches with bugs
 		-DCMAKE_DISABLE_FIND_PACKAGE_PackageKitQt6=ON # not packaged
 		-DGLIBC_LOCALE_GEN=OFF
