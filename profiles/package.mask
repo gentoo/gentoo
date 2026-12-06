@@ -36,6 +36,13 @@
 
 #--- END OF EXAMPLES ---
 
+# Florian Schmaus <flow@gentoo.org> (2026-12-06)
+# lager is longer used since net-im/ejabberd stopped depending on lager
+# with 26.04, and goldrush is only a dependency of lager.
+# Removal on 2027-01-05.
+dev-erlang/goldrush
+dev-erlang/lager
+
 # Sam James <sam@gentoo.org> (2026-12-06)
 # Tests hang w/ sandbox, breaking net-libs/gnutls tests too (bug #988019)
 =sys-libs/libfaketime-0.9.14*
