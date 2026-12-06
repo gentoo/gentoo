@@ -113,6 +113,10 @@ multilib_src_configure() {
 	# useful when just getting something built.
 	export gl_cv_warn_c__fanalyzer=no
 
+	if ! use test-full ; then
+		export FAKETIME=false DATEFUDGE=false
+	fi
+
 	local myeconfargs=(
 		--disable-valgrind-tests
 		$(multilib_native_enable manpages)
