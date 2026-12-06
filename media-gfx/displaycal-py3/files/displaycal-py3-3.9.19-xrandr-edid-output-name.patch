@@ -1,0 +1,205 @@
+Fix Linux `xrandr_name` EDID matching, `get_display()` bounds, and `colord` fallback.
+
+The colord fallback change goes to icc_profile.py, which upstream later split
+into icc_profile/display_profile/linux.py. Tests are omitted.
+
+Upstream PR: https://github.com/eoyilmaz/displaycal-py3/pull/1101
+
+diff --git a/DisplayCAL/edid.py b/DisplayCAL/edid.py
+index 4c9b755d..bd77dab8 100644
+--- a/DisplayCAL/edid.py
++++ b/DisplayCAL/edid.py
+@@ -383,11 +383,27 @@ def get_display_name_from_system_profiler(width: int, height: int) -> str | None
+     return None
+ 
+ 
+-def get_edid_from_xrandr(display_no: int) -> bytes:
++def _extract_xrandr_edid(section: bytes) -> tuple[bool, None | bytes]:
++    """Return ``(has_edid_block, edid_bytes)`` for one ``xrandr`` output section."""
++    match = re.search(rb"\n[ \t]*EDID(?:_DATA)?:[^\n]*\n((?:\t\t[^\n]*\n?)+)", section)
++    if not match:
++        return False, None
++    hex_data = re.sub(rb"\s+", b"", match.group(1))
++    if not hex_data:
++        return False, None
++    try:
++        return True, binascii.unhexlify(hex_data)
++    except (binascii.Error, ValueError):
++        return True, None
++
++
++def get_edid_from_xrandr(display_no: int) -> None | bytes:
+     """Get EDID using `xrandr` utility.
+ 
+     Tries to find the EDID by matching the xrandr output name stored in the
+-    display dict.  When that name-based match fails (e.g. because ArgyllCMS
++    display dict. When an output with that name exists, its EDID is returned,
++    or None if it has no readable EDID, so another display's EDID is never
++    used for it. Only when no output name matches (e.g. because ArgyllCMS
+     reports a generic name such as "Monitor 1" or "Display #1" that does not
+     appear in xrandr output, or because geometry-based display lookup returned
+     nothing), falls back to collecting all EDID blocks from xrandr in output
+@@ -397,88 +413,44 @@ def get_edid_from_xrandr(display_no: int) -> bytes:
+         display_no (int): The display number (zero-based).
+ 
+     Returns:
+-        bytes: The EDID data.
++        None | bytes: The EDID data.
+     """
+     display = real_display_size_mm.get_display(display_no)
+-    if display:
++    if display and (edid := display.get("edid")):
+         # EDID already fetched (e.g. via Wayland DBus in get_wayland_display)
+-        edid = display.get("edid")
+-        if edid:
+-            return edid
++        return edid
+ 
+-    p = subprocess.Popen([which("xrandr"), "--verbose"], stdout=subprocess.PIPE)  # noqa: S607
+-    stdout, stderr = p.communicate()
++    xrandr_bin = which("xrandr")
++    if not xrandr_bin:
++        return None
+ 
++    stdout, _ = subprocess.Popen(  # noqa: S607
++        [xrandr_bin, "--verbose"], stdout=subprocess.PIPE
++    ).communicate()
+     if not stdout:
+         return None
+ 
+-    name = display["name"] if display else None
+-
+-    # Pass 1: name-based match (fast path - exits early on success).
+-    # ArgyllCMS >= 3.3.0 reports just the xrandr output name (e.g. "DP-2"),
+-    # but xrandr may render it as "Monitor 1, Output DP-2 connected".
+-    if name is not None:
+-        found_display = False
+-        found_edid = False
+-        edid_data = []
+-        for line in stdout.splitlines():
+-            if found_edid:
+-                if line.startswith(b"\t\t"):
+-                    edid_data.append(line.strip())
+-                else:
+-                    break
+-            if found_display and b"EDID" in line:
+-                found_edid = True
+-            if not found_display:
+-                if (name + b" connected") in line:
+-                    found_display = True
+-                elif (b", Output " + name + b" connected") in line:
+-                    found_display = True
+-
+-        hex_data = b"".join(edid_data)
+-        if hex_data:
+-            try:
+-                return binascii.unhexlify(hex_data)
+-            except Exception:
+-                pass
+-
+-    # Pass 2: index-based fallback.  Collect every EDID block that appears in
+-    # xrandr output (in the order xrandr lists them) and return the one at
+-    # display_no.  This handles cases where the name match above failed, e.g.
+-    # because ArgyllCMS used a generic label ("Monitor 1") that does not appear
+-    # as an xrandr output name.  Ordering may not match for multi-display
+-    # setups when xrandr and ArgyllCMS enumerate differently, but for single-
+-    # display configurations this is always correct.
+-    all_edids = []
+-    in_edid = False
+-    edid_data = []
+-    for line in stdout.splitlines():
+-        if in_edid:
+-            if line.startswith(b"\t\t"):
+-                edid_data.append(line.strip())
+-            else:
+-                hex_data = b"".join(edid_data)
+-                if hex_data:
+-                    try:
+-                        all_edids.append(binascii.unhexlify(hex_data))
+-                    except Exception:
+-                        all_edids.append(None)
+-                edid_data = []
+-                in_edid = False
+-        if b"EDID" in line and not in_edid:
+-            in_edid = True
+-            edid_data = []
+-    if edid_data:
+-        hex_data = b"".join(edid_data)
+-        if hex_data:
+-            try:
+-                all_edids.append(binascii.unhexlify(hex_data))
+-            except Exception:
+-                all_edids.append(None)
++    output_name = (display or {}).get("xrandr_name") or (display or {}).get("name")
++    if isinstance(output_name, str):
++        output_name = output_name.encode("utf-8")
++
++    # ArgyllCMS >= 3.3.0 reports "Monitor 1, Output DP-2", which
++    # real_display_size_mm parses into display["xrandr_name"] = b"DP-2".
++    edids: list[None | bytes] = []
++    for section in re.split(rb"(?m)^(?=\S)", stdout):
++        header = section.partition(b"\n")[0].rstrip(b"\r")
++        has_edid, edid = _extract_xrandr_edid(section)
++        if output_name and (
++            header.startswith(output_name + b" connected")
++            or b", Output " + output_name + b" connected" in header
++        ):
++            return edid
++        if has_edid:
++            edids.append(edid)
+ 
+-    if 0 <= display_no < len(all_edids) and all_edids[display_no]:
+-        return all_edids[display_no]
+-    return None
++    # Pass 2: index-based fallback for generic labels with no output name
++    # (or when geometry lookup fails). Assumes single-display or matching order.
++    return edids[display_no] if 0 <= display_no < len(edids) else None
+ 
+ 
+ def parse_manufacturer_id(block: bytes) -> str:
+diff --git a/DisplayCAL/icc_profile.py b/DisplayCAL/icc_profile.py
+index 521fe357..965d9153 100644
+--- a/DisplayCAL/icc_profile.py
++++ b/DisplayCAL/icc_profile.py
+@@ -2234,8 +2234,11 @@ def _colord_get_display_profile(
+         if display:
+             xrandr_name = display.get("xrandr_name")
+             if xrandr_name:
++                # bytes on X11, str from the Mutter DBus API on Wayland
++                if isinstance(xrandr_name, bytes):
++                    xrandr_name = xrandr_name.decode("utf-8", "replace")
+                 edid_ = {"monitor_name": xrandr_name}
+-                device_ids = [f"xrandr-{xrandr_name.decode()}"]
++                device_ids = [f"xrandr-{xrandr_name}"]
+             elif os.getenv("XDG_SESSION_TYPE") == "wayland":
+                 # Preliminary Wayland support under non-GNOME desktops.
+                 # This still needs a lot of work.
+diff --git a/DisplayCAL/real_display_size_mm.py b/DisplayCAL/real_display_size_mm.py
+index f51a4a38..aa076e21 100644
+--- a/DisplayCAL/real_display_size_mm.py
++++ b/DisplayCAL/real_display_size_mm.py
+@@ -278,7 +278,7 @@ def get_display(display_no: int = 0) -> None | dict:
+         return None
+ 
+     getcfg_displays = getcfg("displays")
+-    if len(getcfg_displays) < display_no:
++    if not getcfg_displays or not (0 <= display_no < len(getcfg_displays)):
+         return None
+ 
+     argyll_display = getcfg_displays[display_no]
+diff --git a/DisplayCAL/worker.py b/DisplayCAL/worker.py
+index a902e3dd..9dd4e8f2 100644
+--- a/DisplayCAL/worker.py
++++ b/DisplayCAL/worker.py
+@@ -9509,8 +9509,9 @@ BEGIN_DATA
+             if real_display_size_mm:
+                 display = real_display_size_mm.get_display(display_no)
+                 if display:
+-                    xrandr_name = display.get("xrandr_name")
+-                    if xrandr_name:
++                    if xrandr_name := display.get("xrandr_name"):
++                        if isinstance(xrandr_name, bytes):
++                            xrandr_name = xrandr_name.decode("utf-8", "replace")
+                         edid = {"monitor_name": xrandr_name}
+                     elif os.getenv("XDG_SESSION_TYPE") == "wayland":
+                         # Preliminary Wayland support under non-GNOME desktops.

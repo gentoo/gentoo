@@ -1,0 +1,18 @@
+Update project.license to an SPDX string.
+
+Upstream PR: https://github.com/eoyilmaz/displaycal-py3/pull/918
+
+diff --git a/pyproject.toml b/pyproject.toml
+index 26948b2a..70629de6 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -30,7 +30,8 @@ classifiers = [
+ ]
+ description = "Display calibration and profiling with a focus on accuracy and versatility"
+ dynamic = ["version", "dependencies"]
+-license = { text = "GPL-3.0-or-later" }
++license = "GPL-3.0-or-later"
++license-files = ["LICENSE.txt"]
+ maintainers = [
+     {name = "Erkan Özgür Yılmaz", email = "eoyilmaz@gmail.com"},
+ ]
