@@ -8,7 +8,7 @@ so apply the trivial fix to use getters for the opaque type.
       * that the seconds digits are present even though ASN.1
       * doesn't. */
 -    if (tm->length < 11 || !ASN1_UTCTIME_check(tm))
-+    if (ASN1_STRING_get_length(tm) < 11 || !ASN1_UTCTIME_check(tm))
++    if (ASN1_STRING_length(tm) < 11 || !ASN1_UTCTIME_check(tm))
          return 0;
  
 -    exp.tm_year = DIGIT2NUM(tm->data);
