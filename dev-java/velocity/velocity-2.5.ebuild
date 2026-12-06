@@ -98,17 +98,15 @@ src_prepare() {
 
 src_test() {
 	local -x TZ="Europe/Berlin"	# https://bugs.gentoo.org/952126
-	pushd src/test/java > /dev/null || die
-		# DataSourceResourceLoaderTestCase.java requires configured jdbc
-		local JAVA_TEST_RUN_ONLY=$(find * \
-			-name "*TestCase.java" \
-			! -name "BaseTestCase.java" \
-			! -name "DataSourceResourceLoaderTestCase.java" \
-			! -name "DataSourceResourceLoaderFactoryConfigTestCase.java" \
-			! -name "DataSourceResourceLoaderLeakTestCase.java" \
-			)
-		JAVA_TEST_RUN_ONLY="${JAVA_TEST_RUN_ONLY//.java}"
-		JAVA_TEST_RUN_ONLY="${JAVA_TEST_RUN_ONLY//\//.}"
-	popd > /dev/null || die
+	# DataSourceResourceLoaderTestCase.java requires configured jdbc
+	local JAVA_TEST_RUN_ONLY=$(find src/test/java \
+		-name "*TestCase.java" \
+		! -name "BaseTestCase.java" \
+		! -name "DataSourceResourceLoaderTestCase.java" \
+		! -name "DataSourceResourceLoaderFactoryConfigTestCase.java" \
+		! -name "DataSourceResourceLoaderLeakTestCase.java" \
+		-printf '%P\n' )
+	JAVA_TEST_RUN_ONLY="${JAVA_TEST_RUN_ONLY//.java}"
+	JAVA_TEST_RUN_ONLY="${JAVA_TEST_RUN_ONLY//\//.}"
 	java-pkg-simple_src_test
 }
