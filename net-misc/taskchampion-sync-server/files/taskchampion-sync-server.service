@@ -1,0 +1,31 @@
+[Unit]
+Description=TaskChampion sync server (SQLite)
+After=network.target
+
+[Service]
+Type=exec
+User=taskchampion
+Group=taskchampion
+# Override with "systemctl edit taskchampion-sync-server".
+# See taskchampion-sync-server --help for other settings
+# (CLIENT_ID, SNAPSHOT_VERSIONS, SNAPSHOT_DAYS, RUST_LOG).
+Environment=LISTEN=localhost:8080
+ExecStart=/usr/bin/taskchampion-sync-server
+StateDirectory=taskchampion-sync-server
+StateDirectoryMode=0700
+Restart=on-failure
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

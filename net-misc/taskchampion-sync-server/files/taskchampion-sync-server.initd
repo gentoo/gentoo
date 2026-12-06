@@ -1,0 +1,53 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# Installed as both taskchampion-sync-server (SQLite backend) and
+# taskchampion-sync-server-postgres (PostgreSQL backend). The service
+# name selects the binary; settings come from /etc/conf.d/${RC_SVCNAME}.
+
+description="TaskChampion sync server"
+
+supervisor=supervise-daemon
+command="/usr/bin/${RC_SVCNAME}"
+command_args="${TASKCHAMPION_OPTS}"
+command_user="taskchampion:taskchampion"
+error_log="/var/log/${RC_SVCNAME}.log"
+
+depend() {
+	need net
+	case ${RC_SVCNAME} in
+		*-postgres) use postgresql ;;
+	esac
+}
+
+start_pre() {
+	if [ -z "${LISTEN}" ]; then
+		eerror "LISTEN must be set in /etc/conf.d/${RC_SVCNAME}"
+		return 1
+	fi
+	export LISTEN
+
+	case ${RC_SVCNAME} in
+		*-postgres)
+			if [ -z "${CONNECTION}" ]; then
+				eerror "CONNECTION must be set in /etc/conf.d/${RC_SVCNAME}"
+				return 1
+			fi
+			export CONNECTION
+			;;
+		*)
+			if [ -n "${DATA_DIR}" ]; then
+				checkpath -d -m 0700 -o "${command_user}" "${DATA_DIR}"
+				export DATA_DIR
+			fi
+			;;
+	esac
+
+	[ -n "${CLIENT_ID}" ] && export CLIENT_ID
+	[ -n "${SNAPSHOT_VERSIONS}" ] && export SNAPSHOT_VERSIONS
+	[ -n "${SNAPSHOT_DAYS}" ] && export SNAPSHOT_DAYS
+	[ -n "${RUST_LOG}" ] && export RUST_LOG
+
+	checkpath -f -m 0640 -o "${command_user}" "${error_log}"
+}

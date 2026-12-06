@@ -1,0 +1,22 @@
+# Address(es) and port to listen on, comma-separated, e.g.
+# "localhost:8080" or "0.0.0.0:8080,[::]:8080".
+LISTEN="localhost:8080"
+
+# Directory holding the SQLite database.
+DATA_DIR="/var/lib/taskchampion-sync-server"
+
+# Only allow these client IDs (comma-separated UUIDs). If unset, all
+# clients are allowed.
+#CLIENT_ID=""
+
+# Additional command line options, e.g. "--no-create-clients" to refuse
+# clients that are not already in the database.
+#TASKCHAMPION_OPTS=""
+
+# Target number of versions and days between snapshots.
+#SNAPSHOT_VERSIONS="100"
+#SNAPSHOT_DAYS="14"
+
+# Log level (error, warn, info, debug, trace). Only errors are logged
+# by default.
+#RUST_LOG="info"

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>mattst88@gentoo.org</email>
+		<name>Matt Turner</name>
+	</maintainer>
+	<use>
+		<flag name="postgres">Build the PostgreSQL storage backend (connects to a <pkg>dev-db/postgresql</pkg> server)</flag>
+		<flag name="sqlite">Build the SQLite storage backend (<pkg>dev-db/sqlite</pkg>)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">GothenburgBitFactory/taskchampion-sync-server</remote-id>
+	</upstream>
+</pkgmetadata>
