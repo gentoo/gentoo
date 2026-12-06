@@ -63,9 +63,9 @@ multilib_src_configure() {
 multilib_src_compile() {
 	local enabled_locales=$(plocale_get_locales)
 
-	if use nls && [[ -n ${enabled_locales} ]] ; then
+	if multilib_is_native_abi && use nls && [[ -n ${enabled_locales} ]] ; then
 		# Create translated man pages
-		pushd doc >/dev/null || die
+		pushd "${S}"/doc >/dev/null || die
 		po4a -v -k 0 --variable "srcdir=${S}/doc/" po4a/po4a.cfg || die
 		popd >/dev/null || die
 	fi
