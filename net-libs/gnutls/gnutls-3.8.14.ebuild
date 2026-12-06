@@ -72,9 +72,6 @@ QA_CONFIG_IMPL_DECL_SKIP=(
 src_prepare() {
 	default
 
-	# bug #520818
-	export TZ=UTC
-
 	use doc && HTML_DOCS+=( doc/gnutls.html )
 
 	# don't try to use system certificate store on macOS, it is
