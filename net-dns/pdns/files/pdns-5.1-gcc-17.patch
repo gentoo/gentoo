@@ -1,0 +1,26 @@
+From ab80b630889d337aa22c21ccacbabdfff066bdf7 Mon Sep 17 00:00:00 2001
+From: Peter van Dijk <peter.van.dijk@powerdns.com>
+Date: Thu, 4 Jun 2026 22:14:19 +0200
+Subject: [PATCH] ednsoptions.hh: #include <string>
+
+gcc-17 (or its libstdc++) is stricter about includes and needs this
+
+closes #17524
+
+Signed-off-by: Peter van Dijk <peter.van.dijk@powerdns.com>
+---
+ pdns/ednsoptions.hh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pdns/ednsoptions.hh b/pdns/ednsoptions.hh
+index 32ba2d35b5..10991dc290 100644
+--- a/pdns/ednsoptions.hh
++++ b/pdns/ednsoptions.hh
+@@ -21,6 +21,7 @@
+  */
+ #pragma once
+ #include <map>
++#include <string>
+ #include <vector>
+ 
+ #include "noinitvector.hh"
