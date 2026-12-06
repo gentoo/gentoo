@@ -7,7 +7,7 @@ inherit desktop unpacker xdg-utils
 
 DESCRIPTION="Bitwarden password manager desktop client"
 HOMEPAGE="https://bitwarden.com/"
-SRC_URI="https://github.com/bitwarden/clients/releases/download/desktop-v${PV}/Bitwarden-${PV}-amd64.deb"
+SRC_URI="https://github.com/bitwarden/clients/releases/download/desktop-v${PV}/oss-Bitwarden-${PV}-amd64.deb"
 S="${WORKDIR}"
 
 LICENSE="GPL-3"
