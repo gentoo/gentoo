@@ -563,6 +563,15 @@ setup_meson_src_configure() {
 	# https://bugs.gentoo.org/721786
 	export BOOST_INCLUDEDIR="${BOOST_INCLUDEDIR-${ESYSROOT}/usr/include}"
 	export BOOST_LIBRARYDIR="${BOOST_LIBRARYDIR-${ESYSROOT}/usr/$(get_libdir)}"
+
+	if has_version -b ">=dev-build/meson-1.12.2"; then
+		local meson_minimum=$(meson introspect --minimum-meson-version "${EMESON_SOURCE:-${S}}/meson.build")
+		if [[ -n ${meson_minimum} ]] && ver_test "${meson_minimum}" -gt "${MESON_MIN_VER}"; then
+			eqawarn "QA Notice: dev-build/meson required version is ${MESON_MIN_VER} but meson.build uses ${meson_minimum}."
+			eqawarn
+			eqawarn "This requires MESON_MIN_VER=\"${meson_minimum}\"."
+		fi
+	fi
 }
 
 # @FUNCTION: meson_src_configure
