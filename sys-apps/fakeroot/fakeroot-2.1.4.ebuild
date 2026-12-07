@@ -8,7 +8,7 @@ PLOCALES="de es fr nl pt ro sv"
 inherit autotools flag-o-matic multilib-minimal plocale
 
 DESCRIPTION="A fake root environment by means of LD_PRELOAD and SysV IPC (or TCP) trickery"
-HOMEPAGE="https://packages.qa.debian.org/f/fakeroot.html"
+HOMEPAGE="https://tracker.debian.org/pkg/fakeroot"
 SRC_URI="mirror://debian/pool/main/${PN:0:1}/${PN}/${P/-/_}.orig.tar.xz"
 
 LICENSE="GPL-3"
