@@ -4,18 +4,18 @@
 EAPI=8
 
 LUA_COMPAT=( lua5-{1..3} )
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit autotools gnome2-utils lua-single python-single-r1
 
 DESCRIPTION="Intelligent Pinyin and Bopomofo input methods based on LibPinyin for IBus"
 HOMEPAGE="https://github.com/libpinyin/ibus-libpinyin https://sourceforge.net/projects/libpinyin/"
-SRC_URI="https://github.com/libpinyin/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/libpinyin/${PN}/releases/download/v${PV}/${P}.tar.gz"
 
 LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
-IUSE="boost lua opencc"
+IUSE="boost lua opencc libnotify"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}
 	lua? ( ${LUA_REQUIRED_USE} )"
 
@@ -24,7 +24,7 @@ BDEPEND="dev-db/sqlite:3
 	virtual/pkgconfig"
 
 DEPEND="${PYTHON_DEPS}
-	>=app-i18n/libpinyin-2.7.91:=
+	>=app-i18n/libpinyin-2.10.3:=
 	dev-db/sqlite:3
 	dev-libs/glib:2
 	virtual/libintl
@@ -34,7 +34,8 @@ DEPEND="${PYTHON_DEPS}
 	')
 	boost? ( dev-libs/boost:= )
 	lua? ( ${LUA_DEPS} )
-	opencc? ( app-i18n/opencc:= )"
+	opencc? ( app-i18n/opencc:= )
+	libnotify? ( >=x11-libs/libnotify-0.7:= )"
 
 RDEPEND="${DEPEND}"
 
@@ -59,7 +60,8 @@ src_configure() {
 		--enable-english-input-mode \
 		$(use_enable boost) \
 		$(use_enable lua lua-extension) \
-		$(use_enable opencc)
+		$(use_enable opencc) \
+		$(use_enable libnotify)
 }
 
 pkg_postinst() {
