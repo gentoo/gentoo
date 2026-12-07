@@ -69,6 +69,14 @@ _MESON_MIN_ECLASS_VER=1.2.3
 # can be used if the ebuild has no effective src_compile (zero build edges).
 : "${MESON_BACKEND:=ninja}"
 
+# @ECLASS_VARIABLE: MESON_USE_PKGCONFIG
+# @PRE_INHERIT
+# @DESCRIPTION:
+# Meson packages typically use pkg-config almost exclusively for dependency
+# lookup. By default, add virtual/pkgconfig to BDEPEND. Set to "NO" to disable
+# if a package does not have any dependencies to look up.
+: "${MESON_USE_PKGCONFIG:=YES}"
+
 # @ECLASS_VARIABLE: MESON_VERBOSE
 # @USER_VARIABLE
 # @DESCRIPTION:
@@ -112,7 +120,7 @@ _MESON_MIN_ECLASS_VER=1.2.3
 _meson_set_globals() {
 	debug-print-function ${FUNCNAME} "$@"
 
-	local ninjadep=
+	local ninjadep= pkgconfigdep=
 
 	if [[ -n ${MESON_MIN_VER} ]]; then
 		if ver_test "${_MESON_MIN_ECLASS_VER}" -gt "${MESON_MIN_VER}"; then
@@ -129,10 +137,17 @@ _meson_set_globals() {
 		*) die "invalid MESON_BACKEND value '${MESON_BACKEND}' (permitted values are 'ninja' and 'none')";;
 	esac
 
+	case ${MESON_USE_PKGCONFIG} in
+		YES) pkgconfigdep="virtual/pkgconfig" ;;
+		NO) ;;
+		*) die "invalid MESON_USE_PKGCONFIG value '${MESON_USE_PKGCONFIG}' (permitted values are 'YES' and 'NO')";;
+	esac
+
 
 	BDEPEND="
 		>=dev-build/meson-${MESON_MIN_VER}
 		${ninjadep}
+		${pkgconfigdep}
 	"
 }
 _meson_set_globals
