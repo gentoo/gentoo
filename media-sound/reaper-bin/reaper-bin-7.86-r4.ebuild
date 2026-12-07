@@ -8,7 +8,7 @@ inherit desktop xdg
 DESCRIPTION="Digital audio workstation"
 HOMEPAGE="https://www.reaper.fm"
 
-WDL_COMMIT="65ec404acbade6a2d4dc6e1126f62bd0195672d9"
+WDL_COMMIT="e864a4090b908786fdebc6b4a0246746bb899b2a"
 VST3_PLUGINTERFACES_VERSION="3.8.1_build_84"
 
 SRC_URI="
