@@ -1,0 +1,13 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 31939f9..228d073 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -18,7 +18,7 @@ set(SJQ_FUZZ_LDFLAGS "-fsanitize=fuzzer" CACHE STRING "Link flags of the fuzzer"
+ 
+ # simdjson: version 5.3.0 or later (sjq uses simdjson::padded_memory_map).
+ if(SJQ_SYSTEM_SIMDJSON)
+-  find_package(simdjson 5.3 REQUIRED)
++  find_package(simdjson REQUIRED)
+ else()
+   include(FetchContent)
+   FetchContent_Declare(simdjson

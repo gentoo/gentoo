@@ -18,6 +18,10 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 
+PATCHES=(
+	"${FILESDIR}/sjq-0.4.0-relax-simdjson-dep.patch"
+)
+
 src_configure() {
 	local mycmakeargs=(
 		-DSJQ_SYSTEM_SIMDJSON:BOOL=ON
