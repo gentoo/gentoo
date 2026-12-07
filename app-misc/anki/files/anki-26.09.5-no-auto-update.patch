@@ -1,0 +1,21 @@
+From: Lucio Sauer <watermanpaint@posteo.net>
+--- a/qt/aqt/main.py
++++ b/qt/aqt/main.py
+@@ -1323,6 +1323,8 @@ title="{}" {}>{}</button>""".format(
+         update_and_restart()
+ 
+     def on_check_for_updates(self) -> None:
++        return
++
+         from packaging.version import Version
+ 
+         from aqt.update import get_latest_release_op, prompt_and_install_github_update
+@@ -1523,6 +1525,8 @@ title="{}" {}>{}</button>""".format(
+     ##########################################################################
+ 
+     def setup_auto_update(self, _log: list[DownloadLogEntry]) -> None:
++        return
++
+         from aqt.update import check_for_update
+ 
+         if aqt.mw.pm.check_for_updates():

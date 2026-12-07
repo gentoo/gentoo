@@ -132,8 +132,9 @@ EPYTEST_IGNORE=( qt/tests/test_installer.py )
 distutils_enable_tests pytest
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-25.09.2-no-yarn-install.patch
+	"${FILESDIR}"/${P}-no-auto-update.patch
 	"${FILESDIR}"/${PN}-26.05-revert-cert-store-hack.patch
+	"${FILESDIR}"/${PN}-25.09.2-no-yarn-install.patch
 	"${FILESDIR}"/24.04.1/remove-mypy-protobuf.patch
 	"${FILESDIR}"/23.12.1/ninja-rules-for-cargo.patch
 )
