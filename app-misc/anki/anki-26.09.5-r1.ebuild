@@ -133,6 +133,7 @@ distutils_enable_tests pytest
 
 PATCHES=(
 	"${FILESDIR}"/${P}-no-auto-update.patch
+	"${FILESDIR}"/${P}-retain-d3-transition.patch
 	"${FILESDIR}"/${PN}-26.05-revert-cert-store-hack.patch
 	"${FILESDIR}"/${PN}-25.09.2-no-yarn-install.patch
 	"${FILESDIR}"/24.04.1/remove-mypy-protobuf.patch

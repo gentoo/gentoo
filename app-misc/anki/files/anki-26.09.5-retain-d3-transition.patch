@@ -1,0 +1,21 @@
+Yarn currently resolves d3@^7.0.0 to >=d3-7.9.1, where package.json
+now declares "sideEffects" = false. Unless we import d3-transition or
+any symbol thereof directly, the bundler esbuild never evaluates
+d3-transition and drops it. The result is `[…].transition is not a
+function` at runtime, when opening "Stats" or deck options. All
+modules using .transition() also import graph-helpers.ts, so it
+suffices to import d3-transition there.
+
+Documented-at: https://github.com/d3/d3/issues/4151
+Patch-from: https://gitlab.archlinux.org/archlinux/packaging/packages/anki/-/blob/9b8400969e28283511166634e6fcb3e93083e08b/fix-d3-transition.patch
+Upstream-issue: https://forums.ankiweb.net/t/blank-stats-windows/74268/8?u=antecrescent
+--- a/ts/routes/graphs/graph-helpers.ts
++++ b/ts/routes/graphs/graph-helpers.ts
+@@ -8,6 +8,7 @@
+ import type { GraphPreferences } from "@generated/anki/stats_pb";
+ import type { Bin, Selection } from "d3";
+ import { sum } from "d3";
++import "d3-transition";
+ 
+ import type { PreferenceStore } from "$lib/sveltelib/preferences";
+ 
