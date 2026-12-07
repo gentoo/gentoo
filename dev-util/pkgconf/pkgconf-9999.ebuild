@@ -3,10 +3,10 @@
 
 EAPI=8
 
-inherit multilib multilib-minimal
+inherit meson-multilib multilib
 
 if [[ ${PV} == 9999 ]] ; then
-	inherit autotools git-r3
+	inherit git-r3
 	EGIT_REPO_URI="https://github.com/pkgconf/pkgconf"
 else
 	SRC_URI="https://distfiles.ariadne.space/${PN}/${P}.tar.xz"
@@ -28,8 +28,6 @@ RDEPEND="!dev-util/pkgconfig"
 src_prepare() {
 	default
 
-	[[ ${PV} == 9999 ]] && eautoreconf
-
 	MULTILIB_CHOST_TOOLS=(
 		/usr/bin/pkgconf$(get_exeext)
 		/usr/bin/pkg-config$(get_exeext)
@@ -37,21 +35,21 @@ src_prepare() {
 }
 
 multilib_src_configure() {
-	local myeconfargs=(
-		--with-system-includedir="${EPREFIX}/usr/include"
-		--with-system-libdir="${EPREFIX}/$(get_libdir):${EPREFIX}/usr/$(get_libdir)"
+	local emesonargs=(
+		-Dwith-system-includedir="${EPREFIX}/usr/include"
+		-Dwith-system-libdir="${EPREFIX}/$(get_libdir):${EPREFIX}/usr/$(get_libdir)"
 	)
-
-	ECONF_SOURCE="${S}" econf "${myeconfargs[@]}"
+	meson_src_configure
 }
 
 multilib_src_test() {
 	unset PKG_CONFIG_LIBDIR PKG_CONFIG_PATH
-	default
+	meson_src_test
 }
 
 multilib_src_install() {
-	default
+	meson_src_install
+	rm -r "${ED}"/usr/share/doc/pkgconf
 
 	dosym pkgconf$(get_exeext) /usr/bin/pkg-config$(get_exeext)
 	dosym pkgconf.1 /usr/share/man/man1/pkg-config.1
@@ -63,6 +61,4 @@ multilib_src_install_all() {
 	if ! use native-symlinks; then
 		rm "${ED}"/usr/bin/{pkgconf,pkg-config}$(get_exeext) || die
 	fi
-
-	find "${ED}" -type f -name '*.la' -delete || die
 }
