@@ -20,6 +20,9 @@ else
 
 	MY_PV="$(ver_rs 3 '-')"
 	MY_P="ImageMagick-${MY_PV}"
+	# We may want to change to GitHub in future, but the tarballs are
+	# different (and automatically signed, not manually):
+	# https://github.com/ImageMagick/ImageMagick/issues/9120
 	SRC_URI="
 		mirror://imagemagick/${MY_P}.tar.xz
 		verify-sig? ( mirror://imagemagick/${MY_P}.tar.xz.asc )
