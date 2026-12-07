@@ -212,11 +212,6 @@ src_prepare() {
 
 	cd "${S}" || die
 
-	TL_KPATHSEA_INCLUDES=$($(tc-getPKG_CONFIG) kpathsea --variable=includedir || die "failed to invoke pkg-config")
-	sed -i \
-		-e "s,/usr/include /usr/local/include.*echo \$KPATHSEA_INCLUDES.*,${TL_KPATHSEA_INCLUDES}\"," \
-		texk/web2c/configure || die
-
 	local patch_dir="${WORKDIR}/tex-patches-${GENTOO_TEX_PATCHES_NUM}"
 	eapply "${patch_dir}"
 
@@ -230,6 +225,15 @@ src_prepare() {
 	# autoconf patches are gone. See bug #927714#c4, bug #853121 for cairo,
 	# and bug #837875 for mplibdir (in web2c).
 	"${S}"/reautoconf libs/cairo || die
+
+	# Look for kpathsea/paths.h in the (possibly prefixed) includedir of
+	# the system's kpathsea, instead of only in /usr/include and
+	# /usr/local/include. This must come after the reautoconf invocations,
+	# as those regenerate the configure scripts. Bug #556516, bug #987790.
+	TL_KPATHSEA_INCLUDES=$($(tc-getPKG_CONFIG) kpathsea --variable=includedir || die "failed to invoke pkg-config")
+	sed -i \
+		-e "s,/usr/include /usr/local/include.*echo \$KPATHSEA_INCLUDES.*,${TL_KPATHSEA_INCLUDES}\"," \
+		texk/web2c/configure texk/xdvipsk/configure || die
 }
 
 src_configure() {
