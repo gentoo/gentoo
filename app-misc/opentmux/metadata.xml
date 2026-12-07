@@ -8,6 +8,7 @@
 	<use>
 		<flag name="utempter">Include libutempter support</flag>
 		<flag name="sixel">Enable sixel support</flag>
+		<flag name="kitty">Enable Kitty graphics support</flag>
 	</use>
 	<longdescription>
 		opentmux is a "terminal multiplexer", it enables a number of terminals
