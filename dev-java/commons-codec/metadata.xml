@@ -6,6 +6,7 @@
 	<name>Java</name>
 </maintainer>
 <upstream>
+	<changelog>https://commons.apache.org/proper/commons-codec/changes.html</changelog>
 	<remote-id type="github">apache/commons-codec</remote-id>
 </upstream>
 
