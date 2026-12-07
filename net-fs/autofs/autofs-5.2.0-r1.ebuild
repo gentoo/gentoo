@@ -40,6 +40,10 @@ BDEPEND="
 "
 RDEPEND+=" selinux? ( sec-policy/selinux-automount )"
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-5.2.0-fix-map.patch
+)
+
 pkg_setup() {
 	linux-info_pkg_setup
 
