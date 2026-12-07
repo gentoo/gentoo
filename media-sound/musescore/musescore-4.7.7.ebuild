@@ -67,6 +67,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-4.7.3-missing-includes.patch"
 	"${FILESDIR}/${PN}-4.7.3-symlinks-destdir.patch"
 	"${FILESDIR}/${PN}-4.7.4-StyledDropdown-fix.patch"
+	"${FILESDIR}/${PN}-4.7.6-qt6.12-ambiguous-type.patch"
 	# unbundle 3rd libs
 	"${FILESDIR}/${PN}-4.7.3-unbundle-gtest.patch"
 )

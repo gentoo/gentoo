@@ -1,0 +1,102 @@
+from https://gitlab.archlinux.org/archlinux/packaging/packages/musescore/-/blob/main/fix-qt6-ambiguous-type.patch
+
+--- a/src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp
++++ b/src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp
+@@ -38,7 +38,11 @@ using namespace muse::uicomponents;
+ using namespace mu::project;
+ using namespace muse::workspace;
+ using namespace muse::actions;
+-using namespace muse::extensions;
++using muse::extensions::Manifest;
++using muse::extensions::ManifestList;
++using muse::extensions::Filter;
++using muse::extensions::KnownCategories;
++using muse::extensions::makeActionQuery;
+ 
+ static const ActionCode TOGGLE_UNDO_HISTORY_PANEL_CODE = "toggle-undo-history-panel";
+ static const QString VIEW_TOGGLE_UNDO_HISTORY_PANEL_ITEM_ID = "view/toggle-undo-history-panel";
+--- a/src/framework/extensions/qml/Muse/Extensions/devtools/apidumpmodel.cpp
++++ b/src/framework/extensions/qml/Muse/Extensions/devtools/apidumpmodel.cpp
+@@ -33,7 +33,7 @@
+ 
+ #include "log.h"
+ 
+-using namespace muse::extensions;
++namespace muse::extensions {
+ using namespace muse::api;
+ 
+ static const QHash<QString, QString> TYPES_MAP = {
+@@ -285,3 +285,5 @@ void ApiDumpModel::printWiki()
+     QString str = makeWiki();
+     std::cout << str.toStdString() << std::endl;
+ }
++
++} // namespace muse::extensions
+--- a/src/framework/extensions/qml/Muse/Extensions/devtools/devextensionslistmodel.cpp
++++ b/src/framework/extensions/qml/Muse/Extensions/devtools/devextensionslistmodel.cpp
+@@ -21,7 +21,7 @@
+  */
+ #include "devextensionslistmodel.h"
+ 
+-using namespace muse::extensions;
++namespace muse::extensions {
+ 
+ DevExtensionsListModel::DevExtensionsListModel(QObject* parent)
+     : QObject(parent), Contextable(muse::iocCtxForQmlObject(this))
+@@ -48,3 +48,5 @@ void DevExtensionsListModel::clicked(const QString& uri_)
+     UriQuery q(uri_.toStdString());
+     provider()->perform(q);
+ }
++
++} // namespace muse::extensions
+--- a/src/framework/extensions/qml/Muse/Extensions/extensionbuilder.cpp
++++ b/src/framework/extensions/qml/Muse/Extensions/extensionbuilder.cpp
+@@ -31,7 +31,7 @@
+ 
+ #include "log.h"
+ 
+-using namespace muse::extensions;
++namespace muse::extensions {
+ 
+ const QString ERROR_MSG_PATH = ":/qml/Muse/Extensions/ExtensionErrorMessage.qml";
+ 
+@@ -175,3 +175,5 @@ QString ExtensionBuilder::title() const
+ {
+     return m_title;
+ }
++
++} // namespace muse::extensions
+--- a/src/framework/extensions/qml/Muse/Extensions/extensionslistmodel.cpp
++++ b/src/framework/extensions/qml/Muse/Extensions/extensionslistmodel.cpp
+@@ -27,7 +27,7 @@
+ 
+ #include "log.h"
+ 
+-using namespace muse::extensions;
++namespace muse::extensions {
+ using namespace muse::async;
+ 
+ static constexpr int INVALID_INDEX = -1;
+@@ -278,3 +278,5 @@ int ExtensionsListModel::itemIndexByUri(const QString& uri_) const
+ 
+     return INVALID_INDEX;
+ }
++
++} // namespace muse::extensions
+--- a/src/framework/extensions/qml/Muse/Extensions/extensionstoolbarmodel.cpp
++++ b/src/framework/extensions/qml/Muse/Extensions/extensionstoolbarmodel.cpp
+@@ -23,7 +23,7 @@
+ 
+ #include "uicomponents/qml/Muse/UiComponents/toolbaritem.h"
+ 
+-using namespace muse::extensions;
++namespace muse::extensions {
+ using namespace muse::uicomponents;
+ 
+ void ExtensionsToolBarModel::load()
+@@ -52,3 +52,5 @@ void ExtensionsToolBarModel::load()
+ 
+     AbstractToolBarModel::load();
+ }
++
++} // namespace muse::extensions
