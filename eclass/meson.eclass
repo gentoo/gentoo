@@ -44,9 +44,17 @@ _MESON_ECLASS=1
 inherit flag-o-matic multiprocessing ninja-utils python-utils-r1 sysroot toolchain-funcs
 [[ ${EAPI} != 7 ]] && inherit rust-toolchain
 
-BDEPEND=">=dev-build/meson-1.2.3
-	${NINJA_DEPEND}
-"
+# @ECLASS_VARIABLE: _MESON_MIN_ECLASS_VER
+# @INTERNAL
+# @DESCRIPTION:
+# lowest version of meson supported by eclass
+_MESON_MIN_ECLASS_VER=1.2.3
+
+# @ECLASS_VARIABLE: MESON_MIN_VER
+# @PRE_INHERIT
+# @DEFAULT_UNSET
+# @DESCRIPTION:
+# Lowest Meson version supported by the package.
 
 # @ECLASS_VARIABLE: BUILD_DIR
 # @DEFAULT_UNSET
@@ -93,6 +101,27 @@ BDEPEND=">=dev-build/meson-1.2.3
 # @DEFAULT_UNSET
 # @DESCRIPTION:
 # Array of tests that should be skipped.
+
+_meson_set_globals() {
+	debug-print-function ${FUNCNAME} "$@"
+
+	if [[ -n ${MESON_MIN_VER} ]]; then
+		if ver_test "${_MESON_MIN_ECLASS_VER}" -gt "${MESON_MIN_VER}"; then
+			eqawarn "\${MESON_MIN_VER} is not greater than ${_MESON_MIN_ECLASS_VER}, using eclass defaults"
+			MESON_MIN_VER="${_MESON_MIN_ECLASS_VER}"
+		fi
+	else
+		MESON_MIN_VER="${_MESON_MIN_ECLASS_VER}"
+	fi
+
+
+	BDEPEND="
+		>=dev-build/meson-${MESON_MIN_VER}
+		${NINJA_DEPEND}
+	"
+}
+_meson_set_globals
+unset -f _meson_set_globals
 
 # @FUNCTION: _meson_format_array
 # @INTERNAL
