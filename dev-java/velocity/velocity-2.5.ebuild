@@ -17,6 +17,9 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
 
+JAVACC_SLOT="7.0.13"
+BDEPEND="dev-java/javacc:${JAVACC_SLOT}"
+
 CP_DEPEND="
 	>=dev-java/commons-lang-3.22.0:0
 	dev-java/slf4j-api:0
@@ -35,9 +38,6 @@ RDEPEND="
 	${CP_DEPEND}
 	>=virtual/jre-1.8:*
 "
-
-JAVACC_SLOT="7.0.13"
-BDEPEND="dev-java/javacc:${JAVACC_SLOT}"
 
 PATCHES=( "${FILESDIR}"/velocity-2.5-skipFailingTests.patch )
 
