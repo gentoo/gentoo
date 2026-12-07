@@ -1,0 +1,86 @@
+From de3189fe946ffb7b7627761e966dea7d92bf6b33 Mon Sep 17 00:00:00 2001
+From: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Date: Tue, 1 Dec 2026 12:45:05 +1000
+Subject: [PATCH 2/2] configure.ac: restore iSER auto-detection and fix
+ --with-rdma
+
+Commit c59f4f5 added --with-rdma but made iSER opt-in: with no option
+given $with_rdma is empty, so iSER was silently disabled on every build
+that did not pass --with-rdma.
+
+It also drove the HAVE_LINUX_ISER automake conditional from the option
+alone, so --with-rdma on a host without the ibverbs/rdmacm headers
+built iser.c and failed at compile time instead of at configure time,
+and --without-rdma still ran the RDMA probes.
+
+Use the same auto/yes/no scheme as --with-gnutls:
+
+  (default)       build iSER if the headers are found
+  --with-rdma     require iSER, fail in configure if headers are missing
+  --without-rdma  disable iSER and skip the RDMA checks
+
+and drive both the HAVE_LINUX_ISER define and the automake conditional
+from the same result. The RDMA_OPTION_ID_ACK_TIMEOUT probe is only run
+when iSER is enabled.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+---
+ configure.ac | 35 +++++++++++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 3cf2a4c..a854b4f 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -201,22 +201,37 @@ if test x"$libiscsi_cv_HAVE_SG_IO" = x"yes"; then
+     AC_DEFINE(HAVE_SG_IO,1,[Whether we have SG_IO support])
+ fi
+ 
+-AC_ARG_WITH([rdma], AS_HELP_STRING([--with-rdma], [Build with rdma support]))
+-
+-AC_CACHE_CHECK([for iSER support],libiscsi_cv_HAVE_LINUX_ISER,[
+-AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
++# iSER (RDMA) support. The default is to build it if the ibverbs/rdmacm
++# headers are present; --with-rdma makes it mandatory and --without-rdma
++# disables it.
++AC_ARG_WITH([rdma],
++	    [AS_HELP_STRING([--with-rdma],
++			    [Build iSER (RDMA) support @<:@default=auto@:>@])],
++	    [WITH_RDMA=$withval],
++	    [WITH_RDMA=auto])
++
++have_linux_iser=no
++if test "$WITH_RDMA" != no; then
++  AC_CACHE_CHECK([for iSER support],libiscsi_cv_HAVE_LINUX_ISER,[
++  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
+ #include <infiniband/verbs.h>
+ #include <rdma/rdma_cma.h>
+ #include <rdma/rdma_verbs.h>]],
+-[[int ibv = IBV_WC_SEND;]])],
+-[libiscsi_cv_HAVE_LINUX_ISER=yes],[libiscsi_cv_HAVE_LINUX_ISER=no])])
+-if test x"$libiscsi_cv_HAVE_LINUX_ISER" = x"yes"  && test x"$with_rdma" = x"yes"; then
+-    AC_DEFINE(HAVE_LINUX_ISER,1,[Whether we have iSER support])
++ [[int ibv = IBV_WC_SEND;]])],
++ [libiscsi_cv_HAVE_LINUX_ISER=yes],[libiscsi_cv_HAVE_LINUX_ISER=no])])
++ have_linux_iser=$libiscsi_cv_HAVE_LINUX_ISER
++  if test "$WITH_RDMA" = yes && test "$have_linux_iser" != yes; then
++    AC_MSG_ERROR([--with-rdma given but the ibverbs/rdmacm headers were not found])
++  fi
+ fi
+-AM_CONDITIONAL([HAVE_LINUX_ISER], [test x"$with_rdma" = x"yes"])
++if test "$have_linux_iser" = yes; then
++    AC_DEFINE(HAVE_LINUX_ISER,1,[Whether we have iSER support])
++    LIBS_PRIVATE="$LIBS_PRIVATE -libverbs -lrdmacm"
+ 
+-AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
++    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
+ #include <rdma/rdma_cma.h>]], [[return RDMA_OPTION_ID_ACK_TIMEOUT;]])],[AC_DEFINE([HAVE_RDMA_ACK_TIMEOUT],[1],[Define to 1 if you have RDMA ack timeout support])],[])
++fi
++AM_CONDITIONAL([HAVE_LINUX_ISER], [test "$have_linux_iser" = yes])
+ 
+ # check for stdatomic.h
+ dnl Check for stdatomic.h
+-- 
+2.56.1
+
