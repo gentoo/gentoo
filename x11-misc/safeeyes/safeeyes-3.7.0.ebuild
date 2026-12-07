@@ -14,7 +14,7 @@ HOMEPAGE="https://github.com/slgobinath/safeeyes"
 
 LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS="~amd64 ~riscv ~x86"
+KEYWORDS="amd64 ~riscv ~x86"
 
 RDEPEND="
 	gui-libs/gtk:4[introspection]
