@@ -274,7 +274,6 @@ get_distribution_components() {
 			llvm-bcanalyzer
 			llvm-bitcode-strip
 			llvm-c-test
-			llvm-calc-occupancy
 			llvm-cas
 			llvm-cat
 			llvm-cfi-verify
