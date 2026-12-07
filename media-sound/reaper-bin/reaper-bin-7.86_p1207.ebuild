@@ -8,24 +8,35 @@ inherit desktop xdg
 DESCRIPTION="Digital audio workstation"
 HOMEPAGE="https://www.reaper.fm"
 
-WDL_COMMIT="e864a4090b908786fdebc6b4a0246746bb899b2a"
-VST3_PLUGINTERFACES_VERSION="3.8.1_build_84"
+WDL_COMMIT="1ff78272fda8d7463e3c9aa21c929d93320f0ba1"
 
-SRC_URI="
-	amd64? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_x86_64.tar.xz )
-	x86? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_i686.tar.xz )
-	arm64? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_aarch64.tar.xz )
-	arm? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_armv7l.tar.xz )
-	wayland? ( https://github.com/steinbergmedia/vst3_pluginterfaces/archive/refs/tags/v${VST3_PLUGINTERFACES_VERSION}.tar.gz -> vst3_pluginterfaces-${VST3_PLUGINTERFACES_VERSION}.tar.gz )
+if [[ $(ver_cut 3) == p ]]; then
+	SRC_URI="
+		amd64? ( https://www.landoleet.org/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))+dev$(ver_cut 4)_linux_x86_64.tar.xz )
+		x86? ( https://www.landoleet.org/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))+dev$(ver_cut 4)_linux_i686.tar.xz )
+		arm64? ( https://www.landoleet.org/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))+dev$(ver_cut 4)_linux_aarch64.tar.xz )
+		arm? ( https://www.landoleet.org/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))+dev$(ver_cut 4)_linux_armv7l.tar.xz )
+	"
+else
+	SRC_URI="
+		amd64? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_x86_64.tar.xz )
+		x86? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_i686.tar.xz )
+		arm64? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_aarch64.tar.xz )
+		arm? ( https://www.reaper.fm/files/$(ver_cut 1).x/reaper$(ver_cut 1)$(printf %02d $(( 10#$(ver_cut 2) )))_linux_armv7l.tar.xz )
+	"
+fi
+
+SRC_URI+="
 	https://github.com/justinfrankel/WDL/archive/${WDL_COMMIT}.tar.gz -> WDL-${WDL_COMMIT}.tar.gz
 "
+
 S="${WORKDIR}"
 LICENSE="Cockos"
 
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="+jack pulseaudio mp3 ffmpeg wayland"
-RESTRICT="mirror"
+RESTRICT=""
 
 DEPEND="
 	dev-libs/glib
@@ -37,7 +48,6 @@ DEPEND="
 	x11-libs/libxcb
 	x11-libs/xcb-util-wm
 	wayland? (
-		dev-libs/libffi
 		dev-libs/wayland
 		dev-libs/wayland-protocols
 		gui-libs/libdecor
@@ -67,16 +77,10 @@ src_prepare() {
 	default
 	cd "WDL-${WDL_COMMIT}" || die
 	eapply "${FILESDIR}"/libSwell-makefile-cflags.patch
-	use wayland || return
-	mkdir -p vst3sdk
-	mv "../vst3_pluginterfaces-${VST3_PLUGINTERFACES_VERSION}" vst3sdk/pluginterfaces || die
 }
 
 src_compile() {
-	emake -C "WDL-${WDL_COMMIT}/WDL/swell" \
-		PRELOAD_GDK=1 \
-		$(usev wayland WAYLAND=1) \
-		$(usev wayland VST3_SDK=../../vst3sdk)
+	emake -C "WDL-${WDL_COMMIT}/WDL/swell" $(usev wayland WAYLAND=1)
 }
 
 QA_PREBUILT="*/*.so */reaper */reaper_host_*"
