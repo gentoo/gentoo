@@ -39,6 +39,8 @@ DEPEND="sys-libs/readline:0=
 	zlib? ( virtual/zlib:= )"
 RDEPEND="${DEPEND}"
 
+PATCHES=( "${FILESDIR}"/${P}-implicitConfig.patch )
+
 src_prepare() {
 	# Needed to make the --with-coin-instdir in src_configure happy.
 	dodir /usr

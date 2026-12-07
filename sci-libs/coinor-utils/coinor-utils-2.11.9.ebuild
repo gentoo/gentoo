@@ -41,6 +41,7 @@ RDEPEND="${DEPEND}"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-2.11.9-drop-register.patch
+	"${FILESDIR}"/${PN}-2.11.4-implicitConfig.patch
 )
 
 src_prepare() {
