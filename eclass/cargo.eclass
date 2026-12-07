@@ -885,13 +885,13 @@ cargo_src_test() {
 	# caller args.
 	local args=( $@ )
 
-	sep="${#args}"
+	sep="${#args[@]}"
 	for i in "${!args[@]}"; do
 		[[ "${args[i]}" == "--" ]] && sep="$i";
 	done
 
 	cargo_test_args=( ${args[@]:0:sep} )
-	test_harness_args=( -- ${skip[@]} ${args[@]:sep} )
+	test_harness_args=( -- ${skip[@]} ${args[@]:sep+1} )
 
 	set -- "${CARGO}" test $(usex debug "" --release) \
 		${ECARGO_ARGS[@]} \
