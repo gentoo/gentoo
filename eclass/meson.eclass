@@ -62,6 +62,13 @@ _MESON_MIN_ECLASS_VER=1.2.3
 # Build directory, location where all generated files should be placed.
 # If this isn't set, it defaults to ${WORKDIR}/${P}-build.
 
+# @ECLASS_VARIABLE: MESON_BACKEND
+# @PRE_INHERIT
+# @DESCRIPTION:
+# Meson backend generator to use. Must be either "ninja" or "none". The latter
+# can be used if the ebuild has no effective src_compile (zero build edges).
+: "${MESON_BACKEND:=ninja}"
+
 # @ECLASS_VARIABLE: MESON_VERBOSE
 # @USER_VARIABLE
 # @DESCRIPTION:
@@ -105,6 +112,8 @@ _MESON_MIN_ECLASS_VER=1.2.3
 _meson_set_globals() {
 	debug-print-function ${FUNCNAME} "$@"
 
+	local ninjadep=
+
 	if [[ -n ${MESON_MIN_VER} ]]; then
 		if ver_test "${_MESON_MIN_ECLASS_VER}" -gt "${MESON_MIN_VER}"; then
 			eqawarn "\${MESON_MIN_VER} is not greater than ${_MESON_MIN_ECLASS_VER}, using eclass defaults"
@@ -114,10 +123,16 @@ _meson_set_globals() {
 		MESON_MIN_VER="${_MESON_MIN_ECLASS_VER}"
 	fi
 
+	case ${MESON_BACKEND} in
+		ninja) ninjadep="${NINJA_DEPEND}" ;;
+		none) ;;
+		*) die "invalid MESON_BACKEND value '${MESON_BACKEND}' (permitted values are 'ninja' and 'none')";;
+	esac
+
 
 	BDEPEND="
 		>=dev-build/meson-${MESON_MIN_VER}
-		${NINJA_DEPEND}
+		${ninjadep}
 	"
 }
 _meson_set_globals
@@ -490,6 +505,19 @@ setup_meson_src_configure() {
 		"${ltoflags[@]}"
 	)
 
+	if [[ ${MESON_BACKEND} != ninja ]]; then
+		# Nondefault backend, so override it. In theory we could also skip
+		# setting up toolchain files, since the purpose of the *none* backend
+		# (the only other one currently supported) is for packages that have no
+		# compile phase (e.g. pure data install).  However this would make
+		# MESONARGS much more complicated to generate, and only affects
+		# *redundancy* of C/C++ settings. We still need pkgconfig, cross
+		# definitions, and even specifying compilers in case configure-time
+		# probes are used to layout a configure_file output for copying to
+		# ${D}, so probably not worth it.
+		MESONARGS+=( -Dbackend="${MESON_BACKEND}" )
+	fi
+
 	if [[ -n ${EMESON_BUILDTYPE} ]]; then
 		MESONARGS+=( -Dbuildtype="${EMESON_BUILDTYPE}" )
 	fi
@@ -567,6 +595,11 @@ meson_src_configure() {
 # This is the meson_src_compile function.
 meson_src_compile() {
 	debug-print-function ${FUNCNAME} "$@"
+
+	if [[ ${MESON_BACKEND} = none ]]; then
+		# no build.ninja has been generated
+		return
+	fi
 
 	pushd "${BUILD_DIR}" > /dev/null || die
 
