@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_USE_PKGCONFIG=NO
+
 inherit meson-multilib multilib
 
 if [[ ${PV} == 9999 ]] ; then
