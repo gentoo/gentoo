@@ -23,7 +23,7 @@ IUSE="openssl +gpg notification-sound +omemo +rtp test"
 RESTRICT="!test? ( test )"
 
 # webrtc-audio-processing order follows upstream meson...
-RDEPEND="
+DEPEND="
 	dev-db/sqlite:3
 	dev-libs/glib:2
 	dev-libs/icu:=
@@ -40,7 +40,7 @@ RDEPEND="
 	>=net-libs/libnice-0.1.22-r1
 	net-libs/libsrtp:2=
 	x11-libs/cairo
-	x11-libs/gdk-pixbuf:2
+	media-libs/glycin:2[gtk,vala]
 	x11-libs/pango
 	gpg? ( app-crypt/gpgme:= )
 	net-libs/libsoup:3.0
@@ -59,7 +59,9 @@ RDEPEND="
 		)
 	)
 "
-DEPEND="${RDEPEND}"
+RDEPEND="${DEPEND}
+	media-libs/glycin-loaders:2
+"
 BDEPEND="
 	sys-devel/gettext
 	$(vala_depend)
