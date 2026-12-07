@@ -20,7 +20,7 @@ fi
 
 LICENSE="ISC"
 SLOT="0"
-IUSE="debug jemalloc selinux sixel systemd utempter vim-syntax"
+IUSE="debug kitty jemalloc selinux sixel systemd utempter vim-syntax"
 
 DEPEND="
 	dev-libs/libevent:=
@@ -55,6 +55,7 @@ PATCHES=(
 
 src_configure() {
 	local emesonargs=(
+		$(meson_use kitty)
 		$(meson_feature jemalloc)
 		$(meson_use sixel)
 		$(meson_feature systemd)
