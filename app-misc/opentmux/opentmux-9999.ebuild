@@ -3,7 +3,8 @@
 
 EAPI=8
 
-inherit eapi9-ver meson systemd
+PYTHON_COMPAT=( python3_{12..15} )
+inherit eapi9-ver meson python-any-r1 systemd
 
 DESCRIPTION="Terminal multiplexer, slop-free fork of app-misc/tmux"
 HOMEPAGE="https://codeberg.org/opentmux/opentmux"
@@ -20,7 +21,8 @@ fi
 
 LICENSE="ISC"
 SLOT="0"
-IUSE="debug kitty jemalloc selinux sixel systemd utempter vim-syntax"
+IUSE="debug kitty jemalloc selinux sixel systemd test utempter vim-syntax"
+RESTRICT="!test? ( test )"
 
 DEPEND="
 	dev-libs/libevent:=
@@ -39,6 +41,11 @@ RDEPEND="
 BDEPEND="
 	app-alternatives/yacc
 	virtual/pkgconfig
+	test? (
+		kitty? (
+			${PYTHON_DEPS}
+		)
+	)
 "
 
 if [[ ${PV} == 9999 ]] ; then
@@ -52,6 +59,10 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-3.6a-pane-color.patch
 	"${FILESDIR}"/${PN}-3.6a-sixel.patch
 )
+
+pkg_setup() {
+	use test && use kitty && python-any-r1_pkg_setup
+}
 
 src_configure() {
 	local emesonargs=(
