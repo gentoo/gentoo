@@ -1,14 +1,14 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit go-module
 
 DESCRIPTION="Let's Encrypt/ACME client (like certbot or acme.sh) and library written in Go"
 HOMEPAGE="https://github.com/go-acme/lego/"
 
-DOCUMENTATION_COMMIT=ba32c20681205781af9385aba62611206f5864ec
+DOCUMENTATION_COMMIT=c369208e9293d85a1b8114ba95f74d8bba1f0625
 
 if [[ ${PV} == 9999* ]]; then
 	inherit git-r3
