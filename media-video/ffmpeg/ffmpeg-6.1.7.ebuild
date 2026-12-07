@@ -5,7 +5,7 @@ EAPI=8
 
 inherit flag-o-matic multilib-minimal toolchain-funcs
 
-FFMPEG_SOC_PATCH=ffmpeg-rpi-6.1-r3.patch
+FFMPEG_SOC_PATCH=
 FFMPEG_SUBSLOT=58.60.60 # avutil.avcodec.avformat SONAME
 
 if [[ ${PV} == 9999 ]]; then
