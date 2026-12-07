@@ -51,7 +51,7 @@ LICENSE+="
 # ./node_modules/.bin/license-checker-rseidelsohn --production --excludePackages anki --summary
 LICENSE+=" Unlicense"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 IUSE="+gui"
 REQUIRED_USE="
