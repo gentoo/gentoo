@@ -35,6 +35,10 @@ BDEPEND="
 
 DOCS=( AUTHORS HACKING README NEWS )
 
+PATCHES=(
+	"${FILESDIR}"/${P}-orpostlist-check-regression.patch
+)
+
 src_configure() {
 	tc-export_build_env BUILD_CC
 	local -x CC_FOR_BUILD="${BUILD_CC}"
