@@ -887,7 +887,10 @@ cargo_src_test() {
 
 	local i sep="${#args[@]}"
 	for i in "${!args[@]}"; do
-		[[ "${args[i]}" == "--" ]] && sep="$i";
+		if [[ ${args[i]} == -- ]]; then
+			sep=${i}
+			break
+		fi
 	done
 
 	local cargo_test_args=( ${args[@]:0:sep} )
