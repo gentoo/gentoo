@@ -876,7 +876,7 @@ cargo_src_test() {
 		die "CARGO_SKIP_TESTS must be declared as an array"
 	fi
 
-	skip=( ${CARGO_SKIP_TESTS[@]/#/--skip } )
+	local skip=( ${CARGO_SKIP_TESTS[@]/#/--skip } )
 
 	# The skip args must be passed to the test harness, after a '--' on
 	# the command line of cargo test.
@@ -885,13 +885,13 @@ cargo_src_test() {
 	# caller args.
 	local args=( $@ )
 
-	sep="${#args[@]}"
+	local i sep="${#args[@]}"
 	for i in "${!args[@]}"; do
 		[[ "${args[i]}" == "--" ]] && sep="$i";
 	done
 
-	cargo_test_args=( ${args[@]:0:sep} )
-	test_harness_args=( -- ${skip[@]} ${args[@]:sep+1} )
+	local cargo_test_args=( ${args[@]:0:sep} )
+	local test_harness_args=( -- ${skip[@]} ${args[@]:sep+1} )
 
 	set -- "${CARGO}" test $(usex debug "" --release) \
 		${ECARGO_ARGS[@]} \
