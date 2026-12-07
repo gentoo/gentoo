@@ -29,9 +29,11 @@ LICENSE="Apache-2.0"
 SLOT="3"
 IUSE="
 	aad alsa camera cpu_flags_arm_neon +client cups debug +ffmpeg +fuse
-	gstreamer +icu jpeg kerberos openh264 png pulseaudio sdl server smartcard
-	systemd test usb valgrind wayland webp winpr-tools X xinerama xv
+	gstreamer +icu jpeg kerberos openh264 png pulseaudio remoteguard sdl server
+	smartcard systemd test usb valgrind wayland webauthn webp winpr-tools X
+	xinerama xv
 "
+REQUIRED_USE="remoteguard? ( kerberos )"
 RESTRICT="!test? ( test )"
 
 BDEPEND+="
@@ -46,6 +48,7 @@ COMMON_DEPEND="
 	alsa? ( media-libs/alsa-lib )
 	client? (
 		camera? ( media-libs/libv4l )
+		remoteguard? ( app-crypt/mit-krb5 )
 		sdl? (
 			media-libs/libsdl3
 			media-libs/sdl3-ttf
@@ -53,6 +56,10 @@ COMMON_DEPEND="
 		wayland? (
 			dev-libs/wayland
 			x11-libs/libxkbcommon
+		)
+		webauthn? (
+			dev-libs/libcbor
+			dev-libs/libfido2
 		)
 	)
 	cups? ( net-print/cups )
@@ -140,8 +147,10 @@ src_configure() {
 		# https://bugs.gentoo.org/927037
 		-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
 
-		-DCHANNEL_URBDRC=$(option usb)
 		-DCHANNEL_RDPECAM_CLIENT=$(option_client camera)
+		-DCHANNEL_RDPEAR=$(option remoteguard)
+		-DCHANNEL_RDPEWA=$(option webauthn)
+		-DCHANNEL_URBDRC=$(option usb)
 
 		-DWINPR_UTILS_IMAGE_JPEG=$(option jpeg)
 		-DWINPR_UTILS_IMAGE_PNG=$(option png)

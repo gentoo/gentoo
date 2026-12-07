@@ -11,7 +11,9 @@
 		<flag name="client">Build client binaries</flag>
 		<flag name="fuse">Clipboard with FUSE file copy support</flag>
 		<flag name="openh264">Enable H.264 support using <pkg>media-libs/openh264</pkg></flag>
+		<flag name="remoteguard">Enable Authentication redirection Virtual Channel Extension</flag>
 		<flag name="server">Build server binaries</flag>
+		<flag name="webauthn">Enable WebAuthn Virtual Channel Extension</flag>
 		<flag name="winpr-tools">Build WinPR helper binaries</flag>
 	</use>
 	<upstream>
