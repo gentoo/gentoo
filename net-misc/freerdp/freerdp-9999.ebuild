@@ -27,7 +27,11 @@ HOMEPAGE="https://www.freerdp.com/"
 
 LICENSE="Apache-2.0"
 SLOT="3"
-IUSE="aad alsa camera cpu_flags_arm_neon +client cups debug +ffmpeg +fuse gstreamer +icu jpeg kerberos openh264 pulseaudio sdl server smartcard systemd test usb valgrind wayland winpr-tools X xinerama xv"
+IUSE="
+	aad alsa camera cpu_flags_arm_neon +client cups debug +ffmpeg +fuse
+	gstreamer +icu jpeg kerberos openh264 png pulseaudio sdl server smartcard
+	systemd test usb valgrind wayland webp winpr-tools X xinerama xv
+"
 RESTRICT="!test? ( test )"
 
 BDEPEND+="
@@ -40,6 +44,17 @@ COMMON_DEPEND="
 	virtual/zlib:=
 	aad? ( dev-libs/cJSON )
 	alsa? ( media-libs/alsa-lib )
+	client? (
+		camera? ( media-libs/libv4l )
+		sdl? (
+			media-libs/libsdl3
+			media-libs/sdl3-ttf
+		)
+		wayland? (
+			dev-libs/wayland
+			x11-libs/libxkbcommon
+		)
+	)
 	cups? ( net-print/cups )
 	usb? (
 		virtual/libudev:0=
@@ -69,6 +84,7 @@ COMMON_DEPEND="
 	jpeg? ( media-libs/libjpeg-turbo:0= )
 	kerberos? ( virtual/krb5 )
 	openh264? ( media-libs/openh264:0= )
+	png? ( media-libs/libpng:0= )
 	pulseaudio? ( media-libs/libpulse )
 	server? (
 		X? (
@@ -83,17 +99,7 @@ COMMON_DEPEND="
 	)
 	smartcard? ( sys-apps/pcsc-lite )
 	systemd? ( sys-apps/systemd:0= )
-	client? (
-		camera? ( media-libs/libv4l )
-		sdl? (
-			media-libs/libsdl3
-			media-libs/sdl3-ttf
-		)
-		wayland? (
-			dev-libs/wayland
-			x11-libs/libxkbcommon
-		)
-	)
+	webp? ( media-libs/libwebp:0= )
 	X? (
 		x11-libs/libX11
 		x11-libs/libxkbfile
@@ -136,6 +142,11 @@ src_configure() {
 
 		-DCHANNEL_URBDRC=$(option usb)
 		-DCHANNEL_RDPECAM_CLIENT=$(option_client camera)
+
+		-DWINPR_UTILS_IMAGE_JPEG=$(option jpeg)
+		-DWINPR_UTILS_IMAGE_PNG=$(option png)
+		-DWINPR_UTILS_IMAGE_WEBP=$(option webp)
+
 		-DWITH_AAD=$(option aad)
 		-DWITH_ALSA=$(option alsa)
 		-DWITH_CCACHE=OFF
