@@ -5,7 +5,7 @@ EAPI=8
 
 inherit meson vala xdg readme.gentoo-r1
 
-DESCRIPTION="Modern Jabber/XMPP Client using GTK+/Vala"
+DESCRIPTION="Modern XMPP/Jabber Chat Client using GTK/Vala"
 HOMEPAGE="https://dino.im"
 
 MY_REPO_URI="https://github.com/dino/dino"
