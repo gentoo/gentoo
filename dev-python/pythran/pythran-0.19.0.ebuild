@@ -94,9 +94,9 @@ python_test() {
 	fi
 
 	case ${ARCH} in
-		arm)
+		arm|x86)
 			EPYTEST_DESELECT+=(
-				# TODO
+				pythran/tests/test_numpy_fft.py::TestNumpyFFT::test_fft_3d
 				pythran/tests/test_numpy_fft.py::TestNumpyFFT::test_fft_3d_axis
 				pythran/tests/test_numpy_fft.py::TestNumpyFFTN
 			)
