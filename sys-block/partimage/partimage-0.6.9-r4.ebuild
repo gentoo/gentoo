@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -15,7 +15,7 @@ KEYWORDS="amd64 arm arm64 ~loong ppc ~riscv ~sparc x86"
 IUSE="nls nologin pam ssl static"
 REQUIRED_USE="static? ( !pam )"
 
-COMMON_DEPEND="
+USER_DEPEND="
 	acct-group/partimag
 	acct-user/partimag
 "
@@ -29,16 +29,16 @@ LIBS_DEPEND="
 "
 PAM_DEPEND="pam? ( sys-libs/pam )"
 RDEPEND="
-	${COMMON_DEPEND}
+	${USER_DEPEND}
 	${PAM_DEPEND}
 	!static? ( ${LIBS_DEPEND} )
 "
 DEPEND="
+	${USER_DEPEND}
 	${PAM_DEPEND}
 	${LIBS_DEPEND}
 "
 BDEPEND="
-	${COMMON_DEPEND}
 	nls? ( sys-devel/gettext )
 "
 
