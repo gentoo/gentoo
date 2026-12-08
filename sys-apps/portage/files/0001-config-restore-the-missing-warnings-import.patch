@@ -1,0 +1,51 @@
+From 1fb5a867cede2bdd316580ccff771b1ecf726bf6 Mon Sep 17 00:00:00 2001
+Message-ID: <1fb5a867cede2bdd316580ccff771b1ecf726bf6.1796694295.git.sam@gentoo.org>
+From: Kerin Millar <kfm@plushkava.net>
+Date: Thu, 12 Nov 2026 20:40:56 +0200
+Subject: [PATCH] config: restore the missing warnings import
+
+The referenced commit removed the warnings import, along with the
+_getProfileMaskAtom() method, but six warnings.warn() call sites remain,
+each of which now raises NameError. These can be observed by running:
+
+$ ruff check --select F821 lib/portage/package/ebuild/config.py
+
+Restore the missing import.
+
+Fixes: a17ad6b6f1cbc6057b6374fecc23fa7a55b0c0e6
+Signed-off-by: Kerin Millar <kfm@plushkava.net>
+Signed-off-by: Sam James <sam@gentoo.org>
+---
+ NEWS                                 | 3 +++
+ lib/portage/package/ebuild/config.py | 1 +
+ 2 files changed, 4 insertions(+)
+
+diff --git a/NEWS b/NEWS
+index a059dbf46..e3831e573 100644
+--- a/NEWS
++++ b/NEWS
+@@ -173,6 +173,9 @@ Bug fixes:
+ * With FEATURES="keepwork" in effect, the clean phase once again removes
+   nested empty directories from the build directory, WORKDIR excepted.
+ 
++* config: Restore the warnings import, the absence of which caused deprecation
++  warnings to raise NameError instead.
++
+ Cleanups:
+ 
+ * man: Misc copyediting and formatting fixes.
+diff --git a/lib/portage/package/ebuild/config.py b/lib/portage/package/ebuild/config.py
+index 8769a0f9b..125313b57 100644
+--- a/lib/portage/package/ebuild/config.py
++++ b/lib/portage/package/ebuild/config.py
+@@ -17,6 +17,7 @@ import re
+ import shlex
+ import sys
+ import traceback
++import warnings
+ from itertools import chain
+ 
+ from _emerge.Package import Package
+-- 
+2.56.1
+

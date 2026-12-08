@@ -100,6 +100,7 @@ PDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/0001-bintree-provide-an-empty-default-for-USER_PATCHES.patch
+	"${FILESDIR}"/0001-config-restore-the-missing-warnings-import.patch
 )
 
 pkg_pretend() {
