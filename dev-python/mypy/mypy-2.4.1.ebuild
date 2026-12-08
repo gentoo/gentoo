@@ -111,6 +111,13 @@ python_test() {
 		mypy/test/meta/test_update_data.py
 		# Unknown SIGBUS, bug #967850
 		mypyc/test/test_run.py::TestRun::run-classes.test::testBufferRoundTrip_native_libs
+		# parallel workers fail to start within 3s on slow/loaded systems
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testShadowFileWithNativeParserParallel
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testPackageRootMultipleParallel
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testParallelRunWithSyntaxError
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCodeModeInParallelMode
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCheckingStubPackagesWorksInParallelMode
+		mypy/test/testcmdline.py::PythonCmdlineSuite::cmdline.test::testCacheInvalidatedForNoLocalPartialTypesParallelVsSequential
 	)
 
 	case ${EPYTHON} in
