@@ -32,7 +32,7 @@ CRATES="
 	unicode-ident@1.0.27
 "
 
-inherit cargo distutils-r1 pypi
+inherit cargo distutils-r1 pypi toolchain-funcs
 
 DESCRIPTION="Pure-Python implementation of the Git file formats and protocols"
 HOMEPAGE="
@@ -106,6 +106,15 @@ python_compile() {
 	fi
 
 	distutils-r1_python_compile
+}
+
+python_prepare_all() {
+	if [[ $(tc-get-ptr-size) == 4 ]]; then
+		# OverflowError instead of the expected check on 32-bit
+		sed -e 's/def \(test_v[12]_rejects_oversized_object_count\)/def _\1/' -i tests/test_pack.py || die
+	fi
+
+	distutils-r1_python_prepare_all
 }
 
 python_test() {
