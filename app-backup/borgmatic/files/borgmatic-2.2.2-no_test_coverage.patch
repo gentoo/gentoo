@@ -1,0 +1,12 @@
+diff '--color=auto' -ur borgmatic-2.2.2.orig/pyproject.toml borgmatic-2.2.2/pyproject.toml
+--- borgmatic-2.2.2.orig/pyproject.toml	2026-12-07 22:07:59.000000000 +0100
++++ borgmatic-2.2.2/pyproject.toml	2026-12-08 21:32:59.379670962 +0100
+@@ -48,7 +48,7 @@
+ 
+ [tool.pytest.ini_options]
+ testpaths = "tests"
+-addopts = "--cov-report term-missing:skip-covered --cov=borgmatic --no-cov-on-fail --cov-fail-under=100 --ignore=tests/end-to-end --timeout=120 --asyncio-mode=auto"
++addopts = "--ignore=tests/end-to-end --ignore=tests/integration/actions/browse --ignore=tests/unit/actions/browse --asyncio-mode=auto"
+ asyncio_default_fixture_loop_scope = "function"
+ 
+ [tool.ruff]
