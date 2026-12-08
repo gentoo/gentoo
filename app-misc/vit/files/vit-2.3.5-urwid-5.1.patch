@@ -1,0 +1,124 @@
+https://github.com/vit-project/vit/commit/77488c964d378854c2926c19586656292a5f1659
+
+From 77488c964d378854c2926c19586656292a5f1659 Mon Sep 17 00:00:00 2001
+From: Chad Phillips <chad@apartmentlines.com>
+Date: Tue, 10 Nov 2026 13:45:16 -0800
+Subject: [PATCH] Fix inactive footer rendering with newer Urwid
+
+Urwid 5.1.1 renders zero-height frame parts to track canvas cache
+invalidation. An inactive MultiWidget reports zero rows but asserted
+when rendered, causing 82 test failures in fresh CI installations while
+local Urwid 5.0.1 passed.
+
+Return a zero-height canvas at the requested width when no child is
+active. Cover inactive rendering, activation after a cached empty
+render, and use as a frame footer. Log installed dependency versions
+in CI to make future environment differences visible.
+
+Validation: all 124 tests pass with Urwid 5.0.1 and 5.1.1.
+---
+ test/test_multi_widget.py | 47 +++++++++++++++++++++++++++++++++++++++
+ vit/multi_widget.py       | 20 ++++++++++++-----
+ 2 files changed, 62 insertions(+), 5 deletions(-)
+ create mode 100644 test/test_multi_widget.py
+
+diff --git a/test/test_multi_widget.py b/test/test_multi_widget.py
+new file mode 100644
+index 0000000..6a15216
+--- /dev/null
++++ b/test/test_multi_widget.py
+@@ -0,0 +1,47 @@
++"""Protect rendering of inactive footer containers and their activation."""
++
++from __future__ import annotations
++
++import pytest
++import urwid
++
++from vit.multi_widget import MultiWidget
++
++
++class TestMultiWidget:
++    """Exercise empty containers through the real Urwid rendering path."""
++
++    @pytest.mark.parametrize("registered", [False, True])
++    def test_inactive_widget_renders_zero_rows(self, registered: bool) -> None:
++        """Registered children stay hidden until explicitly selected."""
++        widget = MultiWidget()
++        if registered:
++            widget.add_widget("message", urwid.Text("Ready"))
++
++        canvas = widget.render((40,))
++
++        assert canvas.cols() == 40
++        assert canvas.rows() == widget.rows((40,)) == 0
++        assert widget.keypress((40,), "a") == "a"
++
++    def test_activation_replaces_cached_empty_canvas(self) -> None:
++        """Showing a child invalidates an earlier empty render."""
++        widget = MultiWidget()
++        widget.add_widget("message", urwid.Text("Ready"))
++        assert widget.render((40,)).rows() == 0
++
++        widget.show_widget("message")
++        canvas = widget.render((40,))
++
++        assert canvas.rows() == widget.rows((40,)) == 1
++        assert b"Ready" in b"".join(canvas.text)
++
++    def test_frame_with_inactive_footer(self) -> None:
++        """An inactive footer leaves the entire frame available to its body."""
++        frame = urwid.Frame(urwid.SolidFill("x"), footer=MultiWidget())
++
++        canvas = frame.render((40, 12), focus=True)
++
++        assert canvas.cols() == 40
++        assert canvas.rows() == 12
++        assert list(canvas.text) == [b"x" * 40] * 12
+diff --git a/vit/multi_widget.py b/vit/multi_widget.py
+index 5aace34..892de3c 100644
+--- a/vit/multi_widget.py
++++ b/vit/multi_widget.py
+@@ -1,5 +1,10 @@
++"""Display one named child widget, or an empty zero-height container."""
++
++from __future__ import annotations
++
+ import urwid
+ 
++
+ class MultiWidget(urwid.Widget):
+     """A widget container that presents one child widget at a time."""
+ 
+@@ -43,10 +48,16 @@ class MultiWidget(urwid.Widget):
+         return True
+ 
+     def rows(self, size, focus=False):
+-        return self.current_widget.rows(size, focus) if self.current_widget is not None else 0
++        return (
++            self.current_widget.rows(size, focus)
++            if self.current_widget is not None
++            else 0
++        )
+ 
+-    def render(self, size, focus=False):
+-        assert self.current_widget is not None
++    def render(self, size: tuple[int, ...], focus: bool = False) -> urwid.Canvas:
++        """Render the active child or a canvas matching the inactive row count."""
++        if self.current_widget is None:
++            return urwid.SolidCanvas(" ", size[0], 0)
+ 
+         return self.current_widget.render(size, focus)
+ 
+@@ -62,7 +73,6 @@ class MultiWidget(urwid.Widget):
+ 
+     def mouse_event(self, size, event, button, col, row, focus):
+         if self.current_widget is not None:
+-            return self.current_widget.mouse_event(
+-                size, event, button, col, row, focus)
++            return self.current_widget.mouse_event(size, event, button, col, row, focus)
+         else:
+             return False
+-- 
+2.56.1
+
