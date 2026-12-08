@@ -35,7 +35,7 @@ S="${WORKDIR}/mongo-c-driver-${PV}"
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~alpha ~amd64 ~arm64 ~hppa ~loong ~ppc ~riscv ~sparc ~x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~riscv ~sparc ~x86"
 IUSE="examples ${LIBBSON_DOCS_USEFLAG} static-libs"
 
 # tests are covered in mongo-c-driver and are not easily runnable in here
