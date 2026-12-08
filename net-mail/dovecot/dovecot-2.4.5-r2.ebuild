@@ -101,6 +101,9 @@ BDEPEND="virtual/pkgconfig
 	verify-sig? ( sec-keys/openpgp-keys-dovecot )
 	"
 
+# Bug 900174
+QA_CONFIG_IMPL_DECL_SKIP=( sendfile statfs )
+
 PATCHES=(
 	"${FILESDIR}/${PN}-autoconf-lua-version-v3.patch"
 	"${FILESDIR}/${PN}-32bit-test.patch"
