@@ -47,6 +47,11 @@ BDEPEND="
 	doc? ( app-text/doxygen )
 "
 
+src_prepare() {
+	sed -i -e '/cmake_minimum_required/s/3\.8/3.16/' CMakeLists.txt || die
+	cmake_src_prepare
+}
+
 src_configure() {
 	local mycmakeargs=(
 		-DENABLE_DOXYGEN=$(usex doc)
