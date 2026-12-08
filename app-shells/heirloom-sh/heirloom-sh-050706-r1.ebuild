@@ -14,7 +14,7 @@ SRC_URI="https://downloads.sourceforge.net/heirloom/${P}.tar.bz2"
 
 LICENSE="CDDL"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="~amd64 ~ppc64 ~x86"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-glibc-2.34.patch"
