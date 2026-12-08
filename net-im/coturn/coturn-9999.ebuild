@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -18,10 +18,10 @@ fi
 
 LICENSE="BSD"
 SLOT="0"
-IUSE="mongodb mysql postgres redis sqlite"
+IUSE="mongodb mysql postgres prometheus redis sctp sqlite systemd"
 
 DEPEND="
-	>dev-libs/libevent-2.1.8:=[ssl]
+	>dev-libs/libevent-2.1.8-r0:=[ssl]
 	dev-libs/openssl:=
 	mongodb? (
 		dev-libs/libbson
@@ -29,15 +29,21 @@ DEPEND="
 	)
 	mysql? ( dev-db/mysql-connector-c:= )
 	postgres? ( dev-db/postgresql:* )
-	redis? ( dev-libs/hiredis:= )
+	prometheus? ( net-libs/libmicrohttpd:= )
+	redis? ( dev-libs/hiredis:=[ssl] )
 	sqlite? ( dev-db/sqlite:3 )
+	systemd? ( sys-apps/systemd:= )
 "
 RDEPEND="
 	${DEPEND}
 	acct-group/turnserver
 	acct-user/turnserver
 "
-BDEPEND="virtual/pkgconfig"
+DEPEND+=" sctp? ( net-misc/lksctp-tools )"
+BDEPEND="
+	virtual/pkgconfig
+	sqlite? ( dev-db/sqlite:3 )
+"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-4.5.2-respect-TMPDIR.patch
@@ -62,11 +68,22 @@ src_configure() {
 	if ! use postgres; then
 		export TURN_NO_PQ=yes
 	fi
+	if ! use prometheus; then
+		export TURN_NO_PROMETHEUS=yes
+	fi
 	if ! use redis; then
 		export TURN_NO_HIREDIS=yes
 	fi
+	if use sctp; then
+		export TURN_SCTP_INCLUDE=netinet/sctp.h
+	else
+		export TURN_NO_SCTP=yes
+	fi
 	if ! use sqlite; then
 		export TURN_NO_SQLITE=yes
+	fi
+	if ! use systemd; then
+		export TURN_NO_SYSTEMD=yes
 	fi
 
 	tc-export CC
