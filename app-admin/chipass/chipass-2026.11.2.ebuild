@@ -24,7 +24,7 @@ LICENSE+=" LGPL-2.1"
 LICENSE+=" BSD-2"
 
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 IUSE="X test yubikey"
 RESTRICT="!test? ( test )"
 
