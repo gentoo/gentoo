@@ -64,9 +64,9 @@ src_test() {
 		--skip-networking \
 		--datadir="${datadir}" >& "${log}" &
 
-	local i timeout=10
+	local i timeout=30
 	einfo "Waiting for MySQL to start for up to ${timeout} seconds ..."
-	for i in seq 1 ${timeout}; do
+	for (( i = 0; i < timeout; i++ )); do
 		[[ -S "${socket}" ]] && break
 		sleep 1
 	done
