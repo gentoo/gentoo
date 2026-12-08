@@ -3,8 +3,6 @@
 
 EAPI=8
 
-inherit flag-o-matic
-
 DESCRIPTION="Cups filters"
 HOMEPAGE="https://wiki.linuxfoundation.org/openprinting/cups-filters"
 
@@ -48,9 +46,6 @@ src_prepare() {
 }
 
 src_configure() {
-	# https://github.com/OpenPrinting/cups-filters/issues/605 (bug #944074)
-	append-cflags -std=gnu17
-
 	local myeconfargs=(
 		--enable-imagefilters
 		--enable-driverless
