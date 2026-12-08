@@ -39,6 +39,10 @@ BDEPEND="
 	)
 "
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-1.99.26-openssl4.patch
+)
+
 src_prepare() {
 	default
 
