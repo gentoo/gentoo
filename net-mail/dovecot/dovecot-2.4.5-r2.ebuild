@@ -105,6 +105,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-autoconf-lua-version-v3.patch"
 	"${FILESDIR}/${PN}-32bit-test.patch"
 	"${FILESDIR}/${PN}-32bit-time-t.patch"
+	"${FILESDIR}/${PN}-2.4.5-big-endian-xxh64.patch"
+	"${FILESDIR}/${PN}-2.4.5-big-endian-settings-test.patch"
 )
 
 pkg_setup() {
