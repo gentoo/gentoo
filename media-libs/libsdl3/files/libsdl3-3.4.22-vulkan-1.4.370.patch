@@ -1,0 +1,97 @@
+https://bugs.gentoo.org/988124
+https://github.com/libsdl-org/SDL/pull/16862
+--- a/src/gpu/vulkan/SDL_gpu_vulkan.c
++++ b/src/gpu/vulkan/SDL_gpu_vulkan.c
+@@ -25,5 +25,2 @@
+ 
+-// Needed for VK_KHR_portability_subset
+-#define VK_ENABLE_BETA_EXTENSIONS
+-
+ #define VK_NO_PROTOTYPES
+@@ -57,4 +54,2 @@
+     Uint8 KHR_driver_properties;
+-    // Only required for special implementations (i.e. MoltenVK)
+-    Uint8 KHR_portability_subset;
+     // Only required to detect devices using Dozen D3D12 driver
+@@ -1138,3 +1133,2 @@
+     bool supportsPhysicalDeviceProperties2;
+-    bool supportsPortabilityEnumeration;
+     bool supportsFillModeNonSolid;
+@@ -11255,3 +11249,3 @@
+         CHECK(KHR_swapchain)
+-        else CHECK(KHR_maintenance1) else CHECK(KHR_driver_properties) else CHECK(KHR_portability_subset) else CHECK(MSFT_layered_driver) else CHECK(EXT_texture_compression_astc_hdr)
++        else CHECK(KHR_maintenance1) else CHECK(KHR_driver_properties) else CHECK(MSFT_layered_driver) else CHECK(EXT_texture_compression_astc_hdr)
+ #undef CHECK
+@@ -11269,3 +11263,2 @@
+         supports->KHR_driver_properties +
+-        supports->KHR_portability_subset +
+         supports->MSFT_layered_driver +
+@@ -11286,3 +11279,2 @@
+     CHECK(KHR_driver_properties)
+-    CHECK(KHR_portability_subset)
+     CHECK(MSFT_layered_driver)
+@@ -11312,3 +11304,2 @@
+     bool *supportsPhysicalDeviceProperties2,
+-    bool *supportsPortabilityEnumeration,
+     int *firstUnsupportedExtensionIndex)
+@@ -11359,8 +11350,2 @@
+ 
+-    // Only needed for MoltenVK!
+-    *supportsPortabilityEnumeration = SupportsInstanceExtension(
+-        VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME,
+-        availableExtensions,
+-        extensionCount);
+-
+     SDL_free(availableExtensions);
+@@ -11974,3 +11959,2 @@
+      * VK_EXT_debug_utils
+-     * VK_KHR_portability_enumeration
+      *
+@@ -11980,3 +11964,3 @@
+         const char *,
+-        instanceExtensionCount + 4 + extraInstanceExtensionCount);
++        instanceExtensionCount + 3 + extraInstanceExtensionCount);
+     const char** nextInstanceExtensionNamePtr = instanceExtensionNames;
+@@ -11997,3 +11981,2 @@
+             &renderer->supportsPhysicalDeviceProperties2,
+-            &renderer->supportsPortabilityEnumeration,
+             &firstUnsupportedExtensionIndex)) {
+@@ -12033,8 +12016,2 @@
+ 
+-    if (renderer->supportsPortabilityEnumeration) {
+-        *nextInstanceExtensionNamePtr++ = VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME;
+-        instanceExtensionCount++;
+-        createFlags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
+-    }
+-
+     createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+@@ -12470,3 +12447,2 @@
+     VkPhysicalDeviceFeatures haveDeviceFeatures;
+-    VkPhysicalDevicePortabilitySubsetFeaturesKHR portabilityFeatures;
+     const char **deviceExtensions;
+@@ -12506,24 +12482,3 @@
+     deviceCreateInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
+-    if (renderer->supports.KHR_portability_subset) {
+-        portabilityFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
+-        portabilityFeatures.pNext = NULL;
+-        portabilityFeatures.constantAlphaColorBlendFactors = VK_FALSE;
+-        portabilityFeatures.events = VK_FALSE;
+-        portabilityFeatures.imageViewFormatReinterpretation = VK_FALSE;
+-        portabilityFeatures.imageViewFormatSwizzle = VK_TRUE;
+-        portabilityFeatures.imageView2DOn3DImage = VK_FALSE;
+-        portabilityFeatures.multisampleArrayImage = VK_FALSE;
+-        portabilityFeatures.mutableComparisonSamplers = VK_FALSE;
+-        portabilityFeatures.pointPolygons = VK_FALSE;
+-        portabilityFeatures.samplerMipLodBias = VK_FALSE; // Technically should be true, but eh
+-        portabilityFeatures.separateStencilMaskRef = VK_FALSE;
+-        portabilityFeatures.shaderSampleRateInterpolationFunctions = VK_FALSE;
+-        portabilityFeatures.tessellationIsolines = VK_FALSE;
+-        portabilityFeatures.tessellationPointMode = VK_FALSE;
+-        portabilityFeatures.triangleFans = VK_FALSE;
+-        portabilityFeatures.vertexAttributeAccessBeyondStride = VK_FALSE;
+-        deviceCreateInfo.pNext = &portabilityFeatures;
+-    } else {
+-        deviceCreateInfo.pNext = NULL;
+-    }
++    deviceCreateInfo.pNext = NULL;
+     deviceCreateInfo.flags = 0;

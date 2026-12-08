@@ -29,6 +29,10 @@ REQUIRED_USE="
 "
 RESTRICT="!test? ( test )"
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-3.4.22-vulkan-1.4.370.patch
+)
+
 # dlopen/dbus-only: dbus, ibus, libudev, liburing, vulkan-loader
 RDEPEND="
 	virtual/libiconv[${MULTILIB_USEDEP}]
