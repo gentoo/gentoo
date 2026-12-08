@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Arthur Zamarin <arthurzam@gentoo.org> (2026-12-08)
+# Requires dev-python/cryptography
+dev-util/buildbot-worker
+
 # Michael Orlitzky <mjo@gentoo.org> (2026-11-21)
 # Requires app-antivirus/clamav.
 app-antivirus/clamtk
