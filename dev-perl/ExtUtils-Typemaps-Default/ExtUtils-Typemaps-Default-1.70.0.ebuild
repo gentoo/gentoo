@@ -10,7 +10,7 @@ inherit perl-module
 DESCRIPTION="Set of useful typemaps"
 
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="~amd64 x86"
 
 RDEPEND="
 	>=virtual/perl-ExtUtils-ParseXS-3.210.000
