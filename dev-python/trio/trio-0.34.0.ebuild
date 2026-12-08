@@ -38,7 +38,7 @@ BDEPEND="
 	)
 "
 
-EPYTEST_PLUGINS=( "${PN}" )
+EPYTEST_PLUGINS=()
 # xdist causes import errors
 distutils_enable_tests pytest
 # Bug https://bugs.gentoo.org/916756
