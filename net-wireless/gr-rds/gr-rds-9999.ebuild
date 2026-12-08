@@ -22,6 +22,7 @@ HOMEPAGE="https://github.com/bastibl/gr-rds"
 
 LICENSE="GPL-3"
 SLOT="0/${PV}"
+IUSE="doc"
 
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
@@ -33,15 +34,28 @@ RDEPEND="${PYTHON_DEPS}
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
-	dev-lang/swig:0
+	$(python_gen_cond_dep 'dev-python/pybind11[${PYTHON_USEDEP}]')
+	doc? ( app-text/doxygen )
 "
 
+src_prepare() {
+	sed -i -e '/cmake_minimum_required/s/3\.8/3.16/' CMakeLists.txt || die
+	cmake_src_prepare
+}
+
 src_configure() {
-	local mycmakeargs=( -DPYTHON_EXECUTABLE="${PYTHON}" )
+	local mycmakeargs=(
+		-DENABLE_DOXYGEN=$(usex doc)
+		-DPYTHON_EXECUTABLE="${PYTHON}"
+	)
 	cmake_src_configure
 }
 
 src_install() {
 	cmake_src_install
 	python_optimize
+	if use doc; then
+		mv "${ED}"/usr/share/doc/${PN}/* "${ED}"/usr/share/doc/${PF}/ || die
+		rmdir "${ED}"/usr/share/doc/${PN} || die
+	fi
 }
