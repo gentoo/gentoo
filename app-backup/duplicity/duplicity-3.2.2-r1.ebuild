@@ -65,6 +65,8 @@ distutils_enable_tests pytest
 python_prepare_all() {
 	# Linting tests (black, pylint, etc); not relevant for us
 	rm testing/test_code.py || die
+	# backends are optional, not hard deps (breaks pip check)
+	> requirements.txt || die
 
 	distutils-r1_python_prepare_all
 }
