@@ -1,0 +1,24 @@
+Fix non-POSIX function declarations in a script executed by /bin/sh.
+
+Bug: https://bugs.gentoo.org/982744
+
+--- a/build-aux/run-test.sh.in
++++ b/build-aux/run-test.sh.in
+@@ -4,7 +4,7 @@
+ 
+ set -eu
+ 
+-function get_test_name() {
++get_test_name() {
+   while [ $# -gt 0 ]; do
+     case "$1" in
+       --test-name)
+@@ -20,7 +20,7 @@
+   exit 1
+ }
+ 
+-function cat_log_file() {
++cat_log_file() {
+   while [ $# -gt 0 ]; do
+     case "$1" in
+       --log-file)

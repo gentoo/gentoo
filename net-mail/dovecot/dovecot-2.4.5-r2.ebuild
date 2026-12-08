@@ -107,6 +107,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-32bit-time-t.patch"
 	"${FILESDIR}/${PN}-2.4.5-big-endian-xxh64.patch"
 	"${FILESDIR}/${PN}-2.4.5-big-endian-settings-test.patch"
+	"${FILESDIR}/${PN}-2.4.5-run-test-posix.patch"
 )
 
 pkg_setup() {
@@ -170,7 +171,7 @@ src_configure() {
 	# level for hardened at least from 3 to 2.
 	#
 	# turn valgrind tests off. Bug #340791
-	VALGRIND=no \
+	ac_cv_path_VALGRIND=reject \
 	LUAPC="${ELUA}" \
 	systemdsystemunitdir="$(systemd_get_systemunitdir)" \
 	econf \
