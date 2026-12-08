@@ -57,6 +57,11 @@ PATCHES=(
 	"${FILESDIR}/${PN}-0.2.6-include-numpy.patch"
 )
 
+src_prepare() {
+	sed -i -e '/cmake_minimum_required/s/3\.8/3.16/' CMakeLists.txt || die
+	cmake_src_prepare
+}
+
 src_configure() {
 	local mycmakeargs=(
 		-DENABLE_DEFAULT=OFF
