@@ -780,7 +780,8 @@ src_test() {
 		ewarn "Test fails with a sandbox error (#328793) if run as root. Skipping tests..."
 		return 0
 	fi
-	TEST_JOBS="$(makeopts_jobs)" make test_harness || die "test failed"
+	# https://perldoc.perl.org/perlhack#Parallel-tests
+	TEST_JOBS="$(makeopts_jobs)" PERL_TEST_HARNESS_ASAP=1 emake test_harness
 }
 
 src_install() {
