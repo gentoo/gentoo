@@ -8,7 +8,7 @@ DISTUTILS_USE_PEP517=setuptools
 PYPI_VERIFY_REPO=https://github.com/pycompression/python-isal
 PYTHON_COMPAT=( python3_{12..15} python3_{14,15}t )
 
-inherit distutils-r1 pypi
+inherit distutils-r1 pypi toolchain-funcs
 
 DESCRIPTION="Faster zlib and gzip via the ISA-L library"
 HOMEPAGE="
@@ -40,5 +40,13 @@ distutils_enable_tests pytest
 export PYTHON_ISAL_LINK_DYNAMIC=1
 
 python_test() {
+	local EPYTEST_DESELECT=()
+	if [[ $(tc-get-ptr-size) == 4 ]]; then
+		EPYTEST_DESELECT+=(
+			# OverflowError instead of ValueError on 32-bit
+			tests/test_igzip_threaded.py::test_writer_block_size_too_large
+		)
+	fi
+
 	epytest tests
 }
