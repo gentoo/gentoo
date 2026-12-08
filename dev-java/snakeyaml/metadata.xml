@@ -9,7 +9,6 @@
 		<bugs-to>https://codeberg.org/snakeyaml/snakeyaml/issues</bugs-to>
 		<changelog>https://codeberg.org/snakeyaml/snakeyaml/wiki/Changes</changelog>
 		<doc>https://codeberg.org/snakeyaml/snakeyaml/wiki/Documentation</doc>
-		<remote-id type="bitbucket">snakeyaml/snakeyaml</remote-id>
 		<remote-id type="codeberg">snakeyaml/snakeyaml</remote-id>
 	</upstream>
 </pkgmetadata>
