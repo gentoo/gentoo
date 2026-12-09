@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit eapi9-ver desktop go-module systemd verify-sig xdg
+inherit eapi9-ver desktop go-env go-module systemd toolchain-funcs verify-sig xdg
 
 DESCRIPTION="Open Source Continuous File Synchronization"
 HOMEPAGE="https://syncthing.net https://github.com/syncthing/syncthing"
@@ -63,10 +63,12 @@ src_prepare() {
 }
 
 src_compile() {
+	GOARCH=$(go-env_goarch ${CBUILD}) GOOS=$(go-env_goos ${CBUILD}) \
+		CC=$(tc-getBUILD_CC) ego build build.go
 	# https://github.com/mattn/go-sqlite3#linux
 	# -tags libsqlite3: use system sqlite3 instead of bundled
-	ego run build.go -version "v${PV}" -tags "libsqlite3" -no-upgrade -build-out=bin/ \
-		build $(usev tools all)
+	./build -goos $(go-env_goos) -goarch $(go-env_goarch) -no-upgrade -version "v${PV}" \
+		-tags "libsqlite3" -build-out=bin/ build $(usev tools all) || die
 }
 
 src_test() {
