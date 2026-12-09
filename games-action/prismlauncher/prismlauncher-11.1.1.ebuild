@@ -65,6 +65,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/${PN}-11.0.2-fortify-source-redef.patch"
+	"${FILESDIR}/${P}-qt-6.12.patch" # bug #987512; in 12.0.1
 )
 
 src_prepare() {

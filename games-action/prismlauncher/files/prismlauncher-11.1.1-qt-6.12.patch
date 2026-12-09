@@ -1,0 +1,27 @@
+Source: https://github.com/PrismLauncher/PrismLauncher/pull/6625
+
+From 5a75b31425549614b389193aff23aee0b3cfb569 Mon Sep 17 00:00:00 2001
+From: Alfred Wingate <parona@protonmail.com>
+Date: Fri, 4 Dec 2026 12:08:56 +0200
+Subject: [PATCH] fix(FastFileIconProvider): explicitly include forward
+ declared header for Qt 6.12
+
+See-Also: https://github.com/qt/qtbase/commit/ee7f347943638c8f38b5eaa7910f26044ecc9a3b
+Signed-off-by: Alfred Wingate <parona@protonmail.com>
+(cherry picked from commit 929f4ae1020fca5df5c645dac40c777d633a949e)
+---
+ launcher/FastFileIconProvider.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/launcher/FastFileIconProvider.cpp b/launcher/FastFileIconProvider.cpp
+index 99e74df2a2b..a38c260661a 100644
+--- a/launcher/FastFileIconProvider.cpp
++++ b/launcher/FastFileIconProvider.cpp
+@@ -19,6 +19,7 @@
+ #include "FastFileIconProvider.h"
+ 
+ #include <QApplication>
++#include <QFileInfo>
+ #include <QStyle>
+ 
+ QIcon FastFileIconProvider::icon(const QFileInfo& info) const
