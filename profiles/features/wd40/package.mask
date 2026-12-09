@@ -90,8 +90,9 @@ dev-python/translate-toolkit
 dev-python/unicode-segmentation-rs
 
 # Sam James <sam@gentoo.org> (2025-10-06)
-# Rewritten in Rust.
+# Rewritten in Rust, plus revdep.
 >=app-misc/task-3
+app-misc/vittk
 
 # Azamat H. Hackimov <azamat.hackimov@gmail.com> (2025-09-22)
 # app-i18n/libchewing was ported to Rust.
