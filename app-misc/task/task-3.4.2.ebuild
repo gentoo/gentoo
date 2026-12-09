@@ -36,7 +36,10 @@ BDEPEND="
 	test? ( ${PYTHON_DEPS} )
 "
 
-PATCHES=( "${FILESDIR}"/${P}-BUILD_DIR.patch )
+PATCHES=(
+	"${FILESDIR}"/${P}-BUILD_DIR.patch
+	"${FILESDIR}"/${PN}-3.6.0-32bit-time_t.patch
+)
 
 pkg_setup() {
 	rust_pkg_setup
