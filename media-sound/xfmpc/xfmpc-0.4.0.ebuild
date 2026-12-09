@@ -17,11 +17,11 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
 
 DEPEND="
-	>=dev-libs/glib-2.66.0:2
+	>=dev-libs/glib-2.66.0:2[introspection]
 	>=media-libs/libmpd-0.15.0:=
-	>=x11-libs/gtk+-3.24.0:3
-	>=xfce-base/libxfce4ui-4.18.0:=
-	>=xfce-base/libxfce4util-4.18.0:=
+	>=x11-libs/gtk+-3.24.0:3[introspection]
+	>=xfce-base/libxfce4ui-4.18.0:=[introspection,vala]
+	>=xfce-base/libxfce4util-4.18.0:=[introspection,vala]
 "
 RDEPEND="
 	${DEPEND}
