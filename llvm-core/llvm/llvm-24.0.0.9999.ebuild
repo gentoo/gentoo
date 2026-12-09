@@ -355,6 +355,10 @@ get_distribution_components() {
 			opt-viewer
 		)
 
+		use llvm_targets_AMDGPU && out+=(
+			llvm-calc-occupancy
+		)
+
 		if llvm_are_manpages_built; then
 			out+=(
 				# manpages
