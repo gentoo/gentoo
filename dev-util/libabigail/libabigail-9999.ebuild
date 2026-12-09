@@ -14,7 +14,7 @@ LIBABIGAIL_DOCS_VERSION="${PV}"
 # bug #830088
 LIBABIGAIL_DOCS_USEFLAG="+doc"
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit libtool out-of-source python-any-r1 shell-completion
 
@@ -36,7 +36,7 @@ else
 fi
 
 LICENSE="Apache-2.0-with-LLVM-exceptions"
-SLOT="0/10"
+SLOT="0/11"
 IUSE="btf debug ${LIBABIGAIL_DOCS_USEFLAG} +threads test"
 RESTRICT="!test? ( test )"
 
@@ -46,7 +46,10 @@ RDEPEND="
 	dev-libs/libxml2:2=
 	dev-libs/xxhash
 	btf? ( dev-libs/libbpf:= )
-	elibc_musl? ( sys-libs/fts-standalone )
+	elibc_musl? (
+		sys-libs/argp-standalone
+		sys-libs/fts-standalone
+	)
 	threads? ( >=dev-cpp/tbb-2018.2:= )
 "
 DEPEND="${RDEPEND}"
