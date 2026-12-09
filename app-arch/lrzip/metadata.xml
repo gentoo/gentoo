@@ -16,6 +16,9 @@
 	The advantage can be chosen to be either size (much smaller than bzip2)
 	or speed (much faster than bzip2).
 	</longdescription>
+	<use>
+		<flag name="jit">Compile zpaq models to x86 code at run time (faster). Disable on SELinux deny_execmem or PaX MPROTECT systems.</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">ckolivas/lrzip</remote-id>
 	</upstream>
