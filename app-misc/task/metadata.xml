@@ -5,9 +5,6 @@
 		<email>mattst88@gentoo.org</email>
 		<name>Matt Turner</name>
 	</maintainer>
-	<use>
-		<flag name="sync">Enable "task sync" support</flag>
-	</use>
 	<upstream>
 		<remote-id type="github">GothenburgBitFactory/taskwarrior</remote-id>
 	</upstream>
