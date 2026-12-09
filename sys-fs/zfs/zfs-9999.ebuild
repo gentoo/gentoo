@@ -15,8 +15,8 @@ PYTHON_COMPAT=( python3_{11..15} )
 MODULES_INITRAMFS_IUSE=+initramfs
 MODULES_OPTIONAL_IUSE=+modules
 
-inherit autotools bash-completion-r1 distutils-r1 flag-o-matic linux-info
-inherit linux-mod-r1 multiprocessing pam systemd udev usr-ldscript
+inherit autotools distutils-r1 flag-o-matic linux-mod-r1
+inherit multiprocessing pam shell-completion systemd udev usr-ldscript
 
 DESCRIPTION="Linux kernel module and userland utilities for ZFS"
 HOMEPAGE="https://github.com/openzfs/zfs"
