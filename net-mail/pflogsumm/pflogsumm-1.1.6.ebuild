@@ -4,8 +4,8 @@
 EAPI=8
 
 DESCRIPTION="Pflogsumm is a log analyzer for Postfix logs"
-HOMEPAGE="https://jimsun.linxnet.com/postfix_contrib.html"
-SRC_URI="https://jimsun.linxnet.com/downloads/${P}.tar.gz"
+HOMEPAGE="https://athena.linxnet.com/postfix_contrib.html"
+SRC_URI="https://athena.linxnet.com/downloads/${P}.tar.gz"
 
 LICENSE="GPL-2+"
 SLOT="0"
