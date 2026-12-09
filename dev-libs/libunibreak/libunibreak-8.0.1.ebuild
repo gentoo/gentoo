@@ -3,12 +3,9 @@
 
 EAPI=8
 
-inherit autotools
-
 DESCRIPTION="Line and word breaking library"
 HOMEPAGE="http://vimgadgets.sourceforge.net/libunibreak/ https://github.com/adah1972/libunibreak"
-SRC_URI="https://github.com/adah1972/libunibreak/releases/download/${PN}_${PV//./_}.tar.gz"
-S="${WORKDIR}/${PN}-${PN}_${PV//./_}"
+SRC_URI="https://github.com/adah1972/libunibreak/releases/download/${PN}_${PV//./_}/${P}.tar.gz"
 
 LICENSE="ZLIB"
 SLOT="0/$(ver_cut 1)"
@@ -26,7 +23,6 @@ BDEPEND="
 
 src_prepare() {
 	default
-	eautoreconf
 
 	# Clean this up + src_install if/when https://github.com/adah1972/libunibreak/pull/47
 	# is merged.
