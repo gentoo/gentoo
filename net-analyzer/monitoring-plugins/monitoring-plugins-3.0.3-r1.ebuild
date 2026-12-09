@@ -3,7 +3,8 @@
 
 EAPI=8
 
-inherit fcaps flag-o-matic
+POSTGRES_COMPAT=( {17..19} )
+inherit fcaps flag-o-matic postgres
 
 DESCRIPTION="50+ standard plugins for Icinga, Naemon, Nagios, Shinken, Sensu"
 HOMEPAGE="https://www.monitoring-plugins.org/
@@ -14,6 +15,8 @@ LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~riscv ~sparc ~x86"
 IUSE="curl ipv6 ldap mysql dns fping game postgres radius rpc samba snmp ssh suid"
+
+REQUIRED_USE="postgres? ( ${POSTGRES_REQ_USE} )"
 
 # Most of the plugins use automagic dependencies, i.e. the plugin will
 # get built if the binary it uses is installed. For example, check_snmp
@@ -36,7 +39,7 @@ REAL_DEPEND="dev-lang/perl
 	)
 	ldap? ( net-nds/openldap:= )
 	mysql? ( || ( dev-db/mysql-connector-c dev-db/mariadb-connector-c ) )
-	postgres? ( dev-db/postgresql:= )
+	postgres? ( ${POSTGRES_DEP} )
 	dev-libs/openssl:0=
 	radius? ( net-dialup/freeradius-client )"
 
@@ -72,6 +75,10 @@ DOCS=( ACKNOWLEDGEMENTS AUTHORS CODING ChangeLog FAQ \
 
 PATCHES=( "${FILESDIR}"/${P}-openssl-4.patch )
 
+pkg_setup() {
+	use postgres && postgres_pkg_setup
+}
+
 src_prepare() {
 	if ! use snmp; then
 		# automagic detection becomes a much bigger problem when the
@@ -79,6 +86,17 @@ src_prepare() {
 		sed -i configure -e '/EXTRAS="\$EXTRAS check_snmp"/d' \
 			|| die "failed to disable check_snmp"
 	fi
+
+	# ./configure finds OpenSSL in the usual place, and then appends
+	# -I/usr/include to the command-line, overriding the earlier -I
+	# flags for ldap, postgres, etc.
+	#
+	# https://github.com/monitoring-plugins/monitoring-plugins/issues/2403
+	sed -i plugins/Makefile.in \
+		-e '/@SSLINCLUDE@/d' \
+		-e 's/@PGINCLUDE@ \\/@PGINCLUDE@/' \
+		|| die "failed to fix SSLINCLUDE in plugins/Makefile.in"
+
 	default
 }
 
@@ -104,7 +122,7 @@ src_configure() {
 		$(use_with mysql) \
 		$(use_with ipv6) \
 		$(use_with ldap) \
-		$(use_with postgres pgsql /usr) \
+		$(use_with postgres pgsql "$("${PG_CONFIG:-true}" --bindir)/..") \
 		$(use_with radius) \
 		--with-openssl=/usr \
 		--without-gnutls \
