@@ -65,6 +65,8 @@ python_test() {
 	local EPYTEST_IGNORE=(
 		# pytest 9 error: marks applied to fixtures
 		tests/integration/factories/daemons/ssh/test_salt_ssh.py
+		# need docker, also "recursive dependency" fixture error
+		tests/integration/factories/daemons/container
 	)
 
 	local ret tempdir x
