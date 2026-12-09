@@ -14,11 +14,11 @@
 		<name>Proxy Maintainers</name>
 	</maintainer>
 	<use>
-		<flag name="ai">Enable the autin AI bash helper</flag>
-		<flag name="client">Enable the autin client</flag>
-		<flag name="daemon">Enable the autin background daemon on the client</flag>
-		<flag name="server">Enable the autin server</flag>
-		<flag name="sync">Enable the server-sync feature in the autin client</flag>
+		<flag name="ai">Enable the atuin AI bash helper</flag>
+		<flag name="client">Enable the atuin client</flag>
+		<flag name="daemon">Enable the atuin background daemon on the client</flag>
+		<flag name="server">Enable the atuin server</flag>
+		<flag name="sync">Enable the server-sync feature in the atuin client</flag>
 		<flag name="system-sqlite">Use the system SQLite instead of the bundled one. WARNING: enabling this has a negative performance impact (https://bugs.gentoo.org/959120)</flag>
 	</use>
 	<upstream>
