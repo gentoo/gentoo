@@ -1,0 +1,11 @@
+--- a/configure	2026-12-09 11:05:24.643213864 +0100
++++ b/configure	2026-12-09 11:06:42.092291348 +0100
+@@ -28979,7 +28979,7 @@
+ sym_use_cl=false
+ CLLCFLAGS=
+ case "$CXX" in
+-  clang*)
++  clang* | *\clang* | */clang*)
+      if test $sym_openmp = true; then
+          CXXFLAGS="$CXXFLAGS -fopenmp"
+      fi

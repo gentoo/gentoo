@@ -1,4 +1,4 @@
-# Copyright 1999-2021 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=7
@@ -35,6 +35,8 @@ BDEPEND="
 		sci-libs/coinor-sample
 	)"
 
+PATCHES=( "${FILESDIR}"/${P}-configure.patch )
+
 src_prepare() {
 	default
 	# Prevent unneeded call to pkg-config that needs ${ED}'s in path.
@@ -42,6 +44,10 @@ src_prepare() {
 
 	# Fix manual color errors.
 	sed -i 's/usenames/usenames,dvipsnames/' Doc/man.tex || die
+
+	find Applications src -name '*.c' -exec \
+		sed -i -e '/^[[:space:]]*\*/!s|register ||' {} + \
+		|| die
 }
 
 src_configure() {
