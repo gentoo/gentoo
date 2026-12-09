@@ -123,6 +123,10 @@ EPYTEST_RERUNS=3
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-3.11.1-tornado-6.6.patch
+)
+
 python_prepare_all() {
 	distutils-r1_python_prepare_all
 
