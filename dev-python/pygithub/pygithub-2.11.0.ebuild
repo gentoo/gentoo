@@ -32,7 +32,7 @@ RDEPEND="
 BDEPEND="
 	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 	test? (
-		dev-python/responses[${PYTHON_USEDEP}]
+		dev-python/vcrpy[${PYTHON_USEDEP}]
 	)
 "
 
