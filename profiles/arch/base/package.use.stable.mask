@@ -1,5 +1,9 @@
-# Copyright 2023-2025 Gentoo Authors
+# Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
+# LXDE is not stable
+xfce-base/xfce4-polkit lxde
 
 # Nowa Ammerlaan <nowa@gentoo.org> (2025-06-17)
 # TOD support is a soft fork, mask for testing

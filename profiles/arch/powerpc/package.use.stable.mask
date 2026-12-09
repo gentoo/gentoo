@@ -17,6 +17,10 @@
 
 #--- END OF EXAMPLES ---
 
+# Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
+# LXQt is not stable here.
+xfce-base/xfce4-polkit lxqt
+
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-08-31)
 # Requires dependencies that aren't stable here.
 sys-block/gparted kde
