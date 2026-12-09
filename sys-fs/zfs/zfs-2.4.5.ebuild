@@ -222,11 +222,11 @@ src_prepare() {
 	default
 	libsoversion_check
 
+	# strip forced -Werror, #904378, #926645, #976056
+	sed -i -e '/DEBUG_CFLAGS=/s/-Werror//' config/zfs-build.m4 || die
+
 	# Run unconditionally (bug #792627)
 	eautoreconf
-
-	# strip forced -Werror, #904378
-	sed -i '/BUILD_FREEBSD_TRUE/s/-Werror //g' Makefile.in || die
 
 	if [[ ${PV} != "9999" ]]; then
 		# Set revision number
