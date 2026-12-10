@@ -1,0 +1,43 @@
+From 36d9f2a2fd1a535ad64ae944749878e687391ee0 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Rin=20Cat=20=28=E9=88=B4=E7=8C=AB=29?= <rincat@rincat.dev>
+Date: Tue, 15 Dec 2026 02:27:42 +0900
+Subject: [PATCH] Include missing std headers in libc++ 23
+
+libc++ has dropped a lot of transitive includes. And missing those
+cause build failed.
+
+https://releases.llvm.org/23.1.0/projects/libcxx/docs/ReleaseNotes.html
+
+Signed-off-by: Rin Cat (鈴猫) <rincat@rincat.dev>
+---
+ libs/flake/KoShapeBulkActionLock.h                   | 1 +
+ plugins/paintops/libpaintop/KisSensorPackInterface.h | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/libs/flake/KoShapeBulkActionLock.h b/libs/flake/KoShapeBulkActionLock.h
+index 92fa188fe9a..978d44daa56 100644
+--- a/libs/flake/KoShapeBulkActionLock.h
++++ b/libs/flake/KoShapeBulkActionLock.h
+@@ -12,6 +12,7 @@
+ #include <KisAdaptedLock.h>
+ #include <QList>
+ #include <QRect>
++#include <vector>
+ 
+ class KoShape;
+ struct KoShapeBulkActionInterface;
+diff --git a/plugins/paintops/libpaintop/KisSensorPackInterface.h b/plugins/paintops/libpaintop/KisSensorPackInterface.h
+index b2798548b6c..0a3c8bcc2cc 100644
+--- a/plugins/paintops/libpaintop/KisSensorPackInterface.h
++++ b/plugins/paintops/libpaintop/KisSensorPackInterface.h
+@@ -9,6 +9,7 @@
+ 
+ #include "kritapaintop_export.h"
+ #include <QSharedData>
++#include <vector>
+ 
+ struct KisSensorData;
+ struct KisCurveOptionDataCommon;
+-- 
+GitLab
+

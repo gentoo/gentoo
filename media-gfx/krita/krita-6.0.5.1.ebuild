@@ -111,6 +111,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-5.2.2-fftw.patch # bug 913518
 	"${FILESDIR}"/${PN}-6.0.5-pyqt6.11-sip13.8.patch # bug 974789
 	"${FILESDIR}"/${P}-fix-memleak-and-crash.patch # in 6.0 branch
+	"${FILESDIR}"/${P}-libcxx23-missing-header.patch # in git master
 )
 if [[ -n ${PATCHSET} ]]; then
 	PATCHES+=( "${WORKDIR}/${PATCHSET}" )
