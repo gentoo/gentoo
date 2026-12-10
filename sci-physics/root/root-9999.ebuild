@@ -15,7 +15,7 @@ HOMEPAGE="https://root.cern"
 LICENSE="LGPL-2.1 freedist MSttfEULA LGPL-3 libpng UoI-NCSA"
 
 IUSE="+X aqua cuda cudnn davix debug +examples fits fftw fortran +gdml graphviz
-	+gsl http jupyter libcxx +minuit mpi +opengl pythia8 +python qt6 R +roofit
+	+gsl +http jupyter libcxx +minuit mpi +opengl pythia8 +python qt6 R +roofit
 	+root7 sqlite +ssl +tbb test +tmva +unuran uring +xml xrootd"
 
 if [[ ${PV} =~ "9999" ]] ; then
