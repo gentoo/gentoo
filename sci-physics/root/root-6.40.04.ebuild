@@ -34,7 +34,7 @@ else
 fi
 
 RESTRICT="test"
-PROPERTIES="test_network"
+PROPERTIES="test? ( test_network )"
 
 REQUIRED_USE="
 	cuda? ( tmva )
