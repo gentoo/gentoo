@@ -26,6 +26,8 @@ DEPEND="${RDEPEND}
 	dev-libs/boost
 	test? ( dev-util/cppunit[${MULTILIB_USEDEP}] )"
 
+PATCHES=( "${FILESDIR}/${P}-x86_32-build.ptach" ) # bug 988171
+
 src_prepare() {
 	default
 	[[ ${PV} == *9999* ]] && eautoreconf
