@@ -56,3 +56,14 @@ src_compile() {
 src_install() {
 	dune-install "${DUNE_PACKAGES[@]}"
 }
+
+src_test() {
+	# For unknown reasons, the following doesn't work as expected:
+	#   dune-test --only-packages="$(IFS=,; echo "${DUNE_PACKAGES[*]}")"
+	# So, we do the following instead:
+	use async  || rm -rf examples/async test/e2e/alcotest-async
+	use lwt    || rm -rf examples/lwt   test/e2e/alcotest-lwt
+	use mirage || rm -rf                test/e2e/alcotest-mirage
+
+	dune-test
+}
