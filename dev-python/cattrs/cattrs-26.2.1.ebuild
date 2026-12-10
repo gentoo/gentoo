@@ -57,6 +57,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
 python_test() {
 	local EPYTEST_DESELECT=(
 		# orjson is being removed
+		tests/test_preconf.py::test_literal_dicts_orjson
 		tests/test_preconf.py::test_orjson
 		tests/test_preconf.py::test_orjson_converter
 		tests/test_preconf.py::test_orjson_converter_unstruct_collection_overrides
