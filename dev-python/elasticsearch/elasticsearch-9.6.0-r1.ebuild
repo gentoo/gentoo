@@ -31,7 +31,6 @@ RDEPEND="
 	dev-python/anyio[${PYTHON_USEDEP}]
 	<dev-python/elastic-transport-10[${PYTHON_USEDEP}]
 	>=dev-python/elastic-transport-9.4.1[${PYTHON_USEDEP}]
-	>=dev-python/orjson-3[${PYTHON_USEDEP}]
 	dev-python/python-dateutil[${PYTHON_USEDEP}]
 	<dev-python/requests-3[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.4[${PYTHON_USEDEP}]
@@ -82,6 +81,8 @@ python_test() {
 		# require nltk
 		"test_elasticsearch/test_dsl/test_integration/test_examples/_async/test_vectors.py"
 		"test_elasticsearch/test_dsl/test_integration/test_examples/_sync/test_vectors.py"
+		# requires orjson
+		"test_elasticsearch/test_serializer.py"
 	)
 
 	local -x TEST_WITH_OTEL=1
