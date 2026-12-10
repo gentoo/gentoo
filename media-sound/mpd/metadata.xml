@@ -31,6 +31,7 @@
     <flag name="nfs">Enable support for the Network File System</flag>
     <flag name="openmpt">OpenMPT decoder plugin</flag>
     <flag name="pipewire">Enable support for PipeWire audio backend</flag>
+    <flag name="psgplay">Enable support for Atari SNDH with <pkg>media-libs/psgplay</pkg></flag>
     <flag name="qobuz">Build plugin to access qobuz</flag>
     <flag name="recorder">Enables output plugin for recording radio streams</flag>
     <flag name="shout">Enable ShoutCast/IceCast plugin using <pkg>media-libs/libshout</pkg></flag>
@@ -40,6 +41,7 @@
     <flag name="systemd">Enable support for systemd socket activation</flag>
     <flag name="tremor">Enable support for <pkg>media-libs/tremor</pkg>, a fixed-point version of the Ogg Vorbis decoder</flag>
     <flag name="twolame">Enable MP2 encoding via <pkg>media-sound/twolame</pkg></flag>
+    <flag name="vgmstream">Enable support for various streamed formats used in video games, needs <pkg>media-libs/vgmstream</pkg></flag>
     <flag name="wav">Support WAV encoding</flag>
     <flag name="webdav">Enable using music from a WebDAV share</flag>
     <flag name="wildmidi">Enable MIDI support via <pkg>media-sound/wildmidi</pkg></flag>
