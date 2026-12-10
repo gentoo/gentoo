@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
+MESON_MIN_VER="1.4.0"
 inherit meson optfeature pam python-any-r1 systemd tmpfiles xdg-utils
 
 DESCRIPTION="Policy framework for controlling privileges for system-wide services"
@@ -36,7 +37,6 @@ BDEPEND="
 	acct-user/polkitd
 	app-text/docbook-xml-dtd:4.1.2
 	app-text/docbook-xsl-stylesheets
-	>=dev-build/meson-1.4.0
 	dev-lang/perl
 	>=dev-libs/glib-2.44
 	dev-libs/libxslt
