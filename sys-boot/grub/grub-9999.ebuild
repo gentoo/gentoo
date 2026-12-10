@@ -29,7 +29,7 @@ if [[ -n ${GRUB_AUTORECONF} ]]; then
 fi
 
 inherit eapi9-ver flag-o-matic multibuild optfeature
-inherit python-any-r1 secureboot toolchain-funcs verify-sig
+inherit python-any-r1 secureboot toolchain-funcs
 
 DESCRIPTION="GNU GRUB boot loader"
 HOMEPAGE="https://gnu-grub.freedesktop.org/"
@@ -39,6 +39,7 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://gitlab.freedesktop.org/gnu-grub/grub.git"
 else
+	inherit verify-sig
 	BASE="https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets"
 	# The quote style is to work with <=bash-4.2 and >=bash-4.3 #503860
 	MY_P=${P/_/'~'}
@@ -48,28 +49,12 @@ else
 		verify-sig? ( ${BASE}/${TAG}/${MY_P}.tar.xz.sig )
 	"
 	S=${WORKDIR}/${MY_P}
-	BDEPEND="
-		verify-sig? (
-			sec-keys/openpgp-keys-lsandova
-			sec-keys/openpgp-keys-unifont
-		)
-	"
+	BDEPEND="verify-sig? ( sec-keys/openpgp-keys-lsandova )"
+	VERIFY_SIG_OPENPGP_KEY_PATH="/usr/share/openpgp-keys/lsandova.asc"
 	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 fi
 
-DEJAVU_VER=2.37
-DEJAVU=dejavu-fonts-ttf-${DEJAVU_VER}
-UNIFONT=unifont-18.0.02
-SRC_URI+="
-	fonts? (
-		mirror://gnu/unifont/${UNIFONT}/${UNIFONT}.pcf.gz
-		verify-sig? ( mirror://gnu/unifont/${UNIFONT}/${UNIFONT}.pcf.gz.sig )
-	)
-	themes? ( https://downloads.sourceforge.net/project/dejavu/dejavu/${DEJAVU_VER}/${DEJAVU}.tar.bz2 )
-"
-
-# Includes licenses for dejavu and unifont
-LICENSE="GPL-3+ BSD MIT fonts? ( GPL-2-with-font-exception ) themes? ( CC-BY-SA-3.0 BitstreamVera )"
+LICENSE="GPL-3+ BSD MIT"
 SLOT="2/${PVR}"
 IUSE="+branding +device-mapper doc efiemu +fonts mount nls protect sdl test +themes truetype libzfs"
 
@@ -91,6 +76,7 @@ BDEPEND+="
 	sys-apps/help2man
 	sys-apps/texinfo
 	fonts? (
+		media-fonts/unifont
 		media-libs/freetype:2
 		virtual/pkgconfig
 	)
@@ -105,6 +91,7 @@ BDEPEND+="
 		sys-fs/squashfs-tools
 	)
 	themes? (
+		media-fonts/dejavu
 		media-libs/freetype:2
 		virtual/pkgconfig
 	)
@@ -146,8 +133,8 @@ pkg_setup() {
 	secureboot_pkg_setup
 }
 
-src_unpack() {
-	if [[ ${PV} == 9999 ]]; then
+if [[ ${PV} == 9999 ]]; then
+	src_unpack() {
 		git-r3_src_unpack
 		pushd "${P}" >/dev/null || die
 		local GNULIB_URI="https://github.com/coreutils/gnulib.git"
@@ -158,16 +145,8 @@ src_unpack() {
 			sh linguas.sh || die
 		fi
 		popd >/dev/null || die
-	elif use verify-sig; then
-		verify-sig_verify_detached "${DISTDIR}"/${MY_P}.tar.xz{,.sig} \
-			"${BROOT}"/usr/share/openpgp-keys/lsandova.asc
-	fi
-	if use fonts && use verify-sig; then
-		verify-sig_verify_detached "${DISTDIR}"/${UNIFONT}.pcf.gz{,.sig} \
-			"${BROOT}"/usr/share/openpgp-keys/unifont.asc
-	fi
-	default
-}
+	}
+fi
 
 src_prepare() {
 	default
@@ -238,11 +217,11 @@ grub_configure() {
 	)
 
 	if use fonts; then
-		cp "${WORKDIR}/${UNIFONT}.pcf" unifont.pcf || die
+		cp "${BROOT}"/usr/share/fonts/unifont/unifont.pcf.gz . || die
 	fi
 
 	if use themes; then
-		cp "${WORKDIR}/${DEJAVU}/ttf/DejaVuSans.ttf" DejaVuSans.ttf || die
+		cp "${BROOT}"/usr/share/fonts/dejavu/DejaVuSans.ttf . || die
 	fi
 
 	local ECONF_SOURCE="${S}"
