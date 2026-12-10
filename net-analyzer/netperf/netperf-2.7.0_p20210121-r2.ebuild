@@ -20,10 +20,8 @@ RDEPEND="
 	acct-group/netperf
 	acct-user/netperf
 "
-BDEPEND="
-	${RDEPEND}
-	sys-devel/gnuconfig
-"
+DEPEND="${RDEPEND}"
+BDEPEND="sys-devel/gnuconfig"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-fix-scripts.patch
