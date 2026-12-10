@@ -40,7 +40,6 @@ BDEPEND="
 		>=dev-python/ujson-5.10.0[${PYTHON_USEDEP}]
 		test-rust? (
 			>=dev-python/cbor2-5.4.6[${PYTHON_USEDEP}]
-			>=dev-python/orjson-3.11.3[${PYTHON_USEDEP}]
 		)
 		amd64? (
 			>=dev-python/msgspec-0.21.1[${PYTHON_USEDEP}]
@@ -56,7 +55,12 @@ distutils_enable_tests pytest
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
 
 python_test() {
-	local EPYTEST_DESELECT=()
+	local EPYTEST_DESELECT=(
+		# orjson is being removed
+		tests/test_preconf.py::test_orjson
+		tests/test_preconf.py::test_orjson_converter
+		tests/test_preconf.py::test_orjson_converter_unstruct_collection_overrides
+	)
 
 	if ! has_version "dev-python/cbor2[${PYTHON_USEDEP}]"; then
 		# https://github.com/python-attrs/cattrs/pull/748
@@ -83,13 +87,6 @@ python_test() {
 		EPYTEST_IGNORE+=(
 			tests/preconf/test_msgspec_cpython.py
 			tests/preconf/test_msgspec_314_cpython.py
-		)
-	fi
-	if ! has_version "dev-python/orjson[${PYTHON_USEDEP}]"; then
-		EPYTEST_DESELECT+=(
-			tests/test_preconf.py::test_orjson
-			tests/test_preconf.py::test_orjson_converter
-			tests/test_preconf.py::test_orjson_converter_unstruct_collection_overrides
 		)
 	fi
 
