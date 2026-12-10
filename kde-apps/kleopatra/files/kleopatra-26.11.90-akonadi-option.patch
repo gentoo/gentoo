@@ -1,0 +1,54 @@
+From aa5a0fdf3df71c40d83e0a7b3d575058739e68f1 Mon Sep 17 00:00:00 2001
+From: Andreas Sturmlechner <asturm@gentoo.org>
+Date: Mon, 16 Nov 2026 18:19:13 +0100
+Subject: [PATCH] Add explicit ENABLE_AKONADISUPPORT option
+
+This is better than silently building without the feature if dependencies
+were not found or satisfied (also called automagic).
+
+Signed-off-by: Andreas Sturmlechner <asturm@gentoo.org>
+(cherry picked from commit d8e880d0043423b0f8364f078a8d4116ae55fef8)
+---
+ CMakeLists.txt     | 10 +++++++---
+ src/CMakeLists.txt |  2 +-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 385f0d45b..73d2423e0 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -126,11 +126,15 @@ set(QGPGME_NAME "QGpgmeQt6")
+ find_package(${QGPGME_NAME} ${GPGME_REQUIRED_VERSION} CONFIG REQUIRED)
+ 
+ find_package(KPim6Libkleo ${LIBKLEO_VERSION} CONFIG REQUIRED)
+-find_package(KPim6IdentityManagementCore ${PIM_MIN_VERSION} CONFIG)
+-find_package(KPim6MailTransport ${PIM_MIN_VERSION} CONFIG)
+-find_package(KPim6AkonadiMime ${PIM_MIN_VERSION} CONFIG)
+ find_package(KPim6MimeTreeParserWidgets ${MIMETREEPARSER_VERSION} CONFIG REQUIRED)
+ 
++option(ENABLE_AKONADISUPPORT "Support submitting PGP keys to a WebKeyDirectory service (uses akonadi)" ON)
++if(ENABLE_AKONADISUPPORT)
++    find_package(KPim6IdentityManagementCore ${PIM_MIN_VERSION} CONFIG REQUIRED)
++    find_package(KPim6MailTransport ${PIM_MIN_VERSION} CONFIG REQUIRED)
++    find_package(KPim6AkonadiMime ${PIM_MIN_VERSION} CONFIG REQUIRED)
++endif()
++
+ set(CMAKE_MODULE_PATH ${LIBKLEO_MODULE_PATH} ${CMAKE_MODULE_PATH})
+ 
+ find_package(Qt6 ${QT_REQUIRED_VERSION} CONFIG REQUIRED Widgets Test Network PrintSupport)
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index b2f9253b0..8bb4d075a 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -52,7 +52,7 @@ set(_kleopatra_uiserver_extra_libs LibAssuan::LibAssuan LibGpgError::LibGpgError
+ add_definitions(-DGPG_ERR_SOURCE_DEFAULT=GPG_ERR_SOURCE_KLEO)
+ add_definitions(-DGPGMEPP_ERR_SOURCE_DEFAULT=GPG_ERR_SOURCE_KLEO)
+ 
+-if(KPim6IdentityManagementCore_FOUND AND KPim6MailTransport_FOUND AND KPim6AkonadiMime_FOUND)
++if(ENABLE_AKONADISUPPORT)
+   set(_kleopatra_mail_libs
+       KPim6::IdentityManagementCore # Export OpenPGP keys using WKS
+       KPim6::MailTransport
+-- 
+2.56.1
+
