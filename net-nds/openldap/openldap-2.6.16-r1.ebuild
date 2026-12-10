@@ -40,7 +40,7 @@ REQUIRED_USE="
 "
 RESTRICT="!test? ( test )"
 
-SYSTEM_LMDB_VER=0.9.36
+SYSTEM_LMDB_VER=0.9.37
 # openssl is needed to generate lanman-passwords required by samba
 COMMON_DEPEND="
 	kernel_linux? ( sys-apps/util-linux )
@@ -55,6 +55,8 @@ COMMON_DEPEND="
 	)
 	sasl? ( dev-libs/cyrus-sasl:= )
 	!minimal? (
+		acct-group/ldap
+		acct-user/ldap
 		dev-libs/libevent:=
 		dev-libs/libltdl
 		sys-fs/e2fsprogs
@@ -86,10 +88,6 @@ DEPEND="
 # disabled in minimal builds, so elide the accounts too.
 RDEPEND="
 	${COMMON_DEPEND}
-	!minimal? (
-		acct-group/ldap
-		acct-user/ldap
-	)
 	selinux? ( sec-policy/selinux-ldap )
 "
 BDEPEND="verify-sig? ( >=sec-keys/openpgp-keys-openldap-20201216 )"

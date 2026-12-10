@@ -22,7 +22,7 @@ VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/openldap.asc
 LICENSE="OPENLDAP GPL-2"
 # Subslot added for bug #835654
 SLOT="0/$(ver_cut 1-2)"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 
 IUSE_DAEMON="argon2 +cleartext crypt experimental minimal samba tcpd"
 IUSE_OVERLAY="overlays perl autoca"
@@ -40,7 +40,7 @@ REQUIRED_USE="
 "
 RESTRICT="!test? ( test )"
 
-SYSTEM_LMDB_VER=0.9.37
+SYSTEM_LMDB_VER=0.9.35
 # openssl is needed to generate lanman-passwords required by samba
 COMMON_DEPEND="
 	kernel_linux? ( sys-apps/util-linux )
@@ -55,6 +55,8 @@ COMMON_DEPEND="
 	)
 	sasl? ( dev-libs/cyrus-sasl:= )
 	!minimal? (
+		acct-group/ldap
+		acct-user/ldap
 		dev-libs/libevent:=
 		dev-libs/libltdl
 		sys-fs/e2fsprogs
@@ -86,10 +88,6 @@ DEPEND="
 # disabled in minimal builds, so elide the accounts too.
 RDEPEND="
 	${COMMON_DEPEND}
-	!minimal? (
-		acct-group/ldap
-		acct-user/ldap
-	)
 	selinux? ( sec-policy/selinux-ldap )
 "
 BDEPEND="verify-sig? ( >=sec-keys/openpgp-keys-openldap-20201216 )"
