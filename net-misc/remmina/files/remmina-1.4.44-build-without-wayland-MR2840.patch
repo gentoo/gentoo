@@ -1,0 +1,30 @@
+From 06e622c7dcfcbc97b598f042181cb033c3023e78 Mon Sep 17 00:00:00 2001
+From: Michael Hoang <enzime@users.noreply.github.com>
+Date: Sat, 21 Nov 2026 20:31:18 +1100
+Subject: [PATCH] Fix build on macOS
+
+af740ab5f added IS_WAYLAND() without the GDK_WINDOWING_WAYLAND guard
+that 138531f34 added to the other GDK_IS_WAYLAND_DISPLAY() callers.
+---
+ src/rcw.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/rcw.c b/src/rcw.c
+index 19fa7720e..dc67d6906 100644
+--- a/src/rcw.c
++++ b/src/rcw.c
+@@ -85,7 +85,11 @@ G_DEFINE_TYPE(RemminaConnectionWindow, rcw, GTK_TYPE_WINDOW)
+ 
+ #define MOTION_TIME 100
+ 
++#ifdef GDK_WINDOWING_WAYLAND
+ #define IS_WAYLAND(widget) (GDK_IS_WAYLAND_DISPLAY(gtk_widget_get_display(GTK_WIDGET(widget))))
++#else
++#define IS_WAYLAND(widget) FALSE
++#endif
+ 
+ /* default timeout used to hide the floating toolbar when switching profile */
+ #define TB_HIDE_TIME_TIME 1500
+-- 
+GitLab
+
