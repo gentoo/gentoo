@@ -19,7 +19,8 @@ IUSE="authdaemond berkdb gdbm kerberos ldapdb openldap mysql ntlm pam postgres s
 REQUIRED_USE="ldapdb? ( openldap )"
 
 # See bug #855890 for sys-libs/db slot
-DEPEND="net-mail/mailbase
+DEPEND="acct-group/mail
+	net-mail/mailbase
 	virtual/libcrypt:=
 	authdaemond? ( || ( net-mail/courier-imap mail-mta/courier ) )
 	berkdb? ( >=sys-libs/db-4.8.30-r1:4.8[${MULTILIB_USEDEP}] )
