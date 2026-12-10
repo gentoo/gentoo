@@ -37,6 +37,17 @@
 #--- END OF EXAMPLES ---
 
 # Michał Górny <mgorny@gentoo.org> (2026-12-10)
+# Mask dev-python/orjson and its reverse dependencies due to severe RCE
+# combined with extremely unprofessional upstream (lack of) response.
+# Includes reverse dependencies, pending their conversion to use another
+# JSON library (or the built-in Python json module).
+# Removal on 2027-01-09.  Bug #988247.
+app-misc/gramps
+app-misc/koleo-cli
+dev-python/orjson
+sys-process/glances
+
+# Michał Górny <mgorny@gentoo.org> (2026-12-10)
 # Polars were added to Gentoo as an experiment.  However, this package
 # is practically unmaintainable.  The runtime takes forever to build, we
 # were already skipping lots of tests, and the next version introduces
