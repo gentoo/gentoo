@@ -5,7 +5,8 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
 PYTHON_REQ_USE="threads(+),xml(+)"
-inherit python-single-r1 flag-o-matic waf-utils multilib-minimal linux-info optfeature systemd pam tmpfiles
+VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/samba.asc
+inherit python-single-r1 flag-o-matic waf-utils multilib-minimal linux-info optfeature systemd pam tmpfiles verify-sig
 
 DESCRIPTION="Samba Suite Version 4"
 HOMEPAGE="https://samba.org/"
@@ -13,9 +14,15 @@ HOMEPAGE="https://samba.org/"
 MY_PV="${PV/_rc/rc}"
 MY_P="${PN}-${MY_PV}"
 if [[ ${PV} == *_rc* ]]; then
-	SRC_URI="https://download.samba.org/pub/samba/rc/${MY_P}.tar.gz"
+	SRC_URI="
+		https://download.samba.org/pub/samba/rc/${MY_P}.tar.gz
+		verify-sig? ( https://download.samba.org/pub/samba/rc/${MY_P}.tar.asc )
+	"
 else
-	SRC_URI="https://download.samba.org/pub/samba/stable/${MY_P}.tar.gz"
+	SRC_URI="
+		https://download.samba.org/pub/samba/stable/${MY_P}.tar.gz
+		verify-sig? ( https://download.samba.org/pub/samba/stable/${MY_P}.tar.asc )
+	"
 	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86"
 fi
 S="${WORKDIR}/${MY_P}"
@@ -150,6 +157,7 @@ BDEPEND="${PYTHON_DEPS}
 	app-text/docbook-xsl-stylesheets
 	dev-libs/libxslt
 	virtual/pkgconfig
+	verify-sig? ( sec-keys/openpgp-keys-samba )
 "
 
 PATCHES=(
@@ -173,6 +181,18 @@ pkg_setup() {
 		SHAREDMODS+=",idmap_rid,idmap_tdb2,idmap_ad"
 	elif use ads ; then
 		SHAREDMODS+=",idmap_ad"
+	fi
+}
+
+src_unpack() {
+	# Upstream sign the decompressed .tar
+	if use verify-sig; then
+		einfo "Unpacking ${P}.tar.gz ..."
+		verify-sig_verify_detached - "${DISTDIR}/${MY_P}.tar.asc" \
+			< <(gzip -cd "${DISTDIR}/${MY_P}.tar.gz" | tee >(tar -xf -))
+		assert "Unpack failed"
+	else
+		default
 	fi
 }
 
