@@ -63,7 +63,7 @@ S="${WORKDIR}/mongo-${MY_PV}"
 LICENSE="Apache-2.0 SSPL-1"
 SLOT="0"
 KEYWORDS="amd64 ~arm64"
-IUSE="debug ssl cpu_flags_x86_sse4_2 cpu_flags_x86_ssse3"
+IUSE="debug ssl"
 
 # https://github.com/mongodb/mongo/wiki/Test-The-Mongodb-Server
 # resmoke needs python packages not yet present in Gentoo
@@ -95,6 +95,7 @@ PATCHES=(
 	"${FILESDIR}/${P}-remove-mtune-march-cflags.patch"
 	"${FILESDIR}/${P}-restore-syscall_h-includes.patch"
 	"${FILESDIR}/${P}-use-system-python.patch"
+	"${FILESDIR}/${PN}-8.3.13-openssl4.patch"
 )
 
 python_check_deps() {
@@ -141,7 +142,7 @@ pkg_pretend() {
 			ewarn "To upgrade from a version earlier than 7.0, you must"
 			ewarn "successively upgrade major releases until you have upgraded"
 			ewarn "to 7.0. Then upgrade to 8.0."
-		else
+		elif ver_replacing -lt 8.0; then
 			ewarn "Be sure to set featureCompatibilityVersion to 7.0 before upgrading."
 		fi
 	fi
@@ -161,16 +162,11 @@ src_prepare() {
 		-e 's#load\("\@poetry//.+?"\)\s*##gm;' \
 		-e 's#dependency\(.*?\),?##gs;' {} \; || die
 
-	# bug 982138
-	# fix snappy configuration for cpu features
-	if ! use cpu_flags_x86_sse4_2; then
-		sed -i 's/SNAPPY_HAVE_X86_CRC32 1/SNAPPY_HAVE_X86_CRC32 0/' \
-			src/third_party/snappy/platform/build_linux_x86_64/config.h || die
-	fi
-	if ! use cpu_flags_x86_ssse3; then
-		sed -i 's/SNAPPY_HAVE_SSSE3 1/SNAPPY_HAVE_SSSE3 0/' \
-			src/third_party/snappy/platform/build_linux_x86_64/config.h || die
-	fi
+	# bug 982138,985395,963495
+	# remove forced cpu features in favor of compile-time detection
+	sed -i '/SNAPPY_HAVE_/d' src/third_party/snappy/platform/build_linux_x86_64/config.h || die
+	sed -i 's/-mavx2//g' src/third_party/mozjs/BUILD.bazel || die
+	sed -i '/HAVE_CPUID_H/d' src/third_party/mozjs/platform/x86_64/linux/build/js-confdefs.h || die
 }
 
 src_configure() {

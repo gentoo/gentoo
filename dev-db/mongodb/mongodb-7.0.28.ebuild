@@ -97,12 +97,12 @@ pkg_pretend() {
 	fi
 
 	if [[ -n ${REPLACING_VERSIONS} ]]; then
-		if ver_replacing -lt 4.4; then
-			ewarn "To upgrade from a version earlier than the 4.4-series, you must"
+		if ver_replacing -lt 6.0; then
+			ewarn "To upgrade from a version earlier than the 6.0-series, you must"
 			ewarn "successively upgrade major releases until you have upgraded"
-			ewarn "to 4.4-series. Then upgrade to 5.0 series."
-		else
-			ewarn "Be sure to set featureCompatibilityVersion to 4.4 before upgrading."
+			ewarn "to 6.0-series. Then upgrade to 7.0 series."
+		elif ver_replacing -lt 7.0; then
+			ewarn "Be sure to set featureCompatibilityVersion to 6.0 before upgrading."
 		fi
 	fi
 }
@@ -148,7 +148,7 @@ src_configure() {
 	)
 
 	use arm64 && scons_opts+=( --use-hardware-crc32=off ) # Bug 701300
-	use amd64 && scons_opts+=( --experimental-optimization=-sandybridge ) # Bug 890294
+	use cpu_flags_x86_avx || scons_opts+=( --experimental-optimization=-sandybridge ) # Bug 890294
 	use debug && scons_opts+=( --dbg=on )
 	use kerberos && scons_opts+=( --use-sasl-client )
 
@@ -171,6 +171,13 @@ src_configure() {
 		filter-flags '-m*'
 		filter-flags '-O?'
 	fi
+
+	# bug 967273
+	# -mavx2 is incorrectly forced for all of mozjs
+	# disable runtime cpu detection in favor of compile-time detection
+	sed -i '/-mavx2/d' src/third_party/mozjs/SConscript || die
+	sed -i '/HAVE_CPUID_H/d' src/third_party/mozjs/platform/x86_64/linux/build/js-confdefs.h \
+		src/third_party/mozjs/platform/x86_64/linux/include/js-confdefs.h || die
 
 	default
 }
