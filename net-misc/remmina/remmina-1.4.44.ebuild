@@ -6,7 +6,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{11..14} )
 
 MY_P="${PN^}-v${PV}"
-inherit cmake python-single-r1 xdg
+inherit cmake flag-o-matic python-single-r1 xdg
 
 DESCRIPTION="A GTK+ RDP, SPICE, VNC and SSH client"
 HOMEPAGE="https://remmina.org/"
@@ -77,6 +77,10 @@ src_prepare() {
 }
 
 src_configure() {
+	# Prevent automagic use of backend-specific macros/symbols
+	use wayland || append-cppflags -DGENTOO_GTK_HIDE_WAYLAND
+	use X || append-cppflags -DGENTOO_GTK_HIDE_X11
+
 	local mycmakeargs=(
 		-DHAVE_LIBAPPINDICATOR=$(usex appindicator ON OFF)
 		-DWITH_AVAHI=$(usex zeroconf)
