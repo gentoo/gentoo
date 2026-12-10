@@ -16,7 +16,6 @@ IUSE="ttf utils"
 REQUIRED_USE="ttf? ( utils )"
 
 BDEPEND="
-	media-libs/fontconfig
 	utils? (
 		app-text/bdf2psf
 		x11-apps/bdftopcf
