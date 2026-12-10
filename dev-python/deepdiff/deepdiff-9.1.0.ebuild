@@ -29,7 +29,6 @@ DEPEND="
 	test? (
 		>=dev-python/jsonpickle-4.0.0[${PYTHON_USEDEP}]
 		>=dev-python/numpy-2.2.0[${PYTHON_USEDEP}]
-		>=dev-python/orjson-3.10.0[${PYTHON_USEDEP}]
 		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/pydantic[${PYTHON_USEDEP}]
 		dev-python/python-dateutil[${PYTHON_USEDEP}]
@@ -48,6 +47,28 @@ EPYTEST_DESELECT=(
 	tests/test_lfucache.py::TestLFUcache::test_lfu
 	# requires polars
 	tests/test_hash.py::TestDeepHashPrep::test_polars
+	# require orjson
+	tests/test_delta.py::TestBasicsOfDelta::test_delta_repr
+	tests/test_delta.py::TestDeltaCompareFunc::test_list_of_alphabet_and_its_delta
+	tests/test_hash.py::TestDeepHash::test_deephash_repr
+	tests/test_model.py::TestDiffLevel::test_repetition_attribute_and_repr
+	tests/test_serialization.py::TestDeepDiffPretty::test_dict_keys
+	"tests/test_serialization.py::TestDeepDiffPretty::test_json_dumps_and_loads[8-value7-<lambda>]"
+	tests/test_serialization.py::TestDeepDiffPretty::test_json_dumps_dict_of_namedtuples_with_large_int
+	tests/test_serialization.py::TestDeepDiffPretty::test_json_dumps_large_int_exceeding_64bit
+	tests/test_serialization.py::TestDeepDiffPretty::test_json_dumps_large_int_in_nested_structure
+	tests/test_serialization.py::TestDeepDiffPretty::test_json_dumps_large_negative_int
+	tests/test_serialization.py::TestDeepDiffPretty::test_json_dumps_namedtuple_with_large_int
+	tests/test_serialization.py::TestDeepDiffPretty::test_json_dumps_namedtuple_with_large_int_in_list
+	tests/test_serialization.py::TestDeepDiffPretty::test_namedtuple_seriazliation
+	tests/test_serialization.py::TestDeepDiffPretty::test_reversed_list
+	tests/test_serialization.py::TestPickling::test_seriaize_property
+	tests/test_serialization.py::TestSerialization::test_serialization_text_force_builtin_json
+	tests/test_serialization.py::TestSerialization::test_serialize_custom_objects_throws_error
+	tests/test_summarize.py::TestSummarize::test_list_summary
+	tests/test_summarize.py::TestSummarize::test_long_value_truncation_in_dict
+	tests/test_summarize.py::TestSummarize::test_nested_structure_summary1
+	tests/test_summarize.py::TestSummarize::test_nested_structure_summary2
 )
 
 src_prepare() {
