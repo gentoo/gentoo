@@ -106,6 +106,7 @@ src_configure() {
 		# when this feature is stable, add python eclass usage to optionally enable
 		-DWITH_PYTHON=OFF
 		# temporary until https://gitlab.com/Remmina/Remmina/-/merge_requests/2822
+		# see also: https://gitlab.com/Remmina/Remmina/-/merge_requests/2850
 		-DENABLE_KDE_OUTPUT_ORDER_V1=OFF
 	)
 	cmake_src_configure
