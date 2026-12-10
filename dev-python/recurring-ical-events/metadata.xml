@@ -7,7 +7,7 @@
 	</maintainer>
 	<stabilize-allarches/>
 	<upstream>
-		<remote-id type="github">niccokunzmann/python-recurring-ical-events</remote-id>
+		<remote-id type="github">PyCalendar/recurring-ical-events</remote-id>
 		<remote-id type="pypi">recurring-ical-events</remote-id>
 	</upstream>
 </pkgmetadata>
