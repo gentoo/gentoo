@@ -37,7 +37,6 @@ BDEPEND="
 		dev-python/httpx[${PYTHON_USEDEP}]
 		dev-python/opentelemetry-api[${PYTHON_USEDEP}]
 		dev-python/opentelemetry-sdk[${PYTHON_USEDEP}]
-		dev-python/orjson[${PYTHON_USEDEP}]
 		dev-python/requests[${PYTHON_USEDEP}]
 		dev-python/respx[${PYTHON_USEDEP}]
 		dev-python/trustme[${PYTHON_USEDEP}]
@@ -65,6 +64,10 @@ EPYTEST_DESELECT=(
 	tests/test_logging.py::test_debug_logging
 	# Internet? flaky?
 	tests/node/test_tls_versions.py::test_unsupported_tls_versions
+)
+EPYTEST_IGNORE=(
+	# requires orjson
+	tests/test_serializer.py
 )
 
 python_test() {
