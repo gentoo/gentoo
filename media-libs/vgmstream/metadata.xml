@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>nicolas.parlant@parhuet.fr</email>
+		<name>Nicolas PARLANT</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<use>
+		<flag name="audacious">Build plugin for <pkg>media-sound/audacious</pkg></flag>
+		<flag name="mpg123">Enable support for MPEG and related formats (e.g. .ahx, .msf, .xvag, .scd ...) via <pkg>media-sound/mpg123</pkg></flag>
+		<flag name="player">Build vgmstream123, needs <pkg>media-libs/libao</pkg></flag>
+	</use>
+	<upstream>
+		<remote-id type="github">vgmstream/vgmstream</remote-id>
+	</upstream>
+</pkgmetadata>

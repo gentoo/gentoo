@@ -1,0 +1,130 @@
+remove relic_decoder, based on licensed work in relic_mixfft.c
+--- a/src/base/codec_info.c
++++ b/src/base/codec_info.c
+@@ -91,10 +91,6 @@ const codec_info_t* codec_get_info(VGMSTREAM* v) {
+             return &mpeg_decoder;
+ #endif
+ 
+-        case coding_RELIC:
+-            extern const codec_info_t relic_decoder;
+-            return &relic_decoder;
+-
+         case coding_CF_DF_ADPCM_V40:
+             extern const codec_info_t cf_df_v40_decoder;
+             return &cf_df_v40_decoder;
+--- a/src/coding/coding.h
++++ b/src/coding/coding.h
+@@ -327,12 +327,6 @@ void flush_ea_mt(VGMSTREAM* vgmstream);
+ void seek_ea_mt(VGMSTREAM* vgmstream, int32_t num_sample);
+ void free_ea_mt(ea_mt_codec_data* data, int channels);
+ 
+-
+-/* relic_decoder */
+-void* init_relic(int channels, int bitrate, int codec_rate);
+-int32_t relic_bytes_to_samples(size_t bytes, int channels, int bitrate);
+-
+-
+ /* hca_decoder */
+ typedef struct hca_codec_data hca_codec_data;
+ 
+--- a/src/formats.c
++++ b/src/formats.c
+@@ -984,7 +984,6 @@ static const coding_info coding_info_list[] = {
+ 
+         {coding_EA_MT,              "Electronic Arts MicroTalk"},
+         {coding_CIRCUS_VQ,          "Circus VQ"},
+-        {coding_RELIC,              "Relic Codec"},
+         {coding_CRI_HCA,            "CRI HCA"},
+         {coding_TAC,                "tri-Ace Codec"},
+         {coding_ICE_RANGE,          "Inti Creates Range Codec"},
+--- a/src/meta/aifc.c
++++ b/src/meta/aifc.c
+@@ -224,20 +224,6 @@ VGMSTREAM* init_vgmstream_aifc(STREAMFILE* sf) {
+                                 sample_count = sample_count * ((interleave-0x2)*2);
+                                 break;
+ 
+-                            case 0x434F4D50: {  /* "COMP" (generic compression) */
+-                                uint8_t name_size = read_u8(offset + 0x16, sf);
+-
+-                                if (is_str("Relic Codec v1.6", name_size, offset + 0x17, sf)) { /* Homeworld 2 (PC) */
+-                                    coding_type = coding_RELIC;
+-                                    sample_count = sample_count * 512;
+-                                    sample_rate = 44100; // fixed output
+-                                }
+-                                else {
+-                                    goto fail;
+-                                }
+-                                break;
+-                            }
+-
+                             case 0x56415043: {  /* "VAPC" [N64 (SDK mainly but apparently may exist in ROMs)] */
+                                 /* "VADPCM ~4-1" */
+                                 coding_type = coding_VADPCM;
+@@ -415,16 +401,6 @@ VGMSTREAM* init_vgmstream_aifc(STREAMFILE* sf) {
+             /* some Crusader: No Remorse tracks have XA headers with incorrect 0xFF, rip bug/encoder feature? */
+             break;
+ 
+-        case coding_RELIC: {
+-            int bitrate = read_u16be(start_offset, sf);
+-            start_offset += 0x02;
+-
+-            vgmstream->codec_data = init_relic(channels, bitrate, sample_rate);
+-            if (!vgmstream->codec_data) goto fail;
+-            vgmstream->layout_type = layout_none;
+-            break;
+-        }
+-
+         case coding_VADPCM:
+             if (channels > 1) goto fail; /* unknown layout */
+             if (coef_offset == 0) goto fail;
+--- a/src/meta/meta.h
++++ b/src/meta/meta.h
+@@ -852,8 +852,6 @@ VGMSTREAM* init_vgmstream_utf_ahx(STREAMFILE* sf);
+ 
+ VGMSTREAM *init_vgmstream_fwse(STREAMFILE *streamFile);
+ 
+-VGMSTREAM* init_vgmstream_fda(STREAMFILE *sf);
+-
+ VGMSTREAM * init_vgmstream_tgc(STREAMFILE *streamFile);
+ 
+ VGMSTREAM* init_vgmstream_kwb(STREAMFILE* sf);
+@@ -919,10 +917,6 @@ VGMSTREAM* init_vgmstream_sspr(STREAMFILE* sf);
+ 
+ VGMSTREAM* init_vgmstream_piff_tpcm(STREAMFILE* sf);
+ 
+-VGMSTREAM* init_vgmstream_wxh_wxd(STREAMFILE* sf);
+-
+-VGMSTREAM* init_vgmstream_bnk_relic(STREAMFILE* sf);
+-
+ VGMSTREAM* init_vgmstream_xsh_xsd_xss(STREAMFILE* sf);
+ 
+ VGMSTREAM* init_vgmstream_psb(STREAMFILE* sf);
+--- a/src/vgmstream_init.c
++++ b/src/vgmstream_init.c
+@@ -385,7 +385,6 @@ init_vgmstream_t init_vgmstream_functions[] = {
+     init_vgmstream_xssb,
+     init_vgmstream_csb,
+     init_vgmstream_fwse,
+-    init_vgmstream_fda,
+     init_vgmstream_kwb,
+     init_vgmstream_lrmd,
+     init_vgmstream_bkhd,
+@@ -425,8 +424,6 @@ init_vgmstream_t init_vgmstream_functions[] = {
+     init_vgmstream_ogv_3rdeye,
+     init_vgmstream_sspr,
+     init_vgmstream_piff_tpcm,
+-    init_vgmstream_wxh_wxd,
+-    init_vgmstream_bnk_relic,
+     init_vgmstream_xsh_xsd_xss,
+     init_vgmstream_psb,
+     init_vgmstream_lopu_fb,
+--- a/src/vgmstream_types.h
++++ b/src/vgmstream_types.h
+@@ -147,7 +147,6 @@ typedef enum {
+     coding_EA_MT,           /* Electronic Arts MicroTalk (linear-predictive speech codec) */
+ 
+     coding_CIRCUS_VQ,       /* Circus VQ */
+-    coding_RELIC,           /* Relic Codec (transform-based) */
+     coding_CRI_HCA,         /* CRI High Compression Audio (transform-based) */
+     coding_TAC,             /* tri-Ace Codec (transform-based) */
+     coding_ICE_RANGE,       /* Inti Creates "range" codec */
