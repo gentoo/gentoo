@@ -327,6 +327,7 @@ dev-libs/tree-sitter-c test
 dev-libs/tree-sitter-c-sharp test
 dev-libs/tree-sitter-cpp test
 dev-libs/tree-sitter-css test
+dev-libs/tree-sitter-diff test
 dev-libs/tree-sitter-embedded-template test
 dev-libs/tree-sitter-gleam test
 dev-libs/tree-sitter-go test
