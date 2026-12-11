@@ -129,10 +129,6 @@ x11-themes/gentoo-artwork
 # https://github.com/gorakhargosh/watchdog/issues/1432
 =dev-python/watchdog-7.1.0
 
-# Ulrich Müller <ulm@gentoo.org> (2026-11-08)
-# Pretest versions, masked for testing.
-<app-editors/emacs-31.1.9999:31-vcs
-
 # Michał Górny <mgorny@gentoo.org> (2026-11-03)
 # Low quality, unmaintained package.  No revdeps.
 # Removal on 2026-12-03.  Bug #985546.
