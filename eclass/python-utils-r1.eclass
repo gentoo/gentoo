@@ -1448,12 +1448,8 @@ for ep in entry_points(group="pytest11"):
 
 packages_left = packages - packages_found
 if packages_left:
-	raise RuntimeError(
-		f"Packages {packages_left} have no pytest11 "
-		"entry points. Is EPYTEST_PLUGINS valid?"
-	)
-
-if mode == "-e":
+	sys.stdout.write(f"NO_ENTRY_POINTS:{packages_left}")
+elif mode == "-e":
 	sys.stdout.write(",".join(plugins))
 elif mode == "-a":
 	sys.stdout.write("\0".join(sorted(plugins)))
@@ -1524,20 +1520,26 @@ epytest() {
 
 	if [[ ${PYTEST_DISABLE_PLUGIN_AUTOLOAD} ]]; then
 		if [[ ${EPYTEST_PLUGINS[@]} ]]; then
+			local no_eps=
 			if [[ ${EPYTEST_PLUGIN_LOAD_VIA_ENV} ]]; then
 				local -x PYTEST_PLUGINS=$(
 					"${EPYTHON}" - -e "${EPYTEST_PLUGINS[@]}" \
-							<<<${_EPYTEST_PLUGIN_SCRIPT} ||
-						die "Failed getting pytest entry points"
+							<<<${_EPYTEST_PLUGIN_SCRIPT} || die
 				)
+				[[ ${PYTEST_PLUGINS} == NO_ENTRY_POINTS:* ]] &&
+					no_eps=${PYTEST_PLUGINS#*:}
 			else
 				local plugin_args=()
 				readarray -t -d '' plugin_args < <(
 					"${EPYTHON}" - -a "${EPYTEST_PLUGINS[@]}" \
-							<<<${_EPYTEST_PLUGIN_SCRIPT} ||
-						die "Failed getting pytest plugin names"
+							<<<${_EPYTEST_PLUGIN_SCRIPT} || die
 				)
+				[[ ${plugin_args[0]} == NO_ENTRY_POINTS:* ]] &&
+					no_eps=${plugin_args[0]#*:}
 				args+=( "${plugin_args[@]}" )
+			fi
+			if [[ ${no_eps} ]]; then
+				die "No pytest11 entry points found for pytest plugins: ${no_eps}; wrong EPYTEST_PLUGINS?"
 			fi
 		fi
 	else
