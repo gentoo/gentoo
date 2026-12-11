@@ -1,11 +1,11 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit elisp
 
-MY_COMMIT="2701021abd6d65b1f53dd6b1592ec5683dd1365c"
+MY_COMMIT="a1f25865a3c2772b91f5bf95457411b45244ea1e"
 DESCRIPTION="Emacs Scala Mode via Tree-Sitter"
 HOMEPAGE="https://github.com/KaranAhlawat/scala-ts-mode"
 SRC_URI="
@@ -20,7 +20,7 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	>=app-editors/emacs-29[tree-sitter]
-	dev-libs/tree-sitter-scala
+	>=dev-libs/tree-sitter-scala-0.26.1
 "
 
 DOCS="README.org"
