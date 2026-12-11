@@ -36,12 +36,6 @@
 
 #--- END OF EXAMPLES ---
 
-# Mike Pagano <mpagano@gentoo.org> (2026-12-11)
-# With the removal of old versions of b4, no package
-# remains that depends on this package.
-# Removal on 2027-01-11. Bug #988279 .
-dev-vcs/git-filter-repo
-
 # Michał Górny <mgorny@gentoo.org> (2026-12-10)
 # Mask dev-python/orjson and its reverse dependencies due to severe RCE
 # combined with extremely unprofessional upstream (lack of) response.
