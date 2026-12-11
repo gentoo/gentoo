@@ -34,14 +34,11 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-1.52.1-test-thread-priority-portage.patch
 	"${FILESDIR}"/${PN}-1.51.0-ppc32-uring.patch
 	"${FILESDIR}"/${PN}-1.52.1-hurd.patch
+	"${FILESDIR}"/${PN}-1.53.0-solaris.patch
 )
 
 src_prepare() {
 	default
-
-	if [[ ${CHOST} == *-darwin* && ${CHOST##*darwin} -le 9 ]] ; then
-		eapply "${FILESDIR}"/${PN}-1.41.0-darwin.patch
-	fi
 
 	# Upstream fails to ship a configure script and has missing m4 file.
 	echo "m4_define([UV_EXTRA_AUTOMAKE_FLAGS], [serial-tests])" \
