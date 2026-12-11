@@ -18,7 +18,7 @@ else
 	KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~ppc64 ~x86"
 fi
 
-LICENSE="BSD MIT MPL-2.0 ZLIB"
+LICENSE="BSD MIT ZLIB"
 SLOT="1"
 
 DEPEND="
