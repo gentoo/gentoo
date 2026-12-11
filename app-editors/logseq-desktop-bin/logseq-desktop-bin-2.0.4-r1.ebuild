@@ -26,6 +26,7 @@ RESTRICT="mirror splitdebug"
 RDEPEND="
 	app-crypt/libsecret
 	!app-editors/logseq-desktop-bin:0
+	dev-libs/libaio
 	dev-libs/nss
 	|| (
 		dev-libs/openssl-compat:3
