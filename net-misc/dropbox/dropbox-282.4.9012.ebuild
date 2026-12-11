@@ -76,9 +76,6 @@ src_install() {
 	fperms a+x "${targetdir}"/{dropbox,dropboxd}
 	dosym "${targetdir}/dropboxd" "/opt/bin/dropbox"
 
-	# Bug 972885
-	dosym ../libdropbox_tprt.so "${targetdir}/python-pyext/libdropbox_tprt.so"
-
 	if use X; then
 		# symlinks for bug 955139
 		dosym ../../usr/$(get_libdir)/libayatana-appindicator3.so.1 ${targetdir}/libappindicator3.so.1
