@@ -1,0 +1,27 @@
+From 556515edf3fabf57e7d4c292228454f8749b161d Mon Sep 17 00:00:00 2001
+From: Jean-Baptiste Mardelle <jb@kdenlive.org>
+Date: Fri, 11 Dec 2026 09:41:35 +0100
+Subject: [PATCH] Fix startup crash with global menu enabled
+
+---
+ src/core.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/core.cpp b/src/core.cpp
+index d37ff398ce..e855f746fb 100644
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -599,6 +599,10 @@ void Core::buildDocks()
+     connect(m_mixerWidget, &MixerManager::updateRecVolume, m_capture.get(), &MediaCapture::setAudioVolume);
+     connect(m_mixerWidget, &MixerManager::showEffectStack, m_projectManager, &ProjectManager::showTrackEffectStack);
+ 
++    // Keep effects initialization before graphics widget construction.
++    // Deferring it can cause OpenGL initialization failures on Wayland.
++    EffectsRepository::get();
++
+     // Media Browser
+     m_mediaBrowser = new MediaBrowser(m_mainWindow);
+ 
+-- 
+GitLab
+
