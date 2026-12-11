@@ -117,7 +117,7 @@ RDEPEND="
 		)
 		mbedtls? (
 			app-misc/ca-certificates
-			net-libs/mbedtls:3=[${MULTILIB_USEDEP}]
+			>=net-libs/mbedtls-3.2.0:3=[${MULTILIB_USEDEP}]
 		)
 		openssl? (
 			ech? ( >=dev-libs/openssl-4.0.0_beta1:=[static-libs?,${MULTILIB_USEDEP}] )
@@ -170,6 +170,7 @@ QA_CONFIG_IMPL_DECL_SKIP=(
 PATCHES=(
 	"${FILESDIR}/${PN}-prefix-6.patch"
 	"${FILESDIR}/${PN}-respect-cflags-3.patch"
+	"${FILESDIR}/${PN}-mbedtls-pkgconfig.patch"
 )
 
 src_prepare() {

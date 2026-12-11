@@ -171,6 +171,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-prefix-6.patch"
 	"${FILESDIR}/${PN}-respect-cflags-3.patch"
 	"${FILESDIR}/${PN}-8.23.0-alive-checks.patch"
+	"${FILESDIR}/${PN}-mbedtls-pkgconfig.patch"
 )
 
 src_prepare() {

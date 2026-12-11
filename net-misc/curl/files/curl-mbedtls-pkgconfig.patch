@@ -1,0 +1,151 @@
+From ed420e4a6819c53a6f7b1f9abf6c1d9474fb982c Mon Sep 17 00:00:00 2001
+From: Matt Jolly <kangie@gentoo.org>
+Date: Sat, 5 Dec 2026 14:20:47 +1000
+Subject: [PATCH] build: mbedtls pkg-config
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Some downstreams, like Gentoo, enable simultaneous installation of
+different versions of mbedtls, using mbedtls-3 for 3.x.
+
+Add autotools pkg-config detection for the standard Mbed TLS modules and
+the versioned mbedtls-3 module. Preserve the existing direct library
+probes when pkg-config metadata is unavailable. Extend CMake's existing
+pkg-config detection with mbedtls-3.
+
+Not sure if upstream wants this - will wait to see what happens with
+upstream's deprecation of mbedtls in 2027.
+
+See-also: https://bugs.gentoo.org/964194#c4
+Signed-off-by: Matt Jolly <kangie@gentoo.org>
+--- a/CMake/FindMbedTLS.cmake
++++ b/CMake/FindMbedTLS.cmake
+@@ -46,6 +46,10 @@ if(NOT DEFINED MBEDTLS_INCLUDE_DIR AND
+   if(CURL_USE_PKGCONFIG)
+     find_package(PkgConfig QUIET)
+     pkg_check_modules(_mbedtls ${_mbedtls_pc_requires})
++    if(NOT _mbedtls_FOUND)
++      set(_mbedtls_pc_requires "mbedtls-3")
++      pkg_check_modules(_mbedtls ${_mbedtls_pc_requires})
++    endif()
+   endif()
+   if(NOT _mbedtls_FOUND AND CURL_USE_CMAKECONFIG)
+     find_package(MbedTLS CONFIG QUIET)
+@@ -55,12 +59,14 @@ endif()
+ if(_mbedtls_FOUND)
+   set(MbedTLS_FOUND TRUE)
+   set(MBEDTLS_FOUND TRUE)
+-  set(MBEDTLS_VERSION ${_mbedtls_mbedtls_VERSION})
++  set(MBEDTLS_VERSION ${_mbedtls_VERSION})
+   if(MBEDTLS_USE_STATIC_LIBS)
+     set(_mbedtls_CFLAGS       "${_mbedtls_STATIC_CFLAGS}")
+     set(_mbedtls_INCLUDE_DIRS "${_mbedtls_STATIC_INCLUDE_DIRS}")
+     set(_mbedtls_LIBRARY_DIRS "${_mbedtls_STATIC_LIBRARY_DIRS}")
+     set(_mbedtls_LIBRARIES    "${_mbedtls_STATIC_LIBRARIES}")
++  elseif(_mbedtls_pc_requires STREQUAL "mbedtls-3")
++    set(_mbedtls_LIBRARIES "${_mbedtls_STATIC_LIBRARIES}")
+   endif()
+   message(STATUS "Found MbedTLS (via pkg-config): ${_mbedtls_INCLUDE_DIRS} (found version \"${MBEDTLS_VERSION}\")")
+ elseif(MbedTLS_CONFIG)
+--- a/m4/curl-mbedtls.m4
++++ b/m4/curl-mbedtls.m4
+@@ -37,7 +37,60 @@ if test "x$OPT_MBEDTLS" != "xno"; then
+     OPT_MBEDTLS=""
+   fi
+ 
++  addld=""
++  addlib=""
++  addcflags=""
++  mbedtlslib=""
++  mbedtlspkg="mbedtls mbedx509 mbedcrypto"
++
+   if test -z "$OPT_MBEDTLS"; then
++    dnl check for pkg-config first to find versioned package names
++    CURL_CHECK_PKGCONFIG([$mbedtlspkg])
++    if test "$PKGCONFIG" = "no"; then
++      PKGCONFIG=
++      mbedtlspkg="mbedtls-3"
++      CURL_CHECK_PKGCONFIG([$mbedtlspkg])
++    fi
++
++    if test "$PKGCONFIG" != "no"; then
++      addlib=`$PKGCONFIG --static --libs-only-l --libs-only-other $mbedtlspkg 2>/dev/null`
++      addld=`$PKGCONFIG --static --libs-only-L $mbedtlspkg 2>/dev/null`
++      addcflags=`$PKGCONFIG --cflags-only-I $mbedtlspkg 2>/dev/null`
++      mbedtlslib=`echo $addld | $SED -e 's/^-L//'`
++      LDFLAGS="$LDFLAGS $addld"
++      LDFLAGSPC="$LDFLAGSPC $addld"
++      CPPFLAGS="$CPPFLAGS $addcflags"
++      mbedtls_save_LIBS=$LIBS
++      LIBS="$addlib $LIBS"
++    fi
++  fi
++
++  if test "$PKGCONFIG" != "no" && test -n "$addlib"; then
++    AC_MSG_CHECKING([for mbedtls_ssl_init in $mbedtlspkg])
++    AC_LINK_IFELSE([
++      AC_LANG_PROGRAM([[#include <mbedtls/ssl.h>]],
++                     [[mbedtls_ssl_init(0);]])
++    ], [
++      AC_MSG_RESULT(yes)
++      AC_DEFINE(USE_MBEDTLS, 1, [if mbedTLS is enabled])
++      MBEDTLS_ENABLED=1
++      USE_MBEDTLS="yes"
++      ssl_msg="mbedTLS"
++      test "mbedtls" != "$DEFAULT_SSL_BACKEND" || VALID_DEFAULT_SSL_BACKEND=yes
++    ], [
++      AC_MSG_RESULT(no)
++      CPPFLAGS=$_cppflags
++      LDFLAGS=$_ldflags
++      LDFLAGSPC=$_ldflagspc
++      LIBS=$mbedtls_save_LIBS
++      addld=""
++      addlib=""
++      addcflags=""
++      mbedtlslib=""
++    ])
++  fi
++
++  if test "$USE_MBEDTLS" != "yes" && test -z "$OPT_MBEDTLS"; then
+     dnl check for lib first without setting any new path
+ 
+     AC_CHECK_LIB(mbedtls, mbedtls_ssl_init,
+@@ -51,11 +104,6 @@ if test "x$OPT_MBEDTLS" != "xno"; then
+     ], [], -lmbedx509 -lmbedcrypto)
+   fi
+ 
+-  addld=""
+-  addlib=""
+-  addcflags=""
+-  mbedtlslib=""
+-
+   if test "$USE_MBEDTLS" != "yes" && test -n "$OPT_MBEDTLS"; then
+     dnl add the path and test again
+     addld=-L$OPT_MBEDTLS/lib$libsuff
+@@ -87,7 +135,9 @@ if test "x$OPT_MBEDTLS" != "xno"; then
+     AC_MSG_NOTICE([detected mbedTLS])
+     check_for_ca_bundle=1
+ 
+-    LIBS="-lmbedtls -lmbedx509 -lmbedcrypto $LIBS"
++    if test -z "$addlib"; then
++      LIBS="-lmbedtls -lmbedx509 -lmbedcrypto $LIBS"
++    fi
+ 
+     if test -n "$mbedtlslib"; then
+       dnl when shared libs were found in a path that the runtime
+@@ -100,9 +150,8 @@ if test "x$OPT_MBEDTLS" != "xno"; then
+         AC_MSG_NOTICE([Added $mbedtlslib to CURL_LIBRARY_PATH])
+       fi
+     fi
+-    dnl FIXME: Enable when mbedTLS was detected via pkg-config
+-    if false; then
+-      LIBCURL_PC_REQUIRES_PRIVATE="$LIBCURL_PC_REQUIRES_PRIVATE mbedtls mbedx509 mbedcrypto"
++    if test -n "$addlib"; then
++      LIBCURL_PC_REQUIRES_PRIVATE="$LIBCURL_PC_REQUIRES_PRIVATE $mbedtlspkg"
+     fi
+ 
+     dnl Check DES support in mbedTLS <4.
+-- 
+2.56.0
+
