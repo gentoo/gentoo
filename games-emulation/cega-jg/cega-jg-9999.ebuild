@@ -7,7 +7,7 @@ inherit toolchain-funcs
 
 MY_PN=${PN%-*}
 MY_P=${MY_PN}-${PV}
-DESCRIPTION="Jolly Good SG-1000, SMS, and Game Gear Emulator"
+DESCRIPTION="Jolly Good Sega Game Systems Emulator"
 HOMEPAGE="https://gitlab.com/jgemu/cega"
 if [[ "${PV}" == *9999 ]] ; then
 	inherit git-r3
