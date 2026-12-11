@@ -13,7 +13,7 @@ HOMEPAGE="https://www.nagios.org/"
 # extracted, and also the basename of the archive containing it.
 GENTOO_ICONS="${PN}-gentoo-icons-20141125"
 
-SRC_URI="https://downloads.sourceforge.net/project/nagios/nagios-4.x/${MY_P}.tar.gz
+SRC_URI="https://github.com/NagiosEnterprises/nagioscore/releases/download/${MY_P}/${MY_P}.tar.gz
 	web? ( https://dev.gentoo.org/~mjo/distfiles/${GENTOO_ICONS}.tar )"
 
 S="${WORKDIR}/${MY_P}"
