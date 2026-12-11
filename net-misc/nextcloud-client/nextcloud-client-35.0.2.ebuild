@@ -93,6 +93,9 @@ src_configure() {
 }
 
 src_test() {
+	# Load the VFS plugins from the build directory, not the installed ones,
+	# which are rejected if their version differs.
+	local -x QT_PLUGIN_PATH="${BUILD_DIR}/bin"
 	TEST_VERBOSE=1 virtx cmake_src_test
 }
 
