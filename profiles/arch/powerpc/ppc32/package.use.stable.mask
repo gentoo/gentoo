@@ -42,10 +42,6 @@ media-fonts/unifont utils fontforge
 # the change. See bug #735154.
 <dev-lang/rust-1.86 system-llvm
 
-# Sam James <sam@gentoo.org> (2025-04-26)
-# dev-python/scipy is not marked stable here
-dev-cpp/benchmark tools
-
 # Andreas Sturmlechner <asturm@gentoo.org> (2024-12-16)
 # Destabilising app-emulation/qemu on ppc
 sys-boot/grub test grub_platforms_qemu
