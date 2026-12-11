@@ -29,7 +29,8 @@ RDEPEND="
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
-distutils_enable_sphinx doc dev-python/recommonmark
+distutils_enable_sphinx doc \
+	dev-python/myst-parser
 
 python_prepare_all() {
 	# Bug 548486
