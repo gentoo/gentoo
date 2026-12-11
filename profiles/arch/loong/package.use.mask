@@ -9,6 +9,10 @@ gnome-extra/cinnamon wayland
 # Dependencies are not keyworded here
 xfce-base/xfce4-polkit kde lxde lxqt
 
+# Holger Hoffstätte <holger@applied-asynchrony.com> (2026-12-04)
+# dev-libs/cpuinfo is not available everywhere
+>=net-analyzer/wireshark-5.0.0 cpuinfo
+
 # Mike Gilbert <floppym@gentoo.org> (2026-11-07)
 # dev-ruby/asciidoctor is not keyworded.
 sys-kernel/dracut asciidoctor

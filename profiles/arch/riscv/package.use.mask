@@ -5,6 +5,10 @@
 # gui-libs/gtk4-layer-shell is not keyworded here
 gnome-extra/cinnamon wayland
 
+# Holger Hoffstätte <holger@applied-asynchrony.com> (2026-12-04)
+# dev-libs/cpuinfo is not available everywhere
+>=net-analyzer/wireshark-5.0.0 cpuinfo
+
 # Thibaud CANALE <thican@thican.net> (2026-10-04)
 # dev-python/cloudflare doesn’t have ~riscv keyword.
 app-crypt/certbot certbot-dns-cloudflare

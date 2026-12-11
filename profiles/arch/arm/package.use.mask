@@ -5,6 +5,10 @@
 # Dependencies are not keyworded here
 xfce-base/xfce4-polkit kde lxqt
 
+# Holger Hoffstätte <holger@applied-asynchrony.com> (2026-12-04)
+# dev-libs/cpuinfo is not available everywhere
+>=net-analyzer/wireshark-5.0.0 cpuinfo
+
 # Florian Schmaus <flow@gentoo.org> (2026-12-01)
 # Xen builds the HVM firmware (hvmloader, OVMF) only on x86. USE=hvm is
 # only masked for >=4.22.0, as older versions require it with their

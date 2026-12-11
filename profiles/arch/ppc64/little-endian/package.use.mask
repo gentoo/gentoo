@@ -1,0 +1,6 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# Holger Hoffstätte <holger@applied-asynchrony.com> (2026-12-04)
+# dev-libs/cpuinfo is not available everywhere
+>=net-analyzer/wireshark-5.0.0 cpuinfo
