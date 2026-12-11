@@ -1502,16 +1502,11 @@ epytest() {
 		--junit-xml="${junit_xml}"
 		# use xunit1 format as that includes an explicit path
 		-o junit_family=xunit1
+		# do not repeat (potentially multi-line) exception messages
+		# in the "short summary" section to make it more readable;
+		# we have them in the backtraces anyway
+		--force-short-summary
 	)
-
-	if has_version ">=dev-python/pytest-8.4.0"; then
-		args+=(
-			# do not repeat (potentially multi-line) exception messages
-			# in the "short summary" section to make it more readable;
-			# we have them in the backtraces anyway
-			--force-short-summary
-		)
-	fi
 
 	_set_epytest_plugins
 	if [[ ! ${EPYTEST_PLUGIN_AUTOLOAD} ]]; then

@@ -522,7 +522,7 @@ distutils_enable_tests() {
 			EPYTEST_PLUGINS+=( pytest-import-check )
 			;&
 		pytest)
-			test_pkgs+=' >=dev-python/pytest-7.4.4[${PYTHON_USEDEP}]'
+			test_pkgs+=' >=dev-python/pytest-8.4.0[${PYTHON_USEDEP}]'
 			if [[ -n ${EPYTEST_RERUNS} ]]; then
 				test_pkgs+=' dev-python/pytest-rerunfailures[${PYTHON_USEDEP}]'
 			fi
