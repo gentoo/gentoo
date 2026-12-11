@@ -1,0 +1,112 @@
+Force Makefiles to respect our CPPFLAGS and LDFLAGS
+--- a/custom/Makefile
++++ b/custom/Makefile
+@@ -267,7 +267,7 @@
+ 	${CALC_STATIC_LIBCUSTCALC}
+ 
+ libcustcalc${LIB_EXT_VERSION}: ${CUSTCALC_OBJ} ${MAKE_FILE}
+-	${CC} ${LIBCUSTCALC_SHLIB} ${CUSTCALC_OBJ} -o $@
++	${CC} ${CPPFLAGS} ${LDFLAGS} ${LIBCUSTCALC_SHLIB} ${CUSTCALC_OBJ} -o $@
+ 
+ ##
+ #
+@@ -276,7 +276,7 @@
+ ##
+ 
+ c_sysinfo.o: c_sysinfo.c ${MAKE_FILE}
+-	${CC} ${CFLAGS} c_sysinfo.c -c
++	${CC} ${CPPFLAGS} ${CFLAGS} ${LDFLAGS} c_sysinfo.c -c
+ 
+ # to determine of we have done all
+ #
+@@ -397,7 +397,7 @@
+ 	${Q} :> skel/custom/makedep.out
+ 	-${Q} cd skel/custom; ${MAKEDEPEND} \
+ 	    -I../../.. -w 1 -f makedep.out -- \
+-	    ${CFLAGS} -- \
++	    ${CFLAGS} ${CPPFLAGS} ${LDFLAGS} -- \
+ 	    ${C_SRC} ${N}
+ 	${Q} ${CP} -f skel/custom/makedep.out skel/custom/makedep.in
+ 	${Q} ${SED} -e 's|: ../../|: |' -E < skel/custom/makedep.in | \
+--- a/Makefile
++++ b/Makefile
+@@ -622,12 +622,12 @@
+ 
+ calc${EXT}: .hsrc ${CALCOBJS} ${CALC_DYNAMIC_LIBS} ${MK_SET}
+ 	${RM} -f $@
+-	${CC} ${CALCOBJS} ${LDFLAGS} ${LD_SHARE} ${CALC_DYNAMIC_LIBS} \
++	${CC} ${CPPFLAGS} ${CALCOBJS} ${LDFLAGS} ${LD_SHARE} ${CALC_DYNAMIC_LIBS} \
+ 	      ${READLINE_LIB} ${READLINE_EXTRAS} -o $@
+ 
+ libcalc${LIB_EXT_VERSION}: ${LIBOBJS} ver_calc${EXT} ${MK_SET} libcustcalc${LIB_EXT_VERSION}
+-	${CC} ${LIBCALC_SHLIB} ${LIBOBJS} libcustcalc${LIB_EXT_VERSION} \
+-	      ${READLINE_LIB} ${READLINE_EXTRAS} -o libcalc${LIB_EXT_VERSION}
++	${CC} ${CPPFLAGS} ${LIBCALC_SHLIB} ${LIBOBJS} libcustcalc${LIB_EXT_VERSION} \
++	      ${READLINE_LIB} ${READLINE_EXTRAS} ${LDFLAGS} -o libcalc${LIB_EXT_VERSION}
+ 
+ libcalc${LIB_EXT}: libcalc${LIB_EXT_VERSION}
+ 	${Q} ${RM} -f $@
+@@ -686,11 +686,11 @@
+ sample: ${SAMPLE_TARGETS}
+ 
+ sample_rand${EXT}: sample_rand.o ${CALC_DYNAMIC_LIBS} ${MK_SET}
+-	${CC} sample_rand.o ${LDFLAGS} ${LD_SHARE} ${CALC_DYNAMIC_LIBS} \
++	${CC} ${CPPFLAGS} sample_rand.o ${LDFLAGS} ${LD_SHARE} ${CALC_DYNAMIC_LIBS} \
+ 	      ${READLINE_LIB} ${READLINE_EXTRAS} -o $@
+ 
+ sample_many${EXT}: sample_many.o ${CALC_DYNAMIC_LIBS} ${MK_SET}
+-	${CC} sample_many.o ${LDFLAGS} ${LD_SHARE} ${CALC_DYNAMIC_LIBS} \
++	${CC} ${CPPFLAGS} sample_many.o ${LDFLAGS} ${LD_SHARE} ${CALC_DYNAMIC_LIBS} \
+ 	      ${READLINE_LIB} ${READLINE_EXTRAS} -o $@
+ 
+ ###
+@@ -704,13 +704,13 @@
+ 	${CC} ${CFLAGS} -O1 -c byteswap.c
+ 
+ file.o: file.c ${MK_SET}
+-	${CC} ${CFLAGS} ${WNO_ERROR_LONG_LONG} ${WNO_LONG_LONG} -c file.c
++	${CC} ${CFLAGS} ${CPPFLAGS} ${WNO_ERROR_LONG_LONG} ${WNO_LONG_LONG} ${LDFLAGS}  -c file.c
+ 
+ hist.o: hist.c ${MK_SET}
+-	${CC} ${CFLAGS} -Wno-strict-prototypes ${USE_READLINE} ${READLINE_INCLUDE} -c hist.c
++	${CC} ${CFLAGS} ${CPPFLAGS} -Wno-strict-prototypes ${USE_READLINE} ${READLINE_INCLUDE} ${LDFLAGS} -c hist.c
+ 
+ seed.o: seed.c ${MK_SET}
+-	${CC} ${CFLAGS} ${WNO_IMPLICT} ${WNO_ERROR_LONG_LONG} ${WNO_LONG_LONG} -c seed.c
++	${CC} ${CFLAGS} ${CPPFLAGS} ${WNO_IMPLICT} ${WNO_ERROR_LONG_LONG} ${WNO_LONG_LONG} ${LDFLAGS} -c seed.c
+ 
+ ###
+ #
+@@ -1446,7 +1446,7 @@
+ calc-static${EXT}: .hsrc ${CALCOBJS} \
+ 		   ${CALC_STATIC_LIBS} ${MK_SET}
+ 	${RM} -f $@
+-	${CC} ${LDFLAGS} ${CALCOBJS} ${LD_STATIC} ${CALC_STATIC_LIBS} \
++	${CC} ${CPPFLAGS} ${LDFLAGS} ${CALCOBJS} ${LD_STATIC} ${CALC_STATIC_LIBS} \
+ 	      ${READLINE_LIB} ${READLINE_EXTRAS} -o $@
+ 
+ libcalc.a: ${LIBOBJS} ${MK_SET}
+@@ -1464,12 +1464,12 @@
+ 
+ sample_rand-static${EXT}: sample_rand.o ${CALC_STATIC_LIBS} \
+ 			  ${MK_SET}
+-	${CC} ${LDFLAGS} sample_rand.o ${LD_STATIC} \
++	${CC} ${CPPFLAGS} ${LDFLAGS} sample_rand.o ${LD_STATIC} \
+ 	      ${CALC_STATIC_LIBS} ${READLINE_LIB} ${READLINE_EXTRAS} -o $@
+ 
+ sample_many-static${EXT}: sample_many.o ${CALC_STATIC_LIBS} \
+ 			  ${MK_SET}
+-	${CC} ${LDFLAGS} sample_many.o ${LD_STATIC} \
++	${CC} ${CPPFLAGS} ${LDFLAGS} sample_many.o ${LD_STATIC} \
+ 	      ${CALC_STATIC_LIBS} ${READLINE_LIB} ${READLINE_EXTRAS} -o $@
+ 
+ ###
+@@ -1527,7 +1527,7 @@
+ 	${Q} :> skel/makedep.out
+ 	${Q} cd skel; ${MAKEDEPEND} \
+ 	    -w 1 -f makedep.out -- \
+-	    ${CFLAGS} -- \
++	    ${CFLAGS} ${LDFLAGS} -- \
+ 	    ${C_SRC} ${BUILD_C_SRC} ${E}
+ 	-${Q} for i in ${C_SRC} ${BUILD_C_SRC} __IGNORE__; do \
+ 	    if [ X"$$i" != X"__IGNORE__" ]; then \
