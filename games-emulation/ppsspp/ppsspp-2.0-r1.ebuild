@@ -25,15 +25,15 @@ IUSE="discord test wayland"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
-	>=media-libs/sdl2-ttf-2.24.0
 	>=media-video/ffmpeg-5:=
 	app-arch/snappy:=
 	app-arch/zstd:=
 	dev-libs/libzip:=
 	media-libs/glew:=
 	media-libs/libpng:=
-	media-libs/libsdl2[X,opengl,sound,video,wayland?]
-	media-libs/libsdl2[joystick]
+	media-libs/libsdl3[X,opengl,wayland?]
+	media-libs/sdl3-ttf
+	net-misc/curl
 	virtual/opengl
 	virtual/zlib:=
 "
