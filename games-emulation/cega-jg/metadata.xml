@@ -9,6 +9,9 @@
 		<email>proxy-maint@gentoo.org</email>
 		<name>Proxy Maintainers</name>
 	</maintainer>
+	<use>
+		<flag name="chdr">Build with <pkg>media-libs/libchdr</pkg> (.chd) support</flag>
+	</use>
 	<longdescription>
 		Cega is a cycle accurate Sega SG-1000, Master System,
 		Game Gear, Mega Drive, Mega-CD/Sega CD, and 32X emulator
