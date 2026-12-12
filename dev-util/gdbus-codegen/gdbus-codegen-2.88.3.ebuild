@@ -2,6 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 GNOME_ORG_MODULE="glib"
 PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="xml(+)"
@@ -12,7 +13,6 @@ inherit gnome.org distutils-r1
 
 DESCRIPTION="GDBus code and documentation generator"
 HOMEPAGE="https://www.gtk.org/"
-SRC_URI+=" https://distfiles.gentoo.org/pub/dev/sam%40gentoo.org/dev-libs/glib/glib-2.88.2-const-whoops.patch.xz"
 
 S="${WORKDIR}/glib-${PV}/gio/gdbus-2.0/codegen"
 
