@@ -1,0 +1,9 @@
+--- a/core/string/regex.cpp
++++ b/core/string/regex.cpp
+@@ -43,5 +43,5 @@
+ #endif
+ 
+-#include <thirdparty/pcre2/src/pcre2.h>
++#include <pcre2.h>
+ 
+ static void *_regex_malloc(PCRE2_SIZE p_size, void *p_user) {
