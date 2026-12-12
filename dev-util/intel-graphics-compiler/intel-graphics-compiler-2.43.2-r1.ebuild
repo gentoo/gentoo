@@ -20,6 +20,7 @@ IUSE="debug vc"
 
 DEPEND="
 	dev-libs/opencl-clang:22[${LLVM_USEDEP}]
+	>=dev-util/spirv-headers-1.4.363.0
 	>=dev-util/spirv-tools-1.4.363.0
 	$(llvm_gen_dep '
 		llvm-core/lld:${LLVM_SLOT}
