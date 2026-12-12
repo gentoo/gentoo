@@ -1,0 +1,14 @@
+https://qt-project.atlassian.net/browse/QTBUG-151991
+https://codereview.qt-project.org/c/qt/qtbase/+/787312
+--- a/src/widgets/widgets/qwidgetlinecontrol.cpp
++++ b/src/widgets/widgets/qwidgetlinecontrol.cpp
+@@ -1464,4 +1464,9 @@
+             return;
+     } else {
++        if (text.isEmpty()) {
++            if (auto *popup = QCompleterPrivate::get(m_completer)->popup)
++                popup->hide();
++            return;
++        }
+         m_completer->setCompletionPrefix(text);
+     }

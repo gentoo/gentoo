@@ -189,6 +189,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-6.9.0-no-direct-extern-access.patch
 	"${FILESDIR}"/${PN}-6.11.3-skip-gentoo-chainload.patch
 	"${FILESDIR}"/${PN}-6.11.3-QTBUG-152241.patch
+	"${FILESDIR}"/${PN}-6.12.1-QTBUG-151991.patch
 )
 
 src_prepare() {
