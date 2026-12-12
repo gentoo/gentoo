@@ -3,7 +3,7 @@
 
 EAPI=8
 
-EGIT_COMMIT="33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c"
+EGIT_COMMIT="61082a6d523bb729ae1e775a0c3c74bdee576c27"
 README_GENTOO_SUFFIX="-r1"
 
 inherit readme.gentoo-r1 java-pkg-2 systemd
