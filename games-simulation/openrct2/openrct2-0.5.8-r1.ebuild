@@ -33,10 +33,8 @@ LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="dedicated +flac +opengl scripting test +truetype +vorbis"
-RESTRICT="
-	!test? ( test )
-	test? ( scripting )
-"
+REQUIRED_USE="test? ( scripting )"
+RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="
 	dev-libs/icu:=
