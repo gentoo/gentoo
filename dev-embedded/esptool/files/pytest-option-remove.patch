@@ -1,0 +1,8 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -160,4 +160,4 @@
+     docstring-code-format = true
+ 
+ [tool.pytest.ini_options]
+-addopts = "-sv -rfER --rerun-show-tracebacks --junitxml=test/report.xml --color=yes"
++addopts = "-sv -rfER --junitxml=test/report.xml --color=yes"
