@@ -1,0 +1,24 @@
+--- a/util/nvramtool/Makefile	2026-12-12 13:21:01.991225607 +0100
++++ b/util/nvramtool/Makefile	2025-06-27 23:53:18.000000000 +0200
+@@ -11,7 +11,8 @@
+ CC     ?= gcc
+ INSTALL = /usr/bin/env install
+ PREFIX  = /usr/local
+-CFLAGS  = -O2 -g -Wall -Wextra -Wmissing-prototypes -I. -DCMOS_HAL=1
++CFLAGS  ?= -O2 -g -Wall -Wextra -Wmissing-prototypes
++CFLAGS  += -I. -DCMOS_HAL=1
+ #CFLAGS  = -Os -Wall
+ 
+ CLI_OBJS = cli/nvramtool.o cli/opts.o
+--- a/util/pmh7tool/Makefile	2026-12-12 13:20:32.907366684 +0100
++++ b/util/pmh7tool/Makefile	2025-06-27 23:53:18.000000000 +0200
+@@ -1,7 +1,7 @@
+ ## SPDX-License-Identifier: GPL-2.0-only
+ 
+-CC = gcc
+-CFLAGS = -O2 -Wall -Wextra -Werror
++CC ?= gcc
++CFLAGS ?= -O2 -Wall -Wextra -Werror
+ PROGRAM = pmh7tool
+ INSTALL = /usr/bin/env install
+ PREFIX	= /usr/local
