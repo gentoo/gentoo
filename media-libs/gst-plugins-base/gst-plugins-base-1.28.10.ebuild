@@ -162,6 +162,7 @@ multilib_src_test() {
 		generic_states
 		libs_gstglquery
 		pipelines_gl_launch_lines
+		elements_appsrc # bug #977073
 	)
 
 	# Affects abi_x86_32
