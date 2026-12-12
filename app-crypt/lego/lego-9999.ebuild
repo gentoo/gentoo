@@ -8,7 +8,7 @@ inherit go-module
 DESCRIPTION="Let's Encrypt/ACME client (like certbot or acme.sh) and library written in Go"
 HOMEPAGE="https://github.com/go-acme/lego/"
 
-DOCUMENTATION_COMMIT=c369208e9293d85a1b8114ba95f74d8bba1f0625
+DOCUMENTATION_COMMIT=f5dc339ffc7bb86b915f570699cdda1d31d7462b
 
 if [[ ${PV} == 9999* ]]; then
 	inherit git-r3
