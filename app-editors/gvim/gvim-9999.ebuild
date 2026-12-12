@@ -242,7 +242,7 @@ src_configure() {
 		einfo "Building gvim with the GTK 4 GUI"
 		# GTK4 talks to no X11 API of its own, and configure forces
 		# with_x=no for it; so do not drag in the X11 libraries.
-		myconf+=( --enable-gui=gtk4 --without-x )
+		myconf+=( --enable-gui=gtk4 --without-x --enable-xim )
 	else
 		myconf+=( --enable-gtk3-check --disable-gtk4-check )
 		einfo "Building gvim with the gtk+-3 GUI"
