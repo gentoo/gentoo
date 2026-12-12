@@ -37,6 +37,7 @@ BDEPEND="
 	>=app-eselect/eselect-pinentry-0.5
 	app-text/docbook-xml-dtd:4.3
 	dev-libs/libxslt
+	dev-util/gdbus-codegen
 	virtual/pkgconfig
 	test? (
 		${PYTHON_DEPS}
