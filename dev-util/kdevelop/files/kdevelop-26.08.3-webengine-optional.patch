@@ -8,8 +8,6 @@ Co-authored-by: Justus Ranvier justus@opentransactions.org
 BUG: 429358
 FIXED-IN: 6.8.270400
 
-* asturm 2026-11-15: Fix ON/OFF condition
-
 Signed-off-by: Andreas Sturmlechner <asturm@gentoo.org>
 ---
  CMakeLists.txt                                |  3 +
@@ -36,7 +34,7 @@ index aed023afdc..474f68dfcb 100644
      )
  endif()
  
-+cmake_dependent_option(BUILD_DOC_VIEWER "Build integrated documentation viewer" OFF HAIKU ON)
++cmake_dependent_option(BUILD_DOC_VIEWER "Build integrated documentation viewer" ON "UNIX;NOT HAIKU" OFF)
 +
  set(HAVE_KSYSGUARD FALSE)
  find_package(KSysGuard CONFIG QUIET)
