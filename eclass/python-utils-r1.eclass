@@ -1506,6 +1506,9 @@ epytest() {
 		# in the "short summary" section to make it more readable;
 		# we have them in the backtraces anyway
 		--force-short-summary
+		# --deselect and --ignore flags
+		"${EPYTEST_DESELECT[@]/#/--deselect=}"
+		"${EPYTEST_IGNORE[@]/#/--ignore=}"
 	)
 
 	_set_epytest_plugins
@@ -1644,13 +1647,6 @@ epytest() {
 		args+=( --hypothesis-profile=gentoo )
 	fi
 
-	local x
-	for x in "${EPYTEST_DESELECT[@]}"; do
-		args+=( --deselect "${x}" )
-	done
-	for x in "${EPYTEST_IGNORE[@]}"; do
-		args+=( --ignore "${x}" )
-	done
 	set -- "${EPYTHON}" -m pytest "${args[@]}" "${@}" ${EPYTEST_FLAGS}
 
 	if [[ ${PYTEST_PLUGINS} ]]; then
