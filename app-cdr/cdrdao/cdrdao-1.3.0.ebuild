@@ -1,4 +1,4 @@
-# Copyright 2023-2025 Gentoo Authors
+# Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -13,7 +13,7 @@ S="${WORKDIR}/${PN}-${MY_PV}"
 
 LICENSE="GPL-2+"
 SLOT="0"
-KEYWORDS="~alpha amd64 ~arm arm64 ~loong ppc ppc64 ~riscv ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 IUSE="encode mad vorbis"
 
 DEPEND="app-cdr/cdrtools
@@ -27,13 +27,9 @@ DEPEND="app-cdr/cdrtools
 		media-libs/libvorbis
 	)"
 RDEPEND="${DEPEND}
-	!app-cdr/cue2toc"
+	!app-cdr/cue2toc
+	virtual/libiconv"
 BDEPEND="virtual/pkgconfig"
-
-PATCHES=(
-	"${FILESDIR}/${P}-remove-gconf-dep.patch"
-	"${FILESDIR}/${PN}-1.2.5-fix-uninit.patch"
-)
 
 src_prepare() {
 	default
@@ -41,11 +37,8 @@ src_prepare() {
 }
 
 src_configure() {
-	# bug #943909
-	append-cflags -std=gnu17
-	append-cxxflags -std=c++11
-
-	filter-lto # https://bugs.gentoo.org/854219
+	# bug #854219
+	filter-lto
 
 	local myeconfargs=(
 		--without-gcdmaster
