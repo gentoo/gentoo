@@ -58,7 +58,7 @@ BDEPEND="
 	wayland? ( dev-util/wayland-scanner )
 "
 
-DOCS=( AUTHORS ChangeLog NEWS README.md RELEASE )
+DOCS=( ChangeLog MAINTAINERS README.md RELEASE )
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/tpm.asc
 
 src_prepare() {
