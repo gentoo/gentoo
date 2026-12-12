@@ -1,0 +1,30 @@
+Source: https://invent.kde.org/network/kio-extras/-/merge_requests/601
+
+From 4cd71ea824e02b55852174c5d9cba80f56558e37 Mon Sep 17 00:00:00 2001
+From: Andreas Sturmlechner <asturm@gentoo.org>
+Date: Sat, 12 Dec 2026 13:08:48 +0100
+Subject: [PATCH] Declare missing Qt6 Qml/QuickControls2 dependencies
+
+Amends c726a9daf76b782be9a957835a407d97beff43c0 and 86f743b762bacfad9c0066d1bd763f089de2d738
+
+Signed-off-by: Andreas Sturmlechner <asturm@gentoo.org>
+---
+ kcms/proxy/CMakeLists.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/kcms/proxy/CMakeLists.txt b/kcms/proxy/CMakeLists.txt
+index bc6a35d6c..e8684f55e 100644
+--- a/kcms/proxy/CMakeLists.txt
++++ b/kcms/proxy/CMakeLists.txt
+@@ -2,6 +2,8 @@ if(WITH_LIBPROXY)
+     add_subdirectory(wpad-detector)
+ endif()
+ 
++find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS Qml QuickControls2)
++
+ kcmutils_add_qml_kcm(kcm_proxy
+     SOURCES
+         proxy.cpp
+-- 
+2.56.1
+
