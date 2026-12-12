@@ -24,7 +24,7 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	dev-libs/glib:2
 	>=dev-libs/libei-0.99.1
-	>=dev-libs/libportal-0.9.1:=
+	>=dev-libs/libportal-0.11.0:=
 	dev-libs/openssl:0=
 	dev-qt/qtbase:6[dbus,gui,network,ssl,widgets]
 	x11-libs/libxkbcommon
