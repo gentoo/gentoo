@@ -1,0 +1,23 @@
+From ace96b2bdfba79157569e38b893cd64fc6aab3c3 Mon Sep 17 00:00:00 2001
+From: James Le Cuirot <chewi@gentoo.org>
+Date: Sat, 12 Dec 2026 09:53:50 +0000
+Subject: [PATCH] meson.build: Fix -Dbackend-default=auto following x11
+ deprecation
+
+It fails as it checks the old option name.
+
+Signed-off-by: James Le Cuirot <chewi@gentoo.org>
+--- a/meson.build
++++ b/meson.build
+@@ -145,7 +145,7 @@ config_h.set_quoted('LIBWESTON_MODULEDIR', dir_module_libweston)
+ 
+ backend_default = get_option('backend-default')
+ if backend_default == 'auto'
+-	foreach b : [ 'headless', 'x11', 'wayland', 'drm' ]
++	foreach b : [ 'headless', 'wayland', 'drm' ]
+ 		if get_option('backend-' + b)
+ 			backend_default = b
+ 		endif
+-- 
+2.56.0
+

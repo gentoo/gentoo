@@ -22,7 +22,7 @@ fi
 LICENSE="MIT CC-BY-SA-3.0"
 SLOT="0"
 
-IUSE="+desktop +drm editor examples +gles2 headless ivi jpeg kiosk lcms lua pipewire rdp +resize-optimization +suid systemd test vnc vulkan wayland-compositor webp +X xwayland"
+IUSE="+desktop +drm editor examples +gles2 headless ivi jpeg kiosk lcms lua pipewire rdp +resize-optimization +suid systemd test vnc vulkan wayland-compositor webp xwayland"
 RESTRICT="!test? ( test )"
 
 REQUIRED_USE="
@@ -31,19 +31,19 @@ REQUIRED_USE="
 	pipewire? ( drm )
 	test? ( headless )
 	wayland-compositor? ( gles2 )
-	|| ( drm headless rdp vnc wayland-compositor X )
+	|| ( drm headless rdp vnc wayland-compositor )
 "
 
 RDEPEND="
 	>=dev-libs/libinput-1.2.0
-	>=dev-libs/wayland-1.22.0
+	>=dev-libs/wayland-1.24.0
 	<media-libs/libdisplay-info-0.5.0:=
 	media-libs/libpng:0=
 	sys-auth/seatd:=
 	>=x11-libs/cairo-1.11.3
 	>=x11-libs/libdrm-2.4.130
 	>=x11-libs/libxkbcommon-0.5.0
-	>=x11-libs/pixman-0.25.2
+	>=x11-libs/pixman-0.27.4
 	x11-misc/xkeyboard-config
 	drm? (
 		>=media-libs/mesa-21.1.1
@@ -61,7 +61,7 @@ RDEPEND="
 	)
 	gles2? ( media-libs/libglvnd )
 	jpeg? ( media-libs/libjpeg-turbo:0= )
-	lcms? ( >=media-libs/lcms-2.9:2 )
+	lcms? ( >=media-libs/lcms-2.16:2 )
 	lua? ( ${LUA_DEPS} )
 	pipewire? ( >=media-video/pipewire-0.3:= )
 	rdp? ( >=net-misc/freerdp-3[server] )
@@ -75,11 +75,8 @@ RDEPEND="
 		>=media-libs/mesa-21.1.1
 		media-libs/vulkan-loader
 	)
+	wayland-compositor? ( gui-libs/libdecor )
 	webp? ( media-libs/libwebp:0= )
-	X? (
-		>=x11-libs/libxcb-1.9
-		x11-libs/libX11
-	)
 	xwayland? (
 		x11-base/xwayland
 		x11-libs/cairo[X,xcb(+)]
@@ -90,7 +87,7 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
-	>=dev-libs/wayland-protocols-1.46
+	>=dev-libs/wayland-protocols-1.47
 "
 BDEPEND="
 	${PYTHON_DEPS}
@@ -98,6 +95,10 @@ BDEPEND="
 	virtual/pkgconfig
 	vulkan? ( dev-util/glslang )
 "
+
+PATCHES=(
+	"${FILESDIR}"/${P}-backend-default.patch
+)
 
 pkg_setup() {
 	python-any-r1_pkg_setup
@@ -113,7 +114,6 @@ src_configure() {
 		$(meson_use vnc backend-vnc)
 		$(meson_use vulkan renderer-vulkan)
 		$(meson_use wayland-compositor backend-wayland)
-		$(meson_use X backend-x11)
 		-Dbackend-default=auto
 		$(meson_use gles2 renderer-gl)
 		$(meson_use xwayland)
