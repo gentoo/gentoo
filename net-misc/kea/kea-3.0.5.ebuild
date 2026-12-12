@@ -67,6 +67,10 @@ BDEPEND="
 	verify-sig? ( sec-keys/openpgp-keys-isc )
 "
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-3.0.5-fix_botan314.patch #988032
+)
+
 python_check_deps() {
 	use doc || return 0;
 	python_has_version "dev-python/sphinx[${PYTHON_USEDEP}]" \
