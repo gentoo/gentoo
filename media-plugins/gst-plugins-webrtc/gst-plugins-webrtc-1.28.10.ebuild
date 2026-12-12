@@ -16,7 +16,7 @@ RDEPEND="
 		>=media-libs/webrtc-audio-processing-2.0:2[${MULTILIB_USEDEP}]
 		>=media-libs/webrtc-audio-processing-1.0:1[${MULTILIB_USEDEP}]
 	)
-	>=net-libs/libnice-0.1.22[${MULTILIB_USEDEP}]
+	>=net-libs/libnice-0.1.23[${MULTILIB_USEDEP}]
 "
 DEPEND="${RDEPEND}"
 
