@@ -1,0 +1,47 @@
+#!/sbin/openrc-run
+# Licensed under the European Union Public Licence (EUPL-1.2)
+
+: "${PI_HOLE_SCRIPT_DIR:=/usr/share/pihole}"
+
+command="/usr/bin/pihole-FTL"
+command_user="pihole:pihole"
+supervisor=supervise-daemon
+command_args_foreground="-f"
+# pihole-FTL writes its own pihole-FTL.pid even if started with -f;
+# the different name for the supervisor's pid file avoids a clash
+pidfile="/run/${RC_SVCNAME}_openrc.pid"
+extra_started_commands="reload"
+
+respawn_max=5
+respawn_period=60
+
+depend() {
+    want net
+    provide dns
+}
+
+checkconfig() {
+    if ! ${command} -f test >/dev/null; then
+        eerror "checkconfig failed (${command} -f test)"
+        return 1
+    fi
+}
+
+start_pre() {
+    checkconfig || return
+    if [ -x "${PI_HOLE_SCRIPT_DIR}/pihole-FTL-prestart.sh" ]; then
+        "${PI_HOLE_SCRIPT_DIR}/pihole-FTL-prestart.sh"
+    fi
+}
+
+stop_post() {
+    if [ -x "${PI_HOLE_SCRIPT_DIR}/pihole-FTL-poststop.sh" ]; then
+        "${PI_HOLE_SCRIPT_DIR}/pihole-FTL-poststop.sh"
+    fi
+}
+
+reload() {
+    ebegin "Reloading ${RC_SVCNAME}"
+    ${supervisor} ${RC_SVCNAME} --signal HUP
+    eend $?
+}

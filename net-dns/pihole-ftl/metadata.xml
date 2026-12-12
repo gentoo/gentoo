@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person" proxied="yes">
+    <email>audvare@gmail.com</email>
+    <name>Andrew Udvare</name>
+  </maintainer>
+  <maintainer type="person" proxied="maintainer-and-proxy">
+    <email>ulm@gentoo.org</email>
+  </maintainer>
+  <maintainer type="project" proxied="proxy">
+    <email>proxy-maint@gentoo.org</email>
+    <name>Proxy Maintainers</name>
+  </maintainer>
+  <use>
+    <flag name="conntrack">
+      Build with dnsmasq conntrack support
+      (<pkg>net-libs/libnetfilter_conntrack</pkg>)
+    </flag>
+    <flag name="dbus">
+      Build with dnsmasq DBus support (<pkg>sys-apps/dbus</pkg>)
+    </flag>
+    <flag name="nftables">
+      Build with dnsmasq nftset support (<pkg>net-firewall/nftables</pkg>)
+    </flag>
+  </use>
+  <upstream>
+    <remote-id type="github">pi-hole/FTL</remote-id>
+  </upstream>
+</pkgmetadata>
