@@ -556,6 +556,7 @@ media-libs/glycin-loaders
 >=media-libs/libopenraw-0.3.2
 media-libs/subrandr
 media-plugins/gimp-lqr
+>=media-sound/gnome-music-51
 media-video/rav1e
 net-analyzer/wtfis
 net-dns/dnsviz
