@@ -185,17 +185,18 @@ openssl_src_configure() {
 
 	local krb5=$(has_version app-crypt/mit-krb5 && echo "MIT" || echo "Heimdal")
 
-	# See if our toolchain supports __uint128_t.  If so, it's 64bit
-	# friendly and can use the nicely optimized code paths, bug #460790.
-	#local ec_nistp_64_gcc_128
-	#
-	# Disable it for now though (bug #469976)
-	# Do NOT re-enable without substantial discussion first!
-	#
-	#echo "__uint128_t i;" > "${T}"/128.c
-	#if ${CC} ${CFLAGS} -c "${T}"/128.c -o /dev/null >&/dev/null ; then
-	#       ec_nistp_64_gcc_128="enable-ec_nistp_64_gcc_128"
-	#fi
+	# Conservatively enable acceleration for NIST curves when on a known-good
+	# arch and little-endian (bug #460790, bug #469976).
+	local ec_nistp_64_gcc_128
+	local have_uint128=$(test-compile 'c' '__uint128_t i;' && echo 1 || echo 0)
+	case "$(tc-endian),${ARCH},${have_uint128}" in
+		little,amd64,1|little,arm64,1|little,ppc64,1)
+			einfo "Using ec_nistp_64_gcc_128 acceleration"
+			ec_nistp_64_gcc_128="enable-ec_nistp_64_gcc_128"
+			;;
+		*)
+			;;
+	esac
 
 	local sslout=$(bash "${FILESDIR}/gentoo.config-1.0.4")
 	einfo "Using configuration: ${sslout:-(openssl knows best)}"
