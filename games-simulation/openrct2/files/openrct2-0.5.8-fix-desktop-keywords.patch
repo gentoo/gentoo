@@ -1,0 +1,35 @@
+From 3b52fdd705d0db9e22765ef8f62201bb96566324 Mon Sep 17 00:00:00 2001
+From: Conrad Kostecki <conrad@kostecki.com>
+Date: Sat, 12 Dec 2026 22:08:56 +0100
+Subject: [PATCH] io.openrct2.openrct2.desktop: remove openrct2 from Keywords
+
+* QA Notice: This package installs one or more .desktop files that do not
+* pass validation.
+*
+* io.openrct2.openrct2.desktop:
+* warning: value "openrct2;rct2;rct;roller;coaster;tycoon;simulation;"
+* for key "Keywords" in group "Desktop Entry" contains keyword "openrct2"
+* which is the same as the value of key "Name"
+*
+
+Desktop Entry Specification says:
+A list of strings which may be used in addition to other metadata to describe this entry.
+This can be useful e.g. to facilitate searching through entries.
+The values are not meant for display, and should not be redundant with the values of Name or GenericName.
+
+Signed-off-by: Conrad Kostecki <conrad@kostecki.com>
+---
+ distribution/linux/io.openrct2.openrct2.desktop | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/distribution/linux/io.openrct2.openrct2.desktop b/distribution/linux/io.openrct2.openrct2.desktop
+index 01fb91dcea17..49eaeace2bfd 100644
+--- a/distribution/linux/io.openrct2.openrct2.desktop
++++ b/distribution/linux/io.openrct2.openrct2.desktop
+@@ -38,5 +38,5 @@ Comment[sv]=Open Source om-implementation av RollerCoaster Tycoon 2.
+ Comment[zh_CN]=过山车大亨2(RollerCoaster Tycoon 2)的开源重新开发版。
+ Comment[zh_TW]=重新開發並開放源碼的模擬樂園2 (RollerCoaster Tycoon 2)。
+ Categories=Game;Simulation;
+-Keywords=openrct2;rct2;rct;roller;coaster;tycoon;simulation;
++Keywords=rct2;rct;roller;coaster;tycoon;simulation;
+ PrefersNonDefaultGPU=true
