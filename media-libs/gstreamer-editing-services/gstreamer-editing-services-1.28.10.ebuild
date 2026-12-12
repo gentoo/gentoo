@@ -43,10 +43,6 @@ BDEPEND="
 
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/tpm.asc
 
-PATCHES=(
-	"${FILESDIR}"/gstreamer-editing-services-1.26.11-pygobject-3.52.patch # bug #957940
-)
-
 src_configure() {
 	python_setup
 
