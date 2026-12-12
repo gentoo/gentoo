@@ -5,7 +5,7 @@ EAPI=8
 
 inherit desktop toolchain-funcs xdg-utils
 
-EGIT_COMMIT="ec5824db8"
+EGIT_COMMIT="1ca05156a"
 MY_BUILD="$(ver_cut 2)"
 MY_DATE="$(ver_cut 1)"
 MY_PV_HRP="5.4"
@@ -50,7 +50,7 @@ RESTRICT="bindist test"
 RDEPEND="
 	media-libs/flac:=
 	media-libs/libogg
-	media-libs/libsdl2[joystick,opengl?,sound,video]
+	media-libs/libsdl2[alsa,joystick,opengl?,sound,video]
 	media-libs/libvorbis
 	media-libs/sdl2-mixer[flac,fluidsynth?,timidity?,vorbis]
 	virtual/zlib:=
