@@ -23,10 +23,7 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 
-src_prepare() {
-	sed -i '/CMAKE_MINIMUM_REQUIRED/s/2.6/3.10/' -i CMakeLists.txt || die
-	cmake_src_prepare
-}
+PATCHES=( "${FILESDIR}/${PN}-1.4-cmake3.18-compat.patch" )
 
 lua_src_configure() {
 	local mycmakeargs=(
