@@ -223,6 +223,8 @@ openssl_src_configure() {
 		$(use_ssl rfc3779)
 		$(use_ssl sctp)
 
+		${ec_nistp_64_gcc_128}
+
 		$(use test || echo "no-tests")
 		$(use test && echo "enable-unit-tests")
 
