@@ -38,7 +38,6 @@ RDEPEND="
 	wayland? (
 		>=dev-libs/wayland-1.4.0[${MULTILIB_USEDEP}]
 		>=x11-libs/libdrm-2.4.98[${MULTILIB_USEDEP}]
-		>=dev-libs/wayland-protocols-1.26
 	)
 
 	orc? ( >=dev-lang/orc-0.4.41[${MULTILIB_USEDEP}] )
@@ -51,6 +50,7 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	vulkan? ( >=dev-util/vulkan-headers-1.4.317 )
+	wayland? ( >=dev-libs/wayland-protocols-1.44 )
 "
 BDEPEND="
 	dev-util/glib-utils
