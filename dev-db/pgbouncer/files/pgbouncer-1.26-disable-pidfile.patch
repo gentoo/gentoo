@@ -1,0 +1,16 @@
+Restore the Gentoo default from before 1.26. OpenRC creates the PID file
+with start-stop-daemon, and systemd can track the foreground process directly.
+
+--- a/etc/pgbouncer.ini
++++ b/etc/pgbouncer.ini
+@@ -46,7 +46,9 @@
+ ;;;
+
+ logfile = /var/log/pgbouncer/pgbouncer.log
+-pidfile = /var/run/pgbouncer/pgbouncer.pid
++
++; OpenRC creates the PID file
++;pidfile = /var/run/pgbouncer/pgbouncer.pid
+
+ ;;;
+ ;;; Where to wait for clients

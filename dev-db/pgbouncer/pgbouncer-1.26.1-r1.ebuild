@@ -29,7 +29,10 @@ BDEPEND="
 # and doesn't support overriding.
 RESTRICT="test"
 
-PATCHES=( "${FILESDIR}"/pgbouncer-1.26-dirs.patch )
+PATCHES=(
+	"${FILESDIR}"/pgbouncer-1.26-dirs.patch
+	"${FILESDIR}"/pgbouncer-1.26-disable-pidfile.patch
+)
 
 src_configure() {
 	# --enable-debug is only used to disable stripping

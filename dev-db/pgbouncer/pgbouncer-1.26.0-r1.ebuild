@@ -6,34 +6,35 @@ EAPI=8
 DESCRIPTION="Lightweight connection pooler for PostgreSQL"
 HOMEPAGE="https://www.pgbouncer.org/"
 SRC_URI="https://www.pgbouncer.org/downloads/files/${PV}/pgbouncer-${PV}.tar.gz"
-
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="amd64 ~x86"
 IUSE="+c-ares debug doc pam ssl systemd"
 
 RDEPEND="
 	acct-user/pgbouncer
 	>=dev-libs/libevent-2.0:=
+	virtual/pandoc
 	c-ares? ( >=net-dns/c-ares-1.10 )
 	ssl? ( >=dev-libs/openssl-1.0.1:=[-bindist(-)] )
 	systemd? ( sys-apps/systemd )
 "
+
 DEPEND="${RDEPEND}"
-BDEPEND="
-	virtual/pkgconfig
-	doc? ( virtual/pandoc )
-"
 
 # Tests require a local database server, wants to fiddle with iptables,
 # and doesn't support overriding.
 RESTRICT="test"
 
-PATCHES=( "${FILESDIR}"/pgbouncer-1.26-dirs.patch )
+PATCHES=(
+	"${FILESDIR}"/pgbouncer-1.26-dirs.patch
+	"${FILESDIR}"/pgbouncer-1.26-disable-pidfile.patch
+)
 
 src_configure() {
 	# --enable-debug is only used to disable stripping
 	econf \
+		--docdir=/usr/share/doc/${PF} \
 		--enable-debug \
 		$(use_with c-ares cares) \
 		$(use_enable debug cassert) \
@@ -42,15 +43,10 @@ src_configure() {
 		$(use_with systemd)
 }
 
-src_compile() {
-	# Hack here and in src_install is to avoid pandoc:
-	# https://github.com/pgbouncer/pgbouncer/issues/1453#issuecomment-4206280259
-	emake $(usex doc all pgbouncer)
-}
-
 src_install() {
-	emake DESTDIR="${D}" $(usex doc install install_pgbouncer)
+	emake DESTDIR="${D}" install
 
+	dodoc AUTHORS
 	use doc && dodoc doc/*.md
 
 	newconfd "${FILESDIR}/${PN}.confd-r1" "${PN}"
@@ -65,8 +61,7 @@ src_install() {
 
 pkg_postinst() {
 	if [[ -z ${REPLACING_VERSIONS} ]] ; then
-		einfo "For Configuration Directives, see:"
-		einfo "    man 5 pgbouncer"
+		einfo "Please read the config.txt for Configuration Directives"
 		einfo
 		einfo "For Administration Commands, see:"
 		einfo "    man pgbouncer"
