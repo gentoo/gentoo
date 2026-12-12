@@ -25,7 +25,7 @@ RDEPEND="
 	caps? ( sys-libs/libcap[${MULTILIB_USEDEP}] )
 	introspection? ( >=dev-libs/gobject-introspection-1.82.0-r2:= )
 	unwind? (
-		>=sys-libs/libunwind-1.2_rc1[${MULTILIB_USEDEP}]
+		>=sys-libs/libunwind-1.2_rc1:=[${MULTILIB_USEDEP}]
 		dev-libs/elfutils[${MULTILIB_USEDEP}]
 	)
 "
