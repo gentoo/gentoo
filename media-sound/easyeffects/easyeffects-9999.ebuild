@@ -28,7 +28,6 @@ RDEPEND="
 	dev-cpp/tbb:=
 	dev-libs/glib:2
 	dev-libs/kirigami-addons:6
-	dev-libs/libportal:=[qt6]
 	dev-qt/qtbase:6[dbus,gui,network,widgets]
 	dev-qt/qtdeclarative:6
 	dev-qt/qtgraphs:6
@@ -91,9 +90,10 @@ pkg_postinst() {
 	xdg_pkg_postinst
 
 	optfeature_header "Install optional audio plugins:"
-	optfeature "limiter, exciter, bass enhancer and others" media-plugins/calf
+	optfeature "limiter, exciter, bass enhancer and others" media-plugins/calf[lv2]
 	optfeature "equalizer, compressor, delay, loudness" media-libs/lsp-plugins
 	optfeature "maximizer" media-plugins/zam-plugins
 	optfeature "bass loudness" media-plugins/mda-lv2
 	optfeature "noise remover (available in GURU overlay)" media-sound/deep-filter[ladspa]
+	optfeature "autotune" media-plugins/x42-plugins
 }
