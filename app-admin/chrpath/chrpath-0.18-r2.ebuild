@@ -25,6 +25,8 @@ src_prepare() {
 }
 
 src_install() {
-	emake DESTDIR="${D}" docdir="${EPREFIX}/usr/share/doc/${P}" install || die
+	emake DESTDIR="${D}" \
+		docdir="${EPREFIX}/usr/share/doc/${PN}-${PVR}" \
+		install || die
 	find "${ED}" -name '*.la' -delete || die
 }
