@@ -1,0 +1,58 @@
+From d7b29f0a71bf3f61e34e64adfbf8695662c1dc8f Mon Sep 17 00:00:00 2001
+Message-ID: <d7b29f0a71bf3f61e34e64adfbf8695662c1dc8f.1797113117.git.sam@gentoo.org>
+From: Kerin Millar <kfm@plushkava.net>
+Date: Thu, 10 Dec 2026 16:04:19 +0200
+Subject: [PATCH] isolated-functions.sh: restore the __repo_attr() function
+
+The referenced commit replaced the __repo_attr() function with
+__get_repo_attrs(). However, the emerge-delta-webrsync script still
+calls the former. The script is distributed separately, by way of the
+app-portage/emerge-delta-webrsync package, every extant version of which
+fails in the event that portage-3.0.84 is installed.
+
+Address this issue by restoring __repo_attr() as a deprecated wrapper of
+__get_repo_attrs().
+
+Fixes: 278020458f0f6ab742ff3e4916c6884f09bb6837
+Closes: https://bugs.gentoo.org/988239
+Signed-off-by: Kerin Millar <kfm@plushkava.net>
+Signed-off-by: Sam James <sam@gentoo.org>
+---
+ NEWS.d/988239.bugfix      |  2 ++
+ bin/isolated-functions.sh | 11 +++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 NEWS.d/988239.bugfix
+
+diff --git a/NEWS.d/988239.bugfix b/NEWS.d/988239.bugfix
+new file mode 100644
+index 000000000..bdc71fb91
+--- /dev/null
++++ b/NEWS.d/988239.bugfix
+@@ -0,0 +1,2 @@
++isolated-functions.sh: Restore the __repo_attr() function, the removal of
++which by portage-3.0.84 broke the app-portage/emerge-delta-webrsync package.
+diff --git a/bin/isolated-functions.sh b/bin/isolated-functions.sh
+index f8a20c4d3..b6e705864 100644
+--- a/bin/isolated-functions.sh
++++ b/bin/isolated-functions.sh
+@@ -583,6 +583,17 @@ __get_repo_attrs() {
+ 	wait "$!"
+ }
+ 
++# __repo_attr <section> <key>
++#
++# Prints the value of the specified key of the named section, or an empty line
++# if there is no such key, provided that PORTAGE_REPOSITORIES can be parsed.
++# This function is deprecated in favour of __get_repo_attrs(), existing only
++# for the benefit of the app-portage/emerge-delta-webrsync package.
++__repo_attr() {
++	local -a REPLY
++	__get_repo_attrs "$1" "$2" && printf '%s\n' "${REPLY[0]}"
++}
++
+ # __eqaquote <string>
+ #
+ # Assigns REPLY the value of the first parameter, with <backslash>,
+-- 
+2.56.1
+
