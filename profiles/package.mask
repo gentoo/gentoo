@@ -129,7 +129,6 @@ dev-java/bcmail
 # Removal on 2026-12-16.
 sec-keys/openpgp-keys-sjaranowski
 sec-keys/apache-tomcat-jakartaee-migration
-sec-keys/apache-creadur
 
 # Jonas Stein <jstein@gentoo.org> (2026-11-14)
 # Removal on 2026-12-14.  Bug #986570.
