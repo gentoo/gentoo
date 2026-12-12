@@ -73,3 +73,13 @@ src_configure() {
 src_test() {
 	meson_src_test --no-suite style
 }
+
+src_install() {
+	meson_src_install
+	if use gtk-doc; then
+		mkdir -p "${ED}"/usr/share/gtk-doc/html/ || die
+		mv "${ED}"/usr/share/doc/gtk-vnc "${ED}"/usr/share/gtk-doc/html/ || die
+		mv "${ED}"/usr/share/doc/gvnc "${ED}"/usr/share/gtk-doc/html/ || die
+		mv "${ED}"/usr/share/doc/*toml "${ED}"/usr/share/gtk-doc/html/ || die
+	fi
+}
