@@ -34,7 +34,6 @@ BDEPEND="
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/tpm.asc
 
 PATCHES=(
-	"${FILESDIR}"/gst-python-1.26.11-pygobject-3.52.patch
 	"${FILESDIR}"/gst-python-1.26.11-skip-test.patch
 )
 
