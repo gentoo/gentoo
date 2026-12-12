@@ -1,0 +1,54 @@
+https://bugs.gentoo.org/978182
+https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13172
+
+From eb7db80a3905574c487bf9be460f02bed97672fd Mon Sep 17 00:00:00 2001
+From: Alfred Wingate <parona@protonmail.com>
+Date: Mon, 23 Nov 2026 16:55:33 +0200
+Subject: [PATCH] python: explicitly pass arguments as tuples to PyObject_Call
+
+Otherwise this will lead to a crash in Python interpeters with assertions
+enabled.
+
+See-Also: https://github.com/python/cpython/blob/v3.15.2/Objects/call.c#L343
+Signed-off-by: Alfred Wingate <parona@protonmail.com>
+--- a/gi/overrides/gstmodule.c
++++ b/gi/overrides/gstmodule.c
+@@ -999,9 +999,9 @@ _gst_mini_object_set_flags (PyObject * self, PyObject * args)
+     PyObject *gstmodule = PyImport_ImportModule ("gi.repository.Gst");
+     PyObject *exc_class =
+         PyObject_GetAttrString (gstmodule, "NotWritableMiniObject");
+-    PyObject *args_tuple =
++    PyObject *args_tuple = PyTuple_Pack (1,
+         PyUnicode_FromFormat ("Trying to set flags on immutable `%s`",
+-        g_type_name (GST_MINI_OBJECT_TYPE (mini_object)));
++        g_type_name (GST_MINI_OBJECT_TYPE (mini_object))));
+     PyObject *exc_instance = PyObject_Call (exc_class, args_tuple, NULL);
+ 
+     PyErr_SetObject (exc_class, exc_instance);
+@@ -1129,9 +1129,9 @@ _gst_caps_writable_structure (PyObject * self, PyObject * args)
+   if (!gst_caps_is_writable (caps)) {
+     PyObject *gstmodule = PyImport_ImportModule ("gi.repository.Gst");
+     PyObject *exc_class = PyObject_GetAttrString (gstmodule, "NotWritableCaps");
+-    PyObject *args_tuple =
++    PyObject *args_tuple = PyTuple_Pack (1,
+         PyUnicode_FromFormat ("Trying to write structure on immutable `%s`",
+-        g_type_name (GST_MINI_OBJECT_TYPE (caps)));
++        g_type_name (GST_MINI_OBJECT_TYPE (caps))));
+     PyObject *exc_instance = PyObject_Call (exc_class, args_tuple, NULL);
+ 
+     PyErr_SetObject (exc_class, exc_instance);
+@@ -1440,9 +1440,9 @@ mini_object_check_writability (GstMiniObject * mini_object, const gchar * field)
+     PyObject *gstmodule = PyImport_ImportModule ("gi.repository.Gst");
+     PyObject *exc_class =
+         PyObject_GetAttrString (gstmodule, "NotWritableMiniObject");
+-    PyObject *args_tuple =
++    PyObject *args_tuple = PyTuple_Pack (1,
+         PyUnicode_FromFormat ("Trying to set %s on immutable `%s`",
+-        field, g_type_name (GST_MINI_OBJECT_TYPE (mini_object)));
++        field, g_type_name (GST_MINI_OBJECT_TYPE (mini_object))));
+     PyObject *exc_instance = PyObject_Call (exc_class, args_tuple, NULL);
+ 
+     PyErr_SetObject (exc_class, exc_instance);
+-- 
+2.56.1
+

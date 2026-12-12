@@ -35,6 +35,7 @@ VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/tpm.asc
 
 PATCHES=(
 	"${FILESDIR}"/gst-python-1.26.11-skip-test.patch
+	"${FILESDIR}"/gst-python-1.28.10-python-debug-assertions-fix.patch
 )
 
 src_prepare() {
