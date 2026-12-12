@@ -48,7 +48,10 @@ RDEPEND="
 		udev? ( dev-libs/libgudev[${MULTILIB_USEDEP}] )
 	)
 "
-DEPEND="${RDEPEND}"
+DEPEND="
+	${RDEPEND}
+	vulkan? ( >=dev-util/vulkan-headers-1.4.317 )
+"
 BDEPEND="
 	dev-util/glib-utils
 	verify-sig? ( sec-keys/openpgp-keys-tpm )
