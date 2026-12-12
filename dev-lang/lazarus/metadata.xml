@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="person" proxied="maintainer-and-proxy">
+	<maintainer type="person">
 		<email>amynka@gentoo.org</email>
-	</maintainer>
-	<maintainer type="person" proxied="yes">
-		<email>voron1@gmail.com</email>
-		<name>Michael Corvinus</name>
 	</maintainer>
 	<use>
 		<flag name="gui">Build GUI IDE.</flag>

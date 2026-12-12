@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person" proxied="maintainer-and-proxy">
+<maintainer type="person">
 	<email>fordfrog@gentoo.org</email>
 	<name>Miroslav Šulc</name>
-</maintainer>
-<maintainer type="person" proxied="yes">
-	<email>waebbl-gentoo@posteo.net</email>
-	<name>Bernd Waibel</name>
 </maintainer>
 <upstream>
 	<remote-id type="github">coin3d/pivy</remote-id>
