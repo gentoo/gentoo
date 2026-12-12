@@ -96,6 +96,12 @@ python_test() {
 	if [[ ${jobs} -gt 1 ]]; then
 		# required upstream to avoid cross-test conflicts
 		xdist_args+=( --dist=loadgroup )
+	else
+		EPYTEST_DESELECT+=(
+			# assumes running inside xdist
+			tests/test_data.py::CoverageDataTest::test_dead_thread_dbs_are_reaped
+			tests/test_debug.py::DebugTraceTest::test_debug_callers
+		)
 	fi
 
 	local prev_opt=$(shopt -p nullglob)
