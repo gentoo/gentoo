@@ -36,6 +36,12 @@
 
 #--- END OF EXAMPLES ---
 
+# Michał Górny <mgorny@gentoo.org> (2026-12-13)
+# Breaks builds using dev-python/scikit-build-core and cython-cmake.
+# Need to investigate.  May be related to how we install
+# dev-python/cython-cmake.
+=dev-python/scikit-build-1.0.0
+
 # Michał Górny <mgorny@gentoo.org> (2026-12-10)
 # Mask dev-python/orjson and its reverse dependencies due to severe RCE
 # combined with extremely unprofessional upstream (lack of) response.
