@@ -1,0 +1,76 @@
+https://bugs.gentoo.org/986201
+https://github.com/ubuntu/lightdm/commit/54f7f88f879ce55dabe5f637f08b1c67b71fbb40
+
+Backport the fix from 1.33.1 direct to stable.  Masking this version
+would be worse.
+
+From: n3rdopolis <bluescreenavenger@gmail.com>
+Date: Sat, 15 Aug 2026 19:09:40 -0400
+Subject: [PATCH] Assume that the seat CanMultiSession by default (#454)
+
+logind having dropped listing the CanMultiSession property in 2024 now makes
+lightdm assume it is always false. This is incorrect as the reason why logind
+now hides this property, is because it is actually unconditionally true.
+--- a/src/lightdm.c
++++ b/src/lightdm.c
+@@ -425,11 +425,9 @@ add_login1_seat (Login1Seat *login1_seat)
+     {
+         set_seat_properties (seat, seat_name);
+ 
+-        gboolean can_multi_session = login1_seat_get_can_multi_session (login1_seat);
+         gboolean can_tty = login1_seat_get_can_tty (login1_seat);
+-        if (!can_multi_session)
+-            g_debug ("Seat %s has property CanMultiSession=no", seat_name);
+-        seat_set_supports_multi_session (seat, can_multi_session);
++
++        seat_set_supports_multi_session (seat, TRUE);
+         seat_set_can_tty (seat, can_tty);
+ 
+         if (is_seat0)
+--- a/src/login1.c
++++ b/src/login1.c
+@@ -65,9 +65,6 @@ typedef struct
+     /* TRUE if can run a graphical display on this seat */
+     gboolean can_graphical;
+ 
+-    /* TRUE if can do session switching */
+-    gboolean can_multi_session;
+-
+     /* TRUE if seat has TTYs */
+     gboolean can_tty;
+ } Login1SeatPrivate;
+@@ -200,8 +197,6 @@ add_seat (Login1Service *service, const gchar *id, const gchar *path)
+         {
+             if (strcmp (name, "CanGraphical") == 0 && g_variant_is_of_type (value, G_VARIANT_TYPE_BOOLEAN))
+                 s_priv->can_graphical = g_variant_get_boolean (value);
+-            else if (strcmp (name, "CanMultiSession") == 0 && g_variant_is_of_type (value, G_VARIANT_TYPE_BOOLEAN))
+-                s_priv->can_multi_session = g_variant_get_boolean (value);
+             else if (strcmp (name, "CanTTY") == 0 && g_variant_is_of_type (value, G_VARIANT_TYPE_BOOLEAN))
+                 s_priv->can_tty = g_variant_get_boolean (value);
+         }
+@@ -516,14 +511,6 @@ login1_seat_get_can_graphical (Login1Seat *seat)
+     return priv->can_graphical;
+ }
+ 
+-gboolean
+-login1_seat_get_can_multi_session (Login1Seat *seat)
+-{
+-    Login1SeatPrivate *priv = login1_seat_get_instance_private (seat);
+-    g_return_val_if_fail (seat != NULL, FALSE);
+-    return priv->can_multi_session;
+-}
+-
+ gboolean
+ login1_seat_get_can_tty (Login1Seat *seat)
+ {
+--- a/src/login1.h
++++ b/src/login1.h
+@@ -78,8 +78,6 @@ const gchar *login1_seat_get_id (Login1Seat *seat);
+ 
+ gboolean login1_seat_get_can_graphical (Login1Seat *seat);
+ 
+-gboolean login1_seat_get_can_multi_session (Login1Seat *seat);
+-
+ gboolean login1_seat_get_can_tty (Login1Seat *seat);
+ 
+ G_END_DECLS

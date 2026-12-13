@@ -56,6 +56,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-1.30.0-musl-locale.patch
 	"${FILESDIR}"/${PN}-1.30.0-musl-updwtmpx.patch
 	"${FILESDIR}"/${PN}-1.33.0-rename-dbus-displaymanager-conf.patch
+	"${FILESDIR}"/${P}-fix-user-switching.patch
 )
 
 DOCS=( NEWS )
