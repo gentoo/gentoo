@@ -4,7 +4,7 @@
 EAPI=8
 
 LUA_COMPAT=( lua5-4 )
-PYTHON_COMPAT=( python3_{10..15} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit lua-single meson python-any-r1 readme.gentoo-r1 xdg-utils
 
@@ -98,6 +98,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${P}-backend-default.patch
+	"${FILESDIR}"/${P}-client-buffer-sources.patch
 )
 
 pkg_setup() {

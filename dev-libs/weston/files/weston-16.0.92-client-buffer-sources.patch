@@ -1,0 +1,21 @@
+From d542e8480300044c87bc18be534fe4d2048545fc Mon Sep 17 00:00:00 2001
+From: James Le Cuirot <chewi@gentoo.org>
+Date: Sat, 12 Dec 2026 20:33:04 +0000
+Subject: [PATCH] meson: Add missing client buffer reference to
+ weston-restricted-buffer
+
+Signed-off-by: James Le Cuirot <chewi@gentoo.org>
+--- a/shared/meson.build
++++ b/shared/meson.build
+@@ -110,6 +110,8 @@ dep_client_buffer = declare_dependency(
+ 		'client-buffer-util.c',
+ 		linux_dmabuf_unstable_v1_client_protocol_h,
+ 		linux_dmabuf_unstable_v1_protocol_c,
++		weston_restricted_buffer_client_protocol_h,
++		weston_restricted_buffer_protocol_c,
+ 	],
+ 	include_directories: public_inc,
+ 	dependencies: [ dep_libm, dep_libdrm_headers ]
+-- 
+2.56.0
+
