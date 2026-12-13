@@ -21,7 +21,7 @@ src_install() {
 	default
 
 	if use doc; then
-		dodoc doc/*.txt doc/*.rst
+		dodoc doc/*.rst
 	fi
 
 	find "${ED}" -name "*.la" -delete || die
