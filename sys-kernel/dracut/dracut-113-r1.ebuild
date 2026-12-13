@@ -7,7 +7,7 @@ CARGO_OPTIONAL=1
 
 inherit cargo flag-o-matic edo optfeature shell-completion systemd toolchain-funcs
 
-if [[ ${PV} == 9999 ]] ; then
+if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/dracut-ng/dracut"
 else
@@ -120,7 +120,7 @@ src_configure() {
 	)
 
 	# custom configure does not recognize --enable-asciidoctor
-	use asciidoctor || myconf+=( --disable-asciidoctor )
+	use asciidoctor || myconf+=(--disable-asciidoctor)
 
 	# this emulates what the build system would be doing without us
 	append-cflags -D_FILE_OFFSET_BITS=64
@@ -171,10 +171,7 @@ src_install() {
 		README.md
 	)
 	default
-	if use dracut-cpio; then
-		exeinto /usr/lib/dracut
-		doexe "src/dracut-cpio/$(cargo_target_dir)/dracut-cpio"
-	fi
+	use dracut-cpio && dobin "src/dracut-cpio/$(cargo_target_dir)/dracut-cpio"
 
 	# Use our own from sys-kernel/installkernel[dracut]
 	rm -r "${ED}/usr/lib/kernel" || die
@@ -190,7 +187,7 @@ pkg_preinst() {
 		if [[ ! -L ${module} && -d ${module} ]]; then
 			rm -rv "${module}" || die
 		fi
-		local backups=( "${module}".backup.* )
+		local backups=("${module}".backup.*)
 		if [[ ${#backups[@]} -gt 0 ]]; then
 			rm -v "${backups[@]}" || die
 		fi
@@ -202,7 +199,7 @@ pkg_postinst() {
 	optfeature "Networking support" net-misc/networkmanager
 	optfeature "Legacy networking support" net-misc/curl "net-misc/dhcp[client]" \
 		sys-apps/iproute2 "net-misc/iputils[arping]"
-	optfeature "Scan for Btrfs on block devices"  sys-fs/btrfs-progs
+	optfeature "Scan for Btrfs on block devices" sys-fs/btrfs-progs
 	optfeature "Load kernel modules and drop this privilege for real init" \
 		sys-libs/libcap
 	optfeature "Support CIFS" net-fs/cifs-utils
@@ -221,7 +218,7 @@ pkg_postinst() {
 	optfeature "Support MD devices, also known as software RAID devices" \
 		sys-fs/mdadm sys-fs/dmraid
 	optfeature "Support Device Mapper multipathing" sys-fs/multipath-tools
-	optfeature "Plymouth boot splash"  '>=sys-boot/plymouth-0.8.5-r5'
+	optfeature "Plymouth boot splash" '>=sys-boot/plymouth-0.8.5-r5'
 	optfeature "Support network block devices" sys-block/nbd
 	optfeature "Support NFS" net-fs/nfs-utils net-nds/rpcbind
 	optfeature \
