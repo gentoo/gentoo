@@ -16,10 +16,32 @@ S=${WORKDIR}/${MY_PN}-${PV}
 LICENSE="BSD-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="+http-fastcgi +http-proxy +http-scgi +http-uwsgi"
+REQUIRED_USE="
+	|| ( http-fastcgi http-proxy http-scgi http-uwsgi )
+	test? ( http-proxy )
+"
+
+DEPEND="
+	http-fastcgi? ( $(ngx_gen_dep http_fastcgi) )
+	http-proxy? ( $(ngx_gen_dep http_proxy) )
+	http-scgi? ( $(ngx_gen_dep http_scgi) )
+	http-uwsgi? ( $(ngx_gen_dep http_uwsgi) )
+"
+RDEPEND="${DEPEND}"
 
 src_prepare() {
 	# Both tests require full NGINX sources, the latter also static NGINX
 	rm t/native_helpers.t t/purge_runtime.t || die
 
 	nginx-module_src_prepare
+}
+
+src_configure() {
+	local mod
+	for mod in fastcgi proxy scgi uwsgi; do
+		ngx_usex_module "http-${mod}" "http_${mod}"
+	done
+
+	nginx-module_src_configure
 }

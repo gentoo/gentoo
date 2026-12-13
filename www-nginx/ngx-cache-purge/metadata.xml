@@ -9,6 +9,12 @@
 		<email>proxy-maint@gentoo.org</email>
 		<name>Proxy Maintainers</name>
 	</maintainer>
+	<use>
+		<flag name="http-fastcgi">Support purging FastCGI cache</flag>
+		<flag name="http-proxy">Support purging proxy cache</flag>
+		<flag name="http-scgi">Support purging SCGI cache</flag>
+		<flag name="http-uwsgi">Support purging uWSGI cache</flag>
+	</use>
 	<upstream>
 		<bugs-to>https://github.com/nginx-modules/ngx_cache_purge/issues</bugs-to>
 		<remote-id type="github">nginx-modules/ngx_cache_purge</remote-id>
