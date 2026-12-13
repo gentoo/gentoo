@@ -116,6 +116,7 @@ src_prepare() {
 
 src_configure() {
 	local myconf=(
+		--with-gdbinit-dir="${EPREFIX}"/etc/gdbinit.d
 		--with-gdbscripts-dir="${EPREFIX}"/usr/share/gdb/auto-load
 	)
 
