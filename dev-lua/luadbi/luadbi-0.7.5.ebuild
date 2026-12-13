@@ -58,7 +58,7 @@ lua_src_compile() {
 
 	use mysql && emake ${myemakeargs} MYSQL_INC="-I$(mariadb_config --libs)" mysql
 	use postgres && emake ${myemakeargs} PSQL_INC="-I$(pg_config --libdir)" psql
-	use sqlite emake ${myemakeargs} SQLITE3_INC="-I/usr/include" sqlite
+	use sqlite emake ${myemakeargs} SQLITE3_INC="-I/usr/include" sqlite3
 
 	popd
 }
