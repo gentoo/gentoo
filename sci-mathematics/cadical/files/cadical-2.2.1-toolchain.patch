@@ -1,0 +1,43 @@
+Respect AR, LDFLAGS, CFLAGS and CXXFLAGS.
+
+--- a/configure
++++ b/configure
+@@ -308,11 +308,6 @@
+ then
+   CXXFLAGS="$CXXFLAGS -g"
+   CFLAGS="$CFLAGS -g"
+-else
+-  case x"$CXX" in
+-    x*g++*|x*clang++*) CXXFLAGS="$CXXFLAGS -O3"; CFLAGS="$CFLAGS -O3";;
+-    *) CXXFLAGS="$CXXFLAGS -O"; CFLAGS="$CFLAGS -O";;
+-  esac
+ fi
+ 
+ if [ $m32 = yes ]
+--- a/makefile.in
++++ b/makefile.in
+@@ -63,19 +63,19 @@
+ # tester 'mobical') and the library are the main build targets.
+ 
+ cadical: cadical.o libcadical.a makefile
+-	$(COMPILE_CPP) -o $@ $< -L. libcadical.a $(LIBS)
++	$(COMPILE_CPP) $(LDFLAGS) -o $@ $< -L. libcadical.a $(LIBS)
+ 
+ cadical-dynamic: cadical.o libcadical.so makefile
+-	$(COMPILE_CPP) -o $@ $< -L. libcadical.so $(LIBS)
++	$(COMPILE_CPP) $(LDFLAGS) -o $@ $< -L. libcadical.so $(LIBS)
+ 
+ mobical: mobical.o libcadical.a makefile $(LIBS)
+-	$(COMPILE_CPP) -o $@ $< -L. libcadical.a
++	$(COMPILE_CPP) $(LDFLAGS) -o $@ $< -L. libcadical.a
+ 
+ libcadical.a: $(OBJ_SOLVER) $(OBJ_CONTRIB) makefile
+-	ar rc $@ $(OBJ_SOLVER) $(OBJ_CONTRIB)
++	$(AR) rc $@ $(OBJ_SOLVER) $(OBJ_CONTRIB)
+ 
+ libcadical.so: $(OBJ_SOLVER) $(OBJ_CONTRIB) $(LIBS) makefile
+-	$(COMPILE_CPP) -shared -o $@ $(OBJ_SOLVER) $(OBJ_CONTRIB) $(LIBS)
++	$(COMPILE_CPP) $(LDFLAGS) -shared -o $@ $(OBJ_SOLVER) $(OBJ_CONTRIB) $(LIBS)
+ 
+ #--------------------------------------------------------------------------#
+ 
