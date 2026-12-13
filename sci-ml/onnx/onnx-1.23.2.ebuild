@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_UPSTREAM_PEP517=standalone
 DISTUTILS_USE_PEP517=scikit-build-core
 DISTUTILS_EXT=1
-PYTHON_COMPAT=( python3_{11..15} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit distutils-r1 cmake
 
 DESCRIPTION="Open Neural Network Exchange (ONNX)"
@@ -34,6 +34,8 @@ BDEPEND="
 "
 
 src_prepare() {
+	eapply "${FILESDIR}/${PN}-1.23.2-don-t-hide-symbols-in-object-files.patch"
+
 	# The Python build requires ONNX to be static,
 	# so we build the shared library separately
 	cmake_src_prepare
