@@ -32,11 +32,12 @@ BDEPEND="
 	test? (
 		>=dev-python/ipykernel-6.14[${PYTHON_USEDEP}]
 		dev-python/msgpack[${PYTHON_USEDEP}]
+		dev-python/pytest-jupyter[${PYTHON_USEDEP}]
 	)
 "
 
 EPYTEST_RERUNS=3
-EPYTEST_PLUGINS=( anyio pytest-{jupyter,timeout} )
+EPYTEST_PLUGINS=( anyio pytest-timeout )
 distutils_enable_tests pytest
 
 python_test() {
