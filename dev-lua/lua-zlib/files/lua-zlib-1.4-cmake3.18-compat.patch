@@ -1,0 +1,81 @@
+From de5c4dd64fe24e374c3c06a5f0d24035527678de Mon Sep 17 00:00:00 2001
+From: "Azamat H. Hackimov" <azamat.hackimov@gmail.com>
+Date: Thu, 3 Dec 2026 16:33:38 +0300
+Subject: [PATCH] Update CMake project (#81)
+
+Refresh project file, min. requirement is cmake 3.18.
+---
+ CMakeLists.txt | 41 +++++++++++++++++++++--------------------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1cda6b7..842e82a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -6,11 +6,12 @@
+ # Please note that the package source code is licensed under its own
+ # license.
+ 
+-PROJECT(lua-zlib C)
+-CMAKE_MINIMUM_REQUIRED (VERSION 2.6)
++cmake_minimum_required(VERSION 3.18)
++
++project(lua-zlib LANGUAGES C)
+ 
+ option(USE_LUA "Use Lua (also called 'C' Lua) includes (default)" ON)
+-option(USE_LUAJIT "Use LuaJIT includes instead of 'C' Lua ones (recommended, if you're using LuaJIT, but disabled by default)")
++option(USE_LUAJIT "Use LuaJIT includes instead of 'C' Lua ones (recommended, if you're using LuaJIT, but disabled by default)" OFF)
+ set(USE_LUA_VERSION 5.1 CACHE STRING "Set the Lua version to use (default: 5.1)")
+ 
+ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/Modules/")
+@@ -30,33 +31,33 @@ endif()
+ 
+ 
+ # Basic configurations
+-  SET(INSTALL_CMOD share/lua/cmod CACHE PATH "Directory to install Lua binary modules (configure lua via LUA_CPATH)")
++set(INSTALL_CMOD share/lua/cmod CACHE PATH "Directory to install Lua binary modules (configure lua via LUA_CPATH)")
+ # / configs
+ 
+ # Find zlib
+-  FIND_PACKAGE(ZLIB REQUIRED)
++find_package(ZLIB REQUIRED)
+ # / Find zlib
+ 
+ # Define how to build zlib.so:
+-  INCLUDE_DIRECTORIES(${ZLIB_INCLUDE_DIRS} ${LUA_INCLUDE_DIR})
+-  ADD_LIBRARY(cmod_zlib MODULE
+-    lua_zlib.c zlib.def)
+-  SET_TARGET_PROPERTIES(cmod_zlib PROPERTIES PREFIX "")
+-  SET_TARGET_PROPERTIES(cmod_zlib PROPERTIES OUTPUT_NAME zlib)
+-  TARGET_LINK_LIBRARIES(cmod_zlib ${ZLIB_LIBRARIES})
++add_library(cmod_zlib MODULE
++        lua_zlib.c zlib.def)
++set_target_properties(cmod_zlib PROPERTIES PREFIX "" OUTPUT_NAME zlib)
++target_include_directories(cmod_zlib PRIVATE ${LUA_INCLUDE_DIR})
++target_link_libraries(cmod_zlib ZLIB::ZLIB)
+ # / build zlib.so
+ 
+ # Define how to test zlib.so:
+-  INCLUDE(CTest)
+-  SET(LUA_BIN "lua${LUA_VERSION_MAJOR}.${LUA_VERSION_MINOR}")
+-  FIND_PROGRAM(LUA NAMES ${LUA_BIN} lua luajit lua.bat)
+-  ADD_TEST(basic ${LUA} ${CMAKE_CURRENT_SOURCE_DIR}/test.lua ${CMAKE_CURRENT_SOURCE_DIR}/ ${CMAKE_CURRENT_BINARY_DIR}/)
+-  SET_TESTS_PROPERTIES(basic
+-                       PROPERTIES
+-                       FAIL_REGULAR_EXPRESSION
+-                       "not ok")
++include(CTest)
++set(LUA_BIN "lua${LUA_VERSION_MAJOR}.${LUA_VERSION_MINOR}")
++find_program(LUA NAMES ${LUA_BIN} lua luajit lua.bat)
++add_test(basic ${LUA} ${CMAKE_CURRENT_SOURCE_DIR}/test.lua ${CMAKE_CURRENT_SOURCE_DIR}/ ${CMAKE_CURRENT_BINARY_DIR}/)
++set_tests_properties(basic
++        PROPERTIES
++        FAIL_REGULAR_EXPRESSION
++        "not ok")
+ # / test zlib.so
+ 
+ # Where to install stuff
+-  INSTALL (TARGETS cmod_zlib DESTINATION ${INSTALL_CMOD})
++install(TARGETS cmod_zlib DESTINATION ${INSTALL_CMOD})
+ # / Where to install.
++
