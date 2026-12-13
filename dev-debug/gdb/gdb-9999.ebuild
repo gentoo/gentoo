@@ -221,6 +221,8 @@ src_configure() {
 		# For gdb itself, it'll use the system version.
 		--without-zlib
 		--with-system-zlib
+		--with-system-gdbinit="${EPREFIX}"/etc/gdbinit
+		--with-system-gdbinit-dir="${EPREFIX}"/etc/gdbinit.d
 		--with-separate-debug-dir="${EPREFIX}"/usr/lib/debug
 		--with-amd-dbgapi=$(usex rocm)
 		$(use_with xml expat)
@@ -284,6 +286,10 @@ src_install() {
 	emake DESTDIR="${D}" install
 
 	find "${ED}"/usr -name libiberty.a -delete || die
+
+	dodir /etc
+	touch "${ED}"/etc/gdbinit || die
+	keepdir /etc/gdbinit.d
 
 	use sim && use multitarget && strip-lto-bytecode
 
