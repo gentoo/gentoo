@@ -1,0 +1,13 @@
+https://bugs.gentoo.org/967231
+
+--- /src/statusline.cpp
++++ /src/statusline.cpp
+@@ -67,7 +67,7 @@
+ 	int j;
+ 	const char *numptr;
+ 
+-	numptr = numbers + num * TD_NUM_WIDTH + NUMBERS_NUM * TD_NUM_WIDTH * y;
++	numptr = ::numbers + num * TD_NUM_WIDTH + NUMBERS_NUM * TD_NUM_WIDTH * y;
+ 	for (j = 0; j < TD_NUM_WIDTH; j++) {
+ 		if (*numptr == 'x')
+ 			putpixel (buf, bpp, x + j, c1, 1);
