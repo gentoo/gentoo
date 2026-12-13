@@ -233,11 +233,6 @@ www-apps/drupal:11.2.14
 # and tagged onto bug #981565 too).
 ~net-print/libcupsfilters-2.2.1
 
-# Sam James <sam@gentoo.org> (2026-09-08)
-# Changes ctest(1) behaviour to exit non-zero if no tests, which
-# may break many ebuilds. Needs some assessment.
->=dev-build/cmake-4.4.0
-
 # David Seifert <soap@gentoo.org> (2026-09-07)
 # Unmaintained, lots of FetchContent_* hacks.
 # Removal on 2026-10-07. Bug #927149.
