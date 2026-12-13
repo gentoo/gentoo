@@ -1,0 +1,13 @@
+diff --git a/tst/perfect.tst b/tst/perfect.tst
+index 62cfde2..0388109 100644
+--- a/tst/perfect.tst
++++ b/tst/perfect.tst
+@@ -3,6 +3,8 @@
+ ##  Test for cohomology and isomorphism: Recompute perfect groups
+ ##
+ gap> START_TEST("perfect.tst");
++gap> LoadPackage("SmallGrp", false);
++true
+ gap> Read(Filename(DirectoriesPackageLibrary("perfgrp","tst"),"makeperfect.g"));;
+ gap> l:=Practice(1920);;
+ gap> Length(l);
