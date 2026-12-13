@@ -1,0 +1,13 @@
+Lean 4.36 compat
+
+--- a/ConLeche/Kernel/Expr.lean
++++ b/ConLeche/Kernel/Expr.lean
+@@ -799,7 +799,7 @@
+ /-- Identity, decided: the pointer test at runtime, the derived
+ structural decision in the pure model. -/
+ @[inline] def ptrDec (a b : Expr) : Decidable (a = b) :=
+-  withPtrEqDecEq a b (fun _ => instDecidableEqExpr a b)
++  withPtrEqDecEq withPtrEq (fun _ _ _ _ => rfl) a b (fun _ => instDecidableEqExpr a b)
+ 
+ /-- Does the entry at `key` identify the pair `(a, b)`?  The stored
+ addresses are the filter; the stored objects, tested by identity, are
