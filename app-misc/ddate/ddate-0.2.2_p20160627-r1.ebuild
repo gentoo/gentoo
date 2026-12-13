@@ -1,4 +1,4 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -16,4 +16,7 @@ KEYWORDS="amd64 arm arm64 ~riscv x86"
 LICENSE="public-domain"
 SLOT="0"
 
-PATCHES=( "${FILESDIR}/${PN}-0.2.2-dont-compress-manpage.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-0.2.2-cmake4.patch"
+	"${FILESDIR}/${PN}-0.2.2-dont-compress-manpage.patch"
+)
