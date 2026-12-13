@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>mjo@gentoo.org</email>
+  </maintainer>
+  <maintainer type="person" proxied="yes">
+    <email>frp.bissey@gmail.com</email>
+    <name>François Bissey</name>
+  </maintainer>
+  <maintainer type="project" proxied="proxy">
+    <email>proxy-maint@gentoo.org</email>
+    <name>Proxy Maintainers</name>
+  </maintainer>
+  <maintainer type="project">
+    <email>sci-mathematics@gentoo.org</email>
+    <name>Gentoo Mathematics Project</name>
+  </maintainer>
+  <longdescription lang="en">
+    The GAP library of finite perfect groups provides, up to
+    isomorphism, a list of all perfect groups whose sizes are less than
+    2,000,000. The groups of orders up to 10^6 have been enumerated by
+    Derek F. Holt and Wilhelm Plesken and published in their book
+    "Perfect Groups" (Oxford University Press, 1989).
+  </longdescription>
+  <upstream>
+    <remote-id type="github">gap-packages/perfgrp</remote-id>
+  </upstream>
+</pkgmetadata>
