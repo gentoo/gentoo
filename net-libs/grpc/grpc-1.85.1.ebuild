@@ -339,6 +339,9 @@ src_test() {
 		"^server_builder_test$"
 		"^server_builder_with_socket_mutator_test$"
 
+		# Hangs, may be default ulimit related
+		'^posix_endpoint_test$'
+
 		# skipped via GTEST_FILTER
 		'^xds_audit_logger_registry_test$'
 		'^xds_common_types_test$'
