@@ -27,7 +27,6 @@ BDEPEND="
 	test? (
 		dev-python/jupyter-server[${PYTHON_USEDEP}]
 		dev-python/pytest-jupyter[${PYTHON_USEDEP}]
-		dev-python/pytest-timeout[${PYTHON_USEDEP}]
 	)
 "
 
@@ -37,7 +36,7 @@ EPYTEST_DESELECT=(
 	tests/test_terminal.py::test_terminal_create_with_relative_cwd
 )
 
-EPYTEST_PLUGINS=( pytest-{jupyter,timeout} )
+EPYTEST_PLUGINS=( pytest-timeout )
 distutils_enable_tests pytest
 
 python_install_all() {
