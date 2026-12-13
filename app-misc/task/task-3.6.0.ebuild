@@ -6,6 +6,17 @@ EAPI=8
 PYTHON_COMPAT=( python3_{13..15} )
 RUST_MIN_VER="1.94.1"
 
+# Crates locked by cxxbridge-cmd's packaged Cargo.lock that are missing
+# from the crate tarball. Since 1.100, cargo install uses that lockfile.
+CRATES="
+	clap@4.6.7
+	clap_builder@4.6.7
+	clap_lex@1.1.1
+	indexmap@2.14.2
+	syn@3.0.7
+	unicode-ident@1.0.26
+"
+
 inherit cargo cmake eapi9-ver optfeature python-any-r1 shell-completion
 
 LIB_COMMIT="98cf8096a2af2bf42f467294956fef04500c8ba8"
@@ -16,6 +27,7 @@ SRC_URI="
 	https://github.com/GothenburgBitFactory/taskwarrior/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/GothenburgBitFactory/libshared/archive/${LIB_COMMIT}.tar.gz -> libshared-${LIB_COMMIT}.gh.tar.gz
 	https://github.com/gentoo-crate-dist/taskwarrior/releases/download/v${PV}/taskwarrior-${PV}-crates.tar.xz
+	${CARGO_CRATE_URIS}
 "
 
 S="${WORKDIR}/taskwarrior-${PV}"
