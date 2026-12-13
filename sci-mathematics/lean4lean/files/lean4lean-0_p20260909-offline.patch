@@ -1,0 +1,27 @@
+Use offline sources
+
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -3,13 +3,11 @@
+ 
+ [[require]]
+ name = "batteries"
+-git = "https://github.com/leanprover-community/batteries"
+-rev = "nightly-testing"
++path = "../batteries"
+ 
+ [[require]]
+ name = "lean4export"
+-git = "https://github.com/leanprover/lean4export"
+-rev = "master"
++path = "../lean4export"
+ 
+ [[lean_lib]]
+ name = "Lean4Lean"
+@@ -31,5 +29,6 @@
+ globs = ["Lean4Lean.Experimental.+"]
+ 
+ [[lean_exe]]
++moreLinkArgs = ["-linitialize_minimal"]
+ name = "lean4lean"
+ root = "Main"

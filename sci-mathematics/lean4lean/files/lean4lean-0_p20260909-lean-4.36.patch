@@ -1,0 +1,38 @@
+Match Lean 4.36 environment structure changes.
+
+--- a/Lean4Lean/Environment/Basic.lean
++++ b/Lean4Lean/Environment/Basic.lean
+@@ -70,6 +70,8 @@
+     (const2ModIdx := {})
+     (extensions := #[])
+     (irBaseExts := #[])
++    (extGens := #[])
++    (trackedGen := 0)
+     (header := EnvironmentHeader.mk
+       (mainModule := mainModule)
+       (trustLevel := trustLevel)
+@@ -77,6 +79,7 @@
+       (imports := #[])
+       (regions := #[])
+       (modules := #[])
++      (moduleNames := #[])
+       (moduleName2Idx := {})
+       (importAllModules := #[])
+       (moduleData := #[]))
+@@ -126,6 +129,8 @@
+     (const2ModIdx := const2ModIdx)
+     (extensions := #[])
+     (irBaseExts := #[])
++    (extGens := #[])
++    (trackedGen := 0)
+     (header := EnvironmentHeader.mk
+       (mainModule := mainModule)
+       (trustLevel := trustLevel)
+@@ -133,6 +138,7 @@
+       (imports := imports)
+       (regions := modules.flatMap (parts · |>.map (·.2)))
+       (modules := modules.map toEffectiveImport)
++      (moduleNames := modules.map (·.module))
+       (moduleName2Idx := moduleName2Idx)
+       (importAllModules := #[])
+       (moduleData := moduleData))
