@@ -1,0 +1,53 @@
+https://bugs.gentoo.org/988426
+
+--- a/makemkvgui/src/utf8.cpp
++++ b/makemkvgui/src/utf8.cpp
+@@ -26,17 +26,20 @@
+ {
+     const UTF16* s_start = (const UTF16*)src_string;
+     const UTF16* s_end   = s_start + utf16len(src_string);
+-    uintptr_t    d_start = 0;
+-    uintptr_t    d_end   = d_start + 0x0fffffff;
++    // count-only pass: the target is never written, but it must be a real
++    // UTF8* object; punning a uintptr_t through UTF8** breaks strict
++    // aliasing and gcc -O2 then returns the stale zero
++    UTF8*        d_start = (UTF8*)(uintptr_t)0;
++    UTF8*        d_end   = (UTF8*)(uintptr_t)0x0fffffff;
+ 
+-    ConversionResult r = ConvertUTF16toUTF8(&s_start,s_end,(UTF8**)&d_start,(UTF8*)d_end,lenientConversion,false);
++    ConversionResult r = ConvertUTF16toUTF8(&s_start,s_end,&d_start,d_end,lenientConversion,false);
+ 
+     if (r!=conversionOK)
+     {
+         return 0;
+     }
+ 
+-    return (size_t) (d_start);
++    return (size_t) ((uintptr_t)d_start);
+ }
+ 
+ size_t utf16toutf8(char *dst_string,size_t dst_len,const uint16_t *src_string,size_t src_len)
+@@ -85,17 +88,19 @@
+ {
+     const UTF8* s_start = (const UTF8*)src_string;
+     const UTF8* s_end   = s_start + strlen(src_string);
+-    uintptr_t d_start = 0;
+-    uintptr_t d_end   = d_start + 0x0fffffff;
++    // count-only pass, see utf16toutf8len: without a real UTF16* here every
++    // string the GUI gets from makemkvcon came back empty under gcc -O2
++    UTF16* d_start = (UTF16*)(uintptr_t)0;
++    UTF16* d_end   = (UTF16*)(uintptr_t)0x0ffffffe;
+ 
+-    ConversionResult r = ConvertUTF8toUTF16(&s_start,s_end,(UTF16**)&d_start,(UTF16*)d_end,lenientConversion,false);
++    ConversionResult r = ConvertUTF8toUTF16(&s_start,s_end,&d_start,d_end,lenientConversion,false);
+ 
+     if (r!=conversionOK)
+     {
+         return 0;
+     }
+ 
+-    return (size_t) ( d_start / sizeof(uint16_t) );
++    return (size_t) ( ((uintptr_t)d_start) / sizeof(uint16_t) );
+ }
+ 
+ size_t utf16len(const utf16_t *SrcString)

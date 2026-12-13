@@ -43,6 +43,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-qt6.patch
 	"${FILESDIR}"/${PN}-path.patch
 	"${FILESDIR}"/${PN}-ffmpeg-9.patch
+	"${FILESDIR}"/${P}-utf8-len.patch
 )
 
 src_prepare() {
