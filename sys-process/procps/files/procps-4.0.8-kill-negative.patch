@@ -1,0 +1,218 @@
+https://gitlab.com/procps-ng/procps/-/commit/caef9e6dbc2867fd627de6f59f72d43c2b71ec69
+
+From caef9e6dbc2867fd627de6f59f72d43c2b71ec69 Mon Sep 17 00:00:00 2001
+From: Nicholas Fleischhauer <unobtainiumrock@gmail.com>
+Date: Fri, 13 Nov 2026 14:54:10 +0000
+Subject: [PATCH] kill: preserve single-digit negative PID operands
+
+The bfbaf43 negative-PID correction reads argv[optind], but getopt has
+already advanced past a complete one-digit option. Recover that operand
+instead of rejecting it or selecting the following PID.
+
+Record optind before each getopt call so a consumed negative queue value
+cannot be mistaken for the current PID. Preserve the historical early
+exit after the first negative target.
+
+Add 44 signal-0 DejaGNU cases with validated syscall injection, covering
+ordinary targets and queued signals. Install strace in both CI images.
+
+Fixes: bfbaf43acade8c9de38737e87f4fc535991c8359
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/2166756
+Signed-off-by: Nicholas Fleischhauer <unobtainiumrock@gmail.com>
+---
+ src/kill.c                            |  18 +++-
+ testsuite/Makefile.am                 |   1 +
+ testsuite/kill.test/negative-pids.exp | 127 ++++++++++++++++++++++++++
+ 4 files changed, 143 insertions(+), 7 deletions(-)
+ create mode 100644 testsuite/kill.test/negative-pids.exp
+
+diff --git a/src/kill.c b/src/kill.c
+index 1def3ab7..5c231522 100644
+--- a/src/kill.c
++++ b/src/kill.c
+@@ -65,7 +65,7 @@ int main(int argc, char **argv)
+     int signo, i;
+     long pid;
+     int exitvalue = EXIT_SUCCESS;
+-    int optindex;
++    int optindex, previous_optind;
+     union sigval sigval;
+     bool use_sigqueue = false;
+     char *sig_option;
+@@ -94,7 +94,9 @@ int main(int argc, char **argv)
+         signo = SIGTERM;
+ 
+     opterr=0; /* suppress errors on -123 */
+-    while ((i = getopt_long(argc, argv, "l::Ls:hVq:", longopts, &optindex)) != -1)
++    for (previous_optind = optind;
++         (i = getopt_long(argc, argv, "l::Ls:hVq:", longopts, &optindex)) != -1;
++         previous_optind = optind)
+         switch (i) {
+         case 'l':
+             sig_option = NULL;
+@@ -132,9 +134,15 @@ int main(int argc, char **argv)
+                 warnx(_("invalid argument %c"), optopt);
+                 print_usage(stderr);
+             } else {
+-                /* Special case for signal digit negative
+-                 * PIDs */
+-                pid = strtol_or_err(argv[optind], _("failed to parse argument"));
++                /* getopt advances past a complete one-digit option, but
++                 * stays on the current argument for a multi-digit PID.
++                 * Only recover an argument consumed by this call. */
++                const char *pid_arg = argv[optind];
++                if (optind > previous_optind && argv[optind - 1][0] == '-' &&
++                    argv[optind - 1][1] == optopt &&
++                    argv[optind - 1][2] == '\0')
++                    pid_arg = argv[optind - 1];
++                pid = strtol_or_err(pid_arg, _("failed to parse argument"));
+ 		if (execute_kill((pid_t) pid, signo, use_sigqueue, sigval) != 0)
+ 		    exitvalue = EXIT_FAILURE;
+                 exit(exitvalue);
+diff --git a/testsuite/Makefile.am b/testsuite/Makefile.am
+index 6906ca33..7974ecc1 100644
+--- a/testsuite/Makefile.am
++++ b/testsuite/Makefile.am
+@@ -55,6 +55,7 @@ EXTRA_DIST = \
+     free.test/free.exp \
+     hugetop.test/hugetop.exp \
+     kill.test/kill.exp \
++    kill.test/negative-pids.exp \
+     lib.test/fileutils.exp \
+     lib.test/fileutils_badfd.sh \
+     lib.test/fileutils_full.sh \
+diff --git a/testsuite/kill.test/negative-pids.exp b/testsuite/kill.test/negative-pids.exp
+new file mode 100644
+index 00000000..76b1537e
+--- /dev/null
++++ b/testsuite/kill.test/negative-pids.exp
+@@ -0,0 +1,127 @@
++# Check negative PID parsing without delivering signals.  Signal 0 only checks
++# permissions, and strace also replaces kill and rt_sigqueueinfo with EPERM.
++set kill ${topdir}src/kill
++
++if { ![file exists $kill] } {
++    untested "kill negative PIDs (not built)"
++    return
++}
++
++set strace [auto_execok strace]
++if { $strace eq "" } {
++    unsupported "kill negative PIDs (strace unavailable)"
++    return
++}
++
++proc trace_kill_pids {arguments {syscall kill}} {
++    global kill strace
++    set channel [file tempfile tracefile]
++    close $channel
++    set result [catch {
++        exec {*}$strace -qq -e trace=kill,rt_sigqueueinfo \
++            -e inject=kill,rt_sigqueueinfo:error=EPERM \
++            -o $tracefile $kill {*}$arguments 2>@1
++    } output options]
++    set channel [open $tracefile r]
++    set trace [read $channel]
++    close $channel
++    file delete $tracefile
++
++    # An injected EPERM and a rejected malformed PID both exit with failure.
++    set failed [expr {$result == 1 &&
++        [dict exists $options -errorcode] &&
++        [lindex [dict get $options -errorcode] 0] eq "CHILDSTATUS" &&
++        [lindex [dict get $options -errorcode] 2] == 1}]
++    set pids {}
++    foreach line [split [string trim $trace] "\n"] {
++        if { $line eq "" } { continue }
++        if { ![regexp {^(kill|rt_sigqueueinfo)\((-?[0-9]+), 0(, \{.*\})?\) += -1 EPERM .*\(INJECTED\)$} $line match actual_syscall pid] || $actual_syscall ne $syscall } {
++            return [list 0 {} "$output\n$trace"]
++        }
++        lappend pids $pid
++    }
++    return [list $failed $pids "$output\n$trace"]
++}
++
++# Check both paths on this process before probing any negative target.
++foreach {arguments syscall} [list [list -0 -- [pid]] kill \
++    [list -0 -q 7 -- [pid]] rt_sigqueueinfo] {
++    lassign [trace_kill_pids $arguments $syscall] intercepted pids output
++    if { !$intercepted || $pids ne [list [pid]] } {
++        verbose -log $output
++        unsupported "kill negative PIDs ($syscall injection unavailable)"
++        return
++    }
++}
++
++set had_posixly_correct [info exists env(POSIXLY_CORRECT)]
++if { $had_posixly_correct } {
++    set saved_posixly_correct $env(POSIXLY_CORRECT)
++    unset env(POSIXLY_CORRECT)
++}
++
++# The option-parser path historically exits after the first negative target.
++# A following operand must not replace that target.
++foreach {arguments expected} {
++    {-0 -1443247} {-1443247}
++    {-0 -432} {-432}
++    {-0 -10} {-10}
++    {-0 -1} {-1}
++    {-0 -2} {-2}
++    {-0 -9} {-9}
++    {-0 -0} {0}
++    {-0 -1 123} {-1}
++    {-0 -2 -234} {-2}
++    {-0 -- -1443247} {-1443247}
++    {-0 -- -1} {-1}
++    {-0 -- -2} {-2}
++    {-0 -- 0} {0}
++    {-0 1443247} {1443247}
++    {-0 -- 123 456} {123 456}
++    {-0 -123x} {}
++} {
++    set test "kill PID parsing: $arguments"
++    lassign [trace_kill_pids $arguments] failed actual output
++    if { $failed && $actual eq $expected } {
++        pass $test
++    } else {
++        verbose -log "expected PIDs: $expected; actual PIDs: $actual\n$output"
++        fail $test
++    }
++}
++
++# A consumed queue value can resemble the current negative PID.  Cover both
++# separated and attached option arguments, with and without option permutation.
++foreach posix_mode {0 1} {
++    if { $posix_mode } { set env(POSIXLY_CORRECT) 1 }
++    foreach {arguments expected} {
++        {-0 -q -1 -123} {-123}
++        {-0 -q -1 -10} {-10}
++        {-0 -q -2 -234} {-234}
++        {-0 --queue -1 -123} {-123}
++        {-0 -q -1 -1} {-1}
++        {-0 -q -1 -1 123} {-1}
++        {-0 -q -2 -2 -234} {-2}
++        {-0 -q -2 -123} {-123}
++        {-0 -q 5 -123} {-123}
++        {-0 -q-1 -123} {-123}
++        {-0 --queue=-1 -123} {-123}
++        {-0 -q -12 -123} {-123}
++        {-0 -q -1 -- -123} {-123}
++        {-0 -q -1 -- 123} {123}
++    } {
++        set test "kill queued PID parsing (POSIX=$posix_mode): $arguments"
++        lassign [trace_kill_pids $arguments rt_sigqueueinfo] failed actual output
++        if { $failed && $actual eq $expected } {
++            pass $test
++        } else {
++            verbose -log "expected PIDs: $expected; actual PIDs: $actual\n$output"
++            fail $test
++        }
++    }
++}
++unset env(POSIXLY_CORRECT)
++
++if { $had_posixly_correct } {
++    set env(POSIXLY_CORRECT) $saved_posixly_correct
++}
+-- 
+GitLab

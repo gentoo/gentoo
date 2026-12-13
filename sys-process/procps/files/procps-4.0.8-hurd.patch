@@ -1,0 +1,119 @@
+https://gitlab.com/procps-ng/procps/-/commit/70feea3e7e6cbd16c9888758947669f4b5823a79
+https://gitlab.com/procps-ng/procps/-/commit/509c0e855ba3ec81ea671f2dd3471dcc0681e5ba
+
+From 70feea3e7e6cbd16c9888758947669f4b5823a79 Mon Sep 17 00:00:00 2001
+From: Craig Small <csmall@dropbear.xyz>
+Date: Thu, 10 Dec 2026 21:44:09 +1100
+Subject: [PATCH] misc: Add missing definitions
+
+Added Debian patch no-boottime and no-opath
+and added defaults for those variables if missing
+
+Signed-off-by: Craig Small <csmall@dropbear.xyz>
+---
+ NEWS             | 2 ++
+ library/pids.c   | 3 +++
+ library/uptime.c | 4 ++++
+ src/top/top.c    | 4 ++++
+ 4 files changed, 13 insertions(+)
+
+diff --git a/library/pids.c b/library/pids.c
+index 949787a2..0ec4efdc 100644
+--- a/library/pids.c
++++ b/library/pids.c
+@@ -60,6 +60,9 @@
+ // #define ITEMTABLE_DEBUG //----------------------------------------------- |
+ // ------------------------------------------------------------------------- +
+ 
++#ifndef CLOCK_BOOTTIME
++#define CLOCK_BOOTTIME CLOCK_MONOTONIC
++#endif
+ 
+ struct stacks_extent {
+     int ext_numstacks;
+diff --git a/library/uptime.c b/library/uptime.c
+index e1dda0be..698c58d8 100644
+--- a/library/uptime.c
++++ b/library/uptime.c
+@@ -48,6 +48,10 @@
+ #define CLOCK_BOOTTIME CLOCK_MONOTONIC
+ #endif
+ 
++#ifndef CLOCK_BOOTTIME
++#define CLOCK_BOOTTIME CLOCK_MONOTONIC
++#endif
++
+ #define UPTIME_FILE "/proc/uptime"
+ 
+ #define UPTIME_BUFLEN 256
+diff --git a/src/top/top.c b/src/top/top.c
+index f36558a1..aff87dad 100644
+--- a/src/top/top.c
++++ b/src/top/top.c
+@@ -63,6 +63,10 @@
+ #define CLOCK_BOOTTIME CLOCK_MONOTONIC
+ #endif
+ 
++#ifndef CLOCK_BOOTTIME
++#define CLOCK_BOOTTIME CLOCK_MONOTONIC
++#endif
++
+ /*######  Miscellaneous global stuff  ####################################*/
+ 
+         /* The original and new terminal definitions
+-- 
+GitLab
+
+From 509c0e855ba3ec81ea671f2dd3471dcc0681e5ba Mon Sep 17 00:00:00 2001
+From: Craig Small <csmall@dropbear.xyz>
+Date: Fri, 11 Dec 2026 18:01:35 +1100
+Subject: [PATCH] pgrep: Add syscall bypass for Hurd and Cygwin
+
+Both Hurd and Cygwin don't implement these system
+calls. Just set errno to ENOSYS and return -1 and let
+the fall-back take over.
+
+Signed-off-by: Craig Small <csmall@dropbear.xyz>
+---
+ src/pgrep.c | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+
+diff --git a/src/pgrep.c b/src/pgrep.c
+index 98eb0c86..f28c0895 100644
+--- a/src/pgrep.c
++++ b/src/pgrep.c
+@@ -1030,6 +1030,10 @@ static int signal_option(int *argc, char **argv)
+ 
+ static int pidfd_open (pid_t pid, unsigned int flags)
+ {
++#if defined(__CYGWIN__) || defined(__GNU__)
++    errno = ENOSYS;
++    return -1;
++#endif /* CYGWIN || GNU */
+ 	return syscall(SYS_pidfd_open, pid, flags);
+ }
+ #endif
+@@ -1047,6 +1051,10 @@ static int pidfd_open (pid_t pid, unsigned int flags)
+ static int pidfd_send_signal(int pidfd, int sig, siginfo_t *info,
+         unsigned int flags)
+ {
++#if defined(__CYGWIN__) || defined(__GNU__)
++    errno = ENOSYS;
++    return -1;
++#endif /* CYGWIN || GNU */
+     return syscall(SYS_pidfd_send_signal, pidfd, sig, info, flags);
+ }
+ #endif
+@@ -1063,6 +1071,10 @@ static int pidfd_send_signal(int pidfd, int sig, siginfo_t *info,
+ 
+ static int process_mrelease(int pidfd, unsigned int flags)
+ {
++#if defined(__CYGWIN__) || defined(__GNU__)
++    errno = ENOSYS;
++    return -1;
++#endif /* CYGWIN || GNU */
+ 	return syscall(SYS_process_mrelease, pidfd, flags);
+ }
+ #endif
+-- 
+GitLab
