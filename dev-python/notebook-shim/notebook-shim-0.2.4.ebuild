@@ -23,8 +23,13 @@ RDEPEND="
 	<dev-python/jupyter-server-3[${PYTHON_USEDEP}]
 	>=dev-python/jupyter-server-1.8[${PYTHON_USEDEP}]
 "
+BDEPEND="
+	test? (
+		dev-python/pytest-jupyter[${PYTHON_USEDEP}]
+	)
+"
 
-EPYTEST_PLUGINS=( pytest-{jupyter,tornasync} )
+EPYTEST_PLUGINS=( pytest-tornasync )
 distutils_enable_tests pytest
 
 src_install() {
