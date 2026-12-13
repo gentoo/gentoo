@@ -3,7 +3,7 @@
 
 EAPI=8
 
-FIREFOX_PATCHSET="firefox-162-patches-02.tar.xz"
+FIREFOX_PATCHSET="firefox-162-patches-03.tar.xz"
 
 LLVM_COMPAT=( 22 23 )
 
@@ -1108,18 +1108,21 @@ src_install() {
 	EOF
 
 	# Force hwaccel prefs if USE=hwaccel is enabled
+	# layers.gpu-process.enabled: bgo#988303
 	if use hwaccel ; then
-		cat "${FILESDIR}"/gentoo-hwaccel-prefs.js-r7 \
+		cat "${FILESDIR}"/gentoo-hwaccel-prefs.js-r8 \
 		>>"${GENTOO_PREFS}" \
 		|| die "failed to add prefs to force hardware-accelerated rendering to all-gentoo.js"
 
 		if use wayland; then
 			cat >>"${GENTOO_PREFS}" <<-EOF || die "failed to set hwaccel wayland prefs"
 			pref("gfx.x11-egl.force-enabled", false);
+			pref("layers.gpu-process.enabled", false);
 			EOF
 		else
 			cat >>"${GENTOO_PREFS}" <<-EOF || die "failed to set hwaccel x11 prefs"
 			pref("gfx.x11-egl.force-enabled", true);
+			pref("layers.gpu-process.enabled", true);
 			EOF
 		fi
 
