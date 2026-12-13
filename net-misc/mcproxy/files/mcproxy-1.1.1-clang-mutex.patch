@@ -1,0 +1,22 @@
+From da77272179d051227ae5b8e2c6b731bdcfc18231 Mon Sep 17 00:00:00 2001
+From: Conrad Kostecki <conrad@kostecki.com>
+Date: Sun, 13 Dec 2026 12:49:17 +0100
+Subject: [PATCH] Fix compilation with LLVM
+
+---
+ include/proxy/message_queue.hpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/proxy/message_queue.hpp b/include/proxy/message_queue.hpp
+index 347a616..15dcb95 100644
+--- a/include/proxy/message_queue.hpp
++++ b/include/proxy/message_queue.hpp
+@@ -47,7 +47,7 @@ class message_queue
+     std::priority_queue<T, std::vector<T>, Compare> m_q;
+     unsigned int m_size;
+ 
+-    std::mutex m_global_lock;
++    mutable std::mutex m_global_lock;
+     std::condition_variable cond_empty;
+ 
+ public:
