@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{10..14} )
 
-inherit cmake-multilib flag-o-matic python-any-r1
+inherit cmake-multilib flag-o-matic python-any-r1 toolchain-funcs
 
 DESCRIPTION="Abseil Common Libraries (C++), LTS Branch"
 HOMEPAGE="https://abseil.io/"
@@ -88,6 +88,15 @@ multilib_src_configure() {
 }
 
 multilib_src_test() {
+	local CMAKE_SKIP_TESTS=()
+
+	if [[ $(tc-get-ptr-size) == 4 ]] ; then
+		CMAKE_SKIP_TESTS+=(
+			# bug #981944
+			absl_raw_hash_set_test
+		)
+	fi
+
 	if ! use amd64; then
 		CMAKE_SKIP_TESTS=(
 			absl_symbolize_test
