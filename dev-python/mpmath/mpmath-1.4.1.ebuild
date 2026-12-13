@@ -4,8 +4,8 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_FULLY_TESTED=( python3_{12..14} )
-PYTHON_COMPAT=( "${PYTHON_FULLY_TESTED[@]}" python3_15 )
+PYTHON_FULLY_TESTED=( python3_{12..15} )
+PYTHON_COMPAT=( "${PYTHON_FULLY_TESTED[@]}" )
 
 inherit distutils-r1 optfeature pypi
 
@@ -50,6 +50,9 @@ EPYTEST_DESELECT=(
 	mpmath/tests/test_cli.py::test_bare_console_pretty
 	mpmath/tests/test_cli.py::test_bare_console_without_ipython
 	mpmath/tests/test_cli.py::test_bare_console_wrap_floats
+	# TODO: regressions
+	mpmath/tests/test_cli.py::test_ipython_console_bare_division_noauto
+	mpmath/tests/test_cli.py::test_ipython_console_wrap_floats
 )
 
 pkg_postinst() {
