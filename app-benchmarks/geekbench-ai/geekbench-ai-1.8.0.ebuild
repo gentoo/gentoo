@@ -25,19 +25,19 @@ QA_PREBUILT="
 	opt/geekbench-ai/banff_avx2
 	opt/geekbench-ai/banff_x86_64
 	opt/geekbench-ai/libonnxruntime.so.1.18.1
-	opt/geekbench-ai/libopenvino.so.2540
+	opt/geekbench-ai/libopenvino.so.2631
 	opt/geekbench-ai/libopenvino_auto_batch_plugin.so
 	opt/geekbench-ai/libopenvino_auto_plugin.so
-	opt/geekbench-ai/libopenvino_c.so.2540
+	opt/geekbench-ai/libopenvino_c.so.2631
 	opt/geekbench-ai/libopenvino_hetero_plugin.so
 	opt/geekbench-ai/libopenvino_intel_cpu_plugin.so
 	opt/geekbench-ai/libopenvino_intel_gpu_plugin.so
-	opt/geekbench-ai/libopenvino_ir_frontend.so.2540
-	opt/geekbench-ai/libopenvino_onnx_frontend.so.2540
-	opt/geekbench-ai/libopenvino_paddle_frontend.so.2540
-	opt/geekbench-ai/libopenvino_pytorch_frontend.so.2540
-	opt/geekbench-ai/libopenvino_tensorflow_frontend.so.2540
-	opt/geekbench-ai/libopenvino_tensorflow_lite_frontend.so.2540
+	opt/geekbench-ai/libopenvino_ir_frontend.so.2631
+	opt/geekbench-ai/libopenvino_onnx_frontend.so.2631
+	opt/geekbench-ai/libopenvino_paddle_frontend.so.2631
+	opt/geekbench-ai/libopenvino_pytorch_frontend.so.2631
+	opt/geekbench-ai/libopenvino_tensorflow_frontend.so.2631
+	opt/geekbench-ai/libopenvino_tensorflow_lite_frontend.so.2631
 "
 
 src_prepare() {
