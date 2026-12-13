@@ -220,7 +220,7 @@ src_configure() {
 
 python_compile() {
 	tc-env_build cargo_src_compile -p runner
-	cargo_env eninja -f out/build.ninja pylib qt
+	DESTDIR="${ED}" cargo_env eninja -f out/build.ninja pylib qt
 	declare -A wheel_tags=(
 		[pylib]="cp310-abi3-manylinux_2_35_${CHOST%%-*}"
 		[qt]="py3-none-any"

@@ -123,9 +123,9 @@ BDEPEND="
 		dev-libs/openssl
 		dev-util/cargo-nextest
 		$(python_gen_cond_dep '
-          dev-python/mock[${PYTHON_USEDEP}]
-          dev-python/pytest-mock[${PYTHON_USEDEP}]
-        ')
+			dev-python/mock[${PYTHON_USEDEP}]
+			dev-python/pytest-mock[${PYTHON_USEDEP}]
+		')
 	)
 "
 
@@ -226,7 +226,7 @@ src_configure() {
 
 python_compile() {
 	tc-env_build _cbuild_cargo_build -p runner
-	cargo_env eninja -f out/build.ninja pylib qt
+	DESTDIR="${ED}" cargo_env eninja -f out/build.ninja pylib qt
 	declare -A wheel_tags=(
 		[pylib]="cp310-abi3-manylinux_2_35_x86_64"
 		[qt]="py3-none-any"
