@@ -26,7 +26,6 @@
  	Guide-v104.pdf \
  	mkdox.sh
  
- TESTS_ENVIRONMENT = sudo
 -TESTS = test/test1
  
  MAINTAINERCLEANFILES = depcomp INSTALL install-sh missing aclocal.m4 config.guess config.sub configure
