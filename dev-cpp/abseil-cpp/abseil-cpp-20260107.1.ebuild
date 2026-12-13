@@ -108,6 +108,12 @@ multilib_src_test() {
 		)
 	fi
 
+	tc-has-64bit-time_t || CMAKE_SKIP_TESTS+=(
+		# Fixed upstream in c521584590af5291ca576e625525c3b16ba05c8b, can be
+		# dropped once we have that (bug #981944).
+		absl_kernel_timeout_internal_test
+	)
+
 	if ! use amd64; then
 		CMAKE_SKIP_TESTS+=(
 			absl_symbolize_test
