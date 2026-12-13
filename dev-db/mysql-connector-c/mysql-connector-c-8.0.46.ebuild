@@ -49,6 +49,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-8.0.19-do-not-install-comp_err.patch
 	"${FILESDIR}"/${PN}-8.0.27-res_n.patch
 	"${FILESDIR}"/${PN}-8.0.46-openssl-4.patch
+	"${FILESDIR}"/${PN}-8.0.46-libcxx-cstdlib.patch
 )
 
 src_prepare() {

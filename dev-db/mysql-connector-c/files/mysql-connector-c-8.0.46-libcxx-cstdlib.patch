@@ -1,0 +1,54 @@
+fix build error with libc++:
+
+> .../mysql-8.0.46/mysys/my_malloc.cc:71:13: error: no member named 'calloc' in namespace 'std'; did you mean simply 'calloc'?
+>    71 |     point = std::calloc(size, 1);
+>       |             ^~~~~~~~~~~
+>       |             calloc
+> .../mysql-8.0.46/mysys/my_time.cc:1373:20: error: no member named 'abs' in namespace 'std'; did you mean 'std::chrono::abs'?
+>  1373 |                    std::abs(tzd) / SECS_PER_MIN % MINS_PER_HOUR);
+>       |                    ^~~~~~~~
+>       |                    std::chrono::abs
+>
+> .../mysql-8.0.46/mysys/my_default.cc:246:63: error: no member named 'free' in namespace 'std'; did you mean simply 'free'?
+>   246 | using mysql_file_getline_ret = std::unique_ptr<char, decltype(std::free) *>;
+>       |                                                               ^~~~~~~~~
+>       |                                                               free
+>
+
+These issues have been fixed in upstream trunk, but the upstream commits
+cannot be applied directly to 8.0:
+
+https://github.com/mysql/mysql-server/commit/ce80d85891080f6cae844227902253ec922553b5
+https://github.com/mysql/mysql-server/commit/bdf1dd4278259441a2b56e81c1862774799a371b
+
+--- a/mysys/my_malloc.cc
++++ b/mysys/my_malloc.cc
+@@ -35,6 +35,8 @@
+ #include <string.h>
+ #include <sys/types.h>
+ 
++#include <cstdlib>  // std::malloc, std::calloc, std::realloc, std::free
++
+ #ifdef _WIN32
+ #include "jemalloc_win.h"
+ #endif  // _WIN32
+--- a/mysys/my_time.cc
++++ b/mysys/my_time.cc
+@@ -50,6 +50,7 @@
+ #include <algorithm>  // std::max
+ #include <cctype>     // std::isspace
+ #include <climits>    // UINT_MAX
++#include <cstdlib>    // std::abs
+ #include <cstdio>     // std::sprintf
+ #include <cstring>    // std::memset
+ 
+--- a/mysys/my_default.cc
++++ b/mysys/my_default.cc
+@@ -84,6 +84,7 @@
+ #endif
+ 
+ #include <algorithm>
++#include <cstdlib>  // std::free
+ #include <map>
+ #include <string>
+ 
