@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -24,9 +24,12 @@ RDEPEND="
 "
 BDEPEND="
 	dev-python/jupyter-packaging[${PYTHON_USEDEP}]
+	test? (
+		dev-python/pytest-jupyter[${PYTHON_USEDEP}]
+	)
 "
 
-EPYTEST_PLUGINS=( pytest-{jupyter,tornasync} )
+EPYTEST_PLUGINS=( pytest-tornasync )
 distutils_enable_tests pytest
 
 python_prepare_all() {
