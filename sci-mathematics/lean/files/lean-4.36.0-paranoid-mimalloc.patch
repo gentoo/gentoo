@@ -1,0 +1,57 @@
+Build a private mimalloc with MI_SECURE=3 for leanchecker-paranoid.
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -943,10 +943,10 @@
+ 
+   string(APPEND CMAKE_DYN_EXE_LINKER_FLAGS " -lInit_shared -lleanshared_2 -lleanshared_1 -lleanshared")
+ 
+-  # NOTE: `mimalloc_paranoid` in front of `leanrt` and no `leanshared` to replace default allocator
++  # Resolve leanc's -lmimalloc to the hardened archive for this executable only.
+   set(
+     LEANCHECKER_PARANOID_LINKER_FLAGS
+-    "${CMAKE_EXE_LINKER_FLAGS} -lmimalloc_paranoid -linitialize_minimal ${LEANC_STATIC_LINKER_FLAGS}"
++    "${CMAKE_EXE_LINKER_FLAGS} -L${CMAKE_BINARY_DIR}/lib/temp/paranoid -linitialize_minimal ${LEANC_STATIC_LINKER_FLAGS}"
+   )
+ 
+ endif()
+@@ -976,6 +976,23 @@
+     COMMAND $(MAKE) -f ${CMAKE_BINARY_DIR}/stdlib.make leanchecker
+     VERBATIM
+   )
++
++  if(PARANOID_MIMALLOC_DIR)
++    add_library(mimalloc_paranoid STATIC "${PARANOID_MIMALLOC_DIR}/src/static.c")
++    target_include_directories(mimalloc_paranoid PRIVATE "${PARANOID_MIMALLOC_DIR}/include")
++    target_compile_definitions(mimalloc_paranoid PRIVATE MI_SECURE=3 MI_MAX_ALIGN_SIZE=8 NDEBUG)
++    set_target_properties(mimalloc_paranoid PROPERTIES
++      OUTPUT_NAME mimalloc
++      ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/temp/paranoid"
++    )
++    add_custom_target(
++      leanchecker-paranoid ALL
++      WORKING_DIRECTORY ${LEAN_SOURCE_DIR}
++      DEPENDS leanchecker mimalloc_paranoid initialize_minimal
++      COMMAND $(MAKE) -f ${CMAKE_BINARY_DIR}/stdlib.make leanchecker-paranoid
++      VERBATIM
++    )
++  endif()
+ 
+ endif()
+ 
+--- a/src/stdlib.make.in
++++ b/src/stdlib.make.in
+@@ -229,12 +229,9 @@
+ leanchecker: $(OUTBIN)/leanchecker$(EXE)
+ 
+ # Statically linked so that it gets its own mimalloc; see `LEANCHECKER_PARANOID_LINKER_FLAGS`.
+-# Stripped because static linking makes it two orders of magnitude larger than the other binaries
+-# and it neither runs the interpreter nor exports anything.
+-$(OUTBIN)/leanchecker-paranoid$(EXE): $(OUTARC)/libLeanChecker.a $(OUTARC)/libmimalloc_paranoid.a $(OUTARC)/libinitialize_minimal.a
++$(OUTBIN)/leanchecker-paranoid$(EXE): $(OUTARC)/libLeanChecker.a ${CMAKE_BINARY_DIR}/lib/temp/paranoid/libmimalloc.a $(OUTARC)/libinitialize_minimal.a
+ 	$(link-preamble)
+ 	$(LEANC_SH) $< ${LEANCHECKER_PARANOID_LINKER_FLAGS_MAKE} ${LEANC_OPTS} -o $@
+-	"${CMAKE_STRIP}" $@
+ # Double-check we've linked against the correct mimalloc; it would be sad if a build system change
+ # were to silently disturb this.
+ 	@grep -q "corrupted free list entry" $@

@@ -1,0 +1,237 @@
+Use the system-provided mimalloc library instead of building it from source.
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -134,6 +134,7 @@
+ 
+ if(USE_MIMALLOC)
+   set(LEAN_MIMALLOC "#define LEAN_MIMALLOC")
++  string(APPEND LEAN_EXTRA_LINKER_FLAGS " -lmimalloc")
+ endif()
+ 
+ if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+@@ -765,12 +766,6 @@
+   set(LEAN_IS_STAGE0 "#define LEAN_IS_STAGE0 0")
+ endif()
+ configure_file("${LEAN_SOURCE_DIR}/config.h.in" "${LEAN_BINARY_DIR}/include/lean/config.h")
+-if(USE_MIMALLOC)
+-  file(
+-    COPY "${LEAN_BINARY_DIR}/../mimalloc/src/mimalloc/include/mimalloc.h"
+-    DESTINATION "${LEAN_BINARY_DIR}/include/lean"
+-  )
+-endif()
+ install(DIRECTORY ${LEAN_BINARY_DIR}/include/ DESTINATION include)
+ configure_file(${LEAN_SOURCE_DIR}/lean.mk.in ${LEAN_BINARY_DIR}/share/lean/lean.mk)
+ install(DIRECTORY ${LEAN_BINARY_DIR}/share/ DESTINATION share)
+@@ -1120,16 +1115,6 @@
+     add_dependencies(con-ron leanc)
+   endif()
+ 
+-  # Not `ALL` as it's big; release CI builds it explicitly.
+-  if(USE_MIMALLOC)
+-    add_custom_target(
+-      leanchecker-paranoid
+-      WORKING_DIRECTORY ${LEAN_SOURCE_DIR}
+-      DEPENDS lake_shared mimalloc_paranoid initialize_minimal
+-      COMMAND $(MAKE) -f ${CMAKE_BINARY_DIR}/stdlib.make leanchecker-paranoid
+-      VERBATIM
+-    )
+-  endif()
+ endif()
+ 
+ if(PREV_STAGE)
+--- a/src/include/lean/lean.h
++++ b/src/include/lean/lean.h
+@@ -26,7 +26,7 @@
+ #include <lean/config.h>
+ 
+ #ifdef LEAN_MIMALLOC
+-#include <lean/mimalloc.h>
++#include <mimalloc.h>
+ #endif
+ 
+ #ifdef __cplusplus
+@@ -506,9 +506,6 @@
+ /*
+ Increments the heartbeat count and allocates an object via mimalloc.
+ 
+-This lives in `mimalloc.cpp` so that the mimalloc fast path can be
+-inlined into it.
+-
+ Requires `sz` to be a positive multiple of `LEAN_OBJECT_SIZE_DELTA` of at most
+ `MI_SMALL_SIZE_MAX`. Initializes `m_cs_sz`.
+ */
+--- a/src/util/alloc.h
++++ b/src/util/alloc.h
+@@ -10,7 +10,7 @@
+ #include <unordered_set>
+ 
+ #ifdef LEAN_MIMALLOC
+-#include <lean/mimalloc.h>
++#include <mimalloc.h>
+ #endif
+ 
+ namespace lean {
+--- a/src/runtime/CMakeLists.txt
++++ b/src/runtime/CMakeLists.txt
+@@ -1,58 +1,4 @@
+-if(USE_MIMALLOC)
+-  # `mimalloc.cpp` #includes all of mimalloc (`static.c`, compiled as C++ like everything else)
+-  # together with the runtime's fused allocation entry point so mimalloc's fast path inlines into
+-  # it.
+-  set(MIMALLOC_SRC ${CMAKE_CURRENT_SOURCE_DIR}/mimalloc.cpp)
+-  # Make all symbols visible, always build with optimizations as otherwise Lean becomes too slow.
+-  # `MI_MAX_ALIGN_SIZE=8` means that an object with two fields will take 24 bytes instead of 32 bytes.
+-  # The default value 16 is only necessary for mimalloc to be compatible with the system allocator, which
+-  # we do not care about.
+-  set(MIMALLOC_OPTS -DMI_SHARED_LIB -DMI_SHARED_LIB_EXPORT -O3 -DNDEBUG -DMI_WIN_NOREDIRECT -DMI_MAX_ALIGN_SIZE=8 -Wno-unused-function)
+-  if(CMAKE_CXX_COMPILER_ID MATCHES "AppleClang|Clang")
+-    list(APPEND MIMALLOC_OPTS -Wno-deprecated)
+-  endif()
+-  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+-    # GCC refuses to inline mimalloc's exported allocation functions into the entry point when
+-    # compiling with -fPIC unless told that no symbol will be interposed (clang's default)
+-    list(APPEND MIMALLOC_OPTS -fno-semantic-interposition)
+-  endif()
+-
+-  # One target per (mitigation level, TLS model) the build needs, each carrying its own
+-  # `target_compile_options`.
+-  function(add_mimalloc_variant name type secure)
+-    add_library(${name} ${type} ${MIMALLOC_SRC})
+-    # Lean code includes it as `lean/mimalloc.h`, but `static.c` itself wants the original include
+-    # directory, and `mimalloc.cpp` includes `static.c` from the source directory
+-    target_include_directories(
+-      ${name}
+-      PRIVATE
+-        ${LEAN_BINARY_DIR}/../mimalloc/src/mimalloc/include
+-        ${LEAN_BINARY_DIR}/../mimalloc/src/mimalloc/src
+-    )
+-    target_compile_options(${name} PRIVATE ${MIMALLOC_OPTS} -DMI_SECURE=${secure} ${ARGN})
+-  endfunction()
+-
+-  # `local-exec` matches the `leanrt` rationale below: those copies are only ever linked into an
+-  # executable, never into `leanshared`.
+-  set(MIMALLOC_LOCAL_EXEC_OPTS "")
+-  if(NOT MSVC)
+-    list(APPEND MIMALLOC_LOCAL_EXEC_OPTS -ftls-model=local-exec)
+-  endif()
+-
+-  # Level 3 buys encoded free lists, which turn a stale reference-count operation on a freed object
+-  # into a checked abort rather than silent heap corruption, and the padding it implies, which
+-  # catches writes past an object. Level 4 adds only a double-free check that reports and continues.
+-  # a real archive rather than an object library: the link rule refers to it as `-lmimalloc_paranoid`
+-  add_mimalloc_variant(mimalloc_paranoid STATIC 3 ${MIMALLOC_LOCAL_EXEC_OPTS})
+-  # only `leanchecker-paranoid` consumes it, and that target is not built by default
+-  set_target_properties(
+-    mimalloc_paranoid
+-    PROPERTIES EXCLUDE_FROM_ALL TRUE ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}
+-  )
+-endif()
+-
+ # Later stages import the previous stage's copies of everything below (see `src/CMakeLists.txt`).
+-# `mimalloc_paranoid` is not among them, as the previous stage does not build it by default.
+ if(STAGE GREATER 1)
+   return()
+ endif()
+@@ -96,6 +42,10 @@
+   cadical.cpp
+ )
+ 
++if(USE_MIMALLOC)
++  list(APPEND RUNTIME_OBJS mimalloc.cpp)
++endif()
++
+ if(CADICAL_INCLUDE_DIR)
+   # scoped to this file so that cadical's headers cannot shadow ours
+   set_source_files_properties(
+@@ -114,13 +64,6 @@
+ set_target_properties(leanrt PROPERTIES ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY})
+ if(NOT MSVC)
+   target_compile_options(leanrt PRIVATE -ftls-model=local-exec)
+-endif()
+-# adds each variant's object to the archive; its `PRIVATE` flags do not propagate to the rest
+-if(USE_MIMALLOC)
+-  add_mimalloc_variant(mimalloc_initial-exec OBJECT ${LEAN_MI_SECURE})
+-  add_mimalloc_variant(mimalloc_local-exec OBJECT ${LEAN_MI_SECURE} ${MIMALLOC_LOCAL_EXEC_OPTS})
+-  target_link_libraries(leanrt_initial-exec PRIVATE mimalloc_initial-exec)
+-  target_link_libraries(leanrt PRIVATE mimalloc_local-exec)
+ endif()
+ # We do not export Lean symbols when statically linking on Windows.
+ if(CMAKE_SYSTEM_NAME MATCHES "Windows")
+--- a/src/runtime/mimalloc.cpp
++++ b/src/runtime/mimalloc.cpp
+@@ -5,32 +5,17 @@
+ Author: Julia M. Himmel
+ */
+ 
+-/*
+-Compiles all of mimalloc (`static.c`) together with the runtime's small-object allocation entry
+-point in a single translation unit so that mimalloc's allocation fast path inlines into it:
+-compiled Lean code reaches the allocator, including the heartbeat update, with a single call.
+-`static.c` must come first so that mimalloc's headers configure themselves from this variant's
+-`MI_*` flags (see `add_mimalloc_variant` in `CMakeLists.txt`) before `lean/mimalloc.h` is seen.
+-*/
+-#include <static.c>
+-
+-// mimalloc's `atomic.h` already defined `_Atomic` for C++; `lean.h` redefines it identically
+-#undef _Atomic
+-
+ #include <lean/lean.h>
+ #include "runtime/alloc.h"
+ #include "runtime/debug.h"
+ 
+-/* The initial cache value is mimalloc's read-only empty theap — the same sentinel mimalloc uses
+-   for its own default-theap thread-local: its free-page lookup always misses, routing allocations
+-   into the generic path, which handles an uninitialized theap. This keeps the fast path free of
+-   an initialization check while threads that skip `lean_mi_theap_cache_init` stay correct. The
+-   sentinel is internal to mimalloc but part of this translation unit. */
++extern "C" {
+ #ifdef _MSC_VER
+-extern "C" __declspec(thread) lean_runtime_tls lean_g_tls = { 0, (mi_theap_t*)&_mi_theap_empty };
++__declspec(thread) lean_runtime_tls lean_g_tls = {};
+ #else
+-extern "C" __thread lean_runtime_tls lean_g_tls = { 0, (mi_theap_t*)&_mi_theap_empty };
++__thread lean_runtime_tls lean_g_tls = {};
+ #endif
++}
+ 
+ extern "C" void lean_mi_theap_cache_init(void) {
+     lean_g_tls.mi_theap_default = mi_theap_get_default();
+@@ -42,7 +27,9 @@
+     lean_assert(sz > 0 && sz % LEAN_OBJECT_SIZE_DELTA == 0 && sz <= MI_SMALL_SIZE_MAX);
+     /* Feeding the cached theap into mimalloc saves the load of mimalloc's own thread-local: the
+        heartbeat update and the theap read share one TLS address computation. */
+-    void * mem = mi_theap_malloc_small(tls->mi_theap_default, sz);
++    void * mem = LEAN_LIKELY(tls->mi_theap_default != nullptr)
++        ? mi_theap_malloc_small(tls->mi_theap_default, sz)
++        : mi_malloc_small(sz);
+     if (LEAN_UNLIKELY(mem == NULL)) lean_internal_panic_out_of_memory();
+     lean_object * o = (lean_object *)mem;
+     /* `m_cs_sz` must be the exact (aligned) requested size, not mimalloc's potentially larger
+--- a/src/runtime/alloc_tls.h
++++ b/src/runtime/alloc_tls.h
+@@ -15,20 +15,15 @@
+    allocation.
+ 
+    With mimalloc, `mi_theap_default` caches the current thread's default mimalloc theap for
+-   `lean_alloc_small_object_core`, following the embedding pattern of the Koka runtime. It always
+-   points to a valid theap, so the fast path needs no initialization check: mimalloc's read-only
+-   empty theap until `lean_mi_theap_cache_init` (called from `initialize_alloc` on the main thread
+-   and from `lean_initialize_thread` on every other thread the runtime starts or is told about),
+-   and the real theap from then on. The empty theap routes every allocation through mimalloc's
+-   generic path — correct, but slow, so foreign threads running Lean code should call
+-   `lean_initialize_thread`. The cache is never reset: the real theap stays valid until mimalloc
++   `lean_alloc_small_object_core`, or is null until `lean_mi_theap_cache_init` runs.
++   Threads without a cached heap use `mi_malloc_small`. A cached heap remains valid until mimalloc
+    frees it during its own thread-local teardown at thread exit, which runs only after
+    `thread_main` has returned (the main thread's theap is static and never freed). Lean code must
+    therefore not allocate from thread-local destructors that run after mimalloc's. Unused in
+    non-mimalloc builds.
+ 
+-   Defined in `runtime/mimalloc.cpp` when built with mimalloc (the initial value is mimalloc's
+-   internal empty-theap sentinel), in `runtime/alloc.cpp` otherwise. */
++   Defined in `runtime/mimalloc.cpp` when built with mimalloc,
++   in `runtime/alloc.cpp` otherwise. */
+ struct mi_theap_s;
+ extern "C" {
+ typedef struct lean_runtime_tls {

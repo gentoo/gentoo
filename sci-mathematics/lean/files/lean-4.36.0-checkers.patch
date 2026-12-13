@@ -1,0 +1,33 @@
+Include the minimal packages for offline builds
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -678,7 +678,7 @@
+     # Embed the stage0 tree hash so Lake invalidates stage 1 on stage 0 changes.
+     set(GIT_SHA1 "${LAKE_LEAN_GITHASH}")
+     message(STATUS "stage0 sha1: ${GIT_SHA1}")
+-  else()
++  elseif(NOT DEFINED GIT_SHA1)
+     set(GIT_SHA1 "")
+   endif()
+ endif()
+@@ -1084,7 +1084,7 @@
+     "${CMAKE_BINARY_DIR}/include/lean"
+ )
+ 
+-set(LEAN_HEADER_CONSUMERS initialize leanshell make_stdlib)
++set(LEAN_HEADER_CONSUMERS initialize initialize_minimal leanshell make_stdlib)
+ if(NOT STAGE GREATER 1)
+   # Later stages reuse the previous stage's C++ artifacts instead of compiling them
+   list(APPEND LEAN_HEADER_CONSUMERS leanrt leanrt_initial-exec util kernel library constructions)
+--- a/src/initialize/CMakeLists.txt
++++ b/src/initialize/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ # `leanchecker` only replays declarations through the kernel; it never elaborates Lean source, so it
+ # does not need `initialize_Lean` and the whole library it drags in. Only this file varies, so a
+ # second copy of it suffices, linked ahead of `libleancpp.a` so its `lean_initialize` wins.
+-add_library(initialize_minimal STATIC EXCLUDE_FROM_ALL init.cpp)
++add_library(initialize_minimal STATIC init.cpp)
+ set_target_properties(
+   initialize_minimal
+   PROPERTIES ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}
