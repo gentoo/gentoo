@@ -24,7 +24,7 @@ QA_PREBUILT="usr/bin/arcconf"
 
 pkg_nofetch() {
 	elog "Please download ${A} from"
-	elog "https://www.touslesdrivers.com/index.php?v_page=23&v_code=86644"
+	elog "https://www.microchip.com/bin/mchp/downloadeuladocument.json?path=%2FaemDocuments%2Fdocuments%2Fadaptec%2Fsoftware%2F${PN}_${MY_PV}.zip&isAkamaiLink=true"
 	elog "and place it in your DISTDIR directory."
 }
 

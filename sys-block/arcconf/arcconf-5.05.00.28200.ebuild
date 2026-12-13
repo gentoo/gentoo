@@ -9,7 +9,7 @@ inherit linux-info
 
 DESCRIPTION="Microsemi Adaptec RAID Controller Command Line Utility"
 HOMEPAGE="https://www.microsemi.com/"
-SRC_URI="arcconf_B28200.zip"
+SRC_URI="arcconf_${MY_PV}.zip"
 S="${WORKDIR}"
 
 LICENSE="Microsemi"
@@ -24,7 +24,7 @@ QA_PREBUILT="usr/bin/arcconf"
 
 pkg_nofetch() {
 	elog "Please download ${A} from"
-	elog "https://www.microchip.com/bin/mchp/downloadeuladocument.json?path=%2FaemDocuments%2Fdocuments%2Fadaptec%2Fsoftware%2F${PN}_${MY_PV}.zip"
+	elog "https://www.microchip.com/bin/mchp/downloadeuladocument.json?path=%2FaemDocuments%2Fdocuments%2Fadaptec%2Fsoftware%2F${PN}_${MY_PV}.zip&isAkamaiLink=true"
 	elog "and place it in your DISTDIR directory."
 }
 
