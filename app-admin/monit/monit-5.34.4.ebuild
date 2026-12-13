@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit bash-completion-r1 pam systemd
+inherit shell-completion pam systemd
 
 DESCRIPTION="Monitoring and managing daemons or similar programs running on a Unix system"
 HOMEPAGE="http://mmonit.com/monit/"
