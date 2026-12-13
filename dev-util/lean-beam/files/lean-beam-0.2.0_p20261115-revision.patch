@@ -1,0 +1,25 @@
+Keep the source revision without git, and keep the compiler flags
+
+--- a/scripts/build-toolchain.cmake
++++ b/scripts/build-toolchain.cmake
+@@ -6,8 +6,9 @@
+ endif()
+ file(REAL_PATH "${LEAN_PREFIX}" LEAN_PREFIX)
+ get_filename_component(BEAM_SOURCE "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+-execute_process(COMMAND git rev-parse HEAD WORKING_DIRECTORY "${BEAM_SOURCE}"
+-  OUTPUT_VARIABLE SOURCE_COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
++if(NOT DEFINED SOURCE_COMMIT)
++  message(FATAL_ERROR "pass -DSOURCE_COMMIT=<Beam source revision>")
++endif()
+ set(NATIVE_SYSTEM_INCLUDES "[]")
+ if(CMAKE_HOST_WIN32)
+   set(EXE ".exe")
+@@ -50,7 +51,7 @@
+   message(FATAL_ERROR "selected Lean must report an exact 40-character compiler commit")
+ endif()
+ set(BEAM_LAKE_ENV_FILTER --unset=LAKE_HOME --unset=LEAN_PATH --unset=LEAN_SRC_PATH
+-  --unset=LEAN_CC --unset=LEAN_AR --unset=LEAN_ABORT_ON_PANIC)
++  --unset=LEAN_ABORT_ON_PANIC)
+ execute_process(COMMAND "${CMAKE_COMMAND}" -E env ${BEAM_LAKE_ENV_FILTER}
+   "LEAN=${LEAN}" "LEAN_SYSROOT=${LEAN_PREFIX}"
+   "${LAKE}" --file "${NATIVE_CONFIG}" --reconfigure -KbeamToolchain=true

@@ -1,0 +1,14 @@
+Fix plugin runpath
+
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -138,7 +138,8 @@
+   -- Darwin otherwise records the absolute build path as the dylib install name, so identical
+   -- sources built in different directories would differ. The plugin is only loaded by path.
+   moreLinkArgs := if System.Platform.isOSX then
+-    #["-Wl,-install_name,@rpath/" ++ nameToSharedLib "beam_Beam_LSP"] else #[]
++    #["-Wl,-install_name,@rpath/" ++ nameToSharedLib "beam_Beam_LSP"]
++  else #["-Wl,-rpath,$ORIGIN/../lean"]
+ 
+ /-- Policy included in diagnostics is a real build input, including for incremental builds. -/
+ target beamInstallerPolicy (pkg) : Unit := do
