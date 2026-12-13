@@ -26,7 +26,7 @@ RDEPEND="
 	dev-libs/wayland
 	media-libs/alsa-lib
 	media-libs/harfbuzz
-	media-libs/libva
+	media-libs/libva[X]
 	media-libs/mesa
 	net-print/cups
 	sys-apps/dbus
