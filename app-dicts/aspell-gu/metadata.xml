@@ -6,4 +6,8 @@
 		<name>Conrad Kostecki</name>
 	</maintainer>
 	<stabilize-allarches/>
+	<upstream>
+		<bugs-to>https://github.com/kartikm/aspell-gu/issues</bugs-to>
+		<remote-id type="github">kartikm/aspell-gu</remote-id>
+	</upstream>
 </pkgmetadata>
