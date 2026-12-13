@@ -23,8 +23,8 @@ LICENSE="GPL-3+"
 SLOT="0"
 
 RDEPEND="
-	>=app-emacs/acp-0.18.1
-	>=app-emacs/shell-maker-0.98.2
+	>=app-emacs/acp-0.21.1
+	>=app-emacs/shell-maker-0.98.3
 "
 BDEPEND="
 	${RDEPEND}
