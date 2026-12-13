@@ -190,7 +190,7 @@ openssl_src_configure() {
 	local ec_nistp_64_gcc_128
 	local have_uint128=$(test-compile 'c' '__uint128_t i;' && echo 1 || echo 0)
 	case "$(tc-endian),${ARCH},${have_uint128}" in
-		little,amd64,1|little,arm64,1|little,ppc64,1)
+		little,amd64,1|little,arm64,1)
 			einfo "Using ec_nistp_64_gcc_128 acceleration"
 			ec_nistp_64_gcc_128="enable-ec_nistp_64_gcc_128"
 			;;
