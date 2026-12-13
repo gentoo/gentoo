@@ -12,9 +12,9 @@ HOMEPAGE="https://github.com/bo0ts/ddate"
 SRC_URI="https://github.com/bo0ts/${PN}/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/${PN}-${EGIT_COMMIT}"
 
-KEYWORDS="amd64 arm arm64 ~riscv x86"
 LICENSE="public-domain"
 SLOT="0"
+KEYWORDS="amd64 arm arm64 ~riscv x86"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-0.2.2-cmake4.patch"
