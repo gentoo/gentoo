@@ -23,8 +23,8 @@ COMMIT="838867fec3d758e34188af097f4f18a23c3800e8"
 SDK_SLOT="$(ver_cut 1-2)"
 RUNTIME_SLOT="${SDK_SLOT}.10"
 
-LLVM_COMPAT=( {19..20} )
-PYTHON_COMPAT=( python3_{13..14} )
+LLVM_COMPAT=( {19..23} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit check-reqs flag-o-matic llvm-r2 locale-utils multiprocessing python-any-r1
 
@@ -41,6 +41,7 @@ SRC_URI="
 			https://dev.gentoo.org/~xgqt/distfiles/repackaged/${P}-prepared-gentoo-musl-amd64.tar.xz
 		)
 	)
+	https://dev.gentoo.org/~xgqt/distfiles/patches/${P}-openssl-4-1.patch.xz
 "
 S="${WORKDIR}/${P}"
 
@@ -103,6 +104,8 @@ CHECKREQS_DISK_USR="1200M"
 
 PATCHES=(
 	"${FILESDIR}/dotnet-sdk-9.0.108-libunwind.patch"
+	"${FILESDIR}/dotnet-sdk-9.0.111-clang-23.patch"
+	"${WORKDIR}/dotnet-sdk-9.0.111-openssl-4-1.patch"
 )
 
 # Created by dotnet itself:
