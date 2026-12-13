@@ -7,6 +7,7 @@
 	</maintainer>
 	<upstream>
 		<remote-id type="cpe">cpe:/a:libaio_project:libaio</remote-id>
+		<remote-id type="codeberg">jmoyer/libaio</remote-id>
 	</upstream>
 	<longdescription>
 		Library to provide user-level kernel Asynchronous I/O (AIO)
