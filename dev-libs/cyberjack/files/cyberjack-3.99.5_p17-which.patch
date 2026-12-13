@@ -1,0 +1,11 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -571,7 +571,7 @@
+ # RPM distribution specific stuff
+ 
+ AC_MSG_CHECKING(whether this is an RPM distribution)
+-RPM_COMMAND="`which rpm`"
++RPM_COMMAND="`command -v rpm`"
+ RPM_DIST_NAME=""
+ RPM_DIST_TAG=""
+ RPM_DIST_VER=""
