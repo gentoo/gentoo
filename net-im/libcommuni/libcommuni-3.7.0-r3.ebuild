@@ -30,7 +30,11 @@ RDEPEND="
 
 DEPEND="${RDEPEND}"
 
-PATCHES=( "${FILESDIR}/${PN}-3.7.0-qt6.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-3.7.0-qt6.patch"
+	"${FILESDIR}/${PN}-3.7.0-qt6-tests.patch"
+	"${FILESDIR}/${PN}-3.7.0-QAbstractSocket.patch"
+)
 
 src_configure() {
 	local myqmakeargs=( libcommuni.pro

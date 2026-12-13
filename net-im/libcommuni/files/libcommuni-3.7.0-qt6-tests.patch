@@ -1,0 +1,13 @@
+--- a/src/util/irctextformat.cpp
++++ b/src/util/irctextformat.cpp
+@@ -131,7 +131,9 @@
+ static QString generateLink(const QString& protocol, const QString &raw, const QString &href)
+ {
+     const char* exclude = ":/?@%#=+&,;";
+-    const QByteArray url = QUrl::toPercentEncoding(raw, exclude);
++    QString url = QString::fromLatin1(QUrl::toPercentEncoding(raw, exclude));
++    static const QRegularExpression doubleEncoded(QStringLiteral("%25(?=[0-9A-Fa-f]{2})"));
++    url.replace(doubleEncoded, QStringLiteral("%"));
+     return QString(QLatin1String("<a href='%1%2'>%3</a>")).arg(protocol, url, href);
+ }
+ 
