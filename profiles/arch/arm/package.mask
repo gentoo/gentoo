@@ -1,5 +1,9 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+
+# Conrad Kostecki <conikost@gentoo.org> (2026-12-13)
+# CPU extension 'NEON' is needed for running. Bug #924650
+app-benchmarks/cpuburn
 
 # Alexey Sokolov <alexey+gentoo@asokolov.org> (2026-05-05)
 # New versions dropped support for 32 bits. Bug #973312

@@ -1,4 +1,4 @@
-# Copyright 1999-2023 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,9 +11,11 @@ DESCRIPTION="CPU testing utilities in optimized assembler for maximum loading"
 HOMEPAGE="https://web.archive.org/web/20110623074500/pages.sbcglobal.net/redelm/"
 SRC_URI="https://dev.gentoo.org/~conikost/files/${PN}_${MY_PV}_tar.gz -> ${P}.tar.gz"
 
-KEYWORDS="-* amd64 arm x86"
 LICENSE="GPL-2"
 SLOT="0"
+KEYWORDS="-* amd64 arm x86"
+IUSE="cpu_flags_arm_neon"
+REQUIRED_USE="arm? ( cpu_flags_arm_neon )"
 
 PATCHES=( "${FILESDIR}/${P}-variables.patch" )
 

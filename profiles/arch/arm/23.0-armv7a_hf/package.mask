@@ -1,5 +1,9 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+
+# Conrad Kostecki <conikost@gentoo.org> (2026-12-13)
+# CPUBurn works on ARMv7+NEON
+-app-benchmarks/cpuburn
 
 # Sam James <sam@gentoo.org> (2020-06-24)
 # Valgrind works on ARMv7
