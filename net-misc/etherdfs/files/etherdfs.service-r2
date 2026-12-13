@@ -1,0 +1,11 @@
+[Unit]
+Description=etherdfs daemon
+After=network-online.target
+
+[Service]
+Environment=ETHERDFS_IFACE=lo
+Environment=ETHERDFS_DIRS=/tmp
+ExecStart=/usr/bin/ethersrv-linux ${ETHERDFS_IFACE} ${ETHERDFS_DIRS}
+
+[Install]
+WantedBy=multi-user.target

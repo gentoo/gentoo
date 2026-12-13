@@ -1,4 +1,4 @@
-# Copyright 2019-2024 Gentoo Authors
+# Copyright 2019-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -57,7 +57,7 @@ src_install() {
 
 	newinitd "${FILESDIR}"/etherdfs.initd etherdfs
 	newconfd "${FILESDIR}"/etherdfs.confd etherdfs
-	systemd_newunit "${FILESDIR}"/etherdfs.service-r1 etherdfs.service
+	systemd_newunit "${FILESDIR}"/etherdfs.service-r2 etherdfs.service
 
 	einstalldocs
 }
