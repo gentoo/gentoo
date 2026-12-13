@@ -5,10 +5,10 @@ JAVA_OPTS="-client -Dawt.useSystemAAFontSettings=gasp -Dawt.useSystemAAFontSetti
 MONEYDANCE_LIBS="/usr/share/moneydance/lib"
 
 # Choose JAVA
-set -- /opt/openjdk-bin-11.* /usr/lib*/openjdk-11
+set -- /opt/openjdk-bin-25.* /usr/lib*/openjdk-25
 while ! [ -d "${1}" ]; do
 	if [ ${#} -eq 1 ]; then
-		echo "Error: No JAVA 11 runtime found!"
+		echo "Error: No JAVA 25 runtime found!"
 		exit 1
 	fi
 
