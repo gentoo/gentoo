@@ -1170,8 +1170,7 @@ toolchain_setup_d() {
 #---->> src_configure <<----
 
 toolchain_src_configure() {
-	# PR126526
-	BUILD_CONFIG_TARGETS=( bootstrap-debug )
+	BUILD_CONFIG_TARGETS=()
 	is-flagq '-O3' && BUILD_CONFIG_TARGETS+=( bootstrap-O3 )
 	is-flagq '-fsanitize=address' && BUILD_CONFIG_TARGETS+=( bootstrap-asan )
 	is-flagq '-fsanitize=undefined' && BUILD_CONFIG_TARGETS+=( bootstrap-ubsan )
