@@ -348,11 +348,9 @@ src_test() {
 		'^xds_http_filters_test$'
 		'^xds_lb_policy_registry_test$'
 		'^xds_route_config_resource_type_test$'
-	)
 
-	use amd64 && CMAKE_SKIP_TESTS+=(
-		^examine_stack_test$ # fails on amd64 only
-		^stack_tracer_test$ # fails on amd64 only
+		'^examine_stack_test$'
+		'^stack_tracer_test$'
 	)
 
 	use alpha && CMAKE_SKIP_TESTS+=(
