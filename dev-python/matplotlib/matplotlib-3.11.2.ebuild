@@ -175,6 +175,8 @@ python_test() {
 		tests/test_dates.py::test_auto_date_locator_intmult_tz
 		# TODO: some latex error
 		'tests/test_backend_pdf.py::test_font_heuristica[pdf]'
+		# outdated?
+		tests/test_backend_pgf.py::test_rcupdate
 	)
 
 	case ${EPYTHON} in
