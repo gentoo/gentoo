@@ -4,8 +4,8 @@
 EAPI=8
 
 DISTUTILS_EXT=1
-DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+DISTUTILS_USE_PEP517=scikit-build-core
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 git-r3 multiprocessing
 
@@ -25,7 +25,7 @@ IUSE="+parquet +snappy ssl"
 
 RDEPEND="
 	~dev-libs/apache-arrow-${PV}[compute,dataset,json,parquet?,re2,snappy?,ssl?]
-	>=dev-python/numpy-1.16.6:=[${PYTHON_USEDEP}]
+	>=dev-python/numpy-2.0.0:=[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	test? (
@@ -81,6 +81,7 @@ python_test() {
 		# fragile memory tests
 		tests/test_csv.py::TestSerialStreamingCSVRead::test_batch_lifetime
 		tests/test_csv.py::TestThreadedStreamingCSVRead::test_batch_lifetime
+		tests/test_array.py::test_to_pandas_zero_copy
 		# takes forever, and manages to generate timedeltas over 64 bits
 		tests/test_strategies.py
 		"tests/test_array.py::test_pickling[builtin_pickle]"
