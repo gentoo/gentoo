@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( pypy3_11 python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 virtualx
 
@@ -30,9 +30,7 @@ RDEPEND="
 	>=dev-python/mpmath-1.1.0[${PYTHON_USEDEP}]
 	imaging? ( dev-python/pillow[${PYTHON_USEDEP}] )
 	ipython? (
-		$(python_gen_cond_dep '
-			dev-python/ipython[${PYTHON_USEDEP}]
-		' 3.12 3.13 3.14)
+		dev-python/ipython[${PYTHON_USEDEP}]
 	)
 	latex? (
 		virtual/latex-base
