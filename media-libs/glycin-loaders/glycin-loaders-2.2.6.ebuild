@@ -105,9 +105,17 @@ src_configure() {
 	ln -s "${CARGO_HOME}" "${BUILD_DIR}/cargo-home" || die
 }
 
+src_compile() {
+	cargo_env meson_src_compile
+}
+
 src_test() {
 	# tests write to /proc/*/uid_map
 	# apparently, "addpredict /" in Portage breaks it
 	local -x SANDBOX_ON=0
-	meson_src_test
+	cargo_env meson_src_test
+}
+
+src_install() {
+	cargo_env meson_src_install
 }
