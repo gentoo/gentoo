@@ -17,7 +17,7 @@ else
 	SRC_URI="https://codeberg.org/martianh/${PN}.el/archive/${PV}.tar.gz
 		-> ${P}.codeberg.tar.gz"
 	S="${WORKDIR}/${PN}.el"
-	KEYWORDS="~amd64 ~x86"
+	KEYWORDS="amd64 ~x86"
 fi
 
 LICENSE="GPL-3+"
