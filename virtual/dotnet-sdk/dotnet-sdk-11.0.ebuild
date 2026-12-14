@@ -6,7 +6,7 @@ EAPI=9
 DESCRIPTION="Virtual for .NET SDK"
 
 SLOT="${PV}"
-KEYWORDS="~amd64 ~arm ~arm64"
+KEYWORDS="amd64 ~arm ~arm64"
 
 # Add dev-dotnet/dotnet-sdk:${SLOT} when we have it.
 RDEPEND="
