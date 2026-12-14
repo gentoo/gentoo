@@ -1,0 +1,17 @@
+# If build with USE=-mpmd compilation failed with a missing include directory. 
+
+diff --git a/python/CMakeLists.txt b/python/CMakeLists.txt
+index 06b3b01..2ef1d99 100644
+--- a/python/CMakeLists.txt
++++ b/python/CMakeLists.txt
+@@ -152,6 +152,10 @@ target_include_directories(pyuhd PUBLIC
+     # Directory will exist as the Python API build depends on LibUHD being enabled
+     ${UHD_BINARY_DIR}/lib/ic_reg_maps
+ )
++# also needed if ENABLE_MPMD not set (see below)
++    target_include_directories(pyuhd PRIVATE
++        ${UHD_SOURCE_DIR}/lib/include
++)
+ 
+ if(WIN32)
+     target_link_libraries(pyuhd ${PYTHON_LIBRARIES} uhd)

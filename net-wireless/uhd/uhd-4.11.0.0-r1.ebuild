@@ -60,6 +60,7 @@ PATCHES=(
 	"${FILESDIR}"/"${PN}"-4.10.0.0-manpages.patch
 	"${FILESDIR}"/"${PN}"-4.11.0.0-fix_distributed_headers.patch
 	"${FILESDIR}"/"${PN}"-4.11.0.0-FindgRPC.patch
+	"${FILESDIR}"/"${PN}"-4.11.0.0-no-mpmd-fix.patch
 )
 
 src_unpack() {
