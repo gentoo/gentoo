@@ -252,10 +252,6 @@ sci-physics/espresso
 # unclear. But masked just as a precaution. Bug #980367.
 =sys-boot/shim-16.1_p8
 
-# Andreas Sturmlechner <asturm@gentoo.org> (2026-07-07)
-# dev-embedded/ponyprog destabilisation mask, bug #978907
-=dev-embedded/ponyprog-3.1.4_p20250501-r0
-
 # Eray Aslan <eras@gentoo.org> (2026-07-06)
 # Introduces backwards breaking change. Mask until downstreams adjust
 >=dev-db/lmdb-1.0.0
