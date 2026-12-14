@@ -1,17 +1,14 @@
 certificate version 0.1
-pusher 0xACEB29740C9A4E97! 1797221203 -0500
-pushee git+ssh://git.gentoo.org/repo/gentoo.git
-nonce 1797221203-485634c371fbf72b2f85dfede4d5fc0aa0c93c9b
+pusher DF84256885283521 1797222011 +0100
+pushee git.gentoo.org:repo/gentoo.git
+nonce 1797222011-a09dab531510ac0515bebd83956f92e5e99a4925
 
-908321b3471d6baee43fdfd474bb0e8a349e728a 592bad3cb3c1e5c1cb681735f0fed9c792f5617d refs/heads/master
+592bad3cb3c1e5c1cb681735f0fed9c792f5617d a92704d3dd6d333f1c16fec4030c5aae5244a733 refs/heads/master
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2
 
-iPEEABYKAJkWIQReryEEmoa4pUzLG/qs6yl0DJpOlwUCax9rUxsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMu
-b3BlbnBncC5maWZ0aGhvcnNlbWFuLm5ldDVFQUYyMTA0OUE4NkI4QTU0Q0NCMUJG
-QUFDRUIyOTc0MEM5QTRFOTcACgkQrOspdAyaTpdO+QEA7iuyxs2mh9SwRVypqNOR
-rEo7Qu3UvSGzDrjcuvsDYAkBANSGXIj+AQTMMwdj3gXaP7icSKpNmVb8KabCnWtA
-VR8E
-=lqbg
+iJEEABYKADkWIQQcFD0bEK7NPNmWHtiOMjR69AVa6AUCax9uexsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDIACgkQjjI0evQFWujfmwEAwYi42koKtwT4DDZOZszn
+Uo0dSd3+oilirFjupnFUe60A/2Hut8FaMxqcvGs+aJGeBL3oRshdZ0Mm5DC39BoE
+BK0F
+=akOx
 -----END PGP SIGNATURE-----
