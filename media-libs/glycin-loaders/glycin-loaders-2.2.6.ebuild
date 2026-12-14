@@ -9,7 +9,7 @@ CRATES="
 "
 RUST_MIN_VER=1.93.0
 
-inherit cargo meson python-any-r1
+inherit cargo meson python-any-r1 rust-toolchain toolchain-funcs
 
 MY_PV=${PV/_/.}
 MY_P=glycin-${MY_PV}
@@ -112,6 +112,16 @@ src_configure() {
 		-Dlibglycin-gtk4=false
 		-Dglycin-thumbnailer=false
 	)
+
+	if tc-is-cross-compiler; then
+		# the build system passes the target to cargo from this property
+		local cross_file="${T}"/meson.${CHOST}.${ABI}.ini.local
+		cat >> ${cross_file} <<-EOF || die
+			[properties]
+			rust_target='$(rust_abi)'
+		EOF
+		emesonargs+=( --cross-file "${cross_file}" )
+	fi
 
 	meson_src_configure
 	ln -s "${CARGO_HOME}" "${BUILD_DIR}/cargo-home" || die
