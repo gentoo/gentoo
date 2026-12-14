@@ -41,7 +41,6 @@ if [[ ${PV} != *_[ab]* ]]; then
 	KEYWORDS="amd64 ~arm arm64 ~riscv x86"
 fi
 IUSE="heif jpegxl svg test"
-REQUIRED_USE="test? ( heif jpegxl )"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
@@ -97,18 +96,21 @@ src_configure() {
 		glycin-raw
 	)
 	local formats_s=${formats[*]}
+	local skip_tests=(
+			$(usev !heif "heic avif")
+			$(usev !jpegxl jxl)
+			$(usev !svg "svg svgz")
+	)
+	local skip_tests_s=${skip_tests[*]}
 	local emesonargs=(
 		-Dprofile=$(usex debug dev release)
 		-Dglycin-loaders=true
 		-Dloaders="${formats_s// /,}"
+		-Dtest_skip_ext="${skip_tests_s// /,}"
 		-Dtests=$(usex test true false)
 		-Dlibglycin=false
 		-Dlibglycin-gtk4=false
 		-Dglycin-thumbnailer=false
-
-		# TODO: figure out why it fails
-		# https://gitlab.gnome.org/GNOME/glycin/-/issues/167
-		-Dtest_skip_ext=heic
 	)
 
 	meson_src_configure
