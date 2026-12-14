@@ -1,0 +1,14 @@
+Our toolchain already defaults to at least _F_S=2.
+--- a/configure.ac
++++ b/configure.ac
+@@ -895,10 +895,6 @@ done
+ unset option
+ AC_LANG_POP([C++])
+ 
+-#if defined __GNUC__ && !defined _FORTIFY_SOURCE
+-AC_DEFINE([_FORTIFY_SOURCE], 2, [enable compile-time and run-time bounds-checking, and some warnings])
+-#endif
+-
+ case "$target" in
+   *hpux*)
+ 	;;

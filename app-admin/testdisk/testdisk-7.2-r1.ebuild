@@ -59,6 +59,8 @@ PATCHES=(
 	"${FILESDIR}/${P}-musl.patch"
 	# https://github.com/cgsecurity/testdisk/pull/202
 	"${FILESDIR}/testdisk-7.3-qt6.patch"
+	#
+	"${FILESDIR}/${PN}-7.2-no-redefine-fortify.patch"
 )
 
 src_prepare() {
