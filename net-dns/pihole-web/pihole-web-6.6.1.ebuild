@@ -12,7 +12,9 @@ LICENSE="EUPL-1.2 MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
 
-RDEPEND=">=net-dns/pihole-ftl-6.9"
+RDEPEND="acct-group/pihole
+	acct-user/pihole
+	>=net-dns/pihole-ftl-6.9"
 
 src_install() {
 	insinto /var/www/html/admin
