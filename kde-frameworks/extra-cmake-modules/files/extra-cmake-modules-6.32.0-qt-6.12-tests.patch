@@ -1,0 +1,37 @@
+From dc2bc9b098ded38d12a9b8e30df575de6e070095 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Christoph=20Gr=C3=BCninger?= <foss@grueninger.de>
+Date: Sat, 14 Nov 2026 15:01:32 +0100
+Subject: [PATCH] ECMQmlModuleTest: ignore qmldir export line from newer Qt
+
+Newer Qt versions write an "export <version>" line into the generated
+qmldir. Drop that line before comparing so the expected files.
+Also print generated file's path in the error message instead of an
+undefined variable.
+---
+ tests/ECMQmlModuleTest/check.cmake.in | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/tests/ECMQmlModuleTest/check.cmake.in b/tests/ECMQmlModuleTest/check.cmake.in
+index 71087153..469446eb 100644
+--- a/tests/ECMQmlModuleTest/check.cmake.in
++++ b/tests/ECMQmlModuleTest/check.cmake.in
+@@ -24,12 +24,15 @@ function (check_file_contents)
+         message(FATAL_ERROR "${ARGS_GENERATED} was not generated")
+     endif()
+     file(READ "${ARGS_GENERATED}" generated_contents)
++    # Newer Qt versions add an "export <version>" line to the generated qmldir.
++    # Ignore it so the expected files work with all Qt 6 versions.
++    string(REGEX REPLACE "\nexport [0-9]+\\.[0-9]+\n" "\n" generated_contents "${generated_contents}")
+     if (NOT EXISTS "${ARGS_EXPECTED}")
+         message(FATAL_ERROR "Original ${ARGS_EXPECTED} was not found")
+     endif()
+     file(READ "${ARGS_EXPECTED}" original_contents)
+     if (NOT "${generated_contents}" STREQUAL "${original_contents}")
+-        message(FATAL_ERROR "${generated_file} contains '${generated_contents}' instead of '${original_contents}'")
++        message(FATAL_ERROR "${ARGS_GENERATED} contains '${generated_contents}' instead of '${original_contents}'")
+     endif()
+ endfunction()
+ 
+-- 
+GitLab
+
