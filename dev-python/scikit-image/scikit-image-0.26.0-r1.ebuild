@@ -93,6 +93,12 @@ python_test() {
 		tests/skimage/io/test_pil.py::test_all_color
 		tests/skimage/io/test_pil.py::test_all_mono
 		'tests/skimage/io/test_plugin.py::test_deprecation_warnings_on_plugin_funcs[call_plugin-args1]'
+		tests/skimage/measure/test_fit.py::test_circle_model_estimate
+		tests/skimage/measure/test_fit.py::test_circle_model_int_overflow
+		tests/skimage/measure/test_fit.py::test_circle_model_estimate_from_small_scale_data
+
+		# modern numpy incompatibility
+		tests/skimage/measure/test_fit.py
 	)
 
 	epytest
