@@ -39,6 +39,7 @@ BDEPEND="
 		dev-python/jinja2[${PYTHON_USEDEP}]
 		dev-python/markdown-it-py[${PYTHON_USEDEP}]
 		dev-python/soupsieve[${PYTHON_USEDEP}]
+		dev-python/tenacity[${PYTHON_USEDEP}]
 		dev-python/tinycss2[${PYTHON_USEDEP}]
 	)
 "
