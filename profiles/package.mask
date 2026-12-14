@@ -36,6 +36,11 @@
 
 #--- END OF EXAMPLES ---
 
+# Michał Górny <mgorny@gentoo.org> (2026-12-14)
+# Fails tests.  Last release in 2024.  No revdeps.
+# Removal on 2027-01-13.  Bug #978339.
+dev-python/seaborn
+
 # Michał Górny <mgorny@gentoo.org> (2026-12-13)
 # Breaks builds using dev-python/scikit-build-core and cython-cmake.
 # Need to investigate.  May be related to how we install
