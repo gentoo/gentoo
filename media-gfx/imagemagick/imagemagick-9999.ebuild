@@ -136,6 +136,10 @@ src_prepare() {
 }
 
 src_configure() {
+	# https://github.com/ImageMagick/ImageMagick/issues/9194
+	append-cflags -ffp-contract=off
+	append-cxxflags -ffp-contract=off
+
 	local depth=16
 	use q8 && depth=8
 	use q32 && depth=32
