@@ -1,0 +1,47 @@
+Upstream: https://github.com/Whissi/elicense/pull/3
+
+From 2d94be16266be35a24ca68f1fd2bb2f5242fb5fa Mon Sep 17 00:00:00 2001
+From: Matt Turner <mattst88@gentoo.org>
+Date: Sun, 13 Dec 2026 20:05:30 -0500
+Subject: [PATCH] Import portage modules directly instead of through lazyimport
+
+A pending Portage change deprecates portage.proxy.lazyimport. Every run
+of main() constructs config, LocationsManager and LicenseManager, so
+deferring their import gains nothing. Import them directly, together
+with portage itself, which main() uses for portage.db and which the
+"import portage.proxy.lazyimport" statement used to bind. Drop the
+unused RootConfig, best_from_dict and load_repository_config.
+
+Signed-off-by: Matt Turner <mattst88@gentoo.org>
+---
+ elicense | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/elicense b/elicense
+index 0d67f0e..9aff7fd 100755
+--- a/elicense
++++ b/elicense
+@@ -11,16 +11,10 @@ MY_PV = "git.unknown"
+ import sys
+ import argparse
+ 
+-import portage.proxy.lazyimport
+-import portage.proxy as proxy
+-proxy.lazyimport.lazyimport(globals(),
+-	'_emerge.RootConfig:RootConfig',
+-	'portage.package.ebuild.config:best_from_dict,' + \
+-		'config',
+-	'portage.package.ebuild._config.LocationsManager:LocationsManager',
+-	'portage.package.ebuild._config.LicenseManager:LicenseManager',
+-	'portage.repository.config:load_repository_config',
+-)
++import portage
++from portage.package.ebuild.config import config
++from portage.package.ebuild._config.LocationsManager import LocationsManager
++from portage.package.ebuild._config.LicenseManager import LicenseManager
+ 
+ def main(argv):
+ 	opts = process_args(argv)
+-- 
+2.56.1
+
