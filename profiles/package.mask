@@ -171,14 +171,6 @@ net-misc/mikutter
 # needs a newer version yet (bug #984580).
 >=app-text/podofo-1
 
-# Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-10-08)
-# Blocks removal of vulnerable old slot of dev-java/commons-lang:3.6
-# Nothing depends on it.
-# HOMEPAGE is unresponsive.
-# SRC_URI is hosted in a devspace which does no longer exist.
-# Removal on 2026-11-08.  Bug #938231.
-dev-lang/tuprolog
-
 # Jaco Kroon <jkroon@gentoo.org> (2026-10-06)
 # Unmaintained, abandoned by maintainer.
 # You can look at net-misc/ntpsec or net-misc/chrony as replacement.
