@@ -30,6 +30,7 @@ BDEPEND="
 	test? (
 		dev-python/jinja2-time[${PYTHON_USEDEP}]
 		dev-python/jsonschema[${PYTHON_USEDEP}]
+		net-libs/nodejs
 	)
 "
 
