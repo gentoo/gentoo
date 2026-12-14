@@ -8,7 +8,7 @@ inherit cmake-multilib flag-o-matic toolchain-funcs
 
 # Make sure that this matches the number of components in ${PV}
 WXVERSION="$(ver_cut 1-2)"
-WXRELEASE="${WXVERSION}-gtk3"			# 3.3-gtk3
+WXRELEASE="${WXVERSION}-gtk3"			# 3.4-gtk3
 
 DESCRIPTION="GTK version of wxWidgets, a cross-platform C++ GUI toolkit"
 HOMEPAGE="https://wxwidgets.org/"
@@ -19,7 +19,7 @@ S="${WORKDIR}/wxWidgets-${PV}"
 
 LICENSE="wxWinLL-3 GPL-2 doc? ( wxWinFDL-3 )"
 SLOT="${WXRELEASE}/3.3"
-KEYWORDS=""
+KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="X curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit"
 REQUIRED_USE="
 	test? ( tiff )
@@ -78,21 +78,14 @@ BDEPEND="
 	test? ( >=dev-util/cppunit-1.8.0 )
 	virtual/pkgconfig"
 
+CMAKE_SKIP_TESTS=( LZMAStream::Input_Peek )
+
 # Note about the gst-plugins-base dep: The build system queries for it,
 # but doesn't link it for some reason?  Either way - probably best to
 # depend on it anyway.
 # X11/Wayland support is decided by testing GDK in build/cmake/modules/FindGTK3.cmake
 # and is configured by -DGENTOO_GTK_HIDE_WAYLAND and -DGENTOO_GTK_HIDE_X11
 # -DwxUSE_WAYLAND can disable Wayland support
-
-src_prepare() {
-	# tests that require network access
-	sed -i "s:net/.*::g" build/cmake/tests/base/CMakeLists.txt || die
-	# test fails
-	sed -i "s:CPPUNIT_TEST(Input_Peek);::" tests/streams/lzmastream.cpp || die
-
-	cmake_src_prepare
-}
 
 multilib_src_configure() {
 	# defang automagic dependencies, bug #927952
