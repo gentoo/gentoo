@@ -1,0 +1,23 @@
+From ea45e6eee7107b0ec238908f635d9ef1d842199d Mon Sep 17 00:00:00 2001
+From: Chirag Jangir <184008125+chiragjangiir@users.noreply.github.com>
+Date: Fri, 16 Oct 2026 23:09:28 +0530
+Subject: [PATCH] Fix OpusTest.test_read_audio_properties for mutagen >= 1.48
+ (#109)
+
+---
+ test/test_mediafile.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/test/test_mediafile.py b/test/test_mediafile.py
+index a6be425..a3da6be 100644
+--- a/test/test_mediafile.py
++++ b/test/test_mediafile.py
+@@ -987,7 +987,7 @@ class OpusTest(ReadWriteTestBase, unittest.TestCase):
+     extension = "opus"
+     audio_properties = {
+         "length": 1.0,
+-        "bitrate": 66792,
++        "bitrate": 52392 if mutagen.version >= (1, 48, 0) else 66792,
+         "bitrate_mode": "",
+         "encoder_info": "",
+         "encoder_settings": "",
