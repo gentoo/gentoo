@@ -72,6 +72,9 @@ src_configure() {
 	# lto-type-mismatch (bug #854225)
 	filter-lto
 
+	# configure tests for *_r are broken w/ C23 (bug #988582)
+	append-cflags -std=gnu17
+
 	if tc-is-cross-compiler; then
 		# assume modern system
 		export krb5_cv_attr_constructor_destructor=y
