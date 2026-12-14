@@ -3,11 +3,13 @@
 
 EAPI=8
 
+PYTHON_COMPAT=( python3_{12..15} )
+
 CRATES="
 "
 RUST_MIN_VER=1.93.0
 
-inherit cargo meson
+inherit cargo meson python-any-r1
 
 MY_PV=${PV/_/.}
 MY_P=glycin-${MY_PV}
@@ -62,12 +64,20 @@ DEPEND="
 "
 BDEPEND="
 	test? (
+		${PYTHON_DEPS}
 		sys-apps/bubblewrap
 		sys-apps/dbus
 	)
 "
 
 QA_FLAGS_IGNORED="usr/libexec/glycin-loaders/.*"
+
+pkg_setup() {
+	rust_pkg_setup
+
+	# build-aux/setup-integration-test.py
+	use test && python-any-r1_pkg_setup
+}
 
 src_unpack() {
 	cargo_src_unpack
