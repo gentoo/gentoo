@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="person" proxied="maintainer-and-proxy">
+	<maintainer type="person">
 		<email>zmedico@gentoo.org</email>
 		<name>Zac Medico</name>
-	</maintainer>
-	<maintainer type="person" proxied="yes">
-		<email>g.braeunlich@disroot.org</email>
-		<name>Gerhard Bräunlich</name>
 	</maintainer>
 	<maintainer type="person">
 		<email>arthurzam@gentoo.org</email>
