@@ -1,0 +1,47 @@
+Commit 759735c2 ("feat: Add Keywords support") added warnings when an
+entry in Keywords matches the value of Name or GenericName. According to
+the Desktop Entry Specification, avoiding redundancy with Name or
+GenericName is a recommendation ("should not") rather than a strict
+requirement, and legitimate overlaps are common across desktop apps and
+translations.
+
+Demote these diagnostics from print_warning() to print_hint() so they
+are treated as advisory hints rather than warnings by default in QA
+checks.
+
+Also remove "retval = FALSE;", leaving it would make ir report a failure for a
+hint
+Bug: https://gitlab.freedesktop.org/xdg/desktop-file-utils/-/work_items/84
+Bug: https://bugs.gentoo.org/988461
+---
+ src/validate.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/src/validate.c b/src/validate.c
+index 5498d3a..b2e4f19 100644
+--- a/src/validate.c
++++ b/src/validate.c
+@@ -1855,22 +1855,20 @@ handle_keywords_key (kf_validator *kf,
+ 
+     if (keyvalue_name &&
+         g_ascii_strcasecmp (keywords[i], keyvalue_name->value) == 0) {
+-      print_warning (kf, "value \"%s\" for key \"%s\" in group \"%s\" "
++      print_hint (kf, "value \"%s\" for key \"%s\" in group \"%s\" "
+                          "contains keyword \"%s\" which is the same as the "
+                          "value of key \"%s\"\n",
+                          value, locale_key, kf->current_group,
+                          keywords[i], keyvalue_name->key);
+-      retval = FALSE;
+     }
+ 
+     if (keyvalue_genericname &&
+         g_ascii_strcasecmp (keywords[i], keyvalue_genericname->value) == 0) {
+-      print_warning (kf, "value \"%s\" for key \"%s\" in group \"%s\" "
++      print_hint (kf, "value \"%s\" for key \"%s\" in group \"%s\" "
+                          "contains keyword \"%s\" which is the same as the "
+                          "value of key \"%s\"\n",
+                          value, locale_key, kf->current_group,
+                          keywords[i], keyvalue_genericname->key);
+-      retval = FALSE;
+     }
+   }
