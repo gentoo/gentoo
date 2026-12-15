@@ -84,7 +84,8 @@ src_compile() {
 	# suport this. So we move it there manually.
 	mv target/classes/{META-INF/versions/9/,}module-info.class || die
 	rmdir target/classes/META-INF/versions/9 || die
-	jar cf zstd-jni.jar -C target/classes . || die
+	echo 'Multi-Release: true' >> target/classes/META-INF/MANIFEST.MF || die "add true"
+	jar cfm zstd-jni.jar target/classes/META-INF/MANIFEST.MF -C target/classes . || die
 }
 
 src_install() {
