@@ -166,11 +166,6 @@ python_prepare_all() {
 	# Not running the black formatter on generated files saves a dependency
 	sed '/subprocess/d' -i pylib/tools/hookslib.py || die
 
-	# Fix hardcoded runner location
-	export CARGO_TARGET_DIR="${S}"/out/rust
-	cbuild_dir="$(CHOST=${CBUILD:-${CHOST}} cargo_target_dir)"
-	sed "s,rust/release,${cbuild_dir##*out/}," \
-		-i build/ninja_gen/src/render.rs || die
 	# Separate src_configure from runner build
 	sed '/ConfigureBuild/d' -i build/ninja_gen/src/build.rs || die
 	distutils-r1_python_prepare_all
@@ -196,6 +191,8 @@ src_prepare() {
 }
 
 python_configure_all() {
+	# Match what upstream expects
+	export CARGO_TARGET_DIR="${S}"/out/rust
 	tc-env_build cargo_src_compile -p configure
 
 	local -x NODE_BINARY="${BROOT}"/usr/bin/node \
@@ -209,8 +206,7 @@ python_configure_all() {
 			local -x RELEASE=1
 		fi
 	fi
-	cargo_env edo "${cbuild_dir}"/configure
-	unset cbuild_dir
+	cargo_env edo "$(CHOST=${CBUILD:-${CHOST}} cargo_target_dir)"/configure
 }
 
 src_configure() {
@@ -219,7 +215,9 @@ src_configure() {
 }
 
 python_compile() {
-	tc-env_build cargo_src_compile -p runner
+	# Invert the --release logic from cargo_src_compile to output
+	# the build helper at upstream's hardcoded location
+	tc-env_build cargo_src_compile $(usev debug --release) -p runner
 	DESTDIR="${ED}" cargo_env eninja -f out/build.ninja pylib qt
 	declare -A wheel_tags=(
 		[pylib]="cp310-abi3-manylinux_2_35_${CHOST%%-*}"
