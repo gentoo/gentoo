@@ -1,0 +1,8 @@
+https://bugs.gentoo.org/988603
+https://issues.webrtc.org/issues/597038059
+--- a/src/3rdparty/chromium/third_party/webrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.h
++++ b/src/3rdparty/chromium/third_party/webrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.h
+@@ -17,2 +17,3 @@
+ #include <gbm.h>
++#include <sys/types.h>
+ 

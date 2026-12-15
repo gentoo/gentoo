@@ -112,6 +112,7 @@ PATCHES=( "${WORKDIR}"/patches/${PN} )
 PATCHES+=(
 	# add extras as needed here, may merge in set if carries across versions
 	"${FILESDIR}"/${PN}-6.11.0-gcc17.patch
+	"${FILESDIR}"/${PN}-6.140.0-iwyu.patch
 )
 
 python_check_deps() {
