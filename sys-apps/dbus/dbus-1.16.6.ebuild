@@ -26,10 +26,11 @@ RESTRICT="!test? ( test )"
 
 BDEPEND="
 	${PYTHON_DEPS}
-	app-text/xmlto
 	app-text/docbook-xml-dtd:4.4
+	app-text/docbook-xsl-stylesheets
 	acct-user/messagebus
 	dev-build/autoconf-archive
+	dev-libs/libxslt
 	virtual/pkgconfig
 	doc? ( app-text/doxygen )
 "
