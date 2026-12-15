@@ -1,0 +1,15 @@
+--- a/Makefile
++++ b/Makefile
+@@ -1,9 +1,9 @@
+ # (c)2018 ogi-it, Ognian Tschakalov
+ 
+ #VERSION = 0.01
+-CC      = /usr/bin/gcc
+-CFLAGS  = -Wall -g -D_REENTRANT -DVERSION="\"$(VERSION_STRING)\"" -I. -ffunction-sections
+-LDFLAGS = -lm -Wl,--gc-sections -static
++CC      ?= /usr/bin/gcc
++CFLAGS  += -Wall -D_REENTRANT -DVERSION="\"$(VERSION_STRING)\"" -I. -ffunction-sections
++LDFLAGS += -lm -Wl,--gc-sections
+ 
+ OBJ = sdmon.o json.o json-builder.o
+ BIN = sdmon
