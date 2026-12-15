@@ -1,0 +1,12 @@
+Without this, the gapdoc test suite (run with --bare) fails.
+
+--- a/PackageInfo.g	2025-05-25 17:33:28.000000000 -0400
++++ b/PackageInfo.g	2026-12-15 09:17:30.028106662 -0500
+@@ -122,6 +122,7 @@
+                                  # want the user preference `DisplayFunction',
+                                  # want `AGR.Pager',
+                                  # want `ScanMeatAxeFile'
++      [ "PerfGrp", ">= 1.0.0" ],
+     ],
+   SuggestedOtherPackages := [
+       [ "Browse", ">= 1.8.10" ],  # because of overview functions,
