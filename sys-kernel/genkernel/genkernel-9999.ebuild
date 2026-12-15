@@ -38,7 +38,7 @@ VERSION_LIBGPGERROR="1.51"
 VERSION_LIBXCRYPT="4.4.38"
 VERSION_LVM="2.03.22"
 VERSION_LZO="2.10"
-VERSION_MDADM="4.2"
+VERSION_MDADM="4.6"
 VERSION_POPT="1.19"
 VERSION_STRACE="6.15"
 VERSION_THIN_PROVISIONING_TOOLS="0.9.0"
@@ -77,7 +77,7 @@ COMMON_URI="
 	https://github.com/besser82/libxcrypt/releases/download/v${VERSION_LIBXCRYPT}/libxcrypt-${VERSION_LIBXCRYPT}.tar.xz
 	https://mirrors.kernel.org/sourceware/lvm2/LVM2.${VERSION_LVM}.tgz
 	https://www.oberhumer.com/opensource/lzo/download/lzo-${VERSION_LZO}.tar.gz
-	https://www.kernel.org/pub/linux/utils/raid/mdadm/mdadm-${VERSION_MDADM}.tar.xz
+	https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git/snapshot/mdadm-${VERSION_MDADM}.tar.gz
 	http://ftp.rpm.org/popt/releases/popt-1.x/popt-${VERSION_POPT}.tar.gz
 	https://github.com/strace/strace/releases/download/v${VERSION_STRACE}/strace-${VERSION_STRACE}.tar.xz
 	https://github.com/jthornber/thin-provisioning-tools/archive/v${VERSION_THIN_PROVISIONING_TOOLS}.tar.gz -> thin-provisioning-tools-${VERSION_THIN_PROVISIONING_TOOLS}.tar.gz

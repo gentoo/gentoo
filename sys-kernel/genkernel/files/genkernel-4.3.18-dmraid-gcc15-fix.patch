@@ -1,0 +1,39 @@
+From 68fee0ec20d43646f111d80b5e91453f06ad47c5 Mon Sep 17 00:00:00 2001
+From: Ben Kohler <bkohler@gentoo.org>
+Date: Tue, 15 Dec 2026 10:28:25 -0600
+Subject: [PATCH] patches/dmraid: add fix for gcc15
+
+Signed-off-by: Ben Kohler <bkohler@gentoo.org>
+---
+ .../dmraid-1.0.0_rc16-006-gcc15-fix.patch     | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 patches/dmraid/1.0.0.rc16-3/dmraid-1.0.0_rc16-006-gcc15-fix.patch
+
+diff --git a/patches/dmraid/1.0.0.rc16-3/dmraid-1.0.0_rc16-006-gcc15-fix.patch b/patches/dmraid/1.0.0.rc16-3/dmraid-1.0.0_rc16-006-gcc15-fix.patch
+new file mode 100644
+index 0000000..592058d
+--- /dev/null
++++ b/patches/dmraid/1.0.0.rc16-3/dmraid-1.0.0_rc16-006-gcc15-fix.patch
+@@ -0,0 +1,19 @@
++--- a/lib/misc/file.c	2010-01-11 19:19:29.000000000 +0300
+++++ b/lib/misc/file.c	2026-12-12 20:21:50.974817373 +0300
++@@ -57,12 +57,13 @@
++ {
++ 	int fd, ret = 0;
++ 	loff_t o;
+++	typedef ssize_t(*rw_func) (int, void *, size_t);
++ 	struct {
++-		ssize_t(*func) ();
+++		rw_func func;
++ 		const char *what;
++ 	} rw_spec[] = {
++-		{ read, "read"},
++-		{ write, "writ"},
+++		{ (rw_func) read, "read"},
+++		{ (rw_func) write, "writ"},
++ 	}, *rw = rw_spec + ((flags & O_WRONLY) ? 1 : 0);
++ 
++ 	if ((fd = open(path, flags, lc->mode)) == -1)
+-- 
+2.56.1
+
