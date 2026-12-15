@@ -166,8 +166,12 @@ python_prepare_all() {
 	# Not running the black formatter on generated files saves a dependency
 	sed '/subprocess/d' -i pylib/tools/hookslib.py || die
 
-	# Separate src_configure from runner build
-	sed '/ConfigureBuild/d' -i build/ninja_gen/src/build.rs || die
+	# Build rule for `build.ninja` is unnecessary and triggers rebuilds
+	# None of our ninja implementations are n2
+	sed -e '/ConfigureBuild/d' \
+		-e 's/which::which("n2").*/false,/' \
+		-i build/ninja_gen/src/build.rs || die
+
 	distutils-r1_python_prepare_all
 }
 
@@ -183,9 +187,6 @@ src_prepare() {
 
 	mkdir out || die
 	echo -e "${COMMITS[anki]:0:8}" > out/buildhash || die
-
-	# None of our ninja implementations are n2
-	sed 's/which::which("n2").*/false,/' -i build/ninja_gen/src/build.rs || die
 
 	use gui && distutils-r1_src_prepare
 }
