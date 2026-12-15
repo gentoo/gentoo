@@ -87,15 +87,8 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/${PN}-3.2.1-prefer-lib64-in-tests.patch"
-	"${FILESDIR}/${P}-wxuilocale-getinfo-failed.patch"
+	"${FILESDIR}/${PN}-3.2.10-wxuilocale-getinfo-failed.patch"
 )
-
-src_prepare() {
-	# tests that require network access
-	sed -i "s:net/.*::g" build/cmake/tests/base/CMakeLists.txt || die
-
-	cmake_src_prepare
-}
 
 multilib_src_configure() {
 	# defang automagic dependencies, bug #927952
