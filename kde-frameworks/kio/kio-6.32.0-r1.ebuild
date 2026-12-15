@@ -15,7 +15,7 @@ DESCRIPTION="Framework providing transparent file and data management"
 SRC_URI+=" https://dev.gentoo.org/~asturm/distfiles/kde/${PATCHSET}.tar.xz"
 
 LICENSE="LGPL-2+"
-KEYWORDS="amd64 arm64 ~loong ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 arm64 ~loong ppc64 ~riscv ~x86"
 IUSE="acl +kwallet wayland X"
 
 # tests hang
