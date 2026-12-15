@@ -13,7 +13,7 @@ SRC_URI="https://github.com/Deutsches-Klimarechenzentrum/${PN}/archive/refs/tags
 
 LICENSE="BSD-2"
 SLOT="0/2"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~sparc ~x86"
 IUSE="+szip test"
 RESTRICT="!test? ( test )"
 
