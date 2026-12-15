@@ -8,7 +8,7 @@ inherit qt6-build
 DESCRIPTION="Accelerated 2D painting solution for Qt Quick and QRhi-based render targets"
 
 if [[ ${QT6_BUILD_TYPE} == release ]]; then
-	KEYWORDS="~amd64"
+	KEYWORDS="amd64"
 fi
 
 RDEPEND="
