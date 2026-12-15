@@ -1,0 +1,12 @@
+https://bugs.gentoo.org/988601
+
+--- FTL-6.9/src/CMakeLists.txt
++++ FTL-6.9/src/CMakeLists.txt
+@@ -557,6 +557,7 @@
+ find_package(DBus)
+ if(DBUS_FOUND AND USE_DBUS)
+     message(STATUS "Building FTL with dnsmasq DBus support: YES")
++    target_compile_definitions(core PRIVATE HAVE_DBUS)
+     target_compile_definitions(dnsmasq PRIVATE HAVE_DBUS)
+     target_include_directories(dnsmasq PRIVATE ${DBUS_INCLUDE_DIRS})
+     target_link_libraries(pihole-FTL ${DBUS_LIBRARIES})

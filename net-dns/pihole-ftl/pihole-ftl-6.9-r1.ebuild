@@ -33,6 +33,7 @@ BDEPEND="dev-util/xxd
 PATCHES=(
 	"${FILESDIR}/${PN}-6.9-skip-setcap.patch"
 	"${FILESDIR}/${PN}-6.9-sanitize-paths.patch"
+	"${FILESDIR}/${PN}-6.9-dbus.patch"
 )
 
 FILECAPS=(
