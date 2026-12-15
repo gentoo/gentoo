@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -29,7 +29,7 @@ COMMON_DEPEND="
 	sys-libs/libcap:=
 	bpf? ( dev-libs/libbpf:= )
 	gnutls? ( net-libs/gnutls:= )
-	nftables? ( net-libs/gnutls:= )
+	nftables? ( net-firewall/nftables:= )
 	selinux? ( sys-libs/libselinux:= )
 	setproctitle? ( dev-libs/libbsd:= )
 	video_cards_amdgpu? ( x11-libs/libdrm[video_cards_amdgpu] )
