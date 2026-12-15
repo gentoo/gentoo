@@ -1,0 +1,42 @@
+https://github.com/nipunn1313/mypy-protobuf has not yet been packaged.
+It adds typing information to Anki and is only needed for development.
+
+I have packaged some of its test-dependencies on ::guru. Unfortunately,
+I'm not too happy yet with the quality of the transitive test-dep
+dev-python/pytest-mypy-plugins. Any help is welcome!
+
+From: Lucio Sauer <watermanpaint@posteo.net>
+--- a/build/configure/src/python.rs
++++ b/build/configure/src/python.rs
+@@ -59,7 +59,6 @@ pub fn setup_venv(build: &mut Build) -> Result<()> {
+         "mypy",
+         "ruff",
+         "pytest",
+-        "protoc-gen-mypy",
+         "complexipy",
+         "cog",
+     ];
+@@ -88,9 +87,7 @@ pub struct GenPythonProto {
+ impl BuildAction for GenPythonProto {
+     fn command(&self) -> &str {
+         "$protoc $
+-        --plugin=protoc-gen-mypy=$protoc-gen-mypy $
+         --python_out=$builddir/pylib $
+-        --mypy_out=$builddir/pylib $
+         -Iproto $in"
+     }
+ 
+@@ -103,12 +100,11 @@ impl BuildAction for GenPythonProto {
+                     .replace('\\', "/")
+                     .replace("proto/", "pylib/")
+                     .replace(".proto", "_pb2");
+-                [format!("{path}.py"), format!("{path}.pyi")]
++                [format!("{path}.py"),]
+             })
+             .collect();
+         build.add_inputs("in", &self.proto_files);
+         build.add_inputs("protoc", inputs![":protoc_binary"]);
+-        build.add_inputs("protoc-gen-mypy", inputs![":pyenv:protoc-gen-mypy"]);
+         build.add_outputs("", python_outputs);
+     }
+ 

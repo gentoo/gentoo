@@ -133,10 +133,10 @@ distutils_enable_tests pytest
 
 PATCHES=(
 	"${FILESDIR}"/${P}-no-auto-update.patch
+	"${FILESDIR}"/${P}-remove-mypy-protobuf.patch
 	"${FILESDIR}"/${P}-retain-d3-transition.patch
 	"${FILESDIR}"/${PN}-26.05-revert-cert-store-hack.patch
 	"${FILESDIR}"/${PN}-25.09.2-no-yarn-install.patch
-	"${FILESDIR}"/24.04.1/remove-mypy-protobuf.patch
 	"${FILESDIR}"/23.12.1/ninja-rules-for-cargo.patch
 )
 
@@ -158,6 +158,7 @@ python_prepare_all() {
 	# Expected files and directories
 	mkdir .git out/env || die
 	mkdir -p out/pyenv/bin || die
+	touch out/pyenv/bin/{mypy,ruff,pytest,complexipy,cog} || die
 
 	# Unpin Yarn
 	sed -e '/"type": "module"/s/,//' \
