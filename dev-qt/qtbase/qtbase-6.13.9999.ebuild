@@ -257,6 +257,7 @@ src_configure() {
 		$(qt_feature dbus)
 		$(qt_feature gui)
 		$(qt_feature network)
+		$(qt_feature opengl opengl_module)
 		$(qt_feature sql)
 		# trivial, and is often needed (sometimes even when not building tests)
 		-DQT_FEATURE_testlib=ON
@@ -307,6 +308,7 @@ src_configure() {
 
 	use sql && mycmakeargs+=(
 		-DQT_FEATURE_sql_db2=OFF # unpackaged
+		-DQT_FEATURE_sql_firebird=OFF # unpackaged
 		-DQT_FEATURE_sql_ibase=OFF # unpackaged
 		-DQT_FEATURE_sql_mimer=OFF # unpackaged
 		$(qt_feature mysql sql_mysql)
