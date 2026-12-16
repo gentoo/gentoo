@@ -21,6 +21,7 @@ KEYWORDS="amd64 ~ppc ~sparc x86"
 IUSE="acl bacula-clientonly bacula-nodir bacula-nosd +batch-insert examples ipv6 logwatch mysql postgres qt6 readline selinux +sqlite ssl static tcpd vim-syntax X"
 
 DEPEND="
+	app-arch/zstd:=
 	!bacula-clientonly? (
 		!bacula-nodir? ( virtual/mta )
 		postgres? ( dev-db/postgresql:=[threads(+)] )
@@ -33,7 +34,8 @@ DEPEND="
 		!sys-apps/bat
 	)
 	logwatch? ( sys-apps/logwatch )
-	readline? ( sys-libs/readline:0 )
+	sys-libs/libcap
+	readline? ( sys-libs/readline:= )
 	static? (
 		dev-libs/lzo[static-libs]
 		sys-libs/ncurses:=[static-libs]
@@ -192,6 +194,9 @@ src_prepare() {
 
 	# bug 985615
 	eapply "${FILESDIR}"/${PN}-15.0.3-openssl-4.patch
+
+	# bug 988651
+	eapply "${FILESDIR}"/${PN}-15.0.3-fix-bashism.patch
 
 	# fix bundled libtool (bug 466696)
 	# But first move directory with M4 macros out of the way.

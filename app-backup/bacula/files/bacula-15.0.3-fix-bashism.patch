@@ -1,0 +1,23 @@
+# bug 988651
+diff --git a/configure b/configure
+index 5eee0bb..f064e6a 100755
+--- a/configure
++++ b/configure
+@@ -23361,7 +23361,7 @@ else
+ fi
+ 
+ 
+-if test x"${error}" == "x"; then
++if test x"${error}" = "x"; then
+    support_curl=yes
+ fi
+ 
+@@ -23427,7 +23427,7 @@ fi
+ 
+ 
+ 
+-if test x"${error}" == "x"; then
++if test x"${error}" = "x"; then
+     support_zstd=yes
+ else
+     support_zstd=no
