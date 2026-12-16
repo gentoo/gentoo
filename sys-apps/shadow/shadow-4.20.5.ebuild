@@ -52,6 +52,7 @@ RDEPEND="
 BDEPEND="
 	app-arch/xz-utils
 	sys-devel/gettext
+	virtual/pkgconfig
 	test? ( dev-util/cmocka )
 "
 
