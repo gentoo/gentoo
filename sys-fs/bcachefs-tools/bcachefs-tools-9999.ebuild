@@ -3,234 +3,17 @@
 
 EAPI=8
 
-CRATES="
-	addr2line@0.25.1
-	adler2@2.0.1
-	aho-corasick@1.1.4
-	android_system_properties@0.1.5
-	anstream@1.0.0
-	anstyle-parse@1.0.0
-	anstyle-query@1.1.5
-	anstyle-wincon@3.0.11
-	anstyle@1.0.14
-	anyhow@1.0.103
-	arbitrary@1.4.2
-	ascii@1.1.0
-	autocfg@1.5.1
-	backtrace@0.3.76
-	bindgen@0.72.1
-	bitflags@2.13.0
-	block-buffer@0.12.1
-	bumpalo@3.19.1
-	bytemuck@1.25.0
-	bytemuck_derive@1.10.2
-	cc@1.2.66
-	cexpr@0.6.0
-	cfg-if@1.0.4
-	cfg_aliases@0.2.1
-	chacha20@0.10.2
-	chrono@0.4.45
-	chunked_transfer@1.5.0
-	cipher@0.5.2
-	clang-sys@1.8.1
-	clap@4.6.1
-	clap_builder@4.6.0
-	clap_complete@4.5.33
-	clap_derive@4.6.1
-	clap_lex@1.1.0
-	clipboard-win@5.4.1
-	cmov@0.5.4
-	colorchoice@1.0.5
-	core-foundation-sys@0.8.7
-	cpufeatures@0.3.1
-	crc32c@0.6.9
-	crossterm@0.29.0
-	crypto-common@0.2.2
-	ctutils@0.4.2
-	derive_arbitrary@1.4.2
-	digest@0.11.3
-	dissimilar@1.0.11
-	document-features@0.2.12
-	either@1.16.0
-	endian-type@0.1.2
-	env_logger@0.10.2
-	equivalent@1.0.2
-	errno@0.3.14
-	error-code@3.3.2
-	fd-lock@4.0.4
-	find-msvc-tools@0.1.9
-	getrandom@0.4.3
-	gimli@0.32.3
-	glob@0.3.3
-	hashbrown@0.17.1
-	heck@0.5.0
-	hermit-abi@0.3.9
-	hmac@0.13.0
-	home@0.5.11
-	httpdate@1.0.3
-	hybrid-array@0.4.15
-	iana-time-zone-haiku@0.1.2
-	iana-time-zone@0.1.65
-	indexmap@2.14.0
-	inout@0.2.6
-	io-lifetimes@1.0.11
-	io-uring@0.7.16
-	is_terminal_polyfill@1.70.2
-	itertools@0.12.1
-	itoa@1.0.18
-	js-sys@0.3.85
-	libc@0.2.189
-	libloading@0.8.5
-	libm@0.2.16
-	libudev-sys@0.1.4
-	linux-keyutils@0.2.5
-	linux-raw-sys@0.12.1
-	litrs@1.0.0
-	lock_api@0.4.14
-	log@0.4.33
-	memchr@2.8.3
-	memoffset@0.9.1
-	minimal-lexical@0.2.1
-	miniz_oxide@0.8.9
-	mio@1.2.1
-	nibble_vec@0.1.0
-	nix@0.30.1
-	nom@7.1.3
-	num_enum@0.7.5
-	num_enum_derive@0.7.5
-	object@0.37.3
-	once_cell@1.21.4
-	once_cell_polyfill@1.70.2
-	owo-colors@4.1.0
-	page_size@0.6.0
-	parking_lot@0.12.5
-	parking_lot_core@0.9.12
-	paste-test-suite@0.0.0
-	pbkdf2@0.13.0
-	pkg-config@0.3.33
-	poly1305@0.9.1
-	prettyplease@0.2.37
-	proc-macro-crate@3.5.0
-	proc-macro2@1.0.106
-	quote@1.0.46
-	r-efi@6.0.0
-	radix_trie@0.2.1
-	redox_syscall@0.5.18
-	ref-cast-impl@1.0.25
-	ref-cast@1.0.25
-	regex-automata@0.4.14
-	regex-syntax@0.8.11
-	regex@1.12.4
-	rustc-demangle@0.1.27
-	rustc-hash@2.1.2
-	rustc_version@0.4.1
-	rustix@1.1.4
-	rustversion@1.0.22
-	rustyline@17.0.2
-	salsa20@0.11.0
-	scopeguard@1.2.0
-	scrypt@0.12.0
-	semver@1.0.28
-	serde@1.0.228
-	serde_core@1.0.228
-	serde_derive@1.0.228
-	serde_json@1.0.150
-	serde_spanned@1.1.1
-	serde_test@1.0.177
-	sha2@0.11.0
-	shlex@1.3.0
-	shlex@2.0.1
-	signal-hook-mio@0.2.5
-	signal-hook-registry@1.4.8
-	signal-hook@0.3.18
-	smallvec@1.15.2
-	strsim@0.11.1
-	strum@0.26.3
-	strum_macros@0.26.4
-	syn@2.0.118
-	target-triple@1.0.0
-	termcolor@1.4.1
-	terminal_size@0.4.4
-	tiny_http@0.12.0
-	toml@1.0.6+spec-1.1.0
-	toml_datetime@1.1.1+spec-1.1.0
-	toml_edit@0.25.10+spec-1.1.0
-	toml_parser@1.1.2+spec-1.1.0
-	toml_writer@1.1.1+spec-1.1.0
-	trybuild@1.0.116
-	twox-hash@2.1.5
-	typenum@1.20.1
-	udev@0.9.3
-	unicode-ident@1.0.24
-	unicode-segmentation@1.13.3
-	unicode-width@0.2.2
-	universal-hash@0.6.1
-	utf8parse@0.2.2
-	uuid@1.23.4
-	wasi@0.11.1+wasi-snapshot-preview1
-	wasm-bindgen-macro-support@0.2.108
-	wasm-bindgen-macro@0.2.108
-	wasm-bindgen-shared@0.2.108
-	wasm-bindgen@0.2.108
-	winapi-i686-pc-windows-gnu@0.4.0
-	winapi-util@0.1.11
-	winapi-x86_64-pc-windows-gnu@0.4.0
-	winapi@0.3.9
-	windows-core@0.62.2
-	windows-implement@0.60.2
-	windows-interface@0.59.3
-	windows-link@0.2.1
-	windows-result@0.4.1
-	windows-strings@0.5.1
-	windows-sys@0.48.0
-	windows-sys@0.59.0
-	windows-sys@0.60.2
-	windows-sys@0.61.2
-	windows-targets@0.48.5
-	windows-targets@0.52.6
-	windows-targets@0.53.5
-	windows_aarch64_gnullvm@0.48.5
-	windows_aarch64_gnullvm@0.52.6
-	windows_aarch64_gnullvm@0.53.1
-	windows_aarch64_msvc@0.48.5
-	windows_aarch64_msvc@0.52.6
-	windows_aarch64_msvc@0.53.1
-	windows_i686_gnu@0.48.5
-	windows_i686_gnu@0.52.6
-	windows_i686_gnu@0.53.1
-	windows_i686_gnullvm@0.52.6
-	windows_i686_gnullvm@0.53.1
-	windows_i686_msvc@0.48.5
-	windows_i686_msvc@0.52.6
-	windows_i686_msvc@0.53.1
-	windows_x86_64_gnu@0.48.5
-	windows_x86_64_gnu@0.52.6
-	windows_x86_64_gnu@0.53.1
-	windows_x86_64_gnullvm@0.48.5
-	windows_x86_64_gnullvm@0.52.6
-	windows_x86_64_gnullvm@0.53.1
-	windows_x86_64_msvc@0.48.5
-	windows_x86_64_msvc@0.52.6
-	windows_x86_64_msvc@0.53.1
-	winnow@0.7.15
-	winnow@1.0.3
-	zerocopy-derive@0.8.53
-	zerocopy@0.8.53
-	zeroize@1.9.0
-	zeroize_derive@1.5.0
-	zmij@1.0.21
-"
-
-LLVM_COMPAT=( {17..23} )
+LLVM_COMPAT=( {20..23} )
 MODULES_INITRAMFS_IUSE=+initramfs
 MODULES_KERNEL_MIN=6.16
 MODULES_OPTIONAL_IUSE=+modules
-PYTHON_COMPAT=( python3_{11..14} )
-RUST_MIN_VER="1.85.0"
+RUST_MIN_VER="1.89.0"
+# The kernel module builds its own libcore
+RUST_REQ_USE="rust-src"
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/kentoverstreet.asc
 
-inherit cargo flag-o-matic linux-mod-r1 llvm-r2 python-any-r1
-inherit shell-completion sysroot toolchain-funcs unpacker verify-sig
+inherit cargo linux-mod-r1 llvm-r2 rust-toolchain shell-completion sysroot
+inherit systemd toolchain-funcs udev unpacker verify-sig
 
 DESCRIPTION="Tools for bcachefs"
 HOMEPAGE="https://bcachefs.org/"
@@ -238,74 +21,60 @@ if [[ ${PV} == "9999" ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://evilpiepirate.org/git/bcachefs-tools.git"
 else
-	SRC_URI="https://evilpiepirate.org/bcachefs-tools/bcachefs-tools-${PV}.tar.zst
-		${CARGO_CRATE_URIS}
+	# Upstream's vendored tarball, which also carries the many git crates
+	# (and is what the DKMS module staging expects).
+	SRC_URI="
+		https://evilpiepirate.org/bcachefs-tools/bcachefs-tools-vendored-${PV}.tar.zst
+		verify-sig? (
+			https://evilpiepirate.org/bcachefs-tools/bcachefs-tools-vendored-${PV}.tar.sign
+		)
 	"
-	SRC_URI+=" verify-sig? ( https://evilpiepirate.org/bcachefs-tools/bcachefs-tools-${PV}.tar.sign )"
-	S="${WORKDIR}/${P}"
 	KEYWORDS="~amd64 ~arm64"
 fi
 
 LICENSE="GPL-2"
 # Dependent crate licenses
-LICENSE+=" Apache-2.0 BSD Boost-1.0 ISC MIT Unicode-3.0"
+LICENSE+=" 0BSD Apache-2.0 BSD Boost-1.0 ISC MIT Unicode-3.0"
+# fs/vendor/fiemap
+LICENSE+=" BSD-2"
 SLOT="0"
-IUSE="debug llvm-libunwind verify-sig"
-RESTRICT="test"
+IUSE="debug verify-sig"
 
 DEPEND="
 	app-arch/lz4:=
 	app-arch/zstd:=
-	dev-libs/libaio
-	dev-libs/libsodium:=
 	dev-libs/userspace-rcu:=
-	sys-apps/keyutils:=
 	sys-apps/util-linux
-	llvm-libunwind? ( llvm-runtimes/libunwind:= )
-	!llvm-libunwind? ( sys-libs/libunwind:= )
 	virtual/udev
 	virtual/zlib:=
 "
-
 RDEPEND="${DEPEND}"
-
 # Clang is required for bindgen
 BDEPEND="
-	${PYTHON_DEPS}
-	$(python_gen_any_dep '
-		dev-python/docutils[${PYTHON_USEDEP}]
-	')
 	$(unpacker_src_uri_depends)
 	$(llvm_gen_dep '
 		llvm-core/clang:${LLVM_SLOT}
 	')
-	elibc_musl? ( >=sys-libs/musl-1.2.5 )
 	virtual/pkgconfig
-	modules? (
-		dev-util/bindgen
-		>=sys-kernel/linux-headers-6.16.0
-	)
 	verify-sig? ( >=sec-keys/openpgp-keys-kentoverstreet-20241012 )
 "
 
-PATCHES=(
-)
+MODULE_SRC="module/${PN%-*}-${PV}"
 
-QA_FLAGS_IGNORED="/sbin/bcachefs"
-
-python_check_deps() {
-	python_has_version "dev-python/docutils[${PYTHON_USEDEP}]"
+# The Makefile always builds the release profile
+_bcachefs_bin() {
+	echo "target/$(tc-is-cross-compiler && echo "$(rust_abi)/")release/bcachefs"
 }
 
 pkg_setup() {
 	llvm-r2_pkg_setup
-	python-any-r1_pkg_setup
 	rust_pkg_setup
 	if use modules; then
-		# grep -r 'depends on\|select ' ${S}/libbcachefs/Kconfig | grep -v '^#'
+		# grep 'depends on\|select ' ${S}/fs/Kconfig | grep -v '^#'
 		local CONFIG_CHECK="
 			!BCACHEFS_FS
 			BLOCK
+			THREAD_INFO_IN_TASK
 			EXPORTFS
 			CRC32
 			CRC64
@@ -321,100 +90,127 @@ pkg_setup() {
 			CRYPTO_LIB_CHACHA
 			CRYPTO_LIB_POLY1305
 			KEYS
-			RAID6_PQ
-			RUST
-			XOR_BLOCKS
 			XXHASH
 			SYMBOLIC_ERRNAME
+			!RANDSTRUCT
 		"
-		use debug && CONFIG_CHECK+="
-			DEBUG_INFO
-			FRAME_POINTER
-			!DEBUG_INFO_REDUCED
-		"
+		local ERROR_RANDSTRUCT="CONFIG_RANDSTRUCT: bcachefs' Rust cannot match randomized struct layouts"
 		linux-mod-r1_pkg_setup
+
+		# See fs/scripts/rust-available.sh
+		if linux_chkconfig_present CFI || linux_chkconfig_present CFI_CLANG; then
+			linux_chkconfig_present RUST ||
+				die "Kernel has CONFIG_CFI but not CONFIG_RUST, bcachefs' Rust cannot be built for it"
+		fi
 	fi
 }
 
 src_unpack() {
 	if [[ ${PV} == "9999" ]]; then
 		git-r3_src_unpack
+		pushd "${S}" > /dev/null || die
 		cargo_live_src_unpack
+		popd > /dev/null || die
 	else
 		# Upstream signs the uncompressed tarball
 		if use verify-sig; then
-			einfo "Unpacking ${P}.tar.zst ..."
-			verify-sig_verify_detached - "${DISTDIR}"/${P}.tar.sign \
-				< <(zstd -fdc "${DISTDIR}"/${P}.tar.zst | tee >(tar -xf -))
-			assert "Unpack failed"
+			verify-sig_verify_detached - "${DISTDIR}"/${PN}-vendored-${PV}.tar.sign \
+				< <(zstd -fdc "${DISTDIR}"/${PN}-vendored-${PV}.tar.zst || die "zstd failed")
 		fi
-		unpacker ${P}.tar.zst
-		cargo_src_unpack
+		unpacker ${PN}-vendored-${PV}.tar.zst
+		# The tarball's .cargo/config.toml points cargo at its vendor/
+		cargo_gen_config
 	fi
-
 }
 
 src_prepare() {
 	default
-	tc-export CC
 
-	echo "${PV}" > .version || die
-	sed \
-		-e '/^CFLAGS/s:-O2::' \
-		-e '/^CFLAGS/s:-g::' \
-		-i Makefile || die
+	# No .git, and we do not want to depend on jq for 'cargo metadata | jq'
+	sed -i -e "s|^VERSION:=\$(shell cargo metadata .*|VERSION:=${PV}|" Makefile || die
+	grep -q "^VERSION:=${PV}$" Makefile || die "VERSION sed failed"
 
-	if use llvm-libunwind; then
-		sed -i s/libunwind// Makefile || die
-	fi
+	# Would override the RUSTFLAGS set by cargo_env, see src_compile
+	sed -i -e '/^export RUSTFLAGS/d' Makefile || die
+	grep -q 'RUSTFLAGS:=' Makefile && die "RUSTFLAGS sed failed"
 
-	append-lfs-flags
+	local f
+	for f in udev/64-bcachefs.rules bcachefs-wait-devices@.service \
+		dracut/90bcachefs/module-setup.sh
+	do
+		sed -e "s|@ROOT_SBINDIR@|${EPREFIX}/sbin|g" "${f}.in" > "${f}" || die
+		grep -q '@[A-Z_]*@' "${f}" && die "unsubstituted placeholder in ${f}"
+	done
 }
 
 src_configure() {
 	cargo_src_configure
 
-	MODULE_SRC="module/${PN%-*}-${PV}"
-	use modules && emake DESTDIR="${WORKDIR}" DKMSDIR="/${MODULE_SRC}" install_dkms
+	# Builds and runs a host tool, so no cargo_env here.
+	use modules && emake DESTDIR="${WORKDIR}" DKMSDIR="/${MODULE_SRC}" \
+		$(usev debug BCACHEFS_DEBUG=1) install_dkms
 }
 
 src_compile() {
 	export BUILD_VERBOSE=1
-	export VERSION=${PV}
 
 	local modlist=( "bcachefs=:../${MODULE_SRC}:../${MODULE_SRC}/src/fs/bcachefs" )
 	local modargs=(
 		KDIR=${KV_OUT_DIR}
 	)
 
+	# Upstream's RUSTFLAGS from the Makefile
+	local RUSTFLAGS="${RUSTFLAGS} -C default-linker-libraries -C llvm-args=-hot-cold-split=true"
 	# Makefile calls `cargo` directly, so make sure we set our rustflags (etc)
-	cargo_env emake bcachefs || die
+	cargo_env emake $(usev debug MAKE_DEBUG=1) bcachefs
 	use modules && linux-mod-r1_src_compile
 
 	local shell
 	for shell in bash fish zsh; do
-		sysroot_try_run_prefixed ./bcachefs completions ${shell} > ${shell}.completion || die
+		sysroot_try_run_prefixed "$(_bcachefs_bin)" completions ${shell} > ${shell}.completion || die
 	done
+}
+
+src_test() {
+	local RUSTFLAGS="${RUSTFLAGS} -C default-linker-libraries -C llvm-args=-hot-cold-split=true"
+	cargo_env emake check
 }
 
 src_install() {
 	into /
-	dosbin bcachefs
-
-	dosym bcachefs /sbin/fsck.bcachefs
-	dosym bcachefs /sbin/mkfs.bcachefs
-	dosym bcachefs /sbin/mount.bcachefs
+	dosbin "$(_bcachefs_bin)"
 
 	# Uses a crate-based implementation of FUSE, no dependency on sys-fs/fuse and unconditionally included.
-	dosym bcachefs /sbin/fsck.fuse.bcachefs
-	dosym bcachefs /sbin/mkfs.fuse.bcachefs
-	dosym bcachefs /sbin/mount.fuse.bcachefs
+	local tool fs
+	for tool in fsck mkfs mount; do
+		for fs in bcachefs fuse.bcachefs fuseblk.bcachefs; do
+			dosym bcachefs /sbin/${tool}.${fs}
+		done
+	done
 
-	newbashcomp bash.completion bcachefs
-	newfishcomp fish.completion bcachefs.fish
-	newzshcomp zsh.completion _bcachefs
+	[[ -s bash.completion ]] && newbashcomp bash.completion bcachefs
+	[[ -s fish.completion ]] && newfishcomp fish.completion bcachefs.fish
+	[[ -s zsh.completion ]] && newzshcomp zsh.completion _bcachefs
 
 	doman bcachefs.8
 
+	udev_dorules udev/64-bcachefs.rules
+
+	systemd_dounit bcachefs-wait-devices@.service
+	local generatordir="$(systemd_get_systemgeneratordir)"
+	dosym -r /sbin/bcachefs "${generatordir#"${EPREFIX}"}"/bcachefs-mount-generator
+
+	exeinto /usr/lib/dracut/modules.d/90bcachefs
+	doexe dracut/90bcachefs/module-setup.sh
+
 	use modules && linux-mod-r1_src_install
+}
+
+pkg_postinst() {
+	linux-mod-r1_pkg_postinst
+	udev_reload
+}
+
+pkg_postrm() {
+	udev_reload
 }
