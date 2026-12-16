@@ -13,8 +13,8 @@ if [[ ${QT6_BUILD_TYPE} == release ]]; then
 fi
 
 IUSE="
-	+X alsa +dbus eglfs +ffmpeg gstreamer opengl pipewire pulseaudio
-	qml +v4l vaapi vulkan wayland
+	+X alsa +dbus eglfs +ffmpeg gstreamer libcamera opengl pipewire
+	pulseaudio qml +v4l vaapi vulkan wayland
 "
 REQUIRED_USE="
 	|| ( ffmpeg gstreamer )
@@ -46,6 +46,7 @@ RDEPEND="
 			media-libs/gst-plugins-base:1.0[X?,egl,opengl,wayland?]
 		)
 	)
+	libcamera? ( media-libs/libcamera:= )
 	opengl? ( media-libs/libglvnd )
 	pipewire? (
 		~dev-qt/qtbase-${PV}:6[dbus=]
@@ -120,6 +121,7 @@ src_configure() {
 				$(qt_feature wayland gstreamer_gl_wayland)
 			")
 		")
+		$(qt_feature libcamera)
 		$(qt_feature pipewire)
 		$(usev pipewire $(qt_feature dbus pipewire_screencapture))
 		-DQT_FEATURE_pipewire_symbolloader=OFF
