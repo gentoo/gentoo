@@ -12,7 +12,7 @@
   </use>
 
   <upstream>
-    <remote-id type="github">evgeni/tp_smapi</remote-id>
+    <remote-id type="github">linux-thinkpad/tp_smapi</remote-id>
     <remote-id type="sourceforge">tpctl</remote-id>
   </upstream>
 
