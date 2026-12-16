@@ -29,6 +29,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/${PN}-0.2.0_p20261115-revision.patch"
 	"${FILESDIR}/${PN}-0.2.0_p20261115-plugin-runpath.patch"
+	"${FILESDIR}/${PN}-0.2.0_p20261115-io-abi.patch"
 )
 
 src_compile() {

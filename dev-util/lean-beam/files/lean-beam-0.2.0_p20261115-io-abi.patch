@@ -1,0 +1,134 @@
+Match the Lean 4.36 ABI. Drop the world argument.
+Recheck on version bumps. Upstream git still uses some as of 2026-12-17
+
+--- a/Beam/Native/control_dir.c
++++ b/Beam/Native/control_dir.c
+@@ -143,8 +143,7 @@
+ #endif
+
+ /* Lean's Windows symlinkMetadata follows links. Inspect the exact leaf's tag instead. */
+-LEAN_EXPORT lean_obj_res lean_beam_path_is_link(b_lean_obj_arg path, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_path_is_link(b_lean_obj_arg path) {
+   if (!valid_path(path)) return path_error(EINVAL, path);
+   int linked;
+ #if defined(_WIN32)
+@@ -171,8 +170,7 @@
+ }
+
+ /* Observation only: Windows ACLs are deliberately not approximated by POSIX execute bits. */
+-LEAN_EXPORT lean_obj_res lean_beam_file_execute_bits(b_lean_obj_arg path, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_file_execute_bits(b_lean_obj_arg path) {
+   if (!valid_path(path)) return path_error(EINVAL, path);
+ #if defined(_WIN32)
+   return lean_io_result_mk_ok(lean_box(0));
+@@ -186,8 +184,7 @@
+ #endif
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_observe_private_dir(b_lean_obj_arg path, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_observe_private_dir(b_lean_obj_arg path) {
+   if (!valid_path(path)) return path_error(EINVAL, path);
+ #if defined(_WIN32)
+   HANDLE handle;
+@@ -227,8 +224,7 @@
+ }
+
+ /* Set permissions in the creation syscall, never by reopening/chmodding a pathname. */
+-LEAN_EXPORT lean_obj_res lean_beam_create_private_dir(b_lean_obj_arg path, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_create_private_dir(b_lean_obj_arg path) {
+   if (!valid_path(path)) return path_error(EINVAL, path);
+ #if defined(_WIN32)
+   WCHAR *wide = NULL;
+--- a/Beam/Native/process_job.c
++++ b/Beam/Native/process_job.c
+@@ -27,8 +27,7 @@
+ #include <handleapi.h>
+ #include <processthreadsapi.h>
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_attach(uint32_t pid, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_attach(uint32_t pid) {
+   HANDLE job = CreateJobObjectW(NULL, NULL);
+   if (!job) return process_error("CreateJobObjectW", GetLastError());
+   JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {0};
+@@ -52,26 +51,24 @@
+   return lean_io_result_mk_ok(lean_box_usize((size_t)job));
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_close(size_t job, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_close(size_t job) {
+   if (job && !CloseHandle((HANDLE)job)) return process_error("CloseHandle(job)", GetLastError());
+   return lean_io_result_mk_ok(lean_box(0));
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_terminate_posix(uint32_t pid, lean_obj_arg world) {
++LEAN_EXPORT lean_obj_res lean_beam_process_job_terminate_posix(uint32_t pid) {
+   /* Windows uses Lean's original process handle, after the enclosing job has closed. */
+-  (void)pid; (void)world;
++  (void)pid;
+   return lean_io_result_mk_ok(lean_box(0));
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_poll_posix(uint32_t pid, lean_obj_arg world) {
++LEAN_EXPORT lean_obj_res lean_beam_process_job_poll_posix(uint32_t pid) {
+   /* Link stub for the POSIX-only call; Windows uses the original Lean Child handle. */
+-  (void)pid; (void)world;
++  (void)pid;
+   return process_error("POSIX-only child observation", ERROR_NOT_SUPPORTED);
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_parent_lost(lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_parent_lost(void) {
+   /* The parent's non-inheritable kill-on-close job owns any project/compiler descendants. */
+   ExitProcess(1);
+   return lean_io_result_mk_ok(lean_box(0));
+@@ -112,18 +109,17 @@
+ }
+ #endif
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_attach(uint32_t pid, lean_obj_arg world) {
+-  (void)pid; (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_attach(uint32_t pid) {
++  (void)pid;
+   return lean_io_result_mk_ok(lean_box_usize(0));
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_close(size_t job, lean_obj_arg world) {
+-  (void)job; (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_close(size_t job) {
++  (void)job;
+   return lean_io_result_mk_ok(lean_box(0));
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_terminate_posix(uint32_t pid, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_terminate_posix(uint32_t pid) {
+   if ((pid_t)pid <= 0)
+     return lean_io_result_mk_error(lean_decode_io_error(EINVAL, NULL));
+   /* The child may not have reached setsid yet. Kill its retained leader first, then any group
+@@ -142,8 +138,7 @@
+   return lean_io_result_mk_ok(lean_box(0));
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_poll_posix(uint32_t pid, lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_poll_posix(uint32_t pid) {
+   siginfo_t status = {0};
+   if (waitid(P_PID, (id_t)pid, &status, WEXITED | WNOHANG | WNOWAIT) != 0) {
+     if (errno == EINTR) return lean_io_result_mk_ok(lean_box(0));
+@@ -154,8 +149,7 @@
+   return lean_io_result_mk_ok(lean_box(status.si_pid ? 1 : 0));
+ }
+
+-LEAN_EXPORT lean_obj_res lean_beam_process_job_parent_lost(lean_obj_arg world) {
+-  (void)world;
++LEAN_EXPORT lean_obj_res lean_beam_process_job_parent_lost(void) {
+   pid_t self = getpid();
+   /* Direct/manual invocations must never signal the caller's shell or process group. */
+   if (getpgrp() == self && getsid(0) == self) kill(-self, SIGKILL);
