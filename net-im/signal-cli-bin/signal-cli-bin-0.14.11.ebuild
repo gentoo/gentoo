@@ -9,7 +9,6 @@ HOMEPAGE="https://github.com/AsamK/signal-cli"
 SRC_URI="
 	https://github.com/AsamK/signal-cli/releases/download/v${PV}/${MY_P}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/AsamK/signal-cli/raw/v${PV}/README.md -> ${P}.README.md
-	https://github.com/AsamK/signal-cli/raw/v${PV}/man/signal-cli.1.adoc -> ${P}.signal-cli.1.adoc
 "
 S="${WORKDIR}/${MY_P}"
 
@@ -21,23 +20,10 @@ DEPEND="
 	virtual/jre:25
 "
 RDEPEND="${DEPEND}"
-BDEPEND="
-	app-text/asciidoc
-"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-0.14.1-use-working-java-version.patch"
 )
-
-src_unpack() {
-	default
-	cp "${DISTDIR}/${P}.signal-cli.1.adoc" signal-cli.1.adoc || die
-}
-
-src_compile() {
-	default
-	a2x --no-xmllint --doctype manpage --format manpage "${WORKDIR}/signal-cli.1.adoc" || die
-}
 
 src_install() {
 	dodir /opt/signal-cli/{lib,bin}
@@ -47,11 +33,12 @@ src_install() {
 	dobin bin/signal-cli
 	dosym -r /opt/signal-cli/bin/signal-cli /usr/bin/signal-cli
 	newdoc "${DISTDIR}/${P}.README.md" README.md
-	doman "${WORKDIR}/signal-cli.1"
+	gunzip -r man/ || die
+	doman man/*/*
 }
 
 pkg_postinst() {
-	elog "Please read /usr/share/doc/${PF}/README.md.bz2"
-	elog "how to register signal-cli with the signal service and how to send"
-	elog "and receive messages"
+	elog "Please read the README in /usr/share/doc/${PF}/"
+	elog "re: how to register signal-cli with the signal service and"
+	elog "how to send and receive messages"
 }
