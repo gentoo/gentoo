@@ -1,0 +1,19 @@
+diff --git a/lean4-input.el b/lean4-input.el
+index fce884f..9987ff5 100644
+--- a/lean4-input.el
++++ b/lean4-input.el
+@@ -183,7 +183,13 @@ order for the change to take effect."
+                        (sexp :tag "Tweaking function"))))
+ 
+ (defcustom lean4-input-data-directory
+-  (expand-file-name "data/" (file-name-directory (or load-file-name (buffer-file-name))))
++  (let ((data-dir-here
++         (expand-file-name "data/"
++                           (file-name-directory
++                            (or load-file-name (buffer-file-name))))))
++    (cond
++     ((file-exists-p data-dir-here) data-dir-here)
++     (t "@SITEETC@")))
+   "Directory in which abbreviations.json resides."
+   :group 'lean4-input
+   :type 'directory)
