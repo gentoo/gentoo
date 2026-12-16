@@ -289,10 +289,6 @@ src_install() {
 
 	find "${ED}"/usr -name libiberty.a -delete || die
 
-	dodir /etc
-	touch "${ED}"/etc/gdbinit || die
-	keepdir /etc/gdbinit.d
-
 	use sim && use multitarget && strip-lto-bytecode
 
 	# Delete translations that conflict with binutils-libs. bug #528088
@@ -304,7 +300,7 @@ src_install() {
 	fi
 
 	# Don't install docs when building a cross-gdb
-	if [[ ${CTARGET} != ${CHOST} ]] ; then
+	if is_cross ; then
 		rm -rf "${ED}"/usr/share/{doc,info,locale} || die
 		local f
 		for f in "${ED}"/usr/share/man/*/* ; do
@@ -314,6 +310,10 @@ src_install() {
 		done
 		return 0
 	fi
+
+	dodir /etc
+	touch "${ED}"/etc/gdbinit || die
+	keepdir /etc/gdbinit.d
 
 	# Install it by hand for now:
 	# https://sourceware.org/ml/gdb-patches/2011-12/msg00915.html
