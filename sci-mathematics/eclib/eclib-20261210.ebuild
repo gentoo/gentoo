@@ -22,8 +22,6 @@ RDEPEND="sci-mathematics/pari:=
 	boost? ( dev-libs/boost:= )"
 DEPEND="${RDEPEND}"
 
-PATCHES=( "${FILESDIR}/${P}-testfix.patch" )
-
 src_configure() {
 	econf \
 		$(usex minimal --disable-allprogs "" "" "") \
