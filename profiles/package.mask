@@ -433,6 +433,7 @@ dev-cpp/eigen:3/5.0
 >=xfce-base/xfconf-4.21
 >=xfce-base/xfwl4-4.21
 >=xfce-base/xfwm4-4.21
+>=xfce-extra/xfdashboard-1.89.0
 
 # John Helmert III <ajak@gentoo.org> (2025-03-02)
 # Doesn't seem to cleanly load, see:
