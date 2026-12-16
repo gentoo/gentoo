@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit readme.gentoo-r1 shell-completion systemd
+inherit optfeature readme.gentoo-r1 shell-completion systemd
 
 DESCRIPTION="A black hole for Internet advertisements"
 HOMEPAGE="https://pi-hole.net/"
@@ -24,6 +24,7 @@ DEPEND="acct-group/pihole
 RDEPEND="${DEPEND}
 	>=net-dns/pihole-ftl-6.9
 	>=net-dns/pihole-web-6.6
+	app-misc/jq
 	net-dns/bind
 	net-misc/curl
 	sys-apps/iproute2
@@ -56,6 +57,18 @@ src_install() {
 	rm "${ED}"/usr/share/${PN}/Templates/*.sh || die
 	doexe Scripts/*.sh Templates/*.sh
 	newins - .core_version <<< "CORE_VERSION=v${PV}"
+
+	# Replace unsupported scripts with a stub
+	newexe - unsupported.sh <<-'EOF'
+		#!/bin/sh
+		echo "${0##*/}: not supported"
+		exit 1
+		EOF
+	local f
+	for f in piholeCheckout uninstall update updatecheck; do
+		rm -f "${ED}"/usr/share/${PN}/${f}.sh || die
+		dosym unsupported.sh /usr/share/${PN}/${f}.sh
+	done
 
 	insinto /usr/share/${PN}/database_migration
 	doins -r Scripts/database_migration/gravity
@@ -100,4 +113,5 @@ pkg_postinst() {
 		&& mv "${T}/versions" "${EROOT}/var/lib/pihole/" \
 		|| ewarn "Failed to update versions file"
 	readme.gentoo_print_elog
+	optfeature "hardware check (used for debugging)" sys-apps/lshw
 }
