@@ -65,6 +65,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-4.20.0-libdir.patch
 	"${FILESDIR}"/${PN}-6.0.0-no-hardened.patch
 	"${FILESDIR}"/${P}-fix-clang-build.patch
+	"${FILESDIR}"/${PN}-6.0.1-libcxx-clang-build-fix.patch
 )
 
 pkg_pretend() {
