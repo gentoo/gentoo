@@ -48,6 +48,17 @@ BDEPEND="
 CHECKREQS_DISK_BUILD="12G"
 CHECKREQS_DISK_USR="4G"
 
+# Placeholder libraries used for cross-platform builds come from empty.c
+# The lean linker --gc-sections drops .GCC.command.line from these libraries
+# https://github.com/leanprover/lean4/blob/v4.36.0/src/stdlib.make.in#L117-L126
+# https://github.com/leanprover/lean4/blob/v4.36.0/src/stdlib.make.in#L161-L164
+
+QA_FLAGS_IGNORED=(
+	usr/lib/lean/libInit_shared.so
+	usr/lib/lean/libleanshared_1.so
+	usr/lib/lean/libleanshared_2.so
+)
+
 STAGE_PATCHES=(
 	"${FILESDIR}/${P}-system-mimalloc.patch"
 	"${FILESDIR}/${P}-stage-offline.patch"
@@ -55,6 +66,7 @@ STAGE_PATCHES=(
 )
 PATCHES=(
 	"${FILESDIR}/${P}-offline.patch"
+	"${FILESDIR}/${P}-stage0-args.patch"
 	"${STAGE_PATCHES[@]}"
 	"${FILESDIR}/${P}-checkers.patch"
 	"${FILESDIR}/${P}-paranoid-mimalloc.patch"
@@ -85,6 +97,7 @@ src_configure() {
 		-DUSE_MIMALLOC=ON
 		-DPARANOID_MIMALLOC_DIR="${WORKDIR}/mimalloc-${MIMALLOC_PV}"
 		-DSTRIP_BINARIES=OFF
+		-DSTAGE0_STRIP_BINARIES=OFF
 		-DINSTALL_LICENSE=OFF
 
 		-DSTAGE0_LEAN_PLATFORM_TARGET="${CHOST}"

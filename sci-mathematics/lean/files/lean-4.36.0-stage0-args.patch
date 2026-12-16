@@ -1,0 +1,32 @@
+Bootstrap stage builds only C and C++ and has no install. Filter unused
+settings from its copy of the full CMake arguments.
+
+https://bugs.gentoo.org/988672
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -63,11 +63,23 @@
+ if(NOT STAGE1_PREV_STAGE)
++  set(STAGE0_PLATFORM_ARGS "${PLATFORM_ARGS}")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_ASM-ATT_FLAGS_")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_ASM_FLAGS_")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_EDIT_COMMAND=")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_Fortran_FLAGS_")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_GENTOO_BUILD=")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_INSTALL_DOCDIR=")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_INSTALL_INFODIR=")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_INSTALL_LIBDIR=")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_INSTALL_MANDIR=")
++  list(FILTER STAGE0_PLATFORM_ARGS EXCLUDE REGEX "^-DCMAKE_POLICY_DEFAULT_CMP0094=")
++
+   ExternalProject_Add(
+     stage0
+     SOURCE_DIR "${LEAN_SOURCE_DIR}/stage0"
+     SOURCE_SUBDIR src
+     BINARY_DIR stage0
+     # do not rebuild stage0 when git hash changes; it's not from this commit anyway
+     # (however, CI will override this as we need to embed the githash into the stage 1 library built
+     # by stage 0)
+-    CMAKE_ARGS -DSTAGE=0 -DUSE_GITHASH=OFF ${PLATFORM_ARGS} ${STAGE0_ARGS}
++    CMAKE_ARGS -DSTAGE=0 -DUSE_GITHASH=OFF ${STAGE0_PLATFORM_ARGS} ${STAGE0_ARGS}
+     BUILD_ALWAYS
