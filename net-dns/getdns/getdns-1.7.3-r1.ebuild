@@ -14,7 +14,7 @@ S="${WORKDIR}/${_SRCURI_P}"
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="amd64 ~x86"
 IUSE="doc +getdns-query +getdns-server-mon gnutls +idn libev libevent libuv minimal static-libs stubby test +unbound"
 
 # https://bugs.gentoo.org/661760
