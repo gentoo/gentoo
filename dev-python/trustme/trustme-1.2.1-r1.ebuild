@@ -18,7 +18,9 @@ LICENSE="|| ( Apache-2.0 MIT )"
 SLOT="0"
 KEYWORDS="amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86 ~x64-macos ~x64-solaris"
 
+# cryptography-51: https://github.com/python-trio/trustme/issues/733
 RDEPEND="
+	<dev-python/cryptography-51[${PYTHON_USEDEP}]
 	>=dev-python/cryptography-3.1[${PYTHON_USEDEP}]
 	>=dev-python/idna-2.0[${PYTHON_USEDEP}]
 "
