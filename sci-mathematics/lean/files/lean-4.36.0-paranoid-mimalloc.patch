@@ -31,7 +31,7 @@ Build a private mimalloc with MI_SECURE=3 for leanchecker-paranoid.
 +    add_custom_target(
 +      leanchecker-paranoid ALL
 +      WORKING_DIRECTORY ${LEAN_SOURCE_DIR}
-+      DEPENDS leanchecker mimalloc_paranoid initialize_minimal
++      DEPENDS leanchecker leanrt mimalloc_paranoid initialize_minimal
 +      COMMAND $(MAKE) -f ${CMAKE_BINARY_DIR}/stdlib.make leanchecker-paranoid
 +      VERBATIM
 +    )
@@ -48,7 +48,7 @@ Build a private mimalloc with MI_SECURE=3 for leanchecker-paranoid.
 -# Stripped because static linking makes it two orders of magnitude larger than the other binaries
 -# and it neither runs the interpreter nor exports anything.
 -$(OUTBIN)/leanchecker-paranoid$(EXE): $(OUTARC)/libLeanChecker.a $(OUTARC)/libmimalloc_paranoid.a $(OUTARC)/libinitialize_minimal.a
-+$(OUTBIN)/leanchecker-paranoid$(EXE): $(OUTARC)/libLeanChecker.a ${CMAKE_BINARY_DIR}/lib/temp/paranoid/libmimalloc.a $(OUTARC)/libinitialize_minimal.a
++$(OUTBIN)/leanchecker-paranoid$(EXE): $(OUTARC)/libLeanChecker.a ${CMAKE_BINARY_DIR}/lib/temp/paranoid/libmimalloc.a $(OUTARC)/libinitialize_minimal.a $(OUTARC)/libleanrt.a
  	$(link-preamble)
  	$(LEANC_SH) $< ${LEANCHECKER_PARANOID_LINKER_FLAGS_MAKE} ${LEANC_OPTS} -o $@
 -	"${CMAKE_STRIP}" $@
