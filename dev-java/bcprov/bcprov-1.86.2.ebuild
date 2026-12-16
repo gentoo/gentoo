@@ -72,6 +72,7 @@ src_test() {
 	JAVA_TEST_EXTRA_ARGS="-Dtest.java.version.prefix=$(java-config -g PROVIDES_VERSION)"
 	JAVA_TEST_EXTRA_ARGS+=" -Dbc.test.data.home=${S}/bc-test-data"
 	JAVA_TEST_EXTRA_ARGS+=" -Xmx${CHECKREQS_MEMORY}"
+	JAVA_TEST_EXTRA_ARGS+=" -Dorg.bouncycastle.bks.enable_v1=true"
 	JAVA_TEST_GENTOO_CLASSPATH="junit-4"
 
 	einfo "Testing \"core\""
