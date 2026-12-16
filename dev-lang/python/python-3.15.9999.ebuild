@@ -405,6 +405,7 @@ src_configure() {
 		$(use_with debug assertions)
 		$(use_enable pgo optimizations)
 		$(use_with readline readline "$(usex libedit editline readline)")
+		$(use_with ssl ssl-default-suites openssl)
 		$(use_with tail-call-interp)
 		$(use_with valgrind)
 	)
