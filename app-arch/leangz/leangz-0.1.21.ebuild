@@ -101,6 +101,11 @@ DEPEND="app-arch/zstd:="
 RDEPEND="${DEPEND}"
 BDEPEND="virtual/pkgconfig"
 
+QA_FLAGS_IGNORED=(
+	"usr/bin/leangz"
+	"usr/bin/leantar"
+)
+
 src_configure() {
 	export ZSTD_SYS_USE_PKG_CONFIG=1
 	cargo_src_configure
