@@ -37,6 +37,8 @@ KEYWORDS="~amd64"
 DEPEND="dev-libs/mimalloc:="
 RDEPEND="${DEPEND}"
 
+QA_FLAGS_IGNORED="usr/bin/con-ron"
+
 src_configure() {
 	# Override to use the system mimalloc.
 	cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
