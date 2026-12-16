@@ -27,6 +27,7 @@ SLOT="0/17"
 BDEPEND="
 	>=dev-qt/qttools-6.6:6[linguist]
 	>=dev-util/lxqt-build-tools-2.4.0
+	<dev-util/lxqt-build-tools-2.5.0
 	virtual/pkgconfig
 "
 DEPEND="
