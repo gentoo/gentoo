@@ -21,10 +21,9 @@ SLOT="0"
 
 COMMON_DEPENDS="
 	>=media-video/obs-studio-33
-"
-DEPEND="${COMMON_DEPENDS}
-	>=media-video/wireplumber-0.5.3
-"
-RDEPEND="${COMMON_DEPENDS}
 	media-video/pipewire:=[sound-server]
+"
+DEPEND="${COMMON_DEPENDS}"
+RDEPEND="${COMMON_DEPENDS}
+	>=media-video/wireplumber-0.5.3
 "
