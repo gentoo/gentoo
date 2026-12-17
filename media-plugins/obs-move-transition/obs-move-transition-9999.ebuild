@@ -20,11 +20,14 @@ LICENSE="GPL-2"
 SLOT="0"
 
 DEPEND="
-	>=media-video/obs-studio-31.1
+	>=media-video/obs-studio-33
 "
 RDEPEND="${DEPEND}"
 
-src_prepare() {
-	sed -i '/-Werror$/d' cmake/linux/compilerconfig.cmake || die
-	cmake_src_prepare
+src_install() {
+	cmake_src_install
+
+	# Upstream installs both the legacy and the OBS 33 layout, removing the
+	# legacy plugin prevents a warning during load.
+	rm -r "${ED}"/usr/$(get_libdir)/obs-plugins "${ED}"/usr/share/obs/obs-plugins || die
 }
