@@ -20,7 +20,7 @@ LICENSE="GPL-2"
 SLOT="0"
 
 COMMON_DEPENDS="
-	>=media-video/obs-studio-30.2.0
+	>=media-video/obs-studio-33
 "
 DEPEND="${COMMON_DEPENDS}
 	>=media-video/wireplumber-0.5.3
