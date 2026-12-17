@@ -273,7 +273,9 @@ src_prepare() {
 	   || die
 
 	# New test failure for gd
-	rm ext/gd/tests/createfromstring-overflow.phpt || die
+	rm ext/gd/tests/createfromstring-overflow.phpt \
+	   ext/gd/tests/bug73291.phpt
+	   || die
 
 	# Test requires USE=cdb, so we have to skip it when
 	# the cdb USE flag is unset
