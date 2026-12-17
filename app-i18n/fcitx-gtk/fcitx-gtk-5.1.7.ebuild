@@ -35,6 +35,11 @@ BDEPEND="
 	kde-frameworks/extra-cmake-modules:0
 "
 
+PATCHES=(
+	# https://github.com/fcitx/fcitx5-gtk/commit/6e36a75c3537da5f9e96e42b5d046e430c3184b5
+	"${FILESDIR}"/${PN}-5.1.7-include-cstdlib.patch
+)
+
 src_configure() {
 	local mycmakeargs=(
 		-DENABLE_GTK2_IM_MODULE=$(usex gtk2)

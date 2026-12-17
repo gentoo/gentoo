@@ -1,0 +1,20 @@
+https://github.com/fcitx/fcitx5-gtk/commit/6e36a75c3537da5f9e96e42b5d046e430c3184b5
+
+From 6e36a75c3537da5f9e96e42b5d046e430c3184b5 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Rin=20Cat=20=28=E9=88=B4=E7=8C=AB=29?= <rincat@rincat.dev>
+Date: Fri, 11 Dec 2026 01:53:29 +0900
+Subject: [PATCH] fix: include std::free in header
+
+New LLVM report error: no member named 'free' in namespace 'std';
+
+Signed-off-by: Rin Cat (鈴猫) <rincat@rincat.dev>
+--- a/gtk3/utils.h
++++ b/gtk3/utils.h
+@@ -9,6 +9,7 @@
+ 
+ #include "fcitxflags.h"
+ #include <cairo.h>
++#include <cstdlib>
+ #include <glib-object.h>
+ #include <memory>
+ #include <utility>
