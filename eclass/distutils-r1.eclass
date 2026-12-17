@@ -887,8 +887,8 @@ _distutils-r1_get_backend() {
 	)
 	local pyproject_backend=${build_backend}
 	if [[ ${expected_backend} != ${build_backend} ]]; then
-		# special-case deprecated backends
 		case ${build_backend} in
+			# deprecated backends
 			flit.buildapi)
 				build_backend=flit_core.buildapi
 				deprecated=1
@@ -909,6 +909,27 @@ _distutils-r1_get_backend() {
 				build_backend=uv_build
 				deprecated=1
 				;;
+			# map python-sbom wrappers to actual backends
+			# (we do not need SBOM)
+			# https://github.com/tox-dev/python-sbom/blob/main/python-sbom-backend/src/python_sbom_backend/_backend.py
+			python_sbom_backend:flit)
+				build_backend=flit_core.buildapi;;
+			python_sbom_backend:hatchling)
+				build_backend=hatchling.build;;
+			python_sbom_backend:maturin)
+				build_backend=maturin;;
+			python_sbom_backend:mesonpy)
+				build_backend=mesonpy;;
+			python_sbom_backend:pdm)
+				build_backend=pdm.backend;;
+			python_sbom_backend:poetry)
+				build_backend=poetry.core.masonry.api;;
+			python_sbom_backend:scikit_build)
+				build_backend=scikit_build_core.build;;
+			python_sbom_backend:setuptools)
+				build_backend=setuptools.build_meta;;
+			python_sbom_backend:uv)
+				build_backend=uv_build;;
 		esac
 	fi
 
