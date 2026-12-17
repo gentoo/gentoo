@@ -1,0 +1,15 @@
+Remove K&R style function definition
+
+--- a/src/bindresvport.c	2026-12-16 01:23:40.259956308 -0600
++++ b/src/bindresvport.c	2026-12-16 01:23:40.266611922 -0600
+@@ -57,9 +57,7 @@
+  * Bind a socket to a privileged IP port
+  */
+ int
+-bindresvport(sd, sin)
+-        int sd;
+-        struct sockaddr_in *sin;
++bindresvport(int sd, struct sockaddr_in *sin)
+ {
+         return bindresvport_sa(sd, (struct sockaddr *)sin);
+ }
