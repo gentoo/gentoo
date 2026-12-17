@@ -900,7 +900,7 @@ _distutils-r1_get_backend() {
 				;;
 			*)
 				eerror "DISTUTILS_UPSTREAM_PEP517 does not match pyproject.toml!"
-				eerror "  DISTUTILS_UPSTREAM_PEP517=${DISTUTILS_USE_PEP517}"
+				eerror "  DISTUTILS_UPSTREAM_PEP517=${DISTUTILS_UPSTREAM_PEP517:-${DISTUTILS_USE_PEP517}}"
 				eerror "  implies backend: ${expected_backend}"
 				eerror "   pyproject.toml: ${build_backend}"
 				die "DISTUTILS_USE_PEP517 value incorrect"
