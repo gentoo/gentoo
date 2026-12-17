@@ -20,15 +20,7 @@ depend() {
     provide dns
 }
 
-checkconfig() {
-    if ! ${command} -f test >/dev/null; then
-        eerror "checkconfig failed (${command} -f test)"
-        return 1
-    fi
-}
-
 start_pre() {
-    checkconfig || return
     if [ -x "${PI_HOLE_SCRIPT_DIR}/pihole-FTL-prestart.sh" ]; then
         "${PI_HOLE_SCRIPT_DIR}/pihole-FTL-prestart.sh"
     fi
