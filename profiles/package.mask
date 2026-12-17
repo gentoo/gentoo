@@ -36,6 +36,13 @@
 
 #--- END OF EXAMPLES ---
 
+# Michał Górny <mgorny@gentoo.org> (2026-12-17)
+# The new version introduces a dependency on a vibe-coded
+# dev-python/turbohtml package which poses serious concerns.  Let's mask
+# the new version while we determine the course forward (which may
+# involve last riting Jupyter entirely).
+>=dev-python/nbconvert-7.18.0
+
 # Michał Górny <mgorny@gentoo.org> (2026-12-14)
 # Fails tests.  Last release in 2024.  No revdeps.
 # Removal on 2027-01-13.  Bug #978339.
