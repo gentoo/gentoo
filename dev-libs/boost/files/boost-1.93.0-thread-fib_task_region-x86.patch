@@ -1,0 +1,21 @@
+Every task_region() without an executor creates its own basic_thread_pool
+with hardware_concurrency()+1 threads, and fib_task_region nests them
+recursively.  On many-core machines this creates >2000 threads, which
+exhausts the 32-bit address space with default 8 MiB stacks:
+
+  mmap2(NULL, 8392704, ..., MAP_STACK, -1, 0) = -1 ENOMEM
+  terminate called without an active exception
+
+Skip the test on 32-bit x86 by reusing the example's existing stub main().
+
+--- a/libs/thread/example/fib_task_region.cpp
++++ b/libs/thread/example/fib_task_region.cpp
+@@ -14,7 +14,7 @@
+ #include <boost/thread/experimental/task_region.hpp>
+ #include <iostream>
+ 
+-#if ! defined BOOST_NO_CXX11_RANGE_BASED_FOR &&  ! defined BOOST_NO_CXX11_LAMBDAS
++#if ! defined BOOST_NO_CXX11_RANGE_BASED_FOR &&  ! defined BOOST_NO_CXX11_LAMBDAS && ! defined __i386__
+ 
+ int fib_task_region(int n)
+ {

@@ -1,0 +1,30 @@
+test_multithreaded() randomly spawns or joins std::async threads for one
+second without bounding the number of live threads.  On 32-bit x86 with
+default 8 MiB stacks, the random walk regularly exceeds ~400 live threads,
+exhausting the address space (~50% of runs):
+
+  terminate called after throwing an instance of 'std::system_error'
+    what():  Resource temporarily unavailable
+
+Cap the number of outstanding futures at 2 * N.
+
+--- a/libs/leaf/test/so_dll_test.cpp
++++ b/libs/leaf/test/so_dll_test.cpp
+@@ -166,7 +166,7 @@
+         }
+         cv.notify_all();
+         for (auto start = std::chrono::steady_clock::now(); std::chrono::steady_clock::now() - start < std::chrono::seconds(1); )
+-            if ((std::rand() % 2) == 0 || futures.empty())
++            if (futures.empty() || (futures.size() < 2 * N && (std::rand() % 2) == 0))
+                 futures.push_back(std::async(std::launch::async, test_function));
+             else
+             {
+@@ -202,7 +202,7 @@
+         }
+         cv.notify_all();
+         for (auto start = std::chrono::steady_clock::now(); std::chrono::steady_clock::now() - start < std::chrono::seconds(1); )
+-            if ((std::rand() % 2) == 0 || futures.empty())
++            if (futures.empty() || (futures.size() < 2 * N && (std::rand() % 2) == 0))
+                 futures.push_back(std::async(std::launch::async, test_function));
+             else
+             {

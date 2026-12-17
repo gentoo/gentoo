@@ -1,0 +1,270 @@
+Fixes compilation of <boost/decimal.hpp> on 32-bit x86 with AVX2 enabled
+(e.g. -m32 -march=x86-64-v3): u256.hpp uses __m256i, but on __i386__ only
+<emmintrin.h> is included.
+
+https://github.com/boostorg/decimal/commit/030ee4a385600aff43e308d3fdceb455f369d3b3
+
+From: Shen-Ta Hsieh <ibmibmibm.tw@gmail.com>
+Date: Wed, 4 Nov 2026 14:04:06 +0800
+Subject: [PATCH] Compare and combine u256 words without AVX2
+
+- With AVX2, u256 ==, !=, <, <=, | and & loaded both operands into
+  vector registers. The less than path also read words back after a
+  movemask, which made decimal128 arithmetic slower than the scalar
+  code.
+- Use the scalar code for every target. The ARM paths of | and & do
+  not change.
+--- a/boost/decimal/detail/u256.hpp
++++ b/boost/decimal/detail/u256.hpp
+@@ -145,71 +145,20 @@
+ 
+ } // namespace impl
+ 
+-#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(__AVX2__)
+-
+-BOOST_DECIMAL_CUDA_CONSTEXPR bool operator==(const u256& lhs, const u256& rhs) noexcept
+-{
+-    // Start comp from low word since they will most likely be filled
+-    if (BOOST_DECIMAL_IS_CONSTANT_EVALUATED(lhs))
+-    {
+-        return impl::basic_equality_impl(lhs, rhs);
+-    }
+-    else
+-    {
+-        __m256i a = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(lhs.bytes));
+-        __m256i b = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(rhs.bytes));
+-
+-        __m256i cmp = _mm256_cmpeq_epi64(a, b);
+-
+-        const int mask = _mm256_movemask_epi8(cmp);
+-
+-        return mask == -1;
+-    }
+-}
+-
+-#else
+-
+ BOOST_DECIMAL_CUDA_CONSTEXPR bool operator==(const u256& lhs, const u256& rhs) noexcept
+ {
+     return impl::basic_equality_impl(lhs, rhs);
+ }
+ 
+-#endif
+-
+ //=====================================
+ // Inequality Operators
+ //=====================================
+ 
+-#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(__AVX2__)
+-
+-BOOST_DECIMAL_CUDA_CONSTEXPR bool operator!=(const u256& lhs, const u256& rhs) noexcept
+-{
+-    if (BOOST_DECIMAL_IS_CONSTANT_EVALUATED(lhs))
+-    {
+-        return impl::basic_inequality_impl(lhs, rhs);
+-    }
+-    else
+-    {
+-        __m256i a = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(lhs.bytes));
+-        __m256i b = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(rhs.bytes));
+-
+-        __m256i cmp = _mm256_cmpeq_epi64(a, b);
+-
+-        const int mask = _mm256_movemask_epi8(cmp);
+-
+-        return mask != -1;
+-    }
+-}
+-
+-#else
+-
+ BOOST_DECIMAL_CUDA_CONSTEXPR bool operator!=(const u256& lhs, const u256& rhs) noexcept
+ {
+     return impl::basic_inequality_impl(lhs, rhs);
+ }
+ 
+-#endif // !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(__AVX2__)
+-
+ //=====================================
+ // Less Than Operator
+ //=====================================
+@@ -236,52 +185,11 @@
+ 
+ } // namespace impl
+ 
+-#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(__AVX2__)
+-
+-BOOST_DECIMAL_CUDA_CONSTEXPR bool operator<(const u256& lhs, const u256& rhs) noexcept
+-{
+-    if (BOOST_DECIMAL_IS_CONSTANT_EVALUATED(lhs))
+-    {
+-        return impl::basic_lt_impl(lhs, rhs);
+-    }
+-    else
+-    {
+-        __m256i lhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&lhs));
+-        __m256i rhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&rhs));
+-
+-        __m256i eq_mask = _mm256_cmpeq_epi64(lhs_vec, rhs_vec);
+-        const auto eq_bits {static_cast<std::uint32_t>(_mm256_movemask_pd(_mm256_castsi256_pd(eq_mask)))};
+-
+-        if ((eq_bits & 0x8) == 0)
+-        {
+-            return lhs[3] < rhs[3];
+-        }
+-        else if ((eq_bits & 0x4) == 0)
+-        {
+-            return lhs[2] < rhs[2];
+-        }
+-        else if ((eq_bits & 0x2) == 0)
+-        {
+-            return lhs[1] < rhs[1];
+-        }
+-        else if ((eq_bits & 0x1) == 0)
+-        {
+-            return lhs[0] < rhs[0];
+-        }
+-
+-        return false;
+-    }
+-}
+-
+-#else
+-
+ BOOST_DECIMAL_CUDA_CONSTEXPR bool operator<(const u256& lhs, const u256& rhs) noexcept
+ {
+     return impl::basic_lt_impl(lhs, rhs);
+ }
+ 
+-#endif
+-
+ BOOST_DECIMAL_CUDA_CONSTEXPR bool operator<(const u256& lhs, const int128::uint128_t& rhs) noexcept
+ {
+     return lhs[3] == 0U && lhs[2] == 0U && int128::uint128_t{lhs[1], lhs[0]} < rhs;
+@@ -315,56 +223,11 @@
+ 
+ } // namespace impl
+ 
+-#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(__AVX2__)
+-
+-BOOST_DECIMAL_CUDA_CONSTEXPR bool operator<=(const u256& lhs, const u256& rhs) noexcept
+-{
+-    if (BOOST_DECIMAL_IS_CONSTANT_EVALUATED(lhs))
+-    {
+-        return impl::basic_le_impl(lhs, rhs);
+-    }
+-    else
+-    {
+-        __m256i lhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&lhs));
+-        __m256i rhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&rhs));
+-
+-        // Compare all elements for equality
+-        __m256i eq_mask = _mm256_cmpeq_epi64(lhs_vec, rhs_vec);
+-        const auto eq_bits {static_cast<std::uint32_t>(_mm256_movemask_pd(_mm256_castsi256_pd(eq_mask)))};
+-
+-        // Check each position from most significant to least significant
+-        if ((eq_bits & 0x8) == 0)
+-        {
+-            return (rhs[3] > lhs[3]);
+-        }
+-        else if ((eq_bits & 0x4) == 0)
+-        {
+-            return (rhs[2] > lhs[2]);
+-        }
+-        else if ((eq_bits & 0x2) == 0)
+-        {
+-            return (rhs[1] > lhs[1]);
+-        }
+-        else if ((eq_bits & 0x1) == 0)
+-        {
+-            return (rhs[0] > lhs[0]);
+-        }
+-        else
+-        {
+-            return true;
+-        }
+-    }
+-}
+-
+-#else
+-
+ BOOST_DECIMAL_CUDA_CONSTEXPR bool operator<=(const u256& lhs, const u256& rhs) noexcept
+ {
+     return impl::basic_le_impl(lhs, rhs);
+ }
+ 
+-#endif
+-
+ BOOST_DECIMAL_CUDA_CONSTEXPR bool operator<=(const u256& lhs, const std::uint64_t rhs) noexcept
+ {
+     return lhs[3] == 0 && lhs[2] == 0 && lhs[1] == 0 && lhs[0] <= rhs;
+@@ -519,33 +382,7 @@
+ 
+ } // namespace impl
+ 
+-#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(__AVX2__)
+-
+-BOOST_DECIMAL_CUDA_CONSTEXPR u256 operator|(const u256& lhs, const u256& rhs) noexcept
+-{
+-    if (BOOST_DECIMAL_IS_CONSTANT_EVALUATED(lhs))
+-    {
+-        return impl::basic_or_impl(lhs, rhs);
+-    }
+-    else
+-    {
+-        u256 result;
+-
+-        // Load 256 bits from each operand into AVX2 registers
+-        __m256i lhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&lhs));
+-        __m256i rhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&rhs));
+-
+-        // Perform the bitwise OR operation
+-        __m256i result_vec = _mm256_or_si256(lhs_vec, rhs_vec);
+-
+-        // Store the result back to memory
+-        _mm256_storeu_si256(reinterpret_cast<__m256i*>(&result), result_vec);
+-
+-        return result;
+-    }
+-}
+-
+-#elif !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(BOOST_DECIMAL_HAS_ARM_INTRINSICS)
++#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(BOOST_DECIMAL_HAS_ARM_INTRINSICS)
+ 
+ BOOST_DECIMAL_CUDA_CONSTEXPR u256 operator|(const u256& lhs, const u256& rhs) noexcept
+ {
+@@ -610,33 +447,7 @@
+ 
+ } // namespace impl
+ 
+-#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(__AVX2__)
+-
+-BOOST_DECIMAL_CUDA_CONSTEXPR u256 operator&(const u256& lhs, const u256& rhs) noexcept
+-{
+-    if (BOOST_DECIMAL_IS_CONSTANT_EVALUATED(lhs))
+-    {
+-        return impl::basic_and_impl(lhs, rhs);
+-    }
+-    else
+-    {
+-        u256 result;
+-
+-        // Load 256 bits from each operand into AVX2 registers
+-        __m256i lhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&lhs));
+-        __m256i rhs_vec = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(&rhs));
+-
+-        // Perform the bitwise AND operation
+-        __m256i result_vec = _mm256_and_si256(lhs_vec, rhs_vec);
+-
+-        // Store the result back to memory
+-        _mm256_storeu_si256(reinterpret_cast<__m256i*>(&result), result_vec);
+-
+-        return result;
+-    }
+-}
+-
+-#elif !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(BOOST_DECIMAL_HAS_ARM_INTRINSICS)
++#if !defined(BOOST_DECIMAL_NO_CONSTEVAL_DETECTION) && defined(BOOST_DECIMAL_HAS_ARM_INTRINSICS)
+ 
+ BOOST_DECIMAL_CUDA_CONSTEXPR u256 operator&(const u256& lhs, const u256& rhs) noexcept
+ {
