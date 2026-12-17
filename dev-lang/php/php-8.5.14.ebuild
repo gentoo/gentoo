@@ -274,7 +274,7 @@ src_prepare() {
 
 	# New test failure for gd
 	rm ext/gd/tests/createfromstring-overflow.phpt \
-	   ext/gd/tests/bug73291.phpt
+	   ext/gd/tests/bug73291.phpt \
 	   || die
 
 	# Test requires USE=cdb, so we have to skip it when
