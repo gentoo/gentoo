@@ -12,7 +12,7 @@ S="${WORKDIR}/pi-hole-${PV}"
 
 LICENSE="EUPL-1.2"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="cron"
 
 DEPEND="acct-group/pihole
