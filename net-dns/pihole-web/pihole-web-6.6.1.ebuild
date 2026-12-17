@@ -10,7 +10,7 @@ S="${WORKDIR}/web-${PV}"
 
 LICENSE="EUPL-1.2 MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="~amd64 ~arm64 ~x86"
 
 RDEPEND="acct-group/pihole
 	acct-user/pihole
