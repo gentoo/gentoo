@@ -1,17 +1,20 @@
 certificate version 0.1
-pusher Jakov Smolić <jsmolic@gentoo.org> 1797503817 +0100
-pushee git+ssh://git.gentoo.org/repo/gentoo.git
-nonce 1797503817-2f01235be385dee02abfa4f57151f45514fcd251
+pusher xgqt@gentoo.org 1797504671 +0100
+pushee git.gentoo.org:repo/gentoo.git
+nonce 1797504671-b4cb243a76928e1592cc084c38240df08233dde0
 
-8150d75e625b568a50e6cdce8a508a58893b2e4e c092b3d7c61b4c3d1f0dabf6aab3ac3f46eb4dc6 refs/heads/master
+c092b3d7c61b4c3d1f0dabf6aab3ac3f46eb4dc6 99e7936de1b920e7bf117e70d864ca73f0a15ae8 refs/heads/master
 -----BEGIN PGP SIGNATURE-----
 
-iQFHBAABCAAxFiEETIe+OYJfI8dg0sA4gileHvrjII8FAmsju0kTHGpzbW9saWNA
-Z2VudG9vLm9yZwAKCRCCKV4e+uMgjzjVCACYp3EQ4gcTD0kJJmKzBFwtg0Yhnq8r
-QUgx36Zyw1VUfQ0TjMv9wko4m9RDL4q28GmJXr/F+FexY9c//mgepMDOpI/6IsRl
-+kphSHHFdxChJ0vx2iCGn9o7ZNojpQnyqC7NEKVhQYDekx924RXlTyJ/BbgQOPOy
-z+1gp60yuPW6pSGyty6g6Twv4e1sdjRYfn7cIMvIEv5J2qR5MBa6GyZbBsLCvjx6
-jDEEi40G2YKp77q8FfW+aPdU3ey5SoDnF1Xa3OzSers9vjxq74nj9iBqdPK5XAXZ
-sZrqTBRIgVaUOUDY8vksIYDviWAB9jvhRnn/CYTwg9mvSSDcQNfAIj6M
-=ez7D
+iQHABAABCgCqFiEE4PFI8SeUY7+5RtMeAxyf5lvtcUoFAmsjvp8bFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25z
+Lm9wZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRFMEYxNDhGMTI3OTQ2M0JGQjk0NkQz
+MUUwMzFDOUZFNjVCRUQ3MTRBEBx4Z3F0QGdlbnRvby5vcmcACgkQAxyf5lvtcUqH
+IwgAq4SmM8pPP/31P/8aMEFOWQmdaqwwSXZc8g0p4mgqjVRYwik1XrDNjf/ICN4o
+o18RTOH/6PUcpe5O9FV91PemJ/s50t48W6R2tHdGDkXbBTqBJJih/eNEJ+V3jCEL
+ABVWehbUA5YA5Clg7ySX4eLJ6u5xNgxUvZfzPshrTyZPIiafvrK7OHI9I52BY7cg
+TAIWY401OQb889Pr5/0AXnQ+Epuwuh6vbbGQ5VyqOAVNbSUxbPtR1VhTVW2rdH0g
+WQCDEx5uFDcMsuLLoDR+ylSDfnj+zXSiD96FyF+OOAwZVhIWZmcCMxH9aRdyJ5/D
+NOFftTcF+kqtDYvvnGadp/mqvw==
+=fy8S
 -----END PGP SIGNATURE-----
