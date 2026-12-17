@@ -1,4 +1,4 @@
-# Copyright 2021-2025 Gentoo Authors
+# Copyright 2021-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -13,20 +13,19 @@ if [[ "${PV}" == *9999 ]] ; then
 else
 	SRC_URI="https://codeberg.org/jbruchon/jdupes/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 	S="${WORKDIR}"/${PN}
-	KEYWORDS="~amd64"
+	KEYWORDS="~amd64 ~arm64 ~riscv"
 fi
 LICENSE="MIT"
 SLOT="0"
 
 # Please keep a careful eye on the minimum libjoycode version! (Just pick
 # latest released at the time if necessary.)
-DEPEND=">=dev-libs/libjodycode-4.0.1"
+DEPEND=">=dev-libs/libjodycode-4.2"
 RDEPEND="${DEPEND}"
 
 IUSE="+dedupe hardened"
 
-# missing test.sh script
-# https://github.com/jbruchon/jdupes/issues/191
+# tests exists, but are empty (dropped by upstream)
 RESTRICT="test"
 
 src_prepare() {
