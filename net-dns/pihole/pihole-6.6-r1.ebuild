@@ -112,6 +112,8 @@ pkg_postinst() {
 		&& chown pihole:pihole "${T}/versions" \
 		&& mv "${T}/versions" "${EROOT}/var/lib/pihole/" \
 		|| ewarn "Failed to update versions file"
+
 	readme.gentoo_print_elog
+
 	optfeature "hardware check (used for debugging)" sys-apps/lshw
 }
