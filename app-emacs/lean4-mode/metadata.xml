@@ -7,12 +7,12 @@
     <name>Gentoo GNU Emacs project</name>
   </maintainer>
   <longdescription>
-    Provides a major mode for the Lean 3 programming language.
-    Provides highlighting, diagnostics, goal visualization and many other
-    useful features for Lean users.
+    This package extends GNU Emacs by providing a major mode for editing
+    code written in version 4 of the programming language and theorem prover
+    Lean.
   </longdescription>
   <upstream>
-    <bugs-to>https://github.com/leanprover/lean-mode/issues</bugs-to>
-    <remote-id type="github">leanprover/lean-mode</remote-id>
+    <bugs-to>https://github.com/leanprover-community/lean4-mode/issues/</bugs-to>
+    <remote-id type="github">leanprover-community/lean4-mode</remote-id>
   </upstream>
 </pkgmetadata>
