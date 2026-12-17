@@ -15,7 +15,7 @@ SRC_URI="https://download.enlightenment.org/rel/apps/edi/${P}.tar.xz"
 
 LICENSE="GPL-2 GPL-3 LGPL-2.1-with-linking-exception"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="amd64 ~x86"
 IUSE="clang"
 
 RDEPEND="|| ( dev-libs/efl[X] dev-libs/efl[wayland] )
