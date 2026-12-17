@@ -43,7 +43,7 @@ SRC_URI="https://github.com/pytorch/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="cuda cusparselt distributed fbgemm flash gloo kineto memefficient
+IUSE="cuda cusparselt debug distributed fbgemm flash gloo kineto memefficient
 	mimalloc mkl mpi nccl nnpack +numpy onednn openblas opencl openmp qnnpack
 	rocm xnnpack"
 RESTRICT="test"
@@ -291,6 +291,7 @@ src_configure() {
 python_compile() {
 	local -x BUILD_TEST=OFF
 	local -x CMAKE_BUILD_DIR="${BUILD_DIR}"
+	local CMAKE_BUILD_TYPE=$(usex debug Debug Release)
 	local -x MAX_JOBS=$(makeopts_jobs)
 	local -x PYTORCH_BUILD_VERSION=${PV}
 	local -x PYTORCH_BUILD_NUMBER=0
