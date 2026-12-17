@@ -812,6 +812,13 @@ cargo_env() {
 	[[ ${#LD_A[@]} -gt 1 ]] && local CARGO_TARGET_"${TRIPLE}"_RUSTFLAGS+="$(printf -- ' -C link-arg=%s' "${LD_A[@]:1}")"
 	local CARGO_TARGET_"${TRIPLE}"_RUSTFLAGS+=" ${RUSTFLAGS}"
 
+	# Define the linker for native binaries (e.g. build_scripts_build), for which RUSTFLAGS are not passed.
+	# rust_abi() defaults to CHOST when no argument is provided (e.g. when CBUILD is unset).
+	local CARGO_HOST_TRIPLE=$(rust_abi "${CBUILD}")
+	local HOST_TRIPLE=${CARGO_HOST_TRIPLE//-/_}
+	local HOST_TRIPLE=${HOST_TRIPLE^^}
+	local -x CARGO_TARGET_"${HOST_TRIPLE}"_LINKER="${HOST_CC}"
+
 	(
 		# These variables will override the above, even if empty, so unset them
 		# locally. Do this in a subshell so that they remain set afterwards.
