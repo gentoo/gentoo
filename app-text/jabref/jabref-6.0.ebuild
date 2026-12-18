@@ -18,7 +18,7 @@ DESCRIPTION="Graphical Java application for managing BibTeX and biblatex (.bib) 
 HOMEPAGE="https://www.jabref.org/ https://github.com/JabRef/jabref"
 SRC_URI="
 	https://github.com/JabRef/jabref/archive/v${PV}.tar.gz -> ${P}.tar.gz
-	https://dev.gentoo.org/~arthurzam/distfiles/app-text/${PN}/${P}-gradle-deps.tar.xz
+	https://distfiles.gentoo.org/pub/dev/arthurzam@gentoo.org/app-text/${PN}/${P}-gradle-deps.tar.xz
 	https://github.com/JabRef/abbrv.jabref.org/archive/${VER_ABBRV}.tar.gz -> ${P}-abbrv.tar.gz
 	https://github.com/citation-style-language/locales/archive/${VER_LOCALES}.tar.gz -> ${P}-locales.tar.gz
 	https://github.com/JabRef/ltwa/archive/${VER_LTWA}.tar.gz -> ${P}-ltwa.tar.gz
