@@ -25,12 +25,11 @@ RDEPEND="
 "
 # tests/test_pymediainfo.py::MediaInfoURLTest::test_parse_url requires libmediainfo with curl support
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 	test? (
 		media-libs/libmediainfo[curl]
 	)
 "
 
-distutils_enable_sphinx docs dev-python/alabaster dev-python/myst-parser
+distutils_enable_sphinx docs dev-python/furo dev-python/myst-parser
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
