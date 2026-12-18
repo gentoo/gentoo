@@ -1,0 +1,10 @@
+--- pi-hole-6.6/advanced/Templates/pihole.cron
++++ pi-hole-6.6/advanced/Templates/pihole.cron
+@@ -22,7 +21,0 @@
+-
+-# Pi-hole: Grab remote and local version every 24 hours.
+-#          Runs as the unprivileged "pihole" user (like updateGravity above) so
+-#          that root never writes into the pihole-owned /etc/pihole directory.
+-#          See GHSA-xch2-4qxw-g5vj.
+-59 17  * * *   pihole    PATH="$PATH:/usr/sbin:/usr/bin/" pihole updatechecker
+-@reboot pihole    PATH="$PATH:/usr/sbin:/usr/bin/" pihole updatechecker reboot

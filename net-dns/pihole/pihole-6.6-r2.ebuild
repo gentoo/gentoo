@@ -30,6 +30,8 @@ RDEPEND="${DEPEND}
 	sys-apps/iproute2
 	sys-apps/util-linux[caps]"
 
+PATCHES=( "${FILESDIR}/${PN}-6.6-cron.patch" )
+
 src_prepare() {
 	# Adjust paths throughout to be more in line with the FHS
 	find -type f -exec sed -E -i \
