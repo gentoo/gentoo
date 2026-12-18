@@ -34,6 +34,7 @@ RDEPEND="
 BDEPEND="
 	>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
 	test? (
+		dev-python/botocore[${PYTHON_USEDEP}]
 		dev-python/defusedxml[${PYTHON_USEDEP}]
 	)
 "
