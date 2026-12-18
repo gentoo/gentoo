@@ -22,7 +22,7 @@ else
 fi
 
 LICENSE="
-	ISC GPL-3+ LGPL-2.1+ MIT ZLIB
+	GPL-3+ LGPL-2.1+ MIT ZLIB
 	examples? ( 0BSD )
 "
 SLOT="1"

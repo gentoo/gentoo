@@ -7,8 +7,8 @@ inherit toolchain-funcs
 
 MY_PN=${PN%-*}
 MY_P=${MY_PN}-${PV}
-DESCRIPTION="Jolly Good Fork of ProSystem"
-HOMEPAGE="https://gitlab.com/jgemu/prosystem"
+DESCRIPTION="Jolly Good Sega Game Systems Emulator"
+HOMEPAGE="https://gitlab.com/jgemu/cega"
 if [[ "${PV}" == *9999 ]] ; then
 	inherit git-r3
 	EGIT_REPO_URI="https://gitlab.com/jgemu/${MY_PN}.git"
@@ -18,11 +18,14 @@ else
 	KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~ppc64 ~x86"
 fi
 
-LICENSE="BSD GPL-2+"
+LICENSE="BSD MIT ZLIB"
 SLOT="1"
+IUSE="chdr"
 
 DEPEND="
-	<media-libs/jg-2.0.0
+	>=media-libs/jg-2.0.0
+	media-libs/speexdsp
+	chdr? ( media-libs/libchdr:= )
 "
 RDEPEND="
 	${DEPEND}
@@ -32,14 +35,29 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+src_configure() {
+	local makeopts=(
+		PREFIX="${EPREFIX}"/usr
+		ENABLE_CHDR=$(usex chdr 1 0)
+	)
+	export MY_MAKEOPTS="${makeopts[@]}"
+}
+
 src_compile() {
-	emake CC="$(tc-getCC)" PKG_CONFIG="$(tc-getPKG_CONFIG)"
+	local mymakeargs=(
+		CC="$(tc-getCC)"
+		PKG_CONFIG="$(tc-getPKG_CONFIG)"
+		${MY_MAKEOPTS}
+	)
+	emake "${mymakeargs[@]}"
 }
 
 src_install() {
-	emake install \
-		DESTDIR="${D}" \
-		PREFIX="${EPREFIX}"/usr \
-		DOCDIR="${EPREFIX}"/usr/share/doc/${PF} \
+	local mymakeargs=(
+		DESTDIR="${D}"
+		DOCDIR="${EPREFIX}"/usr/share/doc/${PF}
 		LIBDIR="${EPREFIX}/usr/$(get_libdir)"
+		${MY_MAKEOPTS}
+	)
+	emake install "${mymakeargs[@]}"
 }
