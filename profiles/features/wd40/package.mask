@@ -144,6 +144,7 @@ dev-python/liblore
 dev-python/logfury
 dev-python/narwhals
 dev-python/progressbar2
+dev-python/pudb
 dev-python/pydevd
 dev-python/pykwalify
 dev-python/pymongo
@@ -162,6 +163,7 @@ dev-python/sybil
 dev-python/testfixtures
 dev-python/trakit
 dev-python/untangle
+dev-python/urwid-readline
 dev-python/uv-build
 dev-python/vcsgraph
 dev-python/zmq-anyio
