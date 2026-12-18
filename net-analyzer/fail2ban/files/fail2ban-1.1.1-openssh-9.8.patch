@@ -1,0 +1,21 @@
+Stripped-down version of fail2ban-1.1.0-openssh-9.8.patch, partially
+merged upstream.
+
+Adapted for fail2ban-1.1.1 by Lothar Serra Mari <mail@serra.me> using
+upstream's Debian patch.
+
+---
+ config/filter.d/sshd.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/config/filter.d/sshd.conf
++++ b/config/filter.d/sshd.conf
+@@ -126,7 +126,7 @@ ignoreregex =
+ 
+ maxlines = 1
+ 
+-journalmatch = _SYSTEMD_UNIT=sshd.service + _COMM=sshd + _COMM=sshd-session
++journalmatch = _SYSTEMD_UNIT=ssh.service + _COMM=sshd + _COMM=sshd-session
+ 
+ # DEV Notes:
+ #

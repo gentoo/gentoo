@@ -1,0 +1,16 @@
+Upstream enforces systemd through paths-debian.conf, which
+breaks OpenRC - without this, the default "auto" setting takes
+over.
+
+--- a/config/paths-debian.conf	2026-12-04 13:52:49.237521433 +0100
++++ b/config/paths-debian.conf	2026-12-04 13:53:32.312584243 +0100
+@@ -12,9 +12,6 @@
+ banaction = nftables
+ banaction_allports = nftables[type=allports]
+ 
+-sshd_backend = systemd
+-postfix_backend = systemd
+-
+ syslog_mail = /var/log/mail.log
+ 
+ # control the `mail.warn` setting, see `/etc/rsyslog.d/50-default.conf` (if commented `mail.*` wins).
