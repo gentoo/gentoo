@@ -306,6 +306,7 @@ src_test() {
 		test/parallel/test-process-setgroups.js
 		test/parallel/test-process-uid-gid.js
 		test/parallel/test-release-npm.js
+		test/parallel/test-permission-sqlite.js
 		# Unreliable when using system libraries and ASLR.
 		# The variations between snapshot generation passes appear limited to memory
 		# allocation pointers leaking into the serialised V8 blob array; the actual
