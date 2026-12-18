@@ -380,6 +380,9 @@ src_prepare() {
 
 	# bug 983491
 	rm sapi/cli/tests/gh14189.phpt || die
+
+	# fixed upstream but not backported
+	rm ext/soap/tests/bugs/bug62900.phpt || die
 }
 
 src_configure() {
