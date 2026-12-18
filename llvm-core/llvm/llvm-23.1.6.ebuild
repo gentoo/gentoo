@@ -66,6 +66,7 @@ PDEPEND="
 
 LLVM_COMPONENTS=( llvm cmake libc mlir/utils/pygments third-party utils/docs )
 LLVM_MANPAGES=1
+LLVM_PATCHSET=23.1.6
 LLVM_USE_TARGETS=provide
 llvm.org_set_globals
 
