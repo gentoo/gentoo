@@ -17,11 +17,11 @@ if [[ ${PV} == "9999" ]]; then
 	inherit git-r3
 else
 	RESHADE_COMMIT="696b14cd6006ae9ca174e6164450619ace043283"
-	LIBLIFTOFF_COMMIT="0.5.0" # Upstream points at this release.
+	LIBLIFTOFF_COMMIT="47b903e6a0c018852ff327ececba2e9ad8c62c37"
 	VKROOTS_COMMIT="20733b938267dcac60f6ac105dbb757f9cc8df9c"
 	SRC_URI="
 		https://github.com/ValveSoftware/${PN}/archive/refs/tags/${MY_PV}.tar.gz -> ${P}.tar.gz
-		https://gitlab.freedesktop.org/emersion/libliftoff/-/releases/v${LIBLIFTOFF_COMMIT}/downloads/libliftoff-${LIBLIFTOFF_COMMIT}.tar.gz
+		https://gitlab.freedesktop.org/matte-schwartz/libliftoff/-/archive/${LIBLIFTOFF_COMMIT}/libliftoff-${LIBLIFTOFF_COMMIT}.tar.bz2
 		https://github.com/Joshua-Ashton/reshade/archive/${RESHADE_COMMIT}.tar.gz -> reshade-${RESHADE_COMMIT}.tar.gz
 		https://github.com/Joshua-Ashton/vkroots/archive/${VKROOTS_COMMIT}.tar.gz -> vkroots-${VKROOTS_COMMIT}.tar.gz
 	"
