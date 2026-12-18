@@ -1,9 +1,9 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 MY_PN=xdot.py
 EGIT_REPO_URI="https://github.com/jrfonseca/${MY_PN}"
@@ -31,15 +31,19 @@ DEPEND="
 	dev-python/pycairo[${PYTHON_USEDEP}]
 	dev-python/pygobject:3[${PYTHON_USEDEP}]
 	media-gfx/graphviz
-	test? ( x11-libs/gtk+:3[X] )
 "
 RDEPEND="${DEPEND}"
+BDEPEND="
+	test? (
+		gnome-base/librsvg
+		x11-libs/gtk+:3[X]
+	)
+"
 
-run_test() {
-	cd tests && "${EPYTHON}" ../test.py *.dot graphs/*.gv
-	return "${?}"
-}
+EPYTEST_PLUGINS=()
+EPYTEST_XDIST=1
+distutils_enable_tests pytest
 
 python_test() {
-	virtx run_test
+	virtx epytest
 }
