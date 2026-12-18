@@ -1,0 +1,24 @@
+--- a/setup.py	2026-12-17 21:09:11.404118847 +0100
++++ b/setup.py	2026-12-17 21:15:03.417934932 +0100
+@@ -26,20 +26,12 @@
+         "marisa_trie",
+         sources=["src/*.pyx"],
+         language="c++",
++        libraries=["marisa"],
+         include_dirs=[str(MARISA_INCLUDE_DIR)],
+     ),
+ ]
+ 
+ setup(
+-    libraries=[
+-        (
+-            "libmarisa-trie",
+-            {
+-                "sources": MARISA_FILES,
+-                "include_dirs": [str(MARISA_SOURCE_DIR), str(MARISA_INCLUDE_DIR)],
+-            },
+-        )
+-    ],
+     ext_modules=cythonize(
+         extensions,
+         language_level="3",
