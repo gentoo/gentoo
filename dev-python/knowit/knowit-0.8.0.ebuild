@@ -24,10 +24,12 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 # https://github.com/ratoaq2/knowit/blob/d7135a4797440838bca94e76326fc9d4019d8f9a/README.md?plain=1#L224
+# pymediainfo-8 changed API
 RDEPEND="
 	>=dev-python/babelfish-0.6.1[${PYTHON_USEDEP}]
 	>=dev-python/enzyme-0.5.2[${PYTHON_USEDEP}]
 	>=dev-python/trakit-0.2.2[${PYTHON_USEDEP}]
+	<dev-python/pymediainfo-8[${PYTHON_USEDEP}]
 	>=dev-python/pymediainfo-7.0.1[${PYTHON_USEDEP}]
 	>=dev-python/pyyaml-6.0[${PYTHON_USEDEP}]
 	|| (
