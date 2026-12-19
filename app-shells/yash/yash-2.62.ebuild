@@ -2,6 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI="8"
+
 PLOCALES="en ja"
 
 inherit flag-o-matic plocale toolchain-funcs
