@@ -3,14 +3,14 @@
 
 EAPI=8
 
-EGIT_COMMIT="61082a6d523bb729ae1e775a0c3c74bdee576c27"
+JAR_OBJECTID="20079a472e74225dc17f924ae69eb7710b372f58"
 README_GENTOO_SUFFIX="-r1"
 
 inherit readme.gentoo-r1 java-pkg-2 systemd
 
 DESCRIPTION="The official server for the sandbox video game"
 HOMEPAGE="https://www.minecraft.net/"
-SRC_URI="https://piston-data.mojang.com/v1/objects/${EGIT_COMMIT}/server.jar -> ${P}.jar"
+SRC_URI="https://piston-data.mojang.com/v1/objects/${JAR_OBJECTID}/server.jar -> ${P}.jar"
 S="${WORKDIR}"
 
 LICENSE="Mojang"
