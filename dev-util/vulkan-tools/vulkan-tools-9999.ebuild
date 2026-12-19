@@ -5,7 +5,7 @@ EAPI=8
 
 MY_PN=Vulkan-Tools
 PYTHON_COMPAT=( python3_{11..14} )
-inherit cmake-multilib python-any-r1
+inherit cmake-multilib python-any-r1 xdg
 
 if [[ ${PV} == *9999* ]]; then
 	EGIT_REPO_URI="https://github.com/KhronosGroup/${MY_PN}.git"
@@ -75,6 +75,7 @@ multilib_src_configure() {
 }
 
 pkg_postinst() {
+	xdg_pkg_postinst
 	if use cube; then
 		einfo "As of version 1.4.304.0, the window system for 'vkcube' and 'vkcubepp'"
 		einfo "can be selected at runtime using the '--wsi' runtime argument."
