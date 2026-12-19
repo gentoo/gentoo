@@ -33,7 +33,7 @@ RDEPEND="
 	net-misc/curl:=
 "
 BDEPEND="
-	>=dev-lang/go-1.26.11
+	>=dev-lang/go-1.26.12
 "
 
 PATCHES=(
