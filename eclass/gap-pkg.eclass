@@ -19,23 +19,28 @@
 # of the recommended layout. The prepare, configure, and compile phases
 # do however try to support packages having a real build system.
 #
-# GAP itself has four "required" packages that are packaged separately,
-# making dependencies between them somewhat weird. The four required
-# packages are,
+# GAP itself has several "required" packages, all packaged separately,
+# that create circular dependencies. The original four required packages
+# are,
 #
 #   * dev-gap/gapdoc
 #   * dev-gap/primgrp
 #   * dev-gap/smallgrp
 #   * dev-gap/transgrp
 #
-# Those four packages will have only sci-mathematics/gap added to
-# RDEPEND. All other packages will have the four required packages above
-# added to RDEPEND in addition to sci-mathematics/gap. In theory it
-# would be better to list all dependencies explicitly rather than
-# grouping together the "required" four, but this is how upstream GAP
-# works, and is what all GAP packages expect; for example, most test
-# suites fail without the required packages but make no attempt to load
-# them.
+# and as of gap-4.17.0, there's also
+#
+#   * dev-gap/perfgrp
+#
+# Those five "required" packages will have only sci-mathematics/gap
+# added to RDEPEND. All other (non-required) packages will have the four
+# or five required packages added to RDEPEND in addition to
+# sci-mathematics/gap. In theory it would be better to list all
+# dependencies explicitly rather than grouping together the "required"
+# ones, but this is how upstream GAP works, and is what all GAP packages
+# expect; for example, most test suites fail without the required
+# packages but make no attempt to load them. (Upstream is working on
+# this, but it isn't a priority in their normal use case.)
 #
 # If you need a version constraint on sci-mathematics/gap, you'll have
 # to specify it yourself. Compiled packages will likely need
@@ -58,13 +63,13 @@ inherit estack
 HOMEPAGE="https://www.gap-system.org/packages/#${PN}"
 
 # _GAP_PKG_IS_REQUIRED is an internal variable that indicates whether or
-# not $PN is one of the four "required" GAP packages that are always
-# loaded, even when GAP is started with the "-A" flag. We treat this
-# four somewhat differently since they are implicit dependencies of
-# everything else in the GAP ecosystem.
+# not $PN is one of the four or five "required" packages that are always
+# loaded, even when GAP is started with the "-A" flag. We treat these
+# differently because they are implicit dependencies of everything else
+# in the GAP ecosystem.
 _GAP_PKG_IS_REQUIRED=no
 case ${CATEGORY}/${PN} in
-	 dev-gap/gapdoc|dev-gap/smallgrp|dev-gap/primgrp|dev-gap/transgrp)
+	 dev-gap/gapdoc|dev-gap/perfgrp|dev-gap/primgrp|dev-gap/smallgrp|dev-gap/transgrp)
 		_GAP_PKG_IS_REQUIRED=yes
 		;;
 	 *)
@@ -79,14 +84,15 @@ esac
 # in RDEPEND when gap-pkg_enable_tests is called.
 _GAP_PKG_RDEPEND="sci-mathematics/gap"
 
-# The four "required" packages depend only on GAP itself, while every
-# other package depends (also) on the four required ones.
+# The "required" packages depend only on GAP itself, while every other
+# package depends (additionally) on the four or five required ones.
 if [[ "${_GAP_PKG_IS_REQUIRED}" = "no" ]]; then
 	_GAP_PKG_RDEPEND+="
 		dev-gap/gapdoc
 		dev-gap/smallgrp
 		dev-gap/primgrp
-		dev-gap/transgrp"
+		dev-gap/transgrp
+		|| ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp )"
 fi
 RDEPEND="${_GAP_PKG_RDEPEND}"
 
@@ -194,11 +200,11 @@ gap-pkg_src_test() {
 	[[ -f PackageInfo.g ]] || return
 
 	# We would prefer --bare to -A so that we can test (say) primgrp
-	# after installing only gapdoc and not smallgrp or transgrp. But,
+	# after installing only gapdoc and not smallgrp or transgrp. But
 	# that would cause problems for basically every non-required
-	# package, because they usually don't explicitly load the four
-	# "required" packages in their test suites. So we use -A unless
-	# this is one of the chosen four.
+	# package, because they don't consistently load the "required"
+	# packages in their test suites. For the best of both worlds, we use
+	# -A unless this is one of the required packages.
 	local bareflag="--bare"
 	if [[ "${_GAP_PKG_IS_REQUIRED}" = "no" ]]; then
 		bareflag="-A"
