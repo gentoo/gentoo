@@ -28,7 +28,7 @@ if [[ ${PV} == *9999* ]]; then
 	EGIT_REPO_URI="https://github.com/OSGeo/grass.git"
 else
 	MY_P="${P/_rc/RC}"
-	SRC_URI="https://grass.osgeo.org/${MY_PM}/source/${MY_P}.tar.gz"
+	SRC_URI="https://github.com/OSGeo/grass/releases/download/${PV}/${P}.tar.gz"
 	if [[ ${PV} != *_rc* ]] ; then
 		KEYWORDS="~amd64 ~ppc ~x86"
 	fi
@@ -47,37 +47,24 @@ RDEPEND="
 	${PYTHON_DEPS}
 	>=app-admin/eselect-1.2
 	$(python_gen_cond_dep '
-		dev-python/numpy[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1.0.4[${PYTHON_USEDEP}]
 		dev-python/ply[${PYTHON_USEDEP}]
 		dev-python/python-dateutil[${PYTHON_USEDEP}]
+		dev-python/termcolor[${PYTHON_USEDEP}]
 	')
-	sci-libs/gdal:=
+	>=sci-libs/gdal-3.7:=
 	sys-libs/gdbm:=
 	sys-libs/ncurses:=
-	sci-libs/proj:=
+	>=sci-libs/proj-9:=
 	virtual/zlib:=
 	media-libs/libglvnd
 	media-libs/glu
-	blas? (
-		|| (
-			virtual/cblas[eselect-ldso(+)]
-			virtual/cblas[flexiblas(-)]
-		)
-		|| (
-			virtual/blas[eselect-ldso(+)]
-			virtual/blas[flexiblas(-)]
-		)
-	)
+	blas? ( sci-libs/openblas:= )
 	bzip2? ( app-arch/bzip2:= )
 	fftw? ( sci-libs/fftw:3.0= )
 	geos? ( sci-libs/geos:= )
-	lapack? (
-		|| (
-			virtual/lapack[eselect-ldso(+)]
-			virtual/lapack[flexiblas(-)]
-		)
-	)
-	mysql? ( dev-db/mysql-connector-c:= )
+	lapack? ( sci-libs/openblas:= )
+	mysql? ( dev-db/mariadb-connector-c:= )
 	netcdf? ( sci-libs/netcdf:= )
 	odbc? ( dev-db/unixODBC )
 	opencl? ( virtual/opencl )
@@ -94,7 +81,7 @@ RDEPEND="
 		$(python_gen_cond_dep '
 			>=dev-python/matplotlib-1.2[wxwidgets,${PYTHON_USEDEP}]
 			dev-python/pillow[${PYTHON_USEDEP}]
-			>=dev-python/wxpython-4.1:4.0[${PYTHON_USEDEP}]
+			>=dev-python/wxpython-4.2:4.0[${PYTHON_USEDEP}]
 		')
 		x11-libs/cairo[X]
 		x11-libs/libICE
@@ -121,28 +108,6 @@ pkg_pretend() {
 
 pkg_setup() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
-
-	if use lapack && has_version "virtual/lapack[eselect-ldso(+)]"; then
-		local mylapack=$(eselect lapack show)
-		if [[ -z "${mylapack/.*reference.*/}" ]] && \
-			[[ -z "${mylapack/.*atlas.*/}" ]]; then
-			ewarn "You need to set lapack to atlas or reference. Do:"
-			ewarn "   eselect lapack set <impl>"
-			ewarn "where <impl> is atlas, threaded-atlas or reference"
-			die "setup failed"
-		fi
-	fi
-
-	if use blas && has_version "virtual/blas[eselect-ldso(+)]"; then
-		local myblas=$(eselect blas show)
-		if [[ -z "${myblas/.*reference.*/}" ]] && \
-			[[ -z "${myblas/.*atlas.*/}" ]]; then
-			ewarn "You need to set blas to atlas or reference. Do:"
-			ewarn "   eselect blas set <impl>"
-			ewarn "where <impl> is atlas, threaded-atlas or reference"
-			die "setup failed"
-		fi
-	fi
 
 	python-single-r1_pkg_setup
 }
@@ -194,14 +159,23 @@ src_configure() {
 		-DWITH_LIBLAS=OFF
 		-DWITH_LARGEFILES=$(usex lfs)
 		-DWITH_DOCS=$(usex doc)
+		-DWITH_DOCS_SITE=OFF
 		-DWITH_GUI=$(usex X)
 		-DWITH_FHS=OFF
+		-DCBLAS_PREFER_PKGCONFIG=ON
+		-DLAPACKE_PREFER_PKGCONFIG=ON
+		-DCBLAS_PKGCONFIG=openblas
+		-DLAPACKE_PKGCONFIG=openblas
 	)
 
 	cmake_src_configure
 }
 
 src_install() {
+	# Install phase fails if file owner doesn't match process user. GRASS
+	# allows to skip this check. See bug #974737.
+	export GRASS_SKIP_MAPSET_OWNER_CHECK=1
+
 	cmake_src_install
 
 	pushd "${ED}"/usr/$(get_libdir)/${MY_PM} >/dev/null || die
