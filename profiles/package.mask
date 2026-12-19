@@ -114,11 +114,6 @@ dev-gap/hap
 dev-gap/hapcryst
 dev-gap/polymaking
 
-# Andreas Sturmlechner <asturm@gentoo.org> (2026-11-24)
-# Dead upstream. KDE-bug: https://bugs.kde.org/show_bug.cgi?id=508169
-# Removal on 2026-12-15.
-kde-misc/kio-gdrive
-
 # Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-11-20)
 # Unused sec-keys.
 # Removal on 2026-12-20.
