@@ -1,0 +1,44 @@
+From 61bd9df09c3da182f3d73cbff8e6479292ab7687 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C5=82=20G=C3=B3rny?= <mgorny@gentoo.org>
+Date: Tue, 18 Aug 2026 15:05:44 +0200
+Subject: [PATCH] Use PEP 621 metadata to fix building with flit-core >=5
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Michał Górny <mgorny@gentoo.org>
+Co-authored-by: Seth Larson <sethmichaellarson@gmail.com>
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -2,13 +2,14 @@
+ requires = ["flit_core >=2"]
+ build-backend = "flit_core.buildapi"
+ 
+-[tool.flit.metadata]
+-module = "socksio"
+-author = "Seth Michael Larson"
+-author-email = "sethmichaellarson@gmail.com"
+-home-page = "https://github.com/sethmlarson/socksio"
+-requires-python=">=3.6"
+-description-file="README.md"
++[project]
++name = "socksio"
++authors = [
++    { name = "Seth Michael Larson", email = "sethmichaellarson@gmail.com" },
++]
++readme = "README.md"
++requires-python = ">=3.6"
++dynamic = ["version", "description"]
+ classifiers = [
+     "License :: OSI Approved :: MIT License",
+     "Programming Language :: Python :: 3.6",
+@@ -20,6 +21,9 @@ classifiers = [
+     "Topic :: Internet :: Proxy Servers",
+ ]
+ 
++[project.urls]
++Homepage = "https://github.com/sethmlarson/socksio"
++
+ [tool.isort]
+ combine_as_imports = true
+ force_grid_wrap = 0

@@ -18,16 +18,17 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 
-BDEPEND="
-	<dev-python/flit-core-4[${PYTHON_USEDEP}]
-"
-
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 src_prepare() {
-	# remove coverage args for tests
-	rm pytest.ini || die
+	local PATCHES=(
+		# https://github.com/sethmlarson/socksio/pull/66
+		"${FILESDIR}/${P}-flit-core-4.patch"
+	)
 
 	distutils-r1_src_prepare
+
+	# remove coverage args for tests
+	rm pytest.ini || die
 }
