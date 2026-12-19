@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>hi@nodecode.ai</email>
+		<name>Thomas de Vos</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<longdescription>
+		Nodecode is an AI coding agent that runs as a living Common Lisp image, with a terminal interface, channels, cells and configurable model providers.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/nodecode-ai/nodecode/issues</bugs-to>
+		<changelog>https://github.com/nodecode-ai/nodecode/releases</changelog>
+		<doc>https://nodecode.ai/docs</doc>
+		<remote-id type="github">nodecode-ai/nodecode</remote-id>
+	</upstream>
+</pkgmetadata>
