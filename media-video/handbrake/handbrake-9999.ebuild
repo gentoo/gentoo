@@ -35,10 +35,10 @@ declare -A BUNDLED=(
 	# See bug #829595 and #922828
 	[ffmpeg]="https://ffmpeg.org/releases/ffmpeg-9.1.tar.bz2;"
 	# Patched in an incompatible way
-	[x265]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
-	[x265_8bit]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
-	[x265_10bit]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
-	[x265_12bit]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
+	[x265]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
+	[x265_8bit]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
+	[x265_10bit]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
+	[x265_12bit]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
 )
 
 bundle_src_uri() {
