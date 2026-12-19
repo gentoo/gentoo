@@ -45,6 +45,7 @@ BDEPEND="test? (
 	media-gfx/graphviz[gts]
 	dev-python/networkx[${PYTHON_USEDEP}]
 )"
+QA_FLAGS_IGNORED="usr/lib.*/python.*/site-packages/rustworkx/rustworkx\.abi3\.so"
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
