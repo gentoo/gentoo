@@ -35,13 +35,13 @@ DEPEND=">=x11-libs/motif-2.3:0
 		media-libs/tiff:= )"
 RDEPEND="${DEPEND}"
 
-PATCHES=( "${FILESDIR}"/${PN}-fix-server-port-auth.patch )
-
 src_prepare() {
 	eapply_user
 
 	# fix script location (bug #407185)
 	eapply  "${FILESDIR}"/${PN}-2.2.6-scripts.diff
+
+	eapply  "${FILESDIR}"/${PN}-fix-server-port-auth.patch
 
 	eautoreconf
 }
