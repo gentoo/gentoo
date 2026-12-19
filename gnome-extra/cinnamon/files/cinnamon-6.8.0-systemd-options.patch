@@ -1,0 +1,77 @@
+From aa99192dc58513c05afba1961902388ce7d3b805 Mon Sep 17 00:00:00 2001
+From: Sparky Bluefang <sparky@bluefang-logic.com>
+Date: Sun, 13 Dec 2026 02:53:28 -0500
+Subject: [PATCH] Unify systemduserunitdir handling across projects. * Move the
+ systemd dependency behind a feature option. * Fall back to systemduserunitdir
+ option if systemd is disabled. * Don't install the units if systemd is
+ disabled and systemduserunitdir is blank.
+
+---
+ meson.build                       | 10 +++++++---
+ meson_options.txt                 | 10 +++++++++-
+ src/background/daemon/meson.build | 14 ++++++++------
+ 3 files changed, 24 insertions(+), 10 deletions(-)
+
+diff --git a/meson.build b/meson.build
+index be61db0f21..0ca47fe30a 100644
+--- a/meson.build
++++ b/meson.build
+@@ -23,11 +23,15 @@ po_dir = join_paths(meson.project_source_root(), 'po')
+ 
+ dbus = dependency('dbus-1')
+ servicedir = dbus.get_variable(pkgconfig: 'session_bus_services_dir', pkgconfig_define: ['datadir', datadir])
+-systemd = dependency('systemd', required: false)
++
++systemd = dependency('systemd', version: '>= 242', required: get_option('systemd'))
+ if systemd.found()
+-    systemduserunitdir = systemd.get_variable(pkgconfig: 'systemduserunitdir')
++  systemduserunitdir = systemd.get_variable(
++    pkgconfig: 'systemduserunitdir',
++    pkgconfig_define: ['prefix', get_option('prefix')]
++  )
+ else
+-    systemduserunitdir = join_paths(prefix, 'lib', 'systemd', 'user')
++  systemduserunitdir = get_option('systemduserunitdir')
+ endif
+ 
+ # dependencies
+diff --git a/meson_options.txt b/meson_options.txt
+index 6821b437d2..f60c541606 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -49,4 +49,12 @@ option('use_debian_pam',
+     value : false,
+     description: 'Use the debian pam file'
+ )
+-
++option('systemd',
++    type : 'feature',
++    value : 'auto',
++    description: 'Enable systemd support. This overrides systemduserunitdir.'
++)
++option('systemduserunitdir',
++    type : 'string',
++    description: 'Directory for systemd user service files'
++)
+diff --git a/src/background/daemon/meson.build b/src/background/daemon/meson.build
+index 23e19501a5..468fb10a3f 100644
+--- a/src/background/daemon/meson.build
++++ b/src/background/daemon/meson.build
+@@ -43,9 +43,11 @@ configure_file(
+     install_dir: servicedir,
+ )
+ 
+-configure_file(
+-    input: 'cinnamon-background-daemon.service.in',
+-    output: 'cinnamon-background-daemon.service',
+-    configuration: background_service_conf,
+-    install_dir: systemduserunitdir,
+-)
++if systemduserunitdir != ''
++    configure_file(
++        input: 'cinnamon-background-daemon.service.in',
++        output: 'cinnamon-background-daemon.service',
++        configuration: background_service_conf,
++        install_dir: systemduserunitdir,
++    )
++endif

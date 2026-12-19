@@ -6,6 +6,11 @@
 
 # New entries go on top.
 
+# Matthew Turnbull <sparky@bluefang-logic.com> (2026-12-13)
+# Cinnamon 6.8+ wayland support is fully supported by upstream.
+# https://blog.linuxmint.com/?p=5046
+<gnome-extra/cinnamon-6.8 wayland
+
 # Alfredo Tupone <tupone@gentoo.org> (2026-11-8)
 # only for specific arch
 sci-libs/coinor-cbc asl
@@ -363,11 +368,6 @@ sys-devel/gcc cet
 sys-libs/binutils-libs cet
 sys-libs/glibc cet
 media-libs/x265 cet
-
-# Matthew Turnbull <sparky@bluefang-logic.com> (2024-01-24)
-# Cinnamon wayland support is experimental and incomplete.
-# https://github.com/linuxmint/wayland/issues
-gnome-extra/cinnamon wayland
 
 # Michael Orlitzky <mjo@gentoo.org> (2024-01-24)
 # A missing "-o pipefail" in the gap-pkg eclass caused me to

@@ -17,6 +17,10 @@
 
 #--- END OF EXAMPLES ---
 
+# Matthew Turnbull <sparky@bluefang-logic.com> (2026-12-04)
+# seccomp is only used on amd64/arm64
+gnome-extra/cinnamon-desktop -seccomp
+
 # Ionen Wolkens <ionen@gentoo.org> (2026-11-23)
 # dev-qt/qtcanvaspainter:6 is keyworded here
 dev-qt/qtgraphs:6 -canvaspainter
