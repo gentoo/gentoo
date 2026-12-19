@@ -32,6 +32,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-1.3.7-hurd.patch
 	"${FILESDIR}"/${PN}-1.3.7-hurd-client.patch
 	"${FILESDIR}"/${P}-missing-restriction.patch
+	"${FILESDIR}"/${P}-c23-kr-def.patch
 )
 
 src_prepare() {
