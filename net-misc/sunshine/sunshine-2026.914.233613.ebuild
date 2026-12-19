@@ -224,6 +224,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-new-boost.patch
 	"${FILESDIR}"/${PN}-fix-pairing.patch
 	"${FILESDIR}"/${PN}-no-va-headers.patch
+	"${FILESDIR}"/ffmpeg-9.1-vulkan-1.4.370.patch
 )
 
 # Make this mess a bit simpler.
