@@ -1,0 +1,62 @@
+From 884d669f34314fbed19a3b63f6ba254dd088467b Mon Sep 17 00:00:00 2001
+From: Conrad Kostecki <conrad@kostecki.com>
+Date: Sun, 13 Dec 2026 20:48:26 +0100
+Subject: [PATCH] znc-buildmod: use 'command -v' instead of witch'
+
+For scripts that use #!/bin/bash in the shebang, it remains acceptable to use "type -P"
+
+For ./configure scripts, or any other scripts that use #!/bin/sh in the shebang,
+one *must* use "command -v" instead. It is weaker in the event that one looks for
+a command that the shell provides, e.g. "command -v true", as it will return the
+first available command, and not guarantee it is an executable file on disk,
+but it works in nearly all cases.
+
+Bug: https://bugs.gentoo.org/977108
+Signed-off-by: Conrad Kostecki <conrad@kostecki.com>
+---
+ configure             | 7 ++++---
+ znc-buildmod.cmake.in | 7 ++++---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/configure b/configure
+index 138de6a3c4..85a8b35a55 100755
+--- a/configure
++++ b/configure
+@@ -15,12 +15,13 @@
+ # limitations under the License.
+ #
+ 
++# https://bugs.gentoo.org/977108
+ # http://stackoverflow.com/questions/18993438/shebang-env-preferred-python-version
+ # http://stackoverflow.com/questions/12070516/conditional-shebang-line-for-different-versions-of-python
+ """:"
+-which python3 >/dev/null 2>&1 && exec python3 "$0" "$@"
+-which python  >/dev/null 2>&1 && exec python  "$0" "$@"
+-which python2 >/dev/null 2>&1 && exec python2 "$0" "$@"
++command -v python3 >/dev/null 2>&1 && exec python3 "$0" "$@"
++command -v python  >/dev/null 2>&1 && exec python  "$0" "$@"
++command -v python2 >/dev/null 2>&1 && exec python2 "$0" "$@"
+ echo "Error: configure wrapper requires python"
+ exec echo "Either install python, or use cmake directly"
+ ":"""
+diff --git a/znc-buildmod.cmake.in b/znc-buildmod.cmake.in
+index 8b8ed2edee..14be6cc29b 100755
+--- a/znc-buildmod.cmake.in
++++ b/znc-buildmod.cmake.in
+@@ -15,12 +15,13 @@
+ # limitations under the License.
+ #
+ 
++# https://bugs.gentoo.org/977108
+ # http://stackoverflow.com/questions/18993438/shebang-env-preferred-python-version
+ # http://stackoverflow.com/questions/12070516/conditional-shebang-line-for-different-versions-of-python
+ """:"
+-which python3 >/dev/null 2>&1 && exec python3 "$0" "$@"
+-which python  >/dev/null 2>&1 && exec python  "$0" "$@"
+-which python2 >/dev/null 2>&1 && exec python2 "$0" "$@"
++command -v python3 >/dev/null 2>&1 && exec python3 "$0" "$@"
++command -v python  >/dev/null 2>&1 && exec python  "$0" "$@"
++command -v python2 >/dev/null 2>&1 && exec python2 "$0" "$@"
+ echo "Error: znc-buildmod requires python"
+ exec echo "Either install python, or use cmake directly"
+ ":"""
