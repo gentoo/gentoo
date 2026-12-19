@@ -25,6 +25,7 @@ BDEPEND="
 	virtual/pkgconfig
 	test? (
 		dev-python/readme-renderer[${PYTHON_USEDEP}]
+		dev-python/hypothesis[${PYTHON_USEDEP}]
 	)
 "
 
