@@ -1,0 +1,85 @@
+From 5fa3edf3e20bade0eda4b46369084845fd897ecc Mon Sep 17 00:00:00 2001
+From: Tom Russo <russo@bogodyn.org>
+Date: Fri, 18 Dec 2026 08:11:26 -0700
+Subject: [PATCH] Fix vulnerability in server port authentication
+
+Due to unsafe string handling, Xastir could overrun a stack buffer if
+passed an appropriately formed passcode to its internet server or
+dereference a null pointer.
+
+This commit makes the loop in doHash (util.c) check that it does not
+run past the end of the buffer.   It also checks the return value of
+strchr in x_spider.c to assure it doesn't dereference a null pointer
+when the string it receives has no newline at the end.
+
+Since both of these functions could be passed information through
+Xastir's server ports and no input sanitization is done, a malicious
+user could cause Xastir's server processes to crash.
+
+Reported-by: Deus Rex research team <research@deusrex.ai>
+
+With Interface > "Enable Server Ports" switched on, Xastir listens on TCP and
+UDP port 2023 on every interface. Two bugs in that code let a network client
+stop the server processes.
+
+Finding 1. checkHash() checks the passcode that a client sends with its
+callsign. It calls doHash(), which copies the callsign into a 10-byte stack
+array with no length limit. A callsign longer than 9 characters in a UDP
+datagram or in a TCP "user ... pass ..." login line writes past the array
+before the passcode is compared, so no valid passcode is needed. We reproduced
+this on our builds of the pinned commit: AddressSanitizer reports a
+stack-buffer-overflow write in doHash(), a build with Ubuntu's compiler flags
+aborts with "stack smashing detected", and the server process that parsed the
+line is gone.
+
+Finding 2. After a UDP datagram passes the passcode check, UDP_Server() looks
+for the newline that ends the header line and steps one byte past it without
+checking that a newline was found. A datagram "N0CALL,13023" with no newline
+makes it read address 1, and the UDP server process dies. The passcode for any
+callsign is printed by Xastir's own callpass tool ("callpass N0CALL" prints
+13023), so it is not a secret.
+
+Neither server is restarted. Xastir itself keeps running; the listener stays
+down until the user toggles "Enable Server Ports" or restarts Xastir.
+---
+ src/util.c     | 6 +++++-
+ src/x_spider.c | 6 +++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/src/util.c b/src/util.c
+index 79cf1ad6..56b8e460 100644
+--- a/src/util.c
++++ b/src/util.c
+@@ -4052,7 +4052,11 @@ static short doHash(char *theCall)
+   short i,len;
+   char *ptr = rootCall;
+ 
+-  while ((*theCall != '-') && (*theCall != '\0'))
++  // Limit this loop to prevent it running past size of the rootCall
++  // array, which could happen if we are taking unsanitized input
++  // from a server port
++  while ((*theCall != '-') && (*theCall != '\0')  && (p1 < rootCall +
++                                                      +sizeof(rootCall) - 1) )
+   {
+     *p1++ = toupper((int)(*theCall++));
+   }
+diff --git a/src/x_spider.c b/src/x_spider.c
+index 20e95e0f..e23baaa9 100644
+--- a/src/x_spider.c
++++ b/src/x_spider.c
+@@ -1688,7 +1688,11 @@ void UDP_Server(int UNUSED(argc), char * UNUSED(argv[]), char * UNUSED(envp[]) )
+     // original buffer.  Look for the first '\n' character which
+     // is just before the text message itself.
+     message = strchr(buf, '\n');
+-    message++;  // Point to the first char after the '\n'
++    if (message != NULL)
++    {
++      message++;  // Point to the first char after the '\n' only if we
++                  // found one
++    }
+ 
+     if (message == NULL || message[0] == '\0')
+     {
+-- 
+2.56.1
+

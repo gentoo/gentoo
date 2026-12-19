@@ -35,6 +35,8 @@ DEPEND=">=x11-libs/motif-2.3:0
 		media-libs/tiff:= )"
 RDEPEND="${DEPEND}"
 
+PATCHES=( "${FILESDIR}"/${PN}-fix-server-port-auth.patch )
+
 src_prepare() {
 	eapply_user
 
