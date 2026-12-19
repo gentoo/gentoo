@@ -227,7 +227,7 @@ secureboot_pkg_setup() {
 				else
 					export SECUREBOOT_SIGN_CERT=${MODULES_SIGN_KEY}
 				fi
-			elif [[ -r ${KV_OUT_DIR}/certs/signing_key.x509 ]] &&
+			elif [[ -s ${KV_OUT_DIR}/certs/signing_key.x509 ]] &&
 				[[ -r ${module_sig_key} || ${module_sig_key} == pkcs11:* ]]
 			then
 				ewarn "Using keys maintained by the kernel"
