@@ -43,15 +43,11 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 PATCHES=(
-	"${FILESDIR}/highs-1.14.0-ignore-test-iterations.patch"
 	"${FILESDIR}/highs-1.14.0-leave-rpath-alone.patch"
 	"${FILESDIR}/highs-1.14.0-vector-oob.patch"
 	"${FILESDIR}/highs-1.16.0-unbundle-cli11.patch"
 	"${FILESDIR}/highs-1.16.0-unbundle-pdqsort.patch"
-	"${FILESDIR}/highs-1.16.0-unbundle-zstr.patch"
-	"${FILESDIR}/highs-1.16.0-rcm-int64.patch"
-	"${FILESDIR}/highs-1.16.0-testhipo-highsint64.patch"
-	"${FILESDIR}/highs-1.16.0-test-fixes.patch"
+	"${FILESDIR}/highs-1.16.1-unbundle-zstr.patch"
 )
 
 pkg_setup() {
@@ -130,6 +126,7 @@ src_configure() {
 		-DFORTRAN=OFF
 		-DHIGHS_COVERAGE=OFF
 		-DHIGHS_NO_DEFAULT_THREADS=$(usex threads OFF ON)
+		-DHIGHS_TEST_EXACT_ITERATIONS=OFF
 		-DHIGHSINT64=$(usex index64)
 		-DHIPO=$(usex hipo)
 		-DUSE_DOTNET_STD_21=OFF
