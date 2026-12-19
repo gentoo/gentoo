@@ -14,6 +14,12 @@ HOMEPAGE="https://ggml.ai/"
 SRC_URI="https://github.com/ggml-org/${PN}/archive/refs/tags/v${PV}.tar.gz
 	-> ${P}.tar.gz"
 
+# ggml 1.3.0's Vulkan backend builds a pinned Shaderc via CMake FetchContent,
+# which fails under Portage's network sandbox.  Use the system Shaderc instead.
+PATCHES=(
+	"${FILESDIR}"/${PN}-1.3.0-system-shaderc.patch
+)
+
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64"
@@ -54,7 +60,11 @@ RDEPEND="
 	opencl? (
 		dev-libs/opencl-icd-loader
 	)
-	vulkan? ( media-libs/vulkan-loader )
+	vulkan? (
+		dev-util/spirv-tools
+		media-libs/shaderc
+		media-libs/vulkan-loader
+	)
 	rocm? (
 		>=dev-util/hip-${ROCM_MIN_VERSION}:=
 		>=sci-libs/hipBLAS-${ROCM_MIN_VERSION}:=
@@ -67,7 +77,7 @@ DEPEND="${RDEPEND}
 "
 BDEPEND="
 	opencl? ( ${PYTHON_DEPS} )
-	vulkan? ( media-libs/shaderc )
+	vulkan? ( virtual/pkgconfig )
 "
 
 DOCS=( AUTHORS CONTRIBUTING.md docs/gguf.md README.md )
