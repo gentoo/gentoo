@@ -62,8 +62,8 @@ src_install() {
 
 	# Replace unsupported scripts with a stub
 	newexe - unsupported.sh <<-'EOF'
-		#!/bin/sh
-		echo "${0##*/}: not supported"
+		#!/bin/bash
+		echo "${BASH_SOURCE[0]##*/}: not supported"
 		exit 1
 		EOF
 	local f
