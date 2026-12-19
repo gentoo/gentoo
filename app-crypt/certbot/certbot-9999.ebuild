@@ -73,7 +73,7 @@ RDEPEND="
 	>=dev-python/configobj-5.0.6[${PYTHON_USEDEP}]
 	>=dev-python/cryptography-47.0.0[${PYTHON_USEDEP}]
 	>=dev-python/distro-1.7.0[${PYTHON_USEDEP}]
-	>=dev-python/josepy-2.0.0[${PYTHON_USEDEP}]
+	>=dev-python/josepy-2.4.0[${PYTHON_USEDEP}]
 	>=dev-python/parsedatetime-2.6[${PYTHON_USEDEP}]
 	>=dev-python/pyopenssl-25.0.0[${PYTHON_USEDEP}]
 	dev-python/pyrfc3339[${PYTHON_USEDEP}]
