@@ -350,6 +350,7 @@ MULTILIB_WRAPPED_HEADERS=(
 
 PATCHES=(
 	"${FILESDIR}"/ffmpeg-9.0.2-opencl-parallel-gmake-fix.patch
+	"${FILESDIR}"/ffmpeg-9.1-vulkan-1.4.370.patch
 )
 
 pkg_pretend() {
