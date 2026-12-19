@@ -1,0 +1,36 @@
+diff --git a/configure.ac b/configure.ac
+index dcefc79..1a810b7 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -287,6 +287,7 @@ my_CFLAGS="\
+ -fstack-protector \
+ "
+ 
++if false; then
+ # Use _FORTIFY_SOURCE=3 on GCC >= 12 on Linux (adds runtime checks even when
+ # the compiler can statically prove safety); fall back to =2 elsewhere.
+ # _FORTIFY_SOURCE=3 requires glibc >= 2.35 at runtime; macOS (libSystem) and
+@@ -308,6 +309,7 @@ case $host_os in
+     my_CFLAGS="$my_CFLAGS -D_FORTIFY_SOURCE=2"
+     ;;
+ esac
++fi
+ AC_SUBST([my_CFLAGS])
+ 
+ AC_CONFIG_FILES([\
+diff --git a/make.inc b/make.inc
+index 8008cd9..92dd261 100644
+--- a/make.inc
++++ b/make.inc
+@@ -56,10 +56,7 @@ DEBUG      = -g
+ DEBUG_nasm = -g
+ 
+ # Default arch= build options
+-CFLAGS_    = -Wall -Wchar-subscripts -Wformat-security -Wnested-externs -Wpointer-arith -Wshadow -Wstrict-prototypes -Wtype-limits -fstack-protector \
+-             $(if $(filter Linux,$(shell uname)),\
+-               $(if $(filter 1,$(shell expr `$(CC) -dumpversion | cut -d. -f1` \>= 12)),-D_FORTIFY_SOURCE=3,-D_FORTIFY_SOURCE=2),\
+-               -D_FORTIFY_SOURCE=2)
++CFLAGS_    = -Wall -Wchar-subscripts -Wformat-security -Wnested-externs -Wpointer-arith -Wshadow -Wstrict-prototypes -Wtype-limits -fstack-protector
+ ASFLAGS_   = -f elf64
+ ARFLAGS_   = cr $@
+ STRIP_gcc  = strip -d -R .comment $@
