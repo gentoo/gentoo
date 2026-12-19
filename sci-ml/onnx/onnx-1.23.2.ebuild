@@ -36,6 +36,9 @@ BDEPEND="
 src_prepare() {
 	eapply "${FILESDIR}/${PN}-1.23.2-don-t-hide-symbols-in-object-files.patch"
 
+	# Avoid the QA warning about an unused CMake variable
+	sed -i '/^ONNX_USE_MSVC_STATIC_RUNTIME/d' pyproject.toml || die
+
 	# The Python build requires ONNX to be static,
 	# so we build the shared library separately
 	cmake_src_prepare
