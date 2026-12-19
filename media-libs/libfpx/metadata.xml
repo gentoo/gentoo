@@ -2,6 +2,11 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
   <!-- maintainer-needed -->
+  <use>
+    <flag name="doc">
+      Install PDF documentation for the API and library architecture.
+    </flag>
+  </use>
   <slots>
     <subslots>Reflect major ABI of libfpx.so.</subslots>
   </slots>
