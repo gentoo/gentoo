@@ -1,0 +1,41 @@
+From d2ad46ab165ea047140366bc67ca91bd322a31e5 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C5=82=20G=C3=B3rny?= <mgorny@gentoo.org>
+Date: Wed, 28 Oct 2026 07:37:11 +0100
+Subject: [PATCH] Use PEP 621 metadata for flit-core-4 compatibility
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Michał Górny <mgorny@gentoo.org>
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,14 +1,15 @@
+ [build-system]
+-requires = ["flit_core >=2,<4"]
++requires = ["flit_core >=3.2,<5"]
+ build-backend = "flit_core.buildapi"
+ 
+-[tool.flit.metadata]
+-module = "sphinxcontrib_github_alt"
+-author = "Jupyter Development Team"
+-author-email = "jupyter@googlegroups.com"
+-home-page = "https://github.com/jupyter/sphinxcontrib_github_alt"
+-description-file = "README.rst"
+-requires = [
++[project]
++name = "sphinxcontrib_github_alt"
++dynamic = ["version", "description"]
++authors = [
++    { name = "Jupyter Development Team", email = "jupyter@googlegroups.com" }
++]
++readme = "README.rst"
++dependencies = [
+     "docutils",
+     "sphinx",
+ ]
+@@ -21,3 +22,5 @@ classifiers = [
+     "Topic :: Software Development :: Version Control"
+ ]
+ 
++[project.urls]
++Homepage = "https://github.com/jupyter/sphinxcontrib_github_alt"
