@@ -1,0 +1,46 @@
+# Gentoo bug 988253
+
+changeset:   8040:b0ec31c14f60
+tag:         tip
+user:        Aidan Kehoe <kehoea@parhasard.net>
+date:        Fri Dec 18 18:22:27 2026 +0000
+summary:     Add check-features as a dependency, install-arch-dep, install-arch-indep
+
+# diff -r 5644504dc649 -r b0ec31c14f60 ChangeLog
+# --- a/ChangeLog	Fri Dec 18 16:11:27 2026 +0000
+# +++ b/ChangeLog	Fri Dec 18 18:22:27 2026 +0000
+# @@ -1,3 +1,12 @@
+# +2026-12-18  Aidan Kehoe  <kehoea@parhasard.net>
+# +
+# +	* Makefile.in.in (install-arch-dep):
+# +	* Makefile.in.in (install-arch-indep):
+# +	Add check-features as a dependency for both these, avoiding to
+# +	avoid regeneration of lisp during these targets with concurrent
+# +	builds and incidental, unwelcome lock files when making tarballs.
+# +	Thank you Mats Lidell and Toralf Förster.
+# +
+#  2026-10-26  Aidan Kehoe  <kehoea@parhasard.net>
+# 
+#  	* Makefile.in.in:
+diff -r 5644504dc649 -r b0ec31c14f60 Makefile.in.in
+--- a/Makefile.in.in	Fri Dec 18 16:11:27 2026 +0000
++++ b/Makefile.in.in	Fri Dec 18 18:22:27 2026 +0000
+@@ -407,7 +407,7 @@
+ 
+ install: all check-features install-arch-dep install-arch-indep
+ 
+-install-arch-dep: mkdir
++install-arch-dep: check-features mkdir
+ 	for subdir in ${INSTALL_ARCH_DEP_SUBDIR}; do \
+ 	(cd ./$${subdir} && $(MAKE) $(RECURSIVE_MAKE_ARGS) install prefix=${prefix} \
+ 	    exec_prefix=${exec_prefix} bindir=${bindir} libdir=${libdir} \
+@@ -447,7 +447,7 @@
+ 	$(INSTALL_DATA) modules/auto-autoloads.* $(DESTDIR)$(moduledir)
+ #endif
+ 
+-install-arch-indep: mkdir info
++install-arch-indep: check-features mkdir info
+ 	-@set ${COPYDESTS} ; \
+ 	 for dir in ${COPYDIR} ; do \
+ 	   if test "`(cd $(DESTDIR)$$1 && $(pwd))`" != \
+
