@@ -68,8 +68,8 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}/${PN}-3.12-cmake-lua-version.patch"
-	"${FILESDIR}/${PN}-3.14.1-unbundle-lua.patch"
+	"${FILESDIR}/${PN}-4.3.3-cmake-lua-version.patch"
+	"${FILESDIR}/${PN}-4.3.3-unbundle-lua.patch"
 	"${FILESDIR}/${PN}-3.12-unbundle-snowball.patch"
 )
 
