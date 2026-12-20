@@ -28,6 +28,10 @@ HOMEPAGE="https://www.bareos.org/"
 LICENSE="AGPL-3"
 RESTRICT="mirror"
 
+PATCHES=(
+	"${FILESDIR}/${PN}-cmake-minimum-required.patch"
+)
+
 DEPEND=""
 RDEPEND="${DEPEND}
 	dev-lang/php[bzip2,ctype,curl,fileinfo,filter,fpm,gd,iconv,intl,mhash,nls,pdo,postgres,session,simplexml,ssl,xml,xmlreader,xmlwriter,zip]
@@ -45,7 +49,6 @@ src_prepare() {
 	sed -i "s/@BAREOS_FULL_VERSION@/${PV}/g" version.php.in || die
 
 	cmake_src_prepare
-	default
 }
 
 src_configure() {
