@@ -3,6 +3,7 @@
 
 EAPI=8
 
+TS_BINDINGS=( python )
 inherit tree-sitter-grammar
 
 DESCRIPTION="C# grammar for Tree-sitter"
