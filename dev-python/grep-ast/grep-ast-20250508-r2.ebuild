@@ -23,12 +23,7 @@ KEYWORDS="~amd64"
 
 # In portage, to add here
 #"clojure",
-#"csharp",
 #"erlang",
-#"gleam",
-#"go",
-#"haskell",
-#"java",
 #"jsdoc",
 #"json",
 #"julia",
@@ -37,7 +32,6 @@ KEYWORDS="~amd64"
 #"php",
 #"powershell",
 #"racket",
-#"scala",
 #"typescript",
 #"vim",
 
@@ -48,13 +42,19 @@ RDEPEND="
 	dev-libs/tree-sitter-cmake[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-cpp[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-css[python(-),${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-c-sharp[python(-),${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-go[python(-),${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-gleam[python(-),${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-haskell[python(-),${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-html[python,${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-java[python(-),${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-javascript[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-lua[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-markdown[python(-),${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-python[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-ruby[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-rust[python,${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-scala[python(-),${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-xml[python,${PYTHON_USEDEP}]
 "
 
