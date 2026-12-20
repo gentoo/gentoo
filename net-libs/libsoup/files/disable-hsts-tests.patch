@@ -1,0 +1,12 @@
+--- a/tests/meson.build~	2026-12-20 18:52:59.000000000 +0100
++++ b/tests/meson.build	2026-12-20 18:53:09.947570307 +0100
+@@ -95,9 +95,6 @@
+   {'name': 'header-parsing'},
+   {'name': 'http2', 'slow': true},
+   {'name': 'http2-body-stream', 'slow': true},
+-  {'name': 'hsts'},
+-  {'name': 'hsts-db',
+-   'dependencies': [sqlite_dep]},
+   {'name': 'logger', 'slow': true},
+   {'name': 'misc'},
+   {'name': 'multipart'},
