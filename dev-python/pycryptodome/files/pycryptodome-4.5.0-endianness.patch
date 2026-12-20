@@ -1,0 +1,66 @@
+https://github.com/Legrandin/pycryptodome/pull/1013
+
+From 27d02090d5f841ccd8c2b2612160f56d9e78632c Mon Sep 17 00:00:00 2001
+From: Sam James <sam@gentoo.org>
+Date: Sun, 20 Dec 2026 02:16:52 +0000
+Subject: [PATCH] Detect endianness via the C preprocessor
+
+If PYCRYPTO_{BIG,LITTLE}_ENDIAN isn't defined already via the environment
+either by the user or compiler_opt.py, define it ourselves if the preprocessor
+provides __BYTE_ORDER__.
+
+mldsa-native already relies on __BYTE_ORDER__ being present so just drop
+externally defining the PYCRYPTO_* ones entirely.
+---
+ compiler_opt.py         | 3 ---
+ src/endianess.h         | 8 ++++++++
+ src/test/CMakeLists.txt | 3 ---
+ 3 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/compiler_opt.py b/compiler_opt.py
+index d7c4569d7..6ca2bc6d4 100644
+--- a/compiler_opt.py
++++ b/compiler_opt.py
+@@ -616,9 +616,6 @@ def set_compiler_options(extensions):
+     if has_stdint_h():
+         extra_macros.append(("HAVE_STDINT_H", None))
+ 
+-    # Endianess
+-    extra_macros.append(("PYCRYPTO_" + sys.byteorder.upper() + "_ENDIAN", None))
+-
+     # System
+     system_bits = 8 * struct.calcsize("P")
+     extra_macros.append(("SYS_BITS", str(system_bits)))
+diff --git a/src/endianess.h b/src/endianess.h
+index ab51385d4..7769bce18 100644
+--- a/src/endianess.h
++++ b/src/endianess.h
+@@ -8,6 +8,14 @@
+ 
+ #include "common.h"
+ 
++#if defined(__BYTE_ORDER__)
++ #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
++   #define PYCRYPTO_LITTLE_ENDIAN
++ #else
++   #define PYCRYPTO_BIG_ENDIAN
++ #endif
++#endif
++
+ static inline void u32to8_little(uint8_t *p, const uint32_t *w)
+ {
+ #ifdef PYCRYPTO_LITTLE_ENDIAN
+diff --git a/src/test/CMakeLists.txt b/src/test/CMakeLists.txt
+index 98f567d9a..dd0d337cd 100644
+--- a/src/test/CMakeLists.txt
++++ b/src/test/CMakeLists.txt
+@@ -42,9 +42,6 @@ add_compile_definitions(STATIC=)
+ # Include the reference implementations used by the tests (nat*.c)
+ add_compile_definitions(NAT_TESTS)
+ 
+-# TODO: add check for big endianess too
+-add_compile_definitions(PYCRYPTO_LITTLE_ENDIAN)
+-
+ CHECK_INCLUDE_FILE("stdint.h"    CMAKE_HAVE_STDINT_H)
+ if (CMAKE_HAVE_STDINT_H)
+     add_compile_definitions(HAVE_STDINT_H)

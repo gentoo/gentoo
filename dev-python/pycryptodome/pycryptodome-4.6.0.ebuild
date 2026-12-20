@@ -43,6 +43,9 @@ distutils_enable_tests pytest
 CMAKE_USE_DIR=${S}/src/test
 
 src_prepare() {
+	# https://github.com/Legrandin/pycryptodome/pull/1013
+	eapply "${FILESDIR}"/${PN}-4.5.0-endianness.patch
+
 	cmake_src_prepare
 	distutils-r1_src_prepare
 
