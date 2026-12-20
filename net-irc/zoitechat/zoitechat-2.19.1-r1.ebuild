@@ -28,39 +28,44 @@ REQUIRED_USE="
 "
 
 # app-crypt/libsecret is an automagic dependency
-RDEPEND="app-arch/libarchive
-	 app-crypt/libsecret
-	 >=dev-libs/glib-2.36
-	 x11-libs/cairo
-	 x11-libs/gdk-pixbuf
-	 x11-libs/libX11
-	 x11-libs/pango
-	 gtk? ( >=x11-libs/gtk+-3.22 )
-	 libcanberra? ( >=media-libs/libcanberra-gtk3-0.22 )
-	 lua? ( ${LUA_DEPS} )
-	 perl? (
+RDEPEND="
+	app-arch/libarchive
+	app-crypt/libsecret
+	>=dev-libs/glib-2.36
+	gtk? (
+		>=media-libs/fontconfig-2.13
+		x11-libs/cairo
+		x11-libs/gdk-pixbuf
+		>=x11-libs/gtk+-3.22:3[X]
+		x11-libs/libXScrnSaver
+		x11-libs/libX11
+		>=x11-libs/pango-1.44
+	)
+	libcanberra? ( >=media-libs/libcanberra-gtk3-0.22 )
+	lua? ( ${LUA_DEPS} )
+	perl? (
 		${GENTOO_PERL_DEPSTRING}
 		dev-lang/perl:=
-	 )
-	 plugin-sysinfo? ( sys-apps/pciutils )
-	 python? (
+	)
+	plugin-sysinfo? ( sys-apps/pciutils )
+	python? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep '
 			dev-python/cffi[${PYTHON_USEDEP}]
-			' 'python*')
-	 )
-	 ssl? ( dev-libs/openssl:= )
-	 trayicon? ( dev-libs/libayatana-appindicator )
+		' 'python*')
+	)
+	ssl? ( dev-libs/openssl:= )
+	trayicon? ( dev-libs/libayatana-appindicator )
 "
-
 DEPEND="${RDEPEND}"
-
-BDEPEND="app-text/iso-codes
-	 dev-util/glib-utils
-	 net-misc/publicsuffix-db:=
-	 sys-devel/gettext
-	 virtual/pkgconfig
-	 ${PYTHON_DEPS}"
+BDEPEND="
+	app-text/iso-codes
+	dev-util/glib-utils
+	net-misc/publicsuffix-db:=
+	sys-devel/gettext
+	virtual/pkgconfig
+	${PYTHON_DEPS}
+"
 
 pkg_setup() {
 	use lua && lua-single_pkg_setup
