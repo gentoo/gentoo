@@ -256,6 +256,7 @@ RDEPEND="
 	>=dev-libs/glib-2.64.0:2${_GST_PLUGINS_MULTILIB_USEDEP}
 "
 BDEPEND="
+	${BDEPEND}
 	${PYTHON_DEPS}
 	virtual/pkgconfig
 "
