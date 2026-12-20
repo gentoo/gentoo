@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.3"
+
 inherit meson
 
 DESCRIPTION="Pluggable, composable, unopinionated modules for building a Wayland compositor"
