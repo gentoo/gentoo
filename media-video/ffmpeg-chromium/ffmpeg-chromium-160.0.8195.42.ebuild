@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+	# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 # Template source used for versioned ffmpeg-chromium copies.
 
@@ -127,6 +127,7 @@ RESTRICT="
 PATCHES=(
 	"${FILESDIR}"/${PN}-154-configure-enable-libopus.patch
 	"${FILESDIR}"/chromium.patch
+	"${FILESDIR}"/ffmpeg-9.1-vulkan-1.4.370.patch
 )
 
 pkg_setup() {

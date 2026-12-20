@@ -121,6 +121,7 @@ RESTRICT="
 PATCHES=(
 	"${FILESDIR}"/${PN}-152-configure-enable-libopus.patch
 	"${FILESDIR}"/chromium.patch
+	"${FILESDIR}"/ffmpeg-9.1-vulkan-1.4.370.patch
 )
 
 src_prepare() {
