@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -62,6 +62,10 @@ BDEPEND="
 "
 
 DOCS="AUTHORS ChangeLog HACKING NEWS TODO docs/*"
+
+PATCHES=(
+	"${FILESDIR}"/${P}-libical-4.patch # bug 987597
+)
 
 src_prepare() {
 	default
