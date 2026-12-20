@@ -65,6 +65,10 @@ BDEPEND="
 	)
 "
 
+# Note: regarding dns-lexicon pin for certbot-dns-ovh module, please keep an
+# eye on following task:
+# https://github.com/certbot/certbot/issues/10874
+
 # See each setup.py for dependencies
 # Also discard the previous related packages
 # except their transition step
@@ -107,7 +111,7 @@ RDEPEND="
 		>=dev-python/dns-lexicon-3.14.1[${PYTHON_USEDEP}]
 	)
 	certbot-dns-ovh? (
-		>=dev-python/dns-lexicon-3.15.1[${PYTHON_USEDEP}]
+		~dev-python/dns-lexicon-3.25.2[${PYTHON_USEDEP}]
 	)
 	certbot-dns-rfc2136? (
 		>=dev-python/dnspython-2.6.1[${PYTHON_USEDEP}]
@@ -219,4 +223,13 @@ src_install() {
 	distutils-r1_src_install
 
 	systemd_dounit "${FILESDIR}"/certbot.{service,timer}
+}
+
+pkg_postinst() {
+	if use certbot-dns-ovh; then
+		ewarn "Regarding Certbot’s OVH DNS module, a pin on an older release of"
+		ewarn "dev-python/dns-lexicon has been enforced to fix a regression:"
+		ewarn "https://github.com/certbot/certbot/discussions/10872"
+		ewarn "Task: https://github.com/certbot/certbot/issues/10874"
+	fi
 }
