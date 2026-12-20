@@ -196,6 +196,9 @@ src_install () {
 	newdoc sql/README README.sql
 	newdoc ldap/README README.ldap
 
+	dodoc -r docs
+	rm -rf "${ED}"/usr/share/doc/spamassassin || die "Failed to remove improper doc locations"
+
 	insinto /etc/mail/spamassassin/
 	newins "${FILESDIR}"/geoip-4.0.0.cf geoip.cf
 	insopts -m0400
