@@ -69,7 +69,7 @@ REQUIRED_USE="
 	nvdec? ( nvenc )
 "
 
-# >=media-libs/libvpl-1.13.0: bug #957811 (check libhb/qsvcommon.h for new platform codenames)
+# >=media-libs/libvpl-1.13.0: bug #957811 (See MFX_PLATFORM_* in libhb/qsv_common.c for new platform codenames)
 COMMON_DEPEND="
 	app-arch/bzip2
 	>=app-arch/xz-utils-5.2.6
