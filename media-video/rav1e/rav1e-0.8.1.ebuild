@@ -42,7 +42,10 @@ BDEPEND="
 	capi? ( >=dev-util/cargo-c-0.6.3 )
 "
 # only used as a build script to check the version of rav1e...
-DEPEND="dev-libs/libgit2"
+DEPEND="
+	<dev-libs/libgit2-1.10.0
+	>=dev-libs/libgit2-1.9.0
+"
 
 # Rust
 QA_FLAGS_IGNORED="usr/lib.*/librav1e.* usr/bin/rav1e"
