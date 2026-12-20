@@ -63,6 +63,8 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=( "${FILESDIR}/${P}-test-gtkprint.patch" )
+
 src_prepare() {
 	default
 	xdg_environment_reset

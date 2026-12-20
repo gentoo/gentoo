@@ -1,0 +1,74 @@
+From 395d5a0703ae7e45785c71ea2b1cdc7edb5cb142 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Germ=C3=A1n=20Poo-Caama=C3=B1o?= <gpoo@gnome.org>
+Date: Thu, 17 Dec 2026 18:45:37 -0300
+Subject: [PATCH] test: Build without GTK Unix printing
+
+The test for a page range past the end of the document uses the GTK Unix
+print dialog. Hence, Evince 48.6 cannot be built with
+-Dgtk_unix_print=disabled.
+
+Build that test only when GTK Unix printing is enabled, as the library
+and the previewer already do with their code.
+
+Fixes #2179
+---
+ test/test-ev-view.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/test/test-ev-view.c b/test/test-ev-view.c
+index f1819d67c..e7b88fa11 100644
+--- a/test/test-ev-view.c
++++ b/test/test-ev-view.c
+@@ -16,6 +16,7 @@
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+  */
+ 
++#include <config.h>
+ 
+ #include <errno.h>
+ #include <glib/gstdio.h>
+@@ -23,7 +24,9 @@
+ #include <unistd.h>
+ 
+ #include <string.h>
++#if GTKUNIXPRINT_ENABLED
+ #include <gtk/gtkunixprint.h>
++#endif
+ #include <evince-view.h>
+ 
+ #include "ev-test-utils.h"
+@@ -1637,6 +1640,7 @@ timeout_cb (gpointer user_data)
+ 	return G_SOURCE_REMOVE;
+ }
+ 
++#if GTKUNIXPRINT_ENABLED
+ typedef struct {
+ 	GtkWidget *print_dialog;
+ 	GtkWidget *message_dialog;
+@@ -1759,6 +1763,7 @@ out:
+ 	g_free (output);
+ 	g_free (uri);
+ }
++#endif /* GTKUNIXPRINT_ENABLED */
+ 
+ static GtkWidget *
+ create_view_window (EvDocumentModel *model,
+@@ -3385,6 +3390,7 @@ main (int argc, char *argv[])
+ 	g_test_add_func ("/libview/view/rotation-before-document",
+ 			 test_view_rotation_before_document);
+ 	g_test_add_func ("/libview/print-operation/properties", test_print_operation);
++#if GTKUNIXPRINT_ENABLED
+ 	g_test_add_data_func ("/libview/print-operation/export-range-past-end/ps",
+ 			      "shapes.ps", test_print_export_range_past_end);
+ 	g_test_add_data_func ("/libview/print-operation/export-range-past-end/tiff",
+@@ -3395,6 +3401,7 @@ main (int argc, char *argv[])
+ 			      "shapes.dvi", test_print_export_range_past_end);
+ 	g_test_add_data_func ("/libview/print-operation/export-range-past-end/pdf",
+ 			      "shapes.pdf", test_print_export_range_past_end);
++#endif
+ 	g_test_add_func ("/libview/view/focus-document-changed",
+ 			 test_view_focus_document_changed);
+ 	g_test_add_func ("/libview/view/form-field-text-unchanged",
+-- 
+GitLab
+
