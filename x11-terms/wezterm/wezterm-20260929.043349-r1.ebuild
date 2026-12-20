@@ -55,7 +55,8 @@ PATCHES=(
 )
 
 DEPEND="
-	dev-libs/libgit2
+	<dev-libs/libgit2-1.10.0
+	>=dev-libs/libgit2-1.9.6:=
 	dev-libs/openssl
 	wayland? ( dev-libs/wayland )
 	media-fonts/jetbrains-mono
