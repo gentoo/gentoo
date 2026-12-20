@@ -24,7 +24,8 @@ IUSE="mcp plugins system-clipboard X"
 
 DEPEND="
 	dev-db/sqlite:3=
-	dev-libs/libgit2
+	<dev-libs/libgit2-1.10.0
+	>=dev-libs/libgit2-1.9.6:=
 	dev-libs/openssl:0=
 	system-clipboard? (
 		X? (
