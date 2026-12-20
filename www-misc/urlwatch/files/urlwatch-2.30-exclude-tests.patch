@@ -1,0 +1,20 @@
+commit 78bb5424d5fbcb6d1fa7d586bd054dfc2f5924b8
+Author: Louis Sautier <sautier.louis@gmail.com>
+Date:   Sun Dec 20 15:10:24 2026 +0100
+
+    Stop installing tests
+    
+    Since the switch to hatchling, the wheels include tests, which get
+    installed as the urlwatch.tests package.
+
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -80,6 +80,7 @@ include = [
+ 
+ [tool.hatch.build.targets.wheel]
+ packages = ["lib/urlwatch"]
++exclude = ["/lib/urlwatch/tests"]
+ 
+ [tool.hatch.build.targets.wheel.shared-data]
+ "share/man/man1" = "share/man/man1"
