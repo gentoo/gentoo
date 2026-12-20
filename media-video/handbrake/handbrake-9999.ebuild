@@ -154,6 +154,9 @@ src_unpack() {
 src_prepare() {
 	default
 
+	# Fix build against new vulkan
+	cp "${FILESDIR}"/ffmpeg-9.1/A99-vulkan-1.4.370.patch contrib/ffmpeg/ || die
+
 	mkdir download || die
 	for name in "${!BUNDLED[@]}"; do
 		IFS=$';' read -r uri use <<< ${BUNDLED[${name}]}
