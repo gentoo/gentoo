@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit meson bash-completion-r1
+inherit meson shell-completion
 
 DESCRIPTION="Utility for reading, writing, erasing and verifying flash ROM chips"
 HOMEPAGE="https://www.flashrom.org/"

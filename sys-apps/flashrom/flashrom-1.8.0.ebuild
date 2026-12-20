@@ -1,17 +1,18 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-inherit meson bash-completion-r1
+inherit meson shell-completion
 
 DESCRIPTION="Utility for reading, writing, erasing and verifying flash ROM chips"
 HOMEPAGE="https://www.flashrom.org/"
-SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://download.flashrom.org/releases/${PN}-v${PV}.tar.xz -> ${P}.tar.xz"
 
+S="${WORKDIR}/${PN}-v${PV}"
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 arm arm64 ~loong ~ppc ~ppc64 ~riscv x86"
 
 # These programmers cannot be compiled, so excluded in the list below
 # ni845x_spi   windows/x86 only (we are linux/...)
@@ -31,6 +32,7 @@ IUSE_PROGRAMMERS="
 	+dirtyjtag-spi
 	+drkaiser
 	+dummy
+	fault
 	+ft2232-spi
 	+gfxnvidia
 	+internal
@@ -47,6 +49,7 @@ IUSE_PROGRAMMERS="
 	+nicintel-spi
 	nicnatsemi
 	+nicrealtek
+	+nv-sma-spi
 	+ogp-spi
 	+pickit2-spi
 	+pony-spi
@@ -83,6 +86,7 @@ COMMON="atahpt? ( sys-apps/pciutils )
 	nicintel-spi? ( sys-apps/pciutils )
 	nicnatsemi? ( sys-apps/pciutils )
 	nicrealtek? ( sys-apps/pciutils )
+	nv-sma-spi? ( virtual/libusb:1 )
 	ogp-spi? ( sys-apps/pciutils )
 	pickit2-spi? ( virtual/libusb:1 )
 	raiden-debug-spi? ( virtual/libusb:1 )
