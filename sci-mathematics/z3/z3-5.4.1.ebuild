@@ -32,6 +32,11 @@ BDEPEND="
 
 CMAKE_BUILD_TYPE=RelWithDebInfo
 
+PATCHES=(
+	# https://github.com/Z3Prover/z3/pull/12137
+	"${FILESDIR}"/${PN}-5.4.1-big-endian.patch
+)
+
 src_prepare() {
 	cmake_src_prepare
 	java-pkg-opt-2_src_prepare

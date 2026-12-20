@@ -1,0 +1,91 @@
+https://github.com/Z3Prover/z3/pull/12137
+
+From 217ef79e6a247b9250f8dc944c5075d9c5d98207 Mon Sep 17 00:00:00 2001
+From: Jiri Slaby <jslaby@suse.cz>
+Date: Mon, 14 Dec 2026 08:37:09 +0100
+Subject: [PATCH] muz/rel: fix sparse_table column access on big-endian hosts
+
+sparse_table packs columns into a record as bit fields: column_layout
+assigns each column a bit offset, and bit k of a record is meant to live
+in byte k/8. column_info::get()/set() access a column by memcpy()ing the
+64-bit window starting at byte offset/8 into a uint64_t and shifting by
+offset%8.
+
+That only matches the layout on little-endian hosts. On big-endian
+hosts (s390x, ppc64) the low bits of the uint64_t come from the *last*
+byte of the window, so a column at offset 0 is written to rec[7]
+instead of rec[0]. For records shorter than 8 bytes that is beyond the
+entry and lands in the padding behind it. entry_storage hashes and
+compares only the first m_unique_part_size bytes, so different keys
+compare equal and distinct facts get merged.
+
+This shows up as the dl_product_relation unit test failing on s390x:
+
+  ASSERTION VIOLATION
+  File: src/test/dl_product_relation.cpp
+  Line: 68
+  Failed to verify: t0->get_size_estimate_rows()==2
+
+Read and write the window explicitly as little-endian. GCC and Clang
+compile the byte-wise expressions to a single load/store (mov on
+x86-64, lrvg/strvg on s390x), so little-endian hosts see no change in
+code or behaviour.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/muz/rel/dl_sparse_table.h | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
+
+diff --git a/src/muz/rel/dl_sparse_table.h b/src/muz/rel/dl_sparse_table.h
+index 34f05f47980..28d50b6b31a 100644
+--- a/src/muz/rel/dl_sparse_table.h
++++ b/src/muz/rel/dl_sparse_table.h
+@@ -317,6 +317,24 @@ namespace datalog {
+ 
+         
+         class column_info {
++            // Column offsets are bit offsets into the record: bit k lives in byte k/8.
++            // The 64-bit window at m_big_offset therefore has to be read and written
++            // as little-endian regardless of the host byte order. Compilers turn these
++            // into a single (byte-reversed on big-endian) load/store.
++            static uint64_t load_le64(const char * p) {
++                const unsigned char * b = reinterpret_cast<const unsigned char *>(p);
++                return  static_cast<uint64_t>(b[0])        | static_cast<uint64_t>(b[1]) << 8  |
++                        static_cast<uint64_t>(b[2]) << 16  | static_cast<uint64_t>(b[3]) << 24 |
++                        static_cast<uint64_t>(b[4]) << 32  | static_cast<uint64_t>(b[5]) << 40 |
++                        static_cast<uint64_t>(b[6]) << 48  | static_cast<uint64_t>(b[7]) << 56;
++            }
++            static void store_le64(char * p, uint64_t v) {
++                unsigned char * b = reinterpret_cast<unsigned char *>(p);
++                b[0] = static_cast<unsigned char>(v);       b[1] = static_cast<unsigned char>(v >> 8);
++                b[2] = static_cast<unsigned char>(v >> 16); b[3] = static_cast<unsigned char>(v >> 24);
++                b[4] = static_cast<unsigned char>(v >> 32); b[5] = static_cast<unsigned char>(v >> 40);
++                b[6] = static_cast<unsigned char>(v >> 48); b[7] = static_cast<unsigned char>(v >> 56);
++            }
+             unsigned m_big_offset;
+             unsigned m_small_offset;
+             uint64_t m_mask;
+@@ -337,19 +355,17 @@ namespace datalog {
+             }
+             table_element get(const char * rec) const {
+ 
+-                uint64_t res;
+-                memcpy(&res, rec + m_big_offset, sizeof(res));
++                uint64_t res = load_le64(rec + m_big_offset);
+                 res >>= m_small_offset;
+                 res &= m_mask;
+                 return res;
+             }
+             void set(char * rec, table_element val) const {
+                 SASSERT( (val&~m_mask)==0 ); //the value fits into the column
+-                uint64_t cell;
+-                memcpy(&cell, rec + m_big_offset, sizeof(cell));
++                uint64_t cell = load_le64(rec + m_big_offset);
+                 cell &= m_write_mask;
+                 cell |= val << m_small_offset;
+-                memcpy(rec + m_big_offset, &cell, sizeof(cell));
++                store_le64(rec + m_big_offset, cell);
+             }
+             unsigned next_ofs() const { return m_offset+m_length; }
+         };
+
