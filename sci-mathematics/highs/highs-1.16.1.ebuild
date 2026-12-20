@@ -126,12 +126,14 @@ src_configure() {
 		-DFORTRAN=OFF
 		-DHIGHS_COVERAGE=OFF
 		-DHIGHS_NO_DEFAULT_THREADS=$(usex threads OFF ON)
-		-DHIGHS_TEST_EXACT_ITERATIONS=OFF
 		-DHIGHSINT64=$(usex index64)
 		-DHIPO=$(usex hipo)
 		-DUSE_DOTNET_STD_21=OFF
 		-DZLIB=OFF
 	)
+
+	# USE guard avoids a QA warning (bug 988922)
+	use test && mycmakeargs+=( -DHIGHS_TEST_EXACT_ITERATIONS=OFF )
 
 	cmake_src_configure
 }
