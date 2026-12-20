@@ -1,0 +1,69 @@
+From 7dd8009e2458ae6c9cc1a28177ce90419d0d4bd9 Mon Sep 17 00:00:00 2001
+From: navi <navi@vlhl.dev>
+Date: Wed, 16 Dec 2026 17:00:52 +0100
+Subject: [PATCH] cgroups: use 0::/ as the absolute path instead of pid 1's
+ cgroup
+
+keeping the no internal processes rule in mind, there's 3 possible
+cases:
+
+1) pid 1 cgroup is already on root, it's path will be 0::/
+2) pid 1 is systemd, and is in 0::/init.scope, current_unified_cgroup
+   strips init.scope for absolute paths, leaving the path as 0::/
+3) pid 1 is not systemd, and is not on 0::/, lxc will then attempt to
+   create subtrees for containers in whatever cgroup pid 1 is in
+
+1 and 2 end up the same, using 0::/, but case 3 cannot ever work, as the
+cgroup will have at least pid 1, if not other processes, thus requiring
+it to have an empty cgroup.subtree_control; any attempt to delegate
+subtrees under it will fail to enable any controllers on subtrees
+
+Bug: https://bugs.gentoo.org/988021
+Bug: https://github.com/OpenRC/openrc/issues/1138
+Signed-off-by: navi <navi@vlhl.dev>
+---
+ src/lxc/cgroups/cgfsng.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/src/lxc/cgroups/cgfsng.c b/src/lxc/cgroups/cgfsng.c
+index 17f499b98f..c702a2e3f3 100644
+--- a/src/lxc/cgroups/cgfsng.c
++++ b/src/lxc/cgroups/cgfsng.c
+@@ -3077,7 +3077,7 @@ static inline bool unified_cgroup(const char *line)
+ 	return *line == '0';
+ }
+ 
+-static inline char *current_unified_cgroup(bool relative, char *line)
++static inline char *current_unified_cgroup(char *line)
+ {
+ 	char *current_cgroup;
+ 
+@@ -3086,10 +3086,6 @@ static inline char *current_unified_cgroup(bool relative, char *line)
+ 	if (!abspath(line))
+ 		return ERR_PTR(-EINVAL);
+ 
+-	/* remove init.scope */
+-	if (!relative)
+-		line = prune_init_scope(line);
+-
+ 	/* create a relative path */
+ 	line = deabs(line);
+ 
+@@ -3257,7 +3253,7 @@ static int __initialize_cgroups(struct cgroup_ops *ops, bool relative,
+ 	 * cgroups as our base in that case.
+ 	 */
+ 	if (!relative && (geteuid() == 0))
+-		cgroup_info = read_file_at(-EBADF, "/proc/1/cgroup", PROTECT_OPEN, 0);
++		cgroup_info = strdup("0::/");
+ 	else
+ 		cgroup_info = read_file_at(-EBADF, "/proc/self/cgroup", PROTECT_OPEN, 0);
+ 	if (!cgroup_info)
+@@ -3282,7 +3278,7 @@ static int __initialize_cgroups(struct cgroup_ops *ops, bool relative,
+ 			if (conf->cgroup_meta.systemd_scope)
+ 				current_cgroup = cgroup_relpath(conf->cgroup_meta.systemd_scope);
+ 			if (IS_ERR_OR_NULL(current_cgroup))
+-				current_cgroup = current_unified_cgroup(relative, line);
++				current_cgroup = current_unified_cgroup(line);
+ 			if (IS_ERR(current_cgroup))
+ 				return PTR_ERR(current_cgroup);
+ 
