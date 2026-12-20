@@ -37,6 +37,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 
 RDEPEND="
+	<dev-libs/libgit2-1.10.0
 	>=dev-libs/libgit2-1.9.7:=
 	dev-libs/openssl:=
 	net-libs/libssh2:=
