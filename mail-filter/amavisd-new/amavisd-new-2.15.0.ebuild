@@ -90,6 +90,7 @@ BDEPEND="
 		dev-perl/Test-Most
 		dev-perl/ZMQ-FFI
 		dev-perl/perl-ldap
+		dev-perl/YAML-LibYAML
 	)
 "
 
