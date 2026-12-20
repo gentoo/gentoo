@@ -17,9 +17,10 @@ HOMEPAGE="https://github.com/luvit/luv"
 LUA_COMPAT_PV="0.10"
 SRC_URI="
 	https://github.com/luvit/${PN}/archive/${MY_PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/keplerproject/lua-compat-5.3/archive/v${LUA_COMPAT_PV}.tar.gz -> ${PN}-lua-compat-${LUA_COMPAT_PV}.tar.gz
+	https://github.com/lunarmodules/lua-compat-5.3/archive/v${LUA_COMPAT_PV}.tar.gz ->
+	${PN}-lua-compat-${LUA_COMPAT_PV}.tar.gz
 "
-
+S="${WORKDIR}/${MY_P}"
 LICENSE="Apache-2.0 MIT"
 SLOT="0"
 KEYWORDS="amd64 ~arm arm64 ~ppc ~ppc64 ~riscv x86 ~x64-macos"
@@ -37,8 +38,6 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-1.43.0.0-cmake_lua_version.patch
 	"${FILESDIR}"/${PN}-1.50.0.1-test-tty-non-tty.patch
 )
-
-S="${WORKDIR}/${MY_P}"
 
 src_prepare() {
 	# Fix libdir

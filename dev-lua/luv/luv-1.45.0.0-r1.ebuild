@@ -1,4 +1,4 @@
-# Copyright 2019-2023 Gentoo Authors
+# Copyright 2019-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -17,9 +17,10 @@ HOMEPAGE="https://github.com/luvit/luv"
 LUA_COMPAT_PV="0.10"
 SRC_URI="
 	https://github.com/luvit/${PN}/archive/${MY_PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/keplerproject/lua-compat-5.3/archive/v${LUA_COMPAT_PV}.tar.gz -> ${PN}-lua-compat-${LUA_COMPAT_PV}.tar.gz
+	https://github.com/lunarmodules/lua-compat-5.3/archive/v${LUA_COMPAT_PV}.tar.gz ->
+	${PN}-lua-compat-${LUA_COMPAT_PV}.tar.gz
 "
-
+S="${WORKDIR}/${MY_P}"
 LICENSE="Apache-2.0 MIT"
 SLOT="0"
 KEYWORDS="amd64 ~arm arm64 ~ppc ~ppc64 ~riscv x86 ~x64-macos"
@@ -36,8 +37,6 @@ RDEPEND="${DEPEND}"
 PATCHES=(
 	"${FILESDIR}"/${PN}-1.43.0.0-cmake_lua_version.patch
 )
-
-S="${WORKDIR}/${MY_P}"
 
 src_prepare() {
 	# Fix libdir
