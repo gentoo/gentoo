@@ -280,6 +280,7 @@ KEYWORDS="amd64 ~arm arm64 ~loong ~mips ppc64 ~riscv ~x86"
 
 BDEPEND="virtual/pkgconfig"
 DEPEND="
+	<dev-libs/libgit2-1.10.0
 	>=dev-libs/libgit2-1.9.1:=[threads(+)]
 	dev-libs/oniguruma:=
 	virtual/zlib:=
