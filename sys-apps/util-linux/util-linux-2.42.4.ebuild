@@ -171,16 +171,16 @@ src_prepare() {
 
 			# MKFDS_PID is empty
 			lsfd/option-hyperlink
+
+			# Account not available (portage shell?)
+			script/buffering-race
+			script/options
 		)
 
 		if use arm || use arm64 ; then
 			known_failing_tests+=(
 				# +test_enosys: ioctl r=0 errno=No such file or directory
 				enosys/enosys
-
-				# Account not available (portage shell?)
-				script/buffering-race
-				script/options
 			)
 		fi
 
