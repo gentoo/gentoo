@@ -6,6 +6,7 @@
 		<name>Fabian Groffen</name>
 	</maintainer>
 	<upstream>
-		<remote-id type="github">grobian/html2text</remote-id>
+		<remote-id type="gitlab">grobian/html2text</remote-id>
+		<remote-id type="github">grobian/html2text</remote-id>  <!-- old -->
 	</upstream>
 </pkgmetadata>
