@@ -1,0 +1,29 @@
+https://gitlab.com/mnauw/cppgir/-/commit/7901a20bec619b8b93e5e93917a76882fa854c19
+
+From 7901a20bec619b8b93e5e93917a76882fa854c19 Mon Sep 17 00:00:00 2001
+From: ShengYi Hung <aokblast@FreeBSD.org>
+Date: Sat, 7 Nov 2026 01:28:06 -0600
+Subject: [PATCH] tools: Fix libcxx build
+
+1. Using std::function but missing fucntional include
+2. Using std::inserter but missing iterator include
+---
+ tools/genutils.hpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/tools/genutils.hpp b/tools/genutils.hpp
+index b6a8e27..81326f0 100644
+--- a/tools/genutils.hpp
++++ b/tools/genutils.hpp
+@@ -4,6 +4,8 @@
+ #include "common.hpp"
+ 
+ #include <fstream>
++#include <functional>
++#include <iterator>
+ #include <regex>
+ #include <set>
+ #include <sstream>
+-- 
+GitLab
+

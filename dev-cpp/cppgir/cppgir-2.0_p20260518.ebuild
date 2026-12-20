@@ -30,6 +30,10 @@ BDEPEND="
 	test? ( dev-libs/glib )
 "
 
+PATCHES=(
+	"${FILESDIR}"/${P}-libcxx.patch
+)
+
 src_configure() {
 	local mycmakeargs=(
 		-DBUILD_DOC=$(usex doc)
