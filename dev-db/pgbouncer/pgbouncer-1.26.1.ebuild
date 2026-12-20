@@ -21,8 +21,8 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
-	virtual/pandoc
 	virtual/pkgconfig
+	doc? ( virtual/pandoc )
 "
 
 # Tests require a local database server, wants to fiddle with iptables,
@@ -42,8 +42,15 @@ src_configure() {
 		$(use_with systemd)
 }
 
+src_compile() {
+	# Hack here and in src_install is to avoid pandoc:
+	# https://github.com/pgbouncer/pgbouncer/issues/1453#issuecomment-4206280259
+	emake $(usex doc all pgbouncer)
+}
+
 src_install() {
-	default
+	emake DESTDIR="${D}" $(usex doc install install_pgbouncer)
+
 	use doc && dodoc doc/*.md
 
 	newconfd "${FILESDIR}/${PN}.confd-r1" "${PN}"

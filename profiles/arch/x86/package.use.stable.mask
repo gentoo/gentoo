@@ -17,6 +17,10 @@
 
 #--- END OF EXAMPLES ---
 
+# Sam James <sam@gentoo.org> (2026-12-20)
+# Haskell is not stable here.
+dev-db/pgbouncer doc
+
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
 # LXQt is not stable here.
 xfce-base/xfce4-polkit lxqt
