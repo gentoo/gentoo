@@ -51,7 +51,8 @@ RESTRICT="!test? ( test ) test"
 RDEPEND="~sys-libs/scallop-${SCALLOP_VERSION}"
 DEPEND="
 	${RDEPEND}
-	dev-libs/libgit2:=
+	<dev-libs/libgit2-1.10.0
+	>=dev-libs/libgit2-1.9.2:=
 	dev-libs/openssl:=
 "
 # clang needed by bindgen to generate bash bindings

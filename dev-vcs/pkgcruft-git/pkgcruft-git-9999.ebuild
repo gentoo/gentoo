@@ -1,4 +1,4 @@
-# Copyright 2023-2025 Gentoo Authors
+# Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -45,7 +45,8 @@ RESTRICT="!test? ( test ) test"
 RDEPEND="~sys-libs/scallop-${SCALLOP_VERSION}"
 DEPEND="
 	${RDEPEND}
-	dev-libs/libgit2:=
+	<dev-libs/libgit2-1.10.0
+	>=dev-libs/libgit2-1.9.7:=
 	dev-libs/openssl:=
 "
 # clang needed by bindgen to generate bash bindings
