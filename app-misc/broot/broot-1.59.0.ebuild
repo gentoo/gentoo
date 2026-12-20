@@ -23,7 +23,8 @@ IUSE="X"
 
 DEPEND="
 	dev-db/sqlite:3
-	dev-libs/libgit2:=
+	<dev-libs/libgit2-1.10.0
+	>=dev-libs/libgit2-1.9.7:=
 	virtual/zlib:=
 	X? ( x11-libs/libxcb:= )
 "
