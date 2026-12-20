@@ -23,7 +23,8 @@ KEYWORDS="~amd64"
 
 DEPEND="
 	dev-libs/openssl:=
-	dev-libs/libgit2:=
+	<dev-libs/libgit2-1.10.0
+	>=dev-libs/libgit2-1.9.4:=
 	net-libs/libssh2
 "
 RDEPEND="${DEPEND}"
