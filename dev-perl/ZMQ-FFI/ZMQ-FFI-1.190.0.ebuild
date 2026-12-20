@@ -27,6 +27,7 @@ BDEPEND="
 		dev-perl/Sub-Override
 		dev-perl/Sys-SigAction
 		dev-perl/Test-Deep
+		dev-perl/Test-Exception
 		dev-perl/Test-Warnings
 	)
 "
