@@ -1,0 +1,39 @@
+https://github.com/mgieseki/dvisvgm/commit/4f9ecc27e18871cfd5707b6c1ea72c8f13c8e594
+
+From 4f9ecc27e18871cfd5707b6c1ea72c8f13c8e594 Mon Sep 17 00:00:00 2001
+From: aokblast <aokblast@FreeBSD.org>
+Date: Sat, 7 Nov 2026 20:39:02 +1100
+Subject: [PATCH] Fix C++ build for libc++(#309)
+
+1. std::isblank is defined in libcxx. undef the redefiniation
+2. add missing iterator include
+---
+ src/FileFinder.cpp | 2 ++
+ src/PDFParser.cpp  | 1 +
+ 2 files changed, 3 insertions(+)
+
+diff --git a/src/FileFinder.cpp b/src/FileFinder.cpp
+index 0ea9c35c..0f7a4767 100644
+--- a/src/FileFinder.cpp
++++ b/src/FileFinder.cpp
+@@ -29,6 +29,8 @@
+ 	#ifdef KPSE_CXX_UNSAFE
+ 	}
+ 	#endif
++	// libc++ defines std::isblank in __locale.
++	#undef isblank
+ #endif
+ 
+ #include <cstdlib>
+diff --git a/src/PDFParser.cpp b/src/PDFParser.cpp
+index 542bc14c..c49215f1 100644
+--- a/src/PDFParser.cpp
++++ b/src/PDFParser.cpp
+@@ -20,6 +20,7 @@
+ 
+ #include <cctype>
+ #include <istream>
++#include <iterator>
+ #include <ostream>
+ #include <sstream>
+ #include <stdexcept>
