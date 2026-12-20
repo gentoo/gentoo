@@ -184,6 +184,8 @@ src_prepare() {
 			)
 		fi
 
+		tc-has-64bit-time_t || known_failing_tests+=( uuidparse/uuidparse )
+
 		# debug prints confuse the tests which look for a diff
 		# in output
 		if has_version "=app-shells/bash-5.3_alpha*" ; then
