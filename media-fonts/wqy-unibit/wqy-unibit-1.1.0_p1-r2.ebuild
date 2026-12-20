@@ -6,7 +6,7 @@ EAPI=8
 inherit font
 
 DESCRIPTION="WenQuanYi Unibit CJK font"
-HOMEPAGE="http://wenq.org/wqy2/index.cgi https://sourceforge.net/projects/wqy/"
+HOMEPAGE="https://wenq.org/wqy2/index.cgi https://sourceforge.net/projects/wqy/"
 SRC_URI="https://downloads.sourceforge.net/wqy/${PN}-bdf-${PV/_p/-}.tar.gz"
 S="${WORKDIR}/${PN}"
 
