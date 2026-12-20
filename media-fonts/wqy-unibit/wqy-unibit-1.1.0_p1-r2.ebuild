@@ -27,6 +27,7 @@ FONT_SUFFIX="pcf.gz"
 src_prepare() {
 	default
 	sed -i -e "s|$range=shift(ARGV);|$range=shift(@ARGV);|g" bdfmerge.pl || die
+	sed -i -e "s|which |command -v |" Makefile || die
 }
 
 src_compile() {
