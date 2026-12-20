@@ -173,6 +173,17 @@ src_prepare() {
 			lsfd/option-hyperlink
 		)
 
+		if use arm || use arm64 ; then
+			known_failing_tests+=(
+				# +test_enosys: ioctl r=0 errno=No such file or directory
+				enosys/enosys
+
+				# Account not available (portage shell?)
+				script/buffering-race
+				script/options
+			)
+		fi
+
 		# debug prints confuse the tests which look for a diff
 		# in output
 		if has_version "=app-shells/bash-5.3_alpha*" ; then
