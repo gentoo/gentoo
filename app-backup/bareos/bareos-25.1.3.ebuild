@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..14} )
 CMAKE_WARN_UNUSED_CLI=no
 
 inherit python-any-r1 systemd cmake tmpfiles flag-o-matic
@@ -109,6 +109,7 @@ REQUIRED_USE="
 PATCHES=(
 	"${FILESDIR}/${PN}-21-cmake-gentoo.patch"
 	"${FILESDIR}/${PN}-25.0.1-no-xxhash-dispatch.patch"
+	"${FILESDIR}/${PN}-25.0.3-logwatch.patch"
 )
 
 pkg_pretend() {
@@ -298,6 +299,7 @@ src_install() {
 
 			insinto /etc/log.d/conf/logfiles
 			newins logfile.bareos.conf bareos.conf
+			./core/scripts/logwatch/services.bareos.conf
 
 			insinto /etc/log.d/conf/services
 			newins services.bareos.conf bareos.conf
@@ -372,10 +374,10 @@ src_install() {
 	# install systemd unit files
 	if use systemd; then
 		if ! use clientonly; then
-			use director && systemd_newunit "${FILESDIR}"/bareos-dir-21.service bareos-dir.service
-			use storage-daemon && systemd_dounit "${FILESDIR}"/bareos-sd.service
+			use director && systemd_dounit "${BUILD_DIR}"/debian/bareos-director.service
+			use storage-daemon && systemd_dounit "${BUILD_DIR}"/debian/bareos-storage.service
 		fi
-		systemd_dounit "${FILESDIR}"/bareos-fd.service
+		systemd_dounit "${BUILD_DIR}"/debian/bareos-filedaemon.service
 	fi
 
 	# make sure the working directory exists
