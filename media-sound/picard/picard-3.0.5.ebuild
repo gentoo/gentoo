@@ -36,7 +36,7 @@ else
 			S="${WORKDIR}/${PN}-${MY_PV}"
 			;;
 	esac
-	KEYWORDS="amd64 ~arm64 ~x86"
+	KEYWORDS="amd64 ~arm64 x86"
 fi
 
 DESCRIPTION="Cross-platform music tagger"
