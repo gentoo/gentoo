@@ -55,6 +55,10 @@ python_test() {
 		# new pytest
 		tests/test_pytest_plugin.py::test_import_before_pytest_main
 	)
+	local EPYTEST_IGNORE=(
+		# needs coverage
+		tests/test_testing.py
+	)
 
 	# workaround upstream enforcing pseudosecurity on test env
 	local -x TMPDIR=/tmp
