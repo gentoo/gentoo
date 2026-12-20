@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{11..15} )
 
-inherit flag-o-matic gnome2-utils meson python-any-r1 virtualx
+inherit flag-o-matic gnome2-utils meson python-any-r1 udev virtualx
 
 DESCRIPTION="Compositing window manager forked from Mutter for use with Cinnamon"
 HOMEPAGE="https://linuxmint-developer-guide.readthedocs.io/en/latest/cinnamon.html https://linuxmint.com/"
@@ -49,7 +49,6 @@ COMDEPEND="
 	>=media-libs/libcanberra-0.26
 	media-libs/libglvnd[X]
 	media-libs/mesa[X(+),opengl]
-	x11-libs/libdrm
 	x11-libs/libSM
 	>=x11-libs/startup-notification-0.7
 	media-libs/fontconfig
@@ -76,6 +75,7 @@ COMDEPEND="
 		>=dev-libs/wayland-1.22.0
 		>=dev-libs/wayland-protocols-1.38
 		x11-base/xwayland
+		x11-libs/libdrm
 
 		systemd? (
 			sys-apps/systemd
@@ -117,6 +117,18 @@ PATCHES=(
 	# Fix build with wayland disabled
 	# https://github.com/linuxmint/muffin/pull/928
 	"${FILESDIR}"/${PN}-6.8.0-fix-no-wayland-build.patch
+
+	# Fix window loosing "Visible on all workspaces" when a dialog is shown
+	# https://github.com/linuxmint/muffin/commit/b97f3732c3fd35646c79e1520b310f0759b93526
+	"${FILESDIR}"/${PN}-6.8.0-fix-visible-on-all-windows.patch
+
+	# Fix X11 window unredirection when leaving fullscreen
+	# https://github.com/linuxmint/muffin/commit/0941abcaf6e44fa7418608fce6cdfa0cdc529528
+	"${FILESDIR}"/${PN}-6.8.0-fix-x11-unredirection-check.patch
+
+	# Fix Wayland segfault
+	# https://github.com/linuxmint/muffin/commit/625dc8337336a017e4339dcf160c33d2cd3bbb0e
+	"${FILESDIR}"/${PN}-6.8.0-wayland-fix-segfault.patch
 )
 
 src_prepare() {
@@ -176,9 +188,11 @@ src_test() {
 pkg_postinst() {
 	xdg_desktop_database_update
 	gnome2_schemas_update
+	udev_reload
 }
 
 pkg_postrm() {
 	xdg_desktop_database_update
 	gnome2_schemas_update
+	udev_reload
 }
