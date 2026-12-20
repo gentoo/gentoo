@@ -1,0 +1,66 @@
+https://github.com/NetworkBlockDevice/nbd/issues/188
+https://github.com/NetworkBlockDevice/nbd/commit/a80304e10e9709d4100c935bc4cdc9086e86d5ff
+
+From a80304e10e9709d4100c935bc4cdc9086e86d5ff Mon Sep 17 00:00:00 2001
+From: Wouter Verhelst <w@uter.be>
+Date: Tue, 14 Apr 2026 19:06:10 +0200
+Subject: [PATCH] Fix nbd device parsing, for reals
+
+---
+ nbd-client.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/nbd-client.c b/nbd-client.c
+index c5d2b32b..2e98ba53 100644
+--- a/nbd-client.c
++++ b/nbd-client.c
+@@ -225,10 +225,14 @@ static void netlink_disconnect(char *nbddev) {
+ 	struct nl_msg *msg;
+ 	int driver_id;
+ 	int ret;
++	char *local_dev = nbddev;
+ 
+ 	int index = -1;
+ 	if (nbddev) {
+-		if (sscanf(nbddev, "nbd%d", &index) != 1)
++		if (!strncmp(local_dev, "/dev/", 5)) {
++			local_dev += 5;
++		}
++		if (sscanf(local_dev, "nbd%d", &index) != 1)
+ 			err("Invalid nbd device target\n");
+ 	}
+ 	if (index < 0)
+@@ -313,13 +317,15 @@ static int netlink_check_conn(char* devname, int do_print) {
+ 	struct nl_msg *msg;
+ 	int driver_id, ret;
+ 	int index = -1;
++	char *local_dev = devname;
+ 	int connected = -1; /* -1 = unknown, 0 = connected, 1 = disconnected */
+ 
+ 	/* Parse device index from name */
+-	if (sscanf(devname, "/dev/nbd%d", &index) != 1) {
+-		if (sscanf(devname, "nbd%d", &index) != 1) {
+-			return 2; /* Invalid device name */
+-		}
++	if (!strncmp(local_dev, "/dev/", 5)) {
++		local_dev += 5;
++	}
++	if (sscanf(local_dev, "nbd%d", &index) != 1) {
++		return 2; /* Invalid device name */
+ 	}
+ 
+ 	/* Setup netlink socket */
+@@ -1539,7 +1545,11 @@ int main(int argc, char *argv[]) {
+ 	if (netlink) {
+ 		int index = -1;
+ 		if (cur_client->dev) {
+-			if (sscanf(cur_client->dev, "nbd%d", &index) != 1)
++			char *local_dev = cur_client->dev;
++			if(!strncmp(local_dev, "/dev/", 5)) {
++				local_dev += 5;
++			}
++			if (sscanf(local_dev, "nbd%d", &index) != 1)
+ 				err("Invalid nbd device target\n");
+ 		}
+ 		netlink_configure(index, sockfds, flags, identifier);
+

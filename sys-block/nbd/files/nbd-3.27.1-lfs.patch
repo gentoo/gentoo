@@ -1,0 +1,125 @@
+https://github.com/NetworkBlockDevice/nbd/commit/d35e26750b671931eff2caa5d4052c813ca38087
+https://github.com/NetworkBlockDevice/nbd/commit/9c69969ca31187b65add9d769f98d3af94f34cd0
+
+From d35e26750b671931eff2caa5d4052c813ca38087 Mon Sep 17 00:00:00 2001
+From: Wouter Verhelst <w@uter.be>
+Date: Sun, 27 Sep 2026 15:08:50 +0200
+Subject: [PATCH] Re-add lfs.h includes
+
+These do not cause things to fail compilation on 64-bit architectures, but
+break everything on 32-bit ones.
+
+Add them back, and also add a comment to explain why they're not optional so we
+don't repeat this in the future.
+
+Fixes: 13c95c56 "move #includes from headers to .c files, remove unnecessary #includes"
+---
+ backend.h   | 3 +++
+ nbdsrv.h    | 3 +++
+ treefiles.h | 4 ++++
+ 3 files changed, 10 insertions(+)
+
+diff --git a/backend.h b/backend.h
+index c80bb419..6994c5b2 100644
+--- a/backend.h
++++ b/backend.h
+@@ -1,6 +1,9 @@
+ #ifndef NBD_BACKEND_H
+ #define NBD_BACKEND_H
+ 
++// On 32-bit systems, lfs.h changes the size of off_t, so it *must* be included
++// before mentioning off_t, otherwise things go horribly wrong
++#include "lfs.h"
+ void punch_hole(int fd, off_t off, off_t len);
+ 
+ #endif
+diff --git a/nbdsrv.h b/nbdsrv.h
+index ee11cfd8..66c1a12b 100644
+--- a/nbdsrv.h
++++ b/nbdsrv.h
+@@ -10,6 +10,9 @@
+ #include <sys/types.h>
+ #include <semaphore.h>
+ #include "nbd.h"
++// On 32-bit systems, lfs.h changes the size of off_t, so it *must* be included
++// before mentioning off_t, otherwise things go horribly wrong
++#include "lfs.h"
+ 
+ /* Structures */
+ 
+diff --git a/treefiles.h b/treefiles.h
+index efca4dd9..be3b4ff2 100644
+--- a/treefiles.h
++++ b/treefiles.h
+@@ -4,6 +4,10 @@
+ #include <pthread.h>
+ #include <sys/types.h>
+ 
++// On 32-bit systems, lfs.h changes the size of off_t, so it *must* be included
++// before mentioning off_t, otherwise things go horribly wrong
++#include "lfs.h"
++
+ #define TREEDIRSIZE  1024 /**< number of files per subdirectory (or subdirs per subdirectory) */
+ #define TREEPAGESIZE 4096 /**< tree (block) files uses those chunks */
+ 
+
+From 9c69969ca31187b65add9d769f98d3af94f34cd0 Mon Sep 17 00:00:00 2001
+From: Wouter Verhelst <w@uter.be>
+Date: Sun, 4 Oct 2026 11:37:24 +0200
+Subject: [PATCH] More lfs.h fixups
+
+---
+ nbdsrv.c    | 3 +++
+ treefiles.c | 2 +-
+ treefiles.h | 5 ++---
+ 3 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/nbdsrv.c b/nbdsrv.c
+index 9967b8a8..5ea9c41d 100644
+--- a/nbdsrv.c
++++ b/nbdsrv.c
+@@ -1,4 +1,7 @@
+ #include "config.h"
++// On 32-bit systems, lfs.h changes the size of off_t, so it *must* be included
++// before mentioning off_t, otherwise things go horribly wrong
++#include "lfs.h"
+ #include "nbd-debug.h"
+ 
+ #include "nbdsrv.h"
+diff --git a/treefiles.c b/treefiles.c
+index a555222..a14ba0f 100644
+--- a/treefiles.c
++++ b/treefiles.c
+@@ -1,3 +1,4 @@
++#include "treefiles.h"
+ #include <fcntl.h>
+ #include <limits.h> // for PATH_MAX
+ #include <inttypes.h>
+@@ -8,7 +9,6 @@
+ 
+ #include "config.h"
+ #include "cliserv.h"
+-#include "treefiles.h"
+ #include "nbd-debug.h"
+ 
+ /**
+
+diff --git a/treefiles.h b/treefiles.h
+index be3b4ff2..285f886e 100644
+--- a/treefiles.h
++++ b/treefiles.h
+@@ -1,12 +1,11 @@
+ #ifndef NBD_TREEFILES_H
+ #define NBD_TREEFILES_H
+ 
+-#include <pthread.h>
+-#include <sys/types.h>
+-
+ // On 32-bit systems, lfs.h changes the size of off_t, so it *must* be included
+ // before mentioning off_t, otherwise things go horribly wrong
+ #include "lfs.h"
++#include <pthread.h>
++#include <sys/types.h>
+ 
+ #define TREEDIRSIZE  1024 /**< number of files per subdirectory (or subdirs per subdirectory) */
+ #define TREEPAGESIZE 4096 /**< tree (block) files uses those chunks */
