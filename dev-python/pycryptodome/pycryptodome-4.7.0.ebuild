@@ -81,6 +81,4 @@ src_test() {
 python_test() {
 	local -x PYTHONPATH=${S}/test_vectors:${PYTHONPATH}
 	epytest --pyargs Crypto
-
-	# TODO: run cmake tests from src/test?
 }
