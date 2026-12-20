@@ -47,6 +47,7 @@ export PYLIBMC_DIR=.
 
 src_test() {
 	# new slop tests don't respect MEMCACHED_PORT, so need to be 11211
+	# https://github.com/lericson/pylibmc/issues/376
 	local -x MEMCACHED_PORT=11211
 	memcached -d -p "${MEMCACHED_PORT}" -u nobody -l localhost \
 		-P "${T}/m.pid" || die
