@@ -383,6 +383,10 @@ src_prepare() {
 
 	# fixed upstream but not backported
 	rm ext/soap/tests/bugs/bug62900.phpt || die
+
+	# fixed upstream but not backported; can fail
+	# due to kernel config.
+	rm ext/pcntl/tests/pcntl_unshare_0[123].phpt || die
 }
 
 src_configure() {
