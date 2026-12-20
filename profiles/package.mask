@@ -37,6 +37,7 @@
 #--- END OF EXAMPLES ---
 
 # Michał Górny <mgorny@gentoo.org> (2026-12-20)
+# Mike Pagano <mpagano@gentoo.org>
 # Regression breaking ICMP and ICMPv6 reception through RAW sockets.
 # https://lore.kernel.org/regressions/a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz/
 =sys-kernel/gentoo-kernel-6.18.69
@@ -44,6 +45,8 @@
 =sys-kernel/gentoo-kernel-modprep-6.18.69
 =sys-kernel/vanilla-kernel-6.18.69
 =virtual/dist-kernel-6.18.69
+=sys-kernel/gentoo-sources-6.18.69
+=sys-kernel/vanilla-sources-6.18.69
 
 # Michał Górny <mgorny@gentoo.org> (2026-12-17)
 # The new version introduces a dependency on a vibe-coded
