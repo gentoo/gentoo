@@ -1,0 +1,30 @@
+From 625dc8337336a017e4339dcf160c33d2cd3bbb0e Mon Sep 17 00:00:00 2001
+From: Michael Webster <miketwebster@gmail.com>
+Date: Mon, 21 Dec 2026 21:16:44 -0500
+Subject: [PATCH] meta-window-wayland.c: Clear the surface pointer on unmanage
+
+A transient child keeps a reference on its parent window, so the
+parent can outlive its wl_surface. The foreach loop in
+meta_window_showing_on_its_workspace() could then read the freed
+surface.
+
+Fixes #942
+---
+ src/wayland/meta-window-wayland.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/wayland/meta-window-wayland.c b/src/wayland/meta-window-wayland.c
+index 15e318fc3..294dad319 100644
+--- a/src/wayland/meta-window-wayland.c
++++ b/src/wayland/meta-window-wayland.c
+@@ -137,6 +137,10 @@ meta_window_wayland_unmanage (MetaWindow *window)
+   }
+ 
+   meta_display_unregister_wayland_window (window->display, window);
++
++  /* A transient child holds a reference on us, so we can outlive the
++   * wl_surface. */
++  window->surface = NULL;
+ }
+ 
+ static void
