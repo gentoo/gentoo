@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=9
 
 DESCRIPTION="Prevent unauthorized usage of IP addresses"
 HOMEPAGE="https://www.nongnu.org/ip-sentinel/"
@@ -23,7 +23,7 @@ src_prepare() {
 	default
 
 	# disable failing tests
-	echo true > src/testsuite/prioqueue-check.sh
+	echo true > src/testsuite/prioqueue-check.sh || die
 }
 
 src_install() {
@@ -37,7 +37,7 @@ src_install() {
 }
 
 pkg_config() {
-	CHROOT=`sed -n 's/^[[:blank:]]\?CHROOT="\([^"]\+\)"/\1/p' /etc/conf.d/ip-sentinel 2>/dev/null`
+	CHROOT=$(sed -n 's/^[[:blank:]]\?CHROOT="\([^"]\+\)"/\1/p' /etc/conf.d/ip-sentinel 2>/dev/null)
 
 	if [ ! -d "${CHROOT:=/chroot/ip-sentinel}" ] ; then
 		einfo "Setting up the chroot directory"
