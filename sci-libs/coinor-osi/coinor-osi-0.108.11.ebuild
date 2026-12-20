@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -75,4 +75,8 @@ src_install() {
 	rm -r "${ED}/usr/share/coin/doc/${MY_PN}" || die
 
 	use examples && dodoc -r examples
+
+	if ! use static-libs; then
+		find "${ED}" -name '*.la' -delete || die
+	fi
 }
