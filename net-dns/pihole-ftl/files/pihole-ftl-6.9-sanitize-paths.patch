@@ -1,3 +1,15 @@
+--- FTL-6.9/src/api/action.c
++++ FTL-6.9/src/api/action.c
+@@ -277,7 +277,7 @@
+ 		                       "Gravity is already running",
+ 		                       NULL);
+ 
+-	const int ret = run_and_stream_command(api, "/usr/local/bin/pihole", (const char *const []){ "pihole", "-g", NULL }, extra_env);
++	const int ret = run_and_stream_command(api, "/usr/bin/pihole", (const char *const []){ "pihole", "-g", NULL }, extra_env);
+ 	atomic_store(&gravity_running, false);
+ 
+ 	// If a termination/restart was requested while gravity was running,
+
 --- FTL-6.9/src/api/info.c
 +++ FTL-6.9/src/api/info.c
 @@ -58,7 +58,7 @@
