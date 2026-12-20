@@ -32,6 +32,11 @@ EPYTEST_PLUGINS=( hypothesis )
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
+PATCHES=(
+	# https://github.com/iameishit/Paldita-munkres/pull/6
+	"${FILESDIR}"/${PN}-3.0.0-test-32bit.patch
+)
+
 src_prepare() {
 	distutils-r1_src_prepare
 

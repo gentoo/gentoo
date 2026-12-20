@@ -1,0 +1,188 @@
+https://github.com/iameishit/Paldita-munkres/pull/6
+
+From 5e525774f4d99a5f2391b0649fe8ddfe3dcd58b6 Mon Sep 17 00:00:00 2001
+From: Stefano Rivera <stefano@rivera.za.net>
+Date: Sat, 17 Oct 2020 11:15:04 -0700
+Subject: [PATCH 1/4] Use a constant cost calculation in test_profit_float()
+
+Rather than an architecture-specific calculation, when our variable
+precision does not differ across architectures.
+
+Fixes: https://github.com/bmc/munkres/issues/40
+Forwarded: https://github.com/bmc/munkres/pull/41
+---
+ tests/test_munkres.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/tests/test_munkres.py b/tests/test_munkres.py
+index f364e6f..86ce010 100644
+--- a/tests/test_munkres.py
++++ b/tests/test_munkres.py
+@@ -604,12 +604,12 @@ def test_profit_float():
+         [59.16, 43.17, 97.18, 88.19, 48.2],
+         [52.21, 19.22, 89.23, 60.24, 60.25],
+     ]
+-    import sys
++    max_ = 2**32
+ 
+-    cost_matrix = munkres.make_cost_matrix(profit_matrix, lambda cost: sys.maxsize - cost)
++    cost_matrix = munkres.make_cost_matrix(profit_matrix, lambda cost: max_ - cost)
+     indices = m.compute(cost_matrix)
+     profit = sum([profit_matrix[row][column] for row, column in indices])
+-    assert profit == pytest.approx(362.65)
++    assert profit == pytest.approx(392.65)
+ 
+ 
+ @pytest.mark.regression
+
+From 7ebdf1106c0abb616ba3ef5c5af8fc489d1aecfa Mon Sep 17 00:00:00 2001
+From: Stefano Rivera <stefano@rivera.za.net>
+Date: Sat, 31 Oct 2026 14:20:38 +0200
+Subject: [PATCH 2/4] linear_sum_assignment(): Return int64 rather than native
+ intp
+
+This follows the behaviour of numpy and pandas.
+---
+ src/munkres/_dense.py        | 2 +-
+ tests/test_api.py            | 2 +-
+ tests/v3/test_audit_fixes.py | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/munkres/_dense.py b/src/munkres/_dense.py
+index 697f6ab..a2ad183 100644
+--- a/src/munkres/_dense.py
++++ b/src/munkres/_dense.py
+@@ -141,7 +141,7 @@ def fast_lsa(cost: Any, maximize: bool = False) -> Any:  # noqa: PLR0911
+     if transposed:  # work rows are original columns
+         order = np.argsort(r2c, kind="stable")
+         return r2c[order], order.astype(np.intp)
+-    return np.arange(n, dtype=np.intp), r2c
++    return np.arange(n, dtype=np.int64), r2c
+ 
+ 
+ __all__ = ["UnsolvableMatrix", "fast_lsa"]
+diff --git a/tests/test_api.py b/tests/test_api.py
+index 9177b7a..d52922a 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -278,7 +278,7 @@ def test_return_type_follows_the_input():
+     np = pytest.importorskip("numpy")
+     pd = pytest.importorskip("pandas")
+     rows, cols = linear_sum_assignment(np.array([[4, 1], [2, 0]]))
+-    assert isinstance(rows, np.ndarray) and rows.dtype == np.intp and cols.tolist() == [1, 0]
++    assert isinstance(rows, np.ndarray) and rows.dtype == np.int64 and cols.tolist() == [1, 0]
+     assert isinstance(linear_sum_assignment(pd.DataFrame([[4, 1], [2, 0]]))[0], np.ndarray)
+     assert linear_sum_assignment(((4, 1), (2, 0))) == ([0, 1], [1, 0])
+     assert linear_sum_assignment([]) == ([], [])
+diff --git a/tests/v3/test_audit_fixes.py b/tests/v3/test_audit_fixes.py
+index 70768b3..0cc665c 100644
+--- a/tests/v3/test_audit_fixes.py
++++ b/tests/v3/test_audit_fixes.py
+@@ -517,7 +517,7 @@ def test_quick_path_matches_scipy_and_defers_every_unusual_input():
+                 r2, c2 = scipy_opt.linear_sum_assignment(a, maximize=maximize)
+                 assert a[r, c].sum() == pytest.approx(a[r2, c2].sum())
+                 assert (
+-                    r.dtype == np.intp
++                    r.dtype == np.int64
+                     and c.dtype == np.intp
+                     and r.flags.writeable
+                     and c.flags.writeable
+
+From c6f2f7764e1cb3535c9a32e2b766200292d2915b Mon Sep 17 00:00:00 2001
+From: Stefano Rivera <stefano@rivera.za.net>
+Date: Sat, 31 Oct 2026 15:19:36 +0200
+Subject: [PATCH 3/4] Handle FAILED result from _native.solve_array()
+
+This shows up on 32-bit systems where the native module is never used at
+all.
+---
+ src/munkres/_dense.py       |  2 ++
+ tests/v3/test_resilience.py | 13 +++++++++++--
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/src/munkres/_dense.py b/src/munkres/_dense.py
+index a2ad183..633c97a 100644
+--- a/src/munkres/_dense.py
++++ b/src/munkres/_dense.py
+@@ -137,6 +137,8 @@ def fast_lsa(cost: Any, maximize: bool = False) -> Any:  # noqa: PLR0911
+         raise _explain(bad, left, right, swapped=transposed) from None
+     if got is None:
+         return None
++    if got is _native.FAILED:
++        return None
+     r2c = got[0].astype(np.intp)
+     if transposed:  # work rows are original columns
+         order = np.argsort(r2c, kind="stable")
+diff --git a/tests/v3/test_resilience.py b/tests/v3/test_resilience.py
+index a551410..43477fe 100644
+--- a/tests/v3/test_resilience.py
++++ b/tests/v3/test_resilience.py
+@@ -29,9 +29,12 @@ def emit(self, record):
+ class _Boom:
+     """A kernel that answers the ABI question and then fails on every real call."""
+ 
+-    def __init__(self, exc=RuntimeError("injected fault")):
++    def __init__(self, exc=RuntimeError("injected fault"), without_lsa=False):
+         self.exc = exc
+         self.calls = 0
++        self.lsa = None
++        if not without_lsa:
++            self.lsa = self._fail
+ 
+     def abi_version(self):
+         return _native._ABI
+@@ -40,7 +43,7 @@ def _fail(self, *a, **k):
+         self.calls += 1
+         raise self.exc
+ 
+-    solve = solve_batch = lsa = _fail
++    solve = solve_batch = _fail
+ 
+ 
+ class _Fault:
+@@ -89,6 +92,12 @@ def test_results_are_identical_when_the_kernel_raises_on_every_call():
+             )
+ 
+ 
++def test_without_lsa():
++    a = _matrix()
++    with _Fault(_Boom(without_lsa=True)):
++        linear_sum_assignment(a)
++
++
+ def test_each_failing_call_site_is_logged_exactly_once_and_nothing_is_raised():
+     a = _matrix(2)
+     with _Fault(_Boom()) as f:
+
+From fb00a32fd761086776d1cdc9234705c56ccd2675 Mon Sep 17 00:00:00 2001
+From: Stefano Rivera <stefano@rivera.za.net>
+Date: Sat, 31 Oct 2026 15:22:08 +0200
+Subject: [PATCH 4/4] Check for native calls to solve_array rather than lsa
+
+This shows up first on 32-bit systems, which never even get to attempt
+to call lsa, without solve_array.
+---
+ tests/v3/test_resilience.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/tests/v3/test_resilience.py b/tests/v3/test_resilience.py
+index 43477fe..c4e4f59 100644
+--- a/tests/v3/test_resilience.py
++++ b/tests/v3/test_resilience.py
+@@ -100,14 +100,14 @@ def test_without_lsa():
+ 
+ def test_each_failing_call_site_is_logged_exactly_once_and_nothing_is_raised():
+     a = _matrix(2)
+-    with _Fault(_Boom()) as f:
++    with _Fault(_Boom(without_lsa=True)) as f:
+         for _ in range(
+             2
+         ):  # one call reaches two native sites: the quick path, then the general kernel path
+             linear_sum_assignment(a)
+         warnings = [m for m in f.log.messages if "falling back" in m]
+         assert len(warnings) == len(set(warnings)) >= 1, "a call site must not be logged twice"
+-        assert any("'lsa'" in m for m in warnings)
++        assert any("'solve_array'" in m for m in warnings)
+         assert _native.native_status()["failures"] >= 2
+ 
+ 
