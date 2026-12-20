@@ -42,6 +42,10 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=(
+	"${FILESDIR}"/${P}-libcxx.patch
+)
+
 src_configure() {
 	# ODR violation but only reported with -fno-semantic-interposition?
 	filter-lto
