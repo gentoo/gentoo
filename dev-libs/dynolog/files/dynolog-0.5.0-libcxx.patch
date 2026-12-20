@@ -1,0 +1,56 @@
+https://github.com/facebookincubator/dynolog/commit/ebc3a98562f36462fc0dd03de9434c4a13dfdcdf
+
+From ebc3a98562f36462fc0dd03de9434c4a13dfdcdf Mon Sep 17 00:00:00 2001
+From: ShengYi Hung <aokblast@FreeBSD.org>
+Date: Tue, 1 Dec 2026 17:30:51 -0800
+Subject: [PATCH] hbt: Fix libcxx and some linux kernel version build (#658)
+
+Summary:
+1. Using std::vector but doesn't include <vector>
+2. Using cpu_set_t but doesn't include <sched.h>
+
+Pull Request resolved: https://github.com/facebookincubator/dynolog/pull/658
+
+Test Plan:
+Each added include covers a symbol the header uses directly:
+- `Defs.h` uses `std::vector` in the `std::function<...(const std::vector<uint64_t>&)>` alias. It previously got `<vector>` only through other standard headers, which libc++ does not provide.
+- `System.h` uses `cpu_set_t`, `CPU_SETSIZE`, `CPU_ZERO`, `CPU_SET` and `CPU_EQUAL`, which all come from `<sched.h>`. The other hbt files that use `cpu_set_t` (`PmuDevices.h/.cpp`, `TraceCollector.h`, `PerCpuSliceGenerator.h`, `PerCpuMetaDataConsumer.h`) get it through `System.h`, so this single include covers them.
+
+Built the hbt `common`, `perf_event`, `mon` and `phase` libraries with the change: BUILD SUCCEEDED. Lint is clean apart from one pre-existing spelling advice in `Defs.h`.
+
+Reviewed By: bigzachattack
+
+Differential Revision: D134610929
+
+Pulled By: DuoYi
+
+fbshipit-source-id: cdcc20c37a30a0bef40e06cefa92eb9af20d3834
+---
+ hbt/src/common/Defs.h   | 1 +
+ hbt/src/common/System.h | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/hbt/src/common/Defs.h b/hbt/src/common/Defs.h
+index ac1223be..d9d3e526 100644
+--- a/hbt/src/common/Defs.h
++++ b/hbt/src/common/Defs.h
+@@ -15,6 +15,7 @@
+ #include <string>
+ #include <system_error>
+ #include <utility>
++#include <vector>
+ 
+ #include <sys/types.h>
+ #include <unistd.h>
+diff --git a/hbt/src/common/System.h b/hbt/src/common/System.h
+index 60ea13ef..e3b153f8 100644
+--- a/hbt/src/common/System.h
++++ b/hbt/src/common/System.h
+@@ -11,6 +11,7 @@
+ #include <fmt/core.h>
+ #include <fmt/ostream.h>
+ #include <limits.h>
++#include <sched.h>
+ #include <sys/prctl.h>
+ #include <unistd.h>
+ #include <algorithm>
