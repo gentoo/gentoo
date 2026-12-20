@@ -12,8 +12,8 @@ MY_PV="${PV/_p/-}"
 DESCRIPTION="Tool to check TLS/SSL cipher support"
 HOMEPAGE="https://testssl.sh/"
 SRC_URI="
-	https://testssl.sh/${MY_PN}-v${MY_PV}.tar.gz
-	verify-sig? ( https://testssl.sh/${MY_PN}-v${MY_PV}.tar.gz.asc )
+	https://testssl.sh/${MY_PN}-${MY_PV}.tar.gz
+	verify-sig? ( https://testssl.sh/${MY_PN}-${MY_PV}.tar.gz.asc )
 "
 S=${WORKDIR}/${MY_PN}-${MY_PV}
 
