@@ -29,11 +29,6 @@ BDEPEND="
 		>=net-ftp/tftp-hpa-5.2-r2[client]
 	)"
 
-src_test() {
-	# can't run the tests in parallel since the order matters
-	emake -j 1 check
-}
-
 src_install() {
 	default
 	newinitd "${FILESDIR}"/uftpd.init uftpd
