@@ -23,7 +23,7 @@ HOMEPAGE="
 
 LICENSE="Apache-2.0 Boost-1.0 BSD BSD-1 BSD-2 CC0-1.0 LGPL-3 MIT public-domain unicode ZLIB"
 SLOT="0"
-IUSE="blas +hyperscan jemalloc +jit selinux test"
+IUSE="blas +hyperscan +jit selinux test"
 RESTRICT="!test? ( test )"
 
 # A part of tests use ffi luajit extension
@@ -53,7 +53,6 @@ RDEPEND="
 		virtual/lapack
 	)
 	hyperscan? ( dev-libs/vectorscan:= )
-	jemalloc? ( dev-libs/jemalloc:= )
 	selinux? ( sec-policy/selinux-spamassassin )
 "
 DEPEND="
@@ -83,6 +82,11 @@ src_prepare() {
 	sed -i -e 's/User=_rspamd/User=rspamd/g' \
 		rspamd.service \
 		|| die
+
+	# Upstream did not bump the release base for 4.3.2 and 4.3.3, which marks
+	# a release tarball build as a development one ("4.3.3-dev").
+	sed -i -e "/^set(RSPAMD_RELEASE_BASE /s/\"[0-9.]*\"/\"${PV}\"/" \
+		CMakeLists.txt || die
 }
 
 src_configure() {
@@ -105,7 +109,7 @@ src_configure() {
 
 		-DENABLE_BLAS=$(usex blas ON OFF)
 		-DENABLE_HYPERSCAN=$(usex hyperscan ON OFF)
-		-DENABLE_JEMALLOC=$(usex jemalloc ON OFF)
+		-DENABLE_JEMALLOC=OFF
 		-DENABLE_LUAJIT=$(usex lua_single_target_luajit ON OFF)
 		-DENABLE_PCRE2=ON
 
@@ -118,7 +122,7 @@ src_test() {
 	# These variables ensure tests use Lua scripts from this package rather
 	# than the installed version. However, rspamd always first attempts to load
 	# from /etc/rspamd/lua, with no method to override this behavior.
-	LUA_PATH="${S}/contrib/lua-?/?.lua" \
+	LUA_PATH="${S}/contrib/lua-?/?.lua;$(lua_get_lmod_dir)/?.lua" \
 	LUALIBDIR="${S}/lualib" \
 	RULESDIR="${S}/lualib" \
 	cmake_src_test
