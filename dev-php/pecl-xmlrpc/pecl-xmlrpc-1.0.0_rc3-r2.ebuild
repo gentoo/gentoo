@@ -18,7 +18,7 @@ S="${PHP_EXT_S}"
 LICENSE="PHP-3.01"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
-IUSE="examples test"
+IUSE="test"
 RESTRICT="!test? ( test )"
 
 src_prepare() {
