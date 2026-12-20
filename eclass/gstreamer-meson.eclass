@@ -41,6 +41,11 @@ esac
 
 PYTHON_COMPAT=( python3_{12..15} )
 
+# Bump based on upstream release notes
+if ver_test -ge 1.26; then
+	MESON_MIN_VER="1.4"
+fi
+
 inherit meson multilib python-any-r1 toolchain-funcs xdg-utils
 
 # @ECLASS_VARIABLE: GST_PLUGINS_MULTILIB
@@ -70,11 +75,6 @@ case ${GST_PLUGINS_MULTILIB} in
 		die "Value ${GST_PLUGINS_MULTILIB} is not supported"
 		;;
 esac
-
-# Bump based on upstream release notes
-if ver_test -ge 1.26; then
-	BDEPEND=">=dev-build/meson-1.4"
-fi
 
 # @ECLASS_VARIABLE: GST_PLUGINS_ENABLED
 # @DESCRIPTION:
