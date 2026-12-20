@@ -15,7 +15,6 @@ MY_P="${MY_PN}-${MY_PV}"
 if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	S=${WORKDIR}/${PF}/webui
-	SRC_URI=""
 	EGIT_REPO_URI="https://github.com/${MY_PN}/${MY_PN}.git"
 else
 	S=${WORKDIR}/${MY_PN}-Release-${PV}/webui
@@ -28,7 +27,10 @@ HOMEPAGE="https://www.bareos.org/"
 LICENSE="AGPL-3"
 RESTRICT="mirror"
 
-DEPEND=""
+PATCHES=(
+	"${FILESDIR}/${PN}-cmake-minimum-required.patch"
+)
+
 RDEPEND="${DEPEND}
 	dev-lang/php[bzip2,ctype,curl,fileinfo,filter,fpm,gd,iconv,intl,mhash,nls,pdo,postgres,session,simplexml,ssl,xml,xmlreader,xmlwriter,zip]
 	virtual/httpd-php
@@ -45,7 +47,6 @@ src_prepare() {
 	sed -i "s/@BAREOS_FULL_VERSION@/${PV}/g" version.php.in || die
 
 	cmake_src_prepare
-	default
 }
 
 src_configure() {

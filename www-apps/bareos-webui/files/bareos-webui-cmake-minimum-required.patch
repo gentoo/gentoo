@@ -1,0 +1,18 @@
+Add cmake_minimum_required() to webui/CMakeLists.txt
+
+cmake-4 removed compatibility with CMake < 3.5 and aborts with
+"No cmake_minimum_required command is present" when the top-level
+CMakeLists.txt does not call cmake_minimum_required().
+
+Bug: https://bugs.gentoo.org/977842
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -16,6 +16,7 @@
+ #   along with this program; if not, write to the Free Software
+ #   Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+ #   02110-1301, USA.
++cmake_minimum_required(VERSION 3.17)
+ message("Entering ${CMAKE_CURRENT_SOURCE_DIR}")
+ project(bareos-webui)
+ 
