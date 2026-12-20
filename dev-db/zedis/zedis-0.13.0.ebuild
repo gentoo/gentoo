@@ -28,6 +28,7 @@ KEYWORDS="~amd64"
 
 DEPEND="
 	app-arch/zstd:=
+	<dev-libs/libgit2-1.10.0
 	>=dev-libs/libgit2-1.9.7:=
 	x11-libs/libxcb:=
 	x11-libs/libxkbcommon[wayland,X]
