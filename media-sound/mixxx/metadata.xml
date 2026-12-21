@@ -7,11 +7,12 @@
 	</maintainer>
 	<use>
 		<flag name="benchmark">Build and install benchmark binary: mixxx-test --benchmark</flag>
-		<flag name="experimental">Add support for experimental-QML-UI. Available with --new-ui arg</flag>
+		<flag name="experimental">Add experimental QML UI support via the LateNight QML skin (--developer) or the upcoming Mixxx 3.0 UI (--new-ui)</flag>
 		<flag name="keyfinder">Enable musical key detection support via <pkg>media-libs/libkeyfinder</pkg></flag>
 		<flag name="lv2">Add support for Ladspa V2 via <pkg>media-libs/lilv</pkg></flag>
 		<flag name="midi">Enable MIDI support via <pkg>media-libs/portmidi</pkg></flag>
 		<flag name="modplug">Add libmodplug support</flag>
+		<flag name="pipewire">Enable support for PipeWire audio backend (only via --developer)</flag>
 		<flag name="qtkeychain">Enable Secure credential storage support via <pkg>dev-libs/qtkeychain</pkg></flag>
 		<flag name="rubberband">Enable audio pitch-shifting via <pkg>media-libs/rubberband</pkg></flag>
 		<flag name="shout">Enable broadcasting support via <pkg>media-libs/libshout</pkg></flag>
