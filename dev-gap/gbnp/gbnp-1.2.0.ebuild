@@ -18,5 +18,5 @@ gap-pkg_enable_tests
 
 src_install() {
 	gap-pkg_src_install
-	use examples && dodoc -r examples
+	use examples && dodoc -r doc/examples
 }
