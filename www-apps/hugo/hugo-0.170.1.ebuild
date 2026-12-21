@@ -18,7 +18,7 @@ KEYWORDS="~amd64 ~arm64 ~loong ~riscv ~x86"
 IUSE="+deploy doc test"
 
 BDEPEND="
-	>=dev-lang/go-1.26.0
+	>=dev-lang/go-1.27.0
 	test? (
 		dev-python/docutils
 		dev-ruby/asciidoctor
