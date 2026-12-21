@@ -1,0 +1,11 @@
+Executing pihole-FTL will try to write /var/log/pihole/FTL.log,
+causing a sandbox error
+
+--- FTL-6.9.1/src/CMakeLists.txt
++++ FTL-6.9.1/src/CMakeLists.txt
+@@ -617,5 +617,3 @@
+ install(TARGETS pihole-FTL
+         RUNTIME DESTINATION bin
+         PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+-# ... and verify the binary integrity
+-install(CODE "execute_process(COMMAND \${CMAKE_INSTALL_PREFIX}/bin/pihole-FTL verify)")

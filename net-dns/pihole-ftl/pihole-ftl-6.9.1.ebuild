@@ -32,6 +32,7 @@ BDEPEND="dev-util/xxd
 PATCHES=(
 	"${FILESDIR}/${PN}-6.9-sanitize-paths.patch"
 	"${FILESDIR}/${PN}-6.9.1-no-termcap.patch"
+	"${FILESDIR}/${PN}-6.9.1-skip-verify.patch"
 )
 
 src_prepare() {
