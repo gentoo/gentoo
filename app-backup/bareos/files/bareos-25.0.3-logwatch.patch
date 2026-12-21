@@ -1,0 +1,11 @@
+diff '--color=auto' -ur bareos-Release-25.0.3.orig/core/scripts/CMakeLists.txt bareos-Release-25.0.3/core/scripts/CMakeLists.txt
+--- bareos-Release-25.0.3.orig/core/scripts/CMakeLists.txt	2026-06-29 10:12:48.820979668 +0200
++++ bareos-Release-25.0.3/core/scripts/CMakeLists.txt	2026-06-29 10:14:58.608033792 +0200
+@@ -29,6 +29,7 @@
+   logrotate.in
+   mtx-changer.in
+   mtx-logrotate.in
++  logwatch/logfile.bareos.conf.in
+ )
+ 
+ install(
