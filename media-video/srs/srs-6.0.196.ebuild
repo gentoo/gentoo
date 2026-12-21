@@ -5,7 +5,7 @@ EAPI=9
 
 inherit toolchain-funcs
 
-tagId="6.0-r3"
+tagId="6.0-r4"
 DESCRIPTION="Simple Realtime media Server"
 HOMEPAGE="https://ossrs.io/"
 SRC_URI="https://github.com/ossrs/${PN}/archive/refs/tags/v${tagId}.tar.gz
@@ -34,7 +34,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-6.0.184-parallel.patch
 	"${FILESDIR}"/${PN}-6.0.184-noGCC.patch
 	"${FILESDIR}"/${PN}-6.0.184-gcc17.patch
-	"${FILESDIR}"/${P}-openssl4.patch
+	"${FILESDIR}"/${PN}-6.0.195-openssl4.patch
 )
 
 src_prepare() {
