@@ -14,9 +14,11 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-perl/Class-XSAccessor-1.180.0
+	dev-perl/FFI-CheckLib
 	>=dev-perl/FFI-Platypus-0.860.0
 	>=dev-perl/Import-Into-1.2.5
 	>=dev-perl/Moo-1.4.5
+	dev-perl/Sub-Exporter
 	net-libs/zeromq
 "
 BDEPEND="
