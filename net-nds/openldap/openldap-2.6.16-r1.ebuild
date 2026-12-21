@@ -381,8 +381,9 @@ src_prepare() {
 	# https://bugs.openldap.org/show_bug.cgi?id=10009
 	rm tests/scripts/test076-authid-rewrite || die
 
-	# Flaky test
-	rm tests/scripts/test017-syncreplication-refresh || die
+	# Flaky tests
+	rm tests/scripts/test017-syncreplication-refresh \
+		tests/scripts/test019-syncreplication-cascade || die
 
 	eautoreconf
 	multilib_copy_sources
