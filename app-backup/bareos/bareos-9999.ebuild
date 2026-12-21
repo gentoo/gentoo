@@ -3,10 +3,10 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 CMAKE_WARN_UNUSED_CLI=no
 
-inherit python-any-r1 systemd cmake tmpfiles flag-o-matic
+inherit python-single-r1 systemd cmake tmpfiles flag-o-matic
 
 if [[ ${PV} == *9999 ]] ; then
 	inherit git-r3
@@ -36,6 +36,7 @@ RESTRICT="mirror test"
 
 # get cmake variables from core/cmake/BareosSetVariableDefaults.cmake
 DEPEND="
+	${PYTHON_DEPS}
 	!app-backup/bacula
 	acct-group/${PN}
 	!x86? (
@@ -78,6 +79,7 @@ DEPEND="
 	)
 	"
 RDEPEND="${DEPEND}
+	${PYTHON_DEPS}
 	!clientonly? (
 		storage-daemon? (
 			sys-block/mtx
@@ -89,7 +91,6 @@ RDEPEND="${DEPEND}
 	"
 
 BDEPEND="
-	${PYTHON_DEPS}
 	dev-cpp/cli11
 	dev-cpp/expected
 	dev-cpp/ms-gsl
@@ -101,13 +102,13 @@ BDEPEND="
 "
 
 REQUIRED_USE="
+	${PYTHON_REQUIRED_USE}
 	static? ( clientonly )
 	clientonly? ( !director !storage-daemon !ceph !glusterfs !lmdb !ndmp !scsi-crypto )
 	x86? ( !ceph )
 "
 
 PATCHES=(
-	"${FILESDIR}/${PN}-21-cmake-gentoo.patch"
 	"${FILESDIR}/${PN}-25.0.1-no-xxhash-dispatch.patch"
 )
 
@@ -164,6 +165,12 @@ src_prepare() {
 	# fix missing DESTDIR in symlink creation
 	sed -i '/bareos-symlink-default-db-backend.cmake/d' "${S}/core/src/cats/CMakeLists.txt"
 
+	# master (27.0.0-pre) aborts in BareosGenerateDebianInfo.cmake with
+	# "Remove bareos-webui-new from Debian packaging before Bareos 27."
+	if [[ ${PV} == *9999 ]]; then
+		sed -i 's/if(BAREOS_VERSION_MAJOR LESS 27)/if(TRUE)/' "${S}/cmake/BareosGenerateDebianInfo.cmake" || die
+	fi
+
 	cmake_src_prepare
 }
 
@@ -187,11 +194,11 @@ src_configure() {
 	fi
 
 	mycmakeargs+=(
-		-DHAVE_PYTHON=0
 		-DCPM_USE_LOCAL_PACKAGES=1
 		-DCPM_LOCAL_PACKAGES_ONLY=1
 		-DENABLE_WEBUI=0
 		-DENABLE_BARRI=0
+		-DUSE_SYSTEM_LMDB=$(usex lmdb)
 		-Darchivedir=/var/lib/bareos/storage
 		-Dbackenddir=/usr/$(get_libdir)/${PN}/backend
 		-Dbasename="`hostname -s`"
@@ -264,9 +271,6 @@ src_install() {
 		done
 	fi
 
-	# get rid of py2 stuff
-	rm -rf "$D"/usr/lib64/python2.7 || die
-	rm -f "$D"/usr/lib64/bareos/plugin/python-fd.so || die
 	if ! use vmware; then
 		rm -f "$D"/usr/lib64/bareos/plugin/{BareosFdPluginVMware.py,bareos-fd-vmware.py}
 	fi
@@ -298,6 +302,7 @@ src_install() {
 
 			insinto /etc/log.d/conf/logfiles
 			newins logfile.bareos.conf bareos.conf
+			./core/scripts/logwatch/services.bareos.conf
 
 			insinto /etc/log.d/conf/services
 			newins services.bareos.conf bareos.conf
@@ -372,10 +377,10 @@ src_install() {
 	# install systemd unit files
 	if use systemd; then
 		if ! use clientonly; then
-			use director && systemd_newunit "${FILESDIR}"/bareos-dir-21.service bareos-dir.service
-			use storage-daemon && systemd_dounit "${FILESDIR}"/bareos-sd.service
+			use director && systemd_dounit "${BUILD_DIR}"/debian/bareos-director.service
+			use storage-daemon && systemd_dounit "${BUILD_DIR}"/debian/bareos-storage.service
 		fi
-		systemd_dounit "${FILESDIR}"/bareos-fd.service
+		systemd_dounit "${BUILD_DIR}"/debian/bareos-filedaemon.service
 	fi
 
 	# make sure the working directory exists
