@@ -247,6 +247,13 @@ src_configure() {
 src_test() {
 	cmake_build test-programs
 
+	# https://bugs.gentoo.org/989028
+	if ! use lua || ! use sshdump ; then
+		EPYTEST_DESELECT=(
+			suite_extcaps.py::TestExtcapBookmarks
+		)
+	fi
+
 	# https://www.wireshark.org/docs/wsdg_html_chunked/ChTestsRunPytest.html
 	epytest \
 		--disable-capture \
