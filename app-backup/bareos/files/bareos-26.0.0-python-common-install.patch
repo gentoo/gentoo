@@ -1,0 +1,17 @@
+Install the python-common library to ${libdir}.
+
+python3-dir/python3-sd link against python-common and find it via
+CMAKE_INSTALL_RPATH=${libdir}, but upstream has no install() rule for
+the target, so libpython-common.so is never installed and the python
+plugins fail to load at runtime.
+
+--- a/core/src/plugins/CMakeLists.txt
++++ b/core/src/plugins/CMakeLists.txt
+@@ -52,6 +52,7 @@
+   target_include_directories(
+     python-common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/python
+   )
++  install(TARGETS python-common DESTINATION ${libdir})
+ endif()
+ 
+ if(NOT client-only)
