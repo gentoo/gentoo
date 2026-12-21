@@ -27,6 +27,9 @@ SLOT="0"
 IUSE="wayland X"
 
 RDEPEND="
+	app-arch/lz4:=
+	app-arch/zstd:=
+	virtual/zlib:=
 	media-libs/vulkan-loader[wayland?,X?]
 	wayland? ( dev-libs/wayland )
 	X? (
@@ -36,9 +39,6 @@ RDEPEND="
 	)
 "
 DEPEND="${RDEPEND}
-	app-arch/lz4:=[static-libs]
-	app-arch/zstd:=[static-libs]
-	virtual/zlib:=[static-libs]
 	X? ( x11-libs/libXrandr )
 "
 PATCHES=(

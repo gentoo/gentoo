@@ -1,32 +1,33 @@
 diff --git a/cmake/FindLZ4.cmake b/cmake/FindLZ4.cmake
-index d38f8baa..5ee2b59f 100644
+index d38f8baa..4b110a16 100644
 --- a/cmake/FindLZ4.cmake
 +++ b/cmake/FindLZ4.cmake
-@@ -19,6 +19,18 @@ if(TARGET LZ4::LZ4)
+@@ -19,6 +19,19 @@ if(TARGET LZ4::LZ4)
      return()
  endif()
  
-+find_library(LZ4_LIB_FOUND liblz4.a OPTIONAL)
++find_library(LZ4_LIB_FOUND liblz4.so OPTIONAL)
 +find_file(LZ4_HEADER_FOUND lz4.h OPTIONAL HINTS /usr/include)
 +if(LZ4_LIB_FOUND AND LZ4_HEADER_FOUND)
-+add_library(lz4_static STATIC IMPORTED)
-+set_property(TARGET lz4_static PROPERTY
++add_library(lz4_shared SHARED IMPORTED)
++set_property(TARGET lz4_shared PROPERTY
 +             IMPORTED_LOCATION "${LZ4_LIB_FOUND}")
 +get_filename_component(LZ4_HEADER_FOLDER "${LZ4_HEADER_FOUND}" DIRECTORY)
-+target_include_directories(lz4_static
++target_include_directories(lz4_shared
 +                           INTERFACE
 +			   "$<BUILD_INTERFACE:${LZ4_HEADER_FOLDER}>")
++add_library(LZ4::LZ4 ALIAS lz4_shared)
 +else()
 +
  set(GFXRECON_LZ4_REPOSITORY "https://github.com/lz4/lz4.git")
  set(GFXRECON_LZ4_VERSION    "1.10.0")
  set(GFXRECON_LZ4_TAG        "ebb370ca83af193212df4dcbadcc5d87bc0de2f0")
-@@ -41,7 +53,7 @@ if(NOT TARGET lz4_static)
+@@ -41,7 +54,7 @@ if(NOT TARGET lz4_static)
              "LZ4 was fetched but the expected 'lz4_static' target was not created. The upstream "
              "CMake configuration may have changed; see cmake/FindLZ4.cmake.")
  endif()
 -
-+endif()
  add_library(LZ4::LZ4 ALIAS lz4_static)
++endif()
  
  set(LZ4_FOUND TRUE)

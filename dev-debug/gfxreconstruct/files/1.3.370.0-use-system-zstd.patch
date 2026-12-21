@@ -1,33 +1,34 @@
 diff --git a/cmake/FindZSTD.cmake b/cmake/FindZSTD.cmake
-index 99d72bc4..fde604d6 100644
+index 99d72bc4..798f1cfc 100644
 --- a/cmake/FindZSTD.cmake
 +++ b/cmake/FindZSTD.cmake
-@@ -19,6 +19,19 @@ if(TARGET ZSTD::ZSTD)
+@@ -19,6 +19,20 @@ if(TARGET ZSTD::ZSTD)
      return()
  endif()
  
 +
-+find_library(ZSTD_LIB_FOUND libzstd.a OPTIONAL)
++find_library(ZSTD_LIB_FOUND libzstd.so OPTIONAL)
 +find_file(ZSTD_HEADER_FOUND zstd.h OPTIONAL HINTS /usr/include)
 +if(ZSTD_LIB_FOUND AND ZSTD_HEADER_FOUND)
-+add_library(libzstd_static STATIC IMPORTED)
-+set_property(TARGET libzstd_static PROPERTY
++add_library(libzstd_shared SHARED IMPORTED)
++set_property(TARGET libzstd_shared PROPERTY
 +             IMPORTED_LOCATION "${ZSTD_LIB_FOUND}")
 +get_filename_component(ZSTD_HEADER_FOLDER "${ZSTD_HEADER_FOUND}" DIRECTORY)
-+target_include_directories(libzstd_static
++target_include_directories(libzstd_shared
 +                           INTERFACE
 +			   "$<BUILD_INTERFACE:${ZSTD_HEADER_FOLDER}>")
++add_library(ZSTD::ZSTD ALIAS libzstd_shared)
 +else()
 +
  set(GFXRECON_ZSTD_REPOSITORY "https://github.com/facebook/zstd.git")
  set(GFXRECON_ZSTD_VERSION    "1.5.7")
  set(GFXRECON_ZSTD_TAG        "ac66b19e6bd6b83238bf008eecc1298105298532")
-@@ -57,7 +70,7 @@ if(NOT TARGET libzstd_static)
+@@ -57,7 +71,7 @@ if(NOT TARGET libzstd_static)
              "zstd was fetched but the expected 'libzstd_static' target was not created. The upstream "
              "CMake configuration may have changed; see cmake/FindZSTD.cmake.")
  endif()
 -
-+endif()
  add_library(ZSTD::ZSTD ALIAS libzstd_static)
++endif()
  
  set(ZSTD_FOUND TRUE)
