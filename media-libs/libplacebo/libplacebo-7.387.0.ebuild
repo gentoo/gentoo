@@ -3,6 +3,7 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.3.0"
 PYTHON_COMPAT=( python3_{12..15} )
 inherit meson-multilib python-any-r1
 
