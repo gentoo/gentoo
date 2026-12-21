@@ -13,7 +13,7 @@ else
 		https://6xq.net/${PN}/${P}.tar.bz2
 		verify-sig? ( https://6xq.net/${PN}/${P}.tar.bz2.asc )
 	"
-	KEYWORDS="~amd64 x86"
+	KEYWORDS="amd64 x86"
 fi
 
 DESCRIPTION="Console-based replacement for Pandora's flash player"
