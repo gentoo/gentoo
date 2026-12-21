@@ -10,6 +10,7 @@ CRATES="
 
 RUST_MIN_VER="1.92.0"
 RUST_MULTILIB=1
+MESON_MIN_VER="1.3.0"
 
 inherit cargo gnome2 meson-multilib python-any-r1 rust-toolchain toolchain-funcs vala
 
