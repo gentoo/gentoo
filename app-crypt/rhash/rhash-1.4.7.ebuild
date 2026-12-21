@@ -28,18 +28,15 @@ BDEPEND="
 src_prepare() {
 	default
 
-	if [[ ${CHOST} == *-darwin* && ${CHOST##*darwin} -le 9 ]] ; then
-		# we lack posix_memalign
-		sed -i -e '/if _POSIX_VERSION/s/if .*$/if 0/' \
-			librhash/util.h || die
+	if [[ ${CHOST} == *-darwin* ]] ; then
+		# fix install_name (soname-ish), this seems some weird mistake
+		# or maybe intended behaviour from upstream
+		sed -i -e '/,-install_name,/s/LIBRHASH_SO_MAJ/LIBDIR/' configure || die
 	fi
 
-	# upstream fix for BSD and others, but was only applied for BSD
-	# we need support for Solaris, where we use a GNU toolchain, so use
-	# the original hack, hopefully next release has this fixed
-	# https://github.com/rhash/RHash/issues/238
 	if [[ ${CHOST} == *-solaris* ]] ; then
-		sed -i -e 's/^elif linux; then/else/' configure || die
+		# in Prefix we use A GNU userland for Solaris
+		sed -i -e '/^elif linux || bsd || gnu;/s/gnu/sunos/' configure || die
 	fi
 }
 
