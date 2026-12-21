@@ -6,7 +6,7 @@ EAPI=8
 ECM_TEST="true"
 KFMIN=6.31.0
 QTMIN=6.11.2
-inherit ecm gear.kde.org
+inherit ecm gear.kde.org xdg
 
 DESCRIPTION="Application to enable/disable qCDebug"
 HOMEPAGE="https://apps.kde.org/kdebugsettings/"
