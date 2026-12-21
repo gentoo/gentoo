@@ -24,7 +24,7 @@ else
 		https://github.com/PointCloudLibrary/pcl/commit/c1126ecfb6535d0199827615676a92b648b98a16.patch -> ${PN}-PR6460.patch
 	"
 	S="${WORKDIR}/${PN}-${P}"
-	KEYWORDS="~amd64"
+	KEYWORDS="amd64"
 	CMAKE_QA_COMPAT_SKIP="true"
 fi
 
