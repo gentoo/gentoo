@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.4"
+
 inherit flag-o-matic gnome.org meson virtualx
 
 DESCRIPTION="Javascript bindings for GNOME"
