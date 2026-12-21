@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.3.0"
+
 inherit meson-multilib verify-sig
 
 DESCRIPTION="The Oil Runtime Compiler, a just-in-time compiler for array operations"

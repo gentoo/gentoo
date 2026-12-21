@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.3.0"
+
 inherit meson-multilib
 
 DESCRIPTION="The Oil Runtime Compiler, a just-in-time compiler for array operations"
@@ -14,8 +16,6 @@ SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ppc ppc64 ~riscv x86 ~x64-macos ~x64-solaris"
 IUSE="static-libs test"
 RESTRICT="!test? ( test )"
-
-BDEPEND=">=dev-build/meson-1.3.0"
 
 # in orc-0.4.42 upstream dropped gtk-doc in favour of hotdoc, which isn't widely
 # packaged yet. This means we have no docs, presently.
