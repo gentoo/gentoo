@@ -1,0 +1,78 @@
+diff --git a/android/layer/CMakeLists.txt b/android/layer/CMakeLists.txt
+index 08c56835..01ee3d29 100644
+--- a/android/layer/CMakeLists.txt
++++ b/android/layer/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.4.1)
++cmake_minimum_required(VERSION 3.4.1..3.10)
+ 
+ get_filename_component(GFXRECON_SOURCE_DIR ../.. ABSOLUTE)
+ 
+diff --git a/android/test/test_apps/launcher/CMakeLists.txt b/android/test/test_apps/launcher/CMakeLists.txt
+index 11756020..f9609266 100644
+--- a/android/test/test_apps/launcher/CMakeLists.txt
++++ b/android/test/test_apps/launcher/CMakeLists.txt
+@@ -24,7 +24,7 @@
+ # Description: CMake script for Test launcher app
+ ###############################################################################
+ 
+-cmake_minimum_required(VERSION 3.4.1)
++cmake_minimum_required(VERSION 3.4.1..3.10)
+ 
+ get_filename_component(GFXRECON_SOURCE_DIR ../../../.. ABSOLUTE)
+ set(GFXRECON_ANDROID_DIR ${GFXRECON_SOURCE_DIR}/android)
+diff --git a/android/tools/multi-win-replay/CMakeLists.txt b/android/tools/multi-win-replay/CMakeLists.txt
+index 77556604..f1b0fe4a 100644
+--- a/android/tools/multi-win-replay/CMakeLists.txt
++++ b/android/tools/multi-win-replay/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ # For more information about using CMake with Android Studio, read the
+ # documentation: https://d.android.com/studio/projects/add-native-code.html
+ 
+-cmake_minimum_required(VERSION 3.4.1)
++cmake_minimum_required(VERSION 3.4.1..3.10)
+ 
+ project(gfxrecon-replay)
+ 
+diff --git a/android/tools/quest_replay/CMakeLists.txt b/android/tools/quest_replay/CMakeLists.txt
+index ccb779be..8f5c85a7 100644
+--- a/android/tools/quest_replay/CMakeLists.txt
++++ b/android/tools/quest_replay/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.4.1)
++cmake_minimum_required(VERSION 3.4.1..3.10)
+ 
+ project(gfxrecon-quest-replay)
+ 
+@@ -13,7 +13,7 @@ if (GFXRECON_ENABLE_OPENXR)
+ get_filename_component(GFXRECON_SOURCE_DIR ../../.. ABSOLUTE)
+ include(../../framework/cmake-config/PlatformConfig.cmake)
+ 
+-cmake_minimum_required(VERSION 3.4.1)
++cmake_minimum_required(VERSION 3.4.1..3.10)
+ 
+ 
+ # Enable OpenXR support for quest_replay or fail
+diff --git a/android/tools/replay/CMakeLists.txt b/android/tools/replay/CMakeLists.txt
+index 99309fe4..4c61d099 100644
+--- a/android/tools/replay/CMakeLists.txt
++++ b/android/tools/replay/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ # For more information about using CMake with Android Studio, read the
+ # documentation: https://d.android.com/studio/projects/add-native-code.html
+ 
+-cmake_minimum_required(VERSION 3.4.1)
++cmake_minimum_required(VERSION 3.4.1..3.10)
+ 
+ project(gfxrecon-replay)
+ 
+diff --git a/external/Tocpp-Android-Template/app/CMakeLists.txt b/external/Tocpp-Android-Template/app/CMakeLists.txt
+index 8eddd6a4..f22acb22 100644
+--- a/external/Tocpp-Android-Template/app/CMakeLists.txt
++++ b/external/Tocpp-Android-Template/app/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.4.1)
++cmake_minimum_required(VERSION 3.4.1..3.10)
+ 
+ function(sublist INPUT_LIST START_IDX LENGTH OUTPUT_LIST)
+     set(ENTRIES )
