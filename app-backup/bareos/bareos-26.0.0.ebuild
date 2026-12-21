@@ -102,6 +102,7 @@ BDEPEND="
 "
 
 REQUIRED_USE="
+	${PYTHON_REQUIRED_USE}
 	static? ( clientonly )
 	clientonly? ( !director !storage-daemon !ceph !glusterfs !lmdb !ndmp !scsi-crypto )
 	x86? ( !ceph )
