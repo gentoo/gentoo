@@ -13,4 +13,4 @@ DESCRIPTION="OpenPGP keys used by Lars-Dominik Braun"
 HOMEPAGE="https://codeberg.org/purplesym/"
 SRC_URI+=" https://codeberg.org/purplesym.gpg -> ${P}.asc"
 
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc x86"
