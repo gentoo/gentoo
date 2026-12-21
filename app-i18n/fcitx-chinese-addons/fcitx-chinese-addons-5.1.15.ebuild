@@ -13,7 +13,7 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 
 LICENSE="GPL-2+ LGPL-2+"
 SLOT="5"
-KEYWORDS="~amd64 ~riscv"
+KEYWORDS="amd64 ~riscv"
 IUSE="+cloudpinyin +data +gui lua +opencc test webengine"
 REQUIRED_USE="webengine? ( gui )"
 RESTRICT="!test? ( test )"
