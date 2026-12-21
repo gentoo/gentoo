@@ -26,7 +26,7 @@ else
 	SRC_URI="
 		https://github.com/${MY_PN}/${MY_PN}/releases/download/${PV}/freecad_source_${PV}.tar.gz
 	"
-	KEYWORDS="~amd64"
+	KEYWORDS="amd64"
 fi
 
 # code is licensed LGPL-2
