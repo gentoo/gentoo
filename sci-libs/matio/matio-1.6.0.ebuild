@@ -11,7 +11,7 @@ SRC_URI="https://github.com/tbeu/${PN}/releases/download/v${PV}/${P}.tar.gz"
 
 LICENSE="BSD-2"
 SLOT="0/13" # subslot = soname version
-KEYWORDS="~amd64 ~arm64 ~riscv ~x86"
+KEYWORDS="amd64 ~arm64 ~riscv ~x86"
 IUSE="doc examples hdf5 sparse"
 
 RDEPEND="
