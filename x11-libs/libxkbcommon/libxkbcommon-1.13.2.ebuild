@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.4.0"
+
 if [[ ${PV} = *9999* ]]; then
 	GIT_ECLASS="git-r3"
 	EGIT_REPO_URI="https://github.com/xkbcommon/${PN}"
