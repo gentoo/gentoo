@@ -11,7 +11,7 @@ SRC_URI="https://github.com/libsidplayfp/sidplayfp/releases/download/v${PV}/${P}
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="amd64 ~x86"
 
 DEPEND="
 	>=dev-libs/libfmt-11.0.0:=
