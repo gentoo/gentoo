@@ -25,7 +25,7 @@ S="${WORKDIR}/CalculiX/${MY_P}/src"
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="amd64"
 IUSE="doc examples openmp threads"
 RESTRICT="test" # TODO
 
