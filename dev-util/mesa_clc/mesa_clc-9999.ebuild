@@ -5,6 +5,7 @@ EAPI=8
 
 LLVM_COMPAT=( {18..22} )
 PYTHON_COMPAT=( python3_{12..15} )
+MESON_MIN_VER="1.7.0"
 
 inherit llvm-r2 meson python-any-r1
 
