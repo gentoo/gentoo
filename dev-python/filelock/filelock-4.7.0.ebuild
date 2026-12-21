@@ -34,7 +34,5 @@ distutils_enable_tests pytest
 
 EPYTEST_DESELECT=(
 	# TODO
-	tests/soft_rw/test_soft_rw_async.py::test_async_leaked_singleton_is_closed_on_teardown
-	tests/soft_rw/test_soft_rw_sync.py::test_leaked_acquired_singleton_is_closed_on_teardown
 	'tests/identity/test_process.py::test_owner_is_stale_dead_owner_by_start_token_reclaimed[another-boot]'
 )
