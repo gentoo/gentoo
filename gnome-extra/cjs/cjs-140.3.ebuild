@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{11..15} )
+MESON_MIN_VER="1.4"
 
 inherit flag-o-matic meson pax-utils python-any-r1 virtualx
 
