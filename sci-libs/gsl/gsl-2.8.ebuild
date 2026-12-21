@@ -12,7 +12,7 @@ SRC_URI="mirror://gnu/${PN}/${P}.tar.gz"
 LICENSE="GPL-3+"
 # Usually 0/${PV} but check
 SLOT="0/28"
-KEYWORDS="~amd64 arm ~arm64 ~loong ~mips ppc ~ppc64 ~riscv ~s390 x86"
+KEYWORDS="~amd64 arm ~arm64 ~loong ~mips ppc ppc64 ~riscv ~s390 x86"
 IUSE="cblas-external +deprecated static-libs"
 
 RDEPEND="cblas-external? ( sci-libs/flexiblas:= )"
