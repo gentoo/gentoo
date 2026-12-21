@@ -28,7 +28,10 @@ DEPEND="
 	>=dev-libs/glib-2.44:2[${MULTILIB_USEDEP}]
 	gcrypt? ( >=dev-libs/libgcrypt-1.2.2:0=[${MULTILIB_USEDEP}] )
 	gnutls? ( >=net-libs/gnutls-3.8.2:0=[${MULTILIB_USEDEP}] )
-	pam? ( sys-libs/pam )
+	pam? (
+		sys-libs/pam
+		sys-libs/pam_wrapper
+	)
 	tpm? ( >=app-crypt/tpm2-tss-3.0.3:= )
 	introspection? ( >=dev-libs/gobject-introspection-1.82.0-r2:= )
 "
@@ -45,7 +48,6 @@ BDEPEND="
 		app-text/docbook-xml-dtd:4.1.2
 		>=dev-util/gi-docgen-2021.7
 	)
-	pam? ( sys-libs/pam_wrapper )
 	test? (
 		$(python_gen_any_dep '
 			dev-python/dbus-python[${PYTHON_USEDEP}]
