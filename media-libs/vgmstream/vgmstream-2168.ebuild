@@ -13,7 +13,7 @@ S="${WORKDIR}/${PN}-r${PV}"
 # see history of COPYING for some libs (e.g libacm)
 LICENSE="ISC"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~ppc64 ~x86"
 IUSE="audacious ffmpeg mpg123 player speex vorbis"
 
 DEPEND="
