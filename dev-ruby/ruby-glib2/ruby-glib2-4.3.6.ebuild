@@ -8,7 +8,7 @@ USE_RUBY="ruby32 ruby33 ruby34 ruby40"
 inherit ruby-ng-gnome2
 
 DESCRIPTION="Ruby Glib2 bindings"
-KEYWORDS="~amd64 ~ppc ~ppc64 ~riscv ~x86"
+KEYWORDS="~amd64 ~ppc ~ppc64 ~riscv x86"
 RDEPEND="dev-libs/glib:2"
 DEPEND="${RDEPEND}"
 
