@@ -11,7 +11,7 @@ SRC_URI="https://github.com/Reference-ScaLAPACK/${PN}/archive/refs/tags/v${PV}.t
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~amd64 ~riscv ~x86"
+KEYWORDS="amd64 ~riscv ~x86"
 IUSE="static-libs test"
 # "No network interfaces were found for out-of-band communications."
 RESTRICT="!test? ( test ) test"
