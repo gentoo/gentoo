@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{11..14} )
+MESON_MIN_VER="1.3.0"
 inherit flag-o-matic meson-multilib python-any-r1
 
 if [[ ${PV} == *9999* ]]; then
