@@ -1,0 +1,11 @@
+--- a/pyproject.toml	2026-12-21 23:36:42.197305569 +0100
++++ b/pyproject.toml	2026-12-21 23:37:08.032044343 +0100
+@@ -18,7 +18,7 @@
+   { name = "Amaan Qureshi", email = "amaanq12@gmail.com" },
+ ]
+ requires-python = ">=3.10"
+-license = "LICENSE"
++license = { file = "LICENSE" }
+ readme = "README.md"
+ 
+ [project.urls]
