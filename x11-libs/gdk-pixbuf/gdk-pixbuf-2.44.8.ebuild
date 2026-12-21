@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.5"
+
 inherit gnome.org gnome2-utils meson-multilib multilib xdg
 
 DESCRIPTION="Image loading library for GTK+"
