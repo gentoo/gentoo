@@ -18,7 +18,6 @@ HOMEPAGE="https://github.com/sekrit-twc/zimg"
 
 LICENSE="WTFPL-2"
 SLOT="0"
-
 IUSE="debug static-libs test"
 RESTRICT="!test? ( test )"
 
@@ -28,10 +27,13 @@ src_prepare() {
 }
 
 multilib_src_configure() {
-	ECONF_SOURCE="${S}" econf \
-		$(use_enable debug) \
-		$(use_enable static-libs static) \
+	local myeconfargs=(
+		$(use_enable debug)
+		$(use_enable static-libs static)
 		$(use_enable test unit-test)
+	)
+
+	ECONF_SOURCE="${S}" econf "${myeconfargs[@]}"
 }
 
 multilib_src_install_all() {

@@ -18,7 +18,6 @@ HOMEPAGE="https://github.com/sekrit-twc/zimg"
 
 LICENSE="WTFPL-2"
 SLOT="0"
-
 IUSE="debug static-libs test"
 RESTRICT="!test? ( test )"
 
@@ -38,10 +37,17 @@ multilib_src_configure() {
 	# bug #959431
 	append-cxxflags -std=c++17
 
-	ECONF_SOURCE="${S}" econf \
-		$(use_enable debug) \
-		$(use_enable static-libs static) \
+	local myeconfargs=(
+		$(use_enable debug)
+		$(use_enable static-libs static)
 		$(use_enable test unit-test)
+	)
+
+	# arm32 support removed upstream on master in 4783c012f3a45460e4ec3f8cff7e24e5413f7e6d
+	# and fails to build anyway (bug #772902)
+	use arm && myeconfargs+=( --disable-simd )
+
+	ECONF_SOURCE="${S}" econf "${myeconfargs[@]}"
 }
 
 multilib_src_install_all() {
