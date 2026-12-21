@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
+MESON_MIN_VER="1.4"
 
 inherit gnome.org meson python-r1 vala
 
