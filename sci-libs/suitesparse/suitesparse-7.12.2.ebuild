@@ -9,7 +9,7 @@ HOMEPAGE="https://people.engr.tamu.edu/davis/suitesparse.html"
 LICENSE="metapackage"
 SLOT="0"
 
-KEYWORDS="~amd64 ~arm64 ~hppa ~ppc ~ppc64 ~sparc ~x86"
+KEYWORDS="~amd64 ~arm64 ~hppa ~ppc ppc64 ~sparc ~x86"
 IUSE="cuda doc openmp partition"
 PDEPEND="
 	~sci-libs/suitesparseconfig-${PV}[cuda?,openmp?]
