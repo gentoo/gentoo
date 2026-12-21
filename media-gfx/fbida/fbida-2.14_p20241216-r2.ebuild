@@ -1,7 +1,8 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 inherit desktop flag-o-matic meson toolchain-funcs xdg
 
 COMMIT_HASH="3db896c0f3d60372cbd20467a4debb5a3620ad20"
@@ -47,7 +48,7 @@ RDEPEND="
 		x11-libs/libXext
 		x11-libs/libXpm
 		x11-libs/libXt
-		x11-libs/motif[xft]
+		x11-libs/motif[xft(+)]
 	)
 "
 DEPEND="${RDEPEND}
