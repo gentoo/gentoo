@@ -1,0 +1,363 @@
+https://github.com/HDFGroup/hdf5/commit/d38e22391e7300e454ba4552f78d52ff1a8d57dd
+https://github.com/HDFGroup/hdf5/commit/62c5dd259cc8e12308d2a343c68faa29b3520501
+
+From d38e22391e7300e454ba4552f78d52ff1a8d57dd Mon Sep 17 00:00:00 2001
+From: "H. Joe Lee" <hyoklee@hdfgroup.org>
+Date: Fri, 23 Oct 2026 11:11:20 -0500
+Subject: [PATCH] Fix h5ls byte-order-dependent expected outputs on big-endian
+ hosts (#6778)
+
+* Fix h5ls byte-order-dependent expected output on big-endian hosts
+
+The list of tests with a big-endian variant of their expected output was
+defined as LIST_OTHER_TEST_FILES_LE but read as LIST_OTHER_TEST_FILES_END,
+so neither tall-3.ls/tdset2-2.ls nor their BE variants were ever copied.
+runExecute.cmake skips the comparison when the reference file is missing,
+so those tests passed without checking anything.
+
+tdset_idx-2 lists a little-endian test file with -v, which prints the
+type as "native int" only on little-endian hosts; it failed on ppc64
+(echidna) with "32-bit little-endian integer". Add a BE expected file and
+move it into the byte-order-dependent list.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+* Regenerate h5ls tall-3BE.ls for the big-endian tall.h5
+
+Big-endian hosts list testfiles/bigendian/tall.h5, whose object layout
+differs from the little-endian tall.h5 that tall-3BE.ls was written
+against. The mismatch went unnoticed because the expected file was never
+copied (see the previous commit). Only Location/Address values change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tools/test/h5ls/CMakeTests.cmake          |  6 +-
+ tools/test/h5ls/expected/tall-3BE.ls      | 16 ++---
+ tools/test/h5ls/expected/tdset_idx-2BE.ls | 83 +++++++++++++++++++++++
+ 3 files changed, 95 insertions(+), 10 deletions(-)
+ create mode 100644 tools/test/h5ls/expected/tdset_idx-2BE.ls
+
+diff --git a/tools/test/h5ls/CMakeTests.cmake b/tools/test/h5ls/CMakeTests.cmake
+index dd2d3a1b33e3..93a147b00f46 100644
+--- a/tools/test/h5ls/CMakeTests.cmake
++++ b/tools/test/h5ls/CMakeTests.cmake
+@@ -87,7 +87,6 @@ set (LIST_OTHER_TEST_FILES
+     tdset-1.ls
+     tdset2-1.ls
+     tdset_idx-1.ls
+-    tdset_idx-2.ls
+     tempty.ls
+     textlink-1.ls
+     textlinksrc-1.ls
+@@ -142,9 +141,12 @@ set (LIST_OTHER_TEST_FILES
+     tvldtypes2be.ls
+ )
+ 
+-set (LIST_OTHER_TEST_FILES_LE
++# Expected output that depends on the host byte order; a big-endian host
++# uses <name>BE.ls instead of <name>.ls
++set (LIST_OTHER_TEST_FILES_END
+     tall-3
+     tdset2-2
++    tdset_idx-2
+ )
+ 
+ set (H5LS_S3PROXY_TEST_FILES
+diff --git a/tools/test/h5ls/expected/tall-3BE.ls b/tools/test/h5ls/expected/tall-3BE.ls
+index e54de95343b8..400bf36291e8 100644
+--- a/tools/test/h5ls/expected/tall-3BE.ls
++++ b/tools/test/h5ls/expected/tall-3BE.ls
+@@ -27,11 +27,11 @@ Opened "tall.h5" with sec2 driver.
+         Data:
+                50, 110, 100, 32, 97, 116, 116, 114, 105, 98, 117, 116, 101,
+                32, 111, 102, 32, 100, 115, 101, 116, 49, 46, 49, 46, 49, 0
+-    Location:  1:5480
++    Location:  1:5504
+     Links:     1
+     Storage:   400 logical bytes, 400 allocated bytes, 100.00% utilization
+     Type:      native int
+-    Address:   6224
++    Address:   6104
+     Data:
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 2, 4, 6,
+          8, 10, 12, 14, 16, 18, 0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 0, 4, 8, 12,
+@@ -39,11 +39,11 @@ Opened "tall.h5" with sec2 driver.
+          18, 24, 30, 36, 42, 48, 54, 0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 0, 8,
+          16, 24, 32, 40, 48, 56, 64, 72, 0, 9, 18, 27, 36, 45, 54, 63, 72, 81
+ /g1/g1.1/dset1.1.2       Dataset {20/20}
+-    Location:  1:8272
++    Location:  1:8248
+     Links:     1
+     Storage:   80 logical bytes, 80 allocated bytes, 100.00% utilization
+     Type:      native int
+-    Address:   6624
++    Address:   6504
+     Data:
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+ /g1/g1.2                 Group
+@@ -58,19 +58,19 @@ Opened "tall.h5" with sec2 driver.
+     Location:  1:1832
+     Links:     1
+ /g2/dset2.1              Dataset {10/10}
+-    Location:  1:8960
++    Location:  1:8968
+     Links:     1
+     Storage:   40 logical bytes, 40 allocated bytes, 100.00% utilization
+     Type:      native float
+-    Address:   6704
++    Address:   6584
+     Data:
+          1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9
+ /g2/dset2.2              Dataset {3/3, 5/5}
+-    Location:  1:9560
++    Location:  1:9568
+     Links:     1
+     Storage:   60 logical bytes, 60 allocated bytes, 100.00% utilization
+     Type:      native float
+-    Address:   6744
++    Address:   6624
+     Data:
+          0, 0.1, 0.2, 0.3, 0.4, 0, 0.2, 0.4, 0.6, 0.8, 0, 0.3, 0.6, 0.9, 1.2
+ /g2/udlink               UD Link {cannot follow UD links}
+diff --git a/tools/test/h5ls/expected/tdset_idx-2BE.ls b/tools/test/h5ls/expected/tdset_idx-2BE.ls
+new file mode 100644
+index 000000000000..e3e4338d929d
+--- /dev/null
++++ b/tools/test/h5ls/expected/tdset_idx-2BE.ls
+@@ -0,0 +1,83 @@
++Opened "tdset_idx.h5" with sec2 driver.
++dset_btree               Dataset {20/200, 10/100}
++    Location:  1:573
++    Links:     1
++    Chunks:    {5, 5} 100 bytes
++    Storage:   800 logical bytes, 800 allocated bytes, 100.00% utilization
++    Type:      32-bit little-endian integer
++    Address: 841
++           Flags    Bytes     Address          Logical Offset
++        ========== ======== ========== ==============================
++        0x00000000      100       2848 [0, 0, 0]
++        0x00000000      100       2948 [0, 5, 0]
++        0x00000000      100       3048 [5, 0, 0]
++        0x00000000      100       3148 [5, 5, 0]
++        0x00000000      100       3248 [10, 0, 0]
++        0x00000000      100       3348 [10, 5, 0]
++        0x00000000      100       3448 [15, 0, 0]
++        0x00000000      100       3548 [15, 5, 0]
++    Data:
++         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3,
++         4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7,
++         8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1,
++         2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5,
++         6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
++         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3,
++         4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7,
++         8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1,
++         2, 3, 4, 5, 6, 7, 8, 9
++dset_filter              Dataset {20/20, 10/10}
++    Location:  1:869
++    Links:     1
++    Chunks:    {5, 5} 100 bytes
++    Storage:   800 logical bytes, 200 allocated bytes, 400.00% utilization
++    Filter-0:  deflate-1 OPT {9}
++    Type:      32-bit little-endian integer
++    Address: 1137
++           Flags    Bytes     Address          Logical Offset
++        ========== ======== ========== ==============================
++        0x00000000       25       3648 [0, 0, 0]
++        0x00000000       25       3673 [0, 5, 0]
++        0x00000000       25       3698 [5, 0, 0]
++        0x00000000       25       3723 [5, 5, 0]
++        0x00000000       25       3748 [10, 0, 0]
++        0x00000000       25       3773 [10, 5, 0]
++        0x00000000       25       3798 [15, 0, 0]
++        0x00000000       25       3823 [15, 5, 0]
++    Data:
++         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3,
++         4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7,
++         8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1,
++         2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5,
++         6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
++         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3,
++         4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7,
++         8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1,
++         2, 3, 4, 5, 6, 7, 8, 9
++dset_fixed               Dataset {20/20, 10/10}
++    Location:  1:195
++    Links:     1
++    Chunks:    {5, 5} 100 bytes
++    Storage:   800 logical bytes, 800 allocated bytes, 100.00% utilization
++    Type:      32-bit little-endian integer
++    Address: 463
++           Flags    Bytes     Address          Logical Offset
++        ========== ======== ========== ==============================
++        0x00000000      100       2048 [0, 0, 0]
++        0x00000000      100       2148 [0, 5, 0]
++        0x00000000      100       2248 [5, 0, 0]
++        0x00000000      100       2348 [5, 5, 0]
++        0x00000000      100       2448 [10, 0, 0]
++        0x00000000      100       2548 [10, 5, 0]
++        0x00000000      100       2648 [15, 0, 0]
++        0x00000000      100       2748 [15, 5, 0]
++    Data:
++         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3,
++         4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7,
++         8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1,
++         2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5,
++         6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
++         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3,
++         4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7,
++         8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1,
++         2, 3, 4, 5, 6, 7, 8, 9
+
+From 62c5dd259cc8e12308d2a343c68faa29b3520501 Mon Sep 17 00:00:00 2001
+From: "H. Joe Lee" <hyoklee@hdfgroup.org>
+Date: Fri, 23 Oct 2026 17:36:17 -0500
+Subject: [PATCH] Fix ttsafe rwlock writer starvation and two big-endian test
+ failures (#6744)
+
+* Fix writer starvation in the internal rwlock on glibc
+
+glibc's default pthread rwlock prefers readers, so the spinning reader
+threads in tts_rwlock could starve the writers forever and ttsafe hung
+until the CTest timeout (seen with glibc 2.17 on POWER8 ppc64). On
+glibc, create the lock with PTHREAD_RWLOCK_PREFER_WRITER_NONRECURSIVE_NP,
+matching the C11 and macOS implementations, which block new readers
+while a writer is waiting.
+
+Fixes #6743
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+* Fix two big-endian test failures
+
+- test/API/H5_api_dataset_test.c: test_create_dataset_enum_types()
+  passed a size_t to H5Tenum_insert() for an int-sized (and a 32-bit)
+  enum. On big-endian systems the library read the zero high-order
+  bytes, so every member had value 0 and the test failed with "value
+  redefinition". Use correctly sized int and uint32_t values.
+- HDF5Examples/C/HL/tfiles/h5ex_image2BE.ddl: the big-endian reference
+  listed the image8bit and palette datasets as H5T_STD_U8LE instead of
+  H5T_STD_U8BE. The mismatch made H5_H5DUMP-h5ex_image2 compare a
+  ~41,000-line output against the wrong reference until it timed out.
+
+Both were seen on ppc64 big-endian (RHEL 7.9).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+* Fix ttsafe rwlock writer starvation in the test instead of the library
+
+Per review, don't change the library's rwlock to writer-preferring on
+glibc: that changes lock semantics for all users and can starve readers.
+Revert the H5TSrwlock.c change and its CHANGELOG entry.
+
+Instead, fix tts_rwlock: the verify_counting readers only called
+H5TS_thread_yield() between read locks, so with glibc's reader-preferring
+default lock their critical sections kept overlapping and the writers
+never got in (hang on ppc64 / glibc 2.17). Sleep briefly instead so the
+lock is regularly free for the writers.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ HDF5Examples/C/HL/tfiles/h5ex_image2BE.ddl |  4 ++--
+ test/API/H5_api_dataset_test.c             | 11 ++++++++---
+ test/ttsafe_rwlock.c                       | 12 ++++++++----
+ 3 files changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/HDF5Examples/C/HL/tfiles/h5ex_image2BE.ddl b/HDF5Examples/C/HL/tfiles/h5ex_image2BE.ddl
+index 069eed3765bf..4ab62f63ff39 100644
+--- a/HDF5Examples/C/HL/tfiles/h5ex_image2BE.ddl
++++ b/HDF5Examples/C/HL/tfiles/h5ex_image2BE.ddl
+@@ -33878,7 +33878,7 @@ GROUP "/" {
+       }
+    }
+    DATASET "image8bit" {
+-      DATATYPE  H5T_STD_U8LE
++      DATATYPE  H5T_STD_U8BE
+       DATASPACE  SIMPLE { ( 400, 300 ) / ( 400, 300 ) }
+       DATA {
+       (0,0): 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+@@ -41397,7 +41397,7 @@ GROUP "/" {
+       }
+    }
+    DATASET "palette" {
+-      DATATYPE  H5T_STD_U8LE
++      DATATYPE  H5T_STD_U8BE
+       DATASPACE  SIMPLE { ( 256, 3 ) / ( 256, 3 ) }
+       DATA {
+       (0,0): 0, 0, 255,
+diff --git a/test/API/H5_api_dataset_test.c b/test/API/H5_api_dataset_test.c
+index 6024040c0fa6..b2019242b86f 100644
+--- a/test/API/H5_api_dataset_test.c
++++ b/test/API/H5_api_dataset_test.c
+@@ -1654,6 +1654,8 @@ static void
+ test_create_dataset_enum_types(void H5_ATTR_UNUSED *params)
+ {
+     size_t      i;
++    int         enum_int_val;
++    uint32_t    enum_u32_val;
+     hid_t       file_id         = H5I_INVALID_HID;
+     hid_t       container_group = H5I_INVALID_HID, group_id = H5I_INVALID_HID;
+     hid_t       dset_id_native = H5I_INVALID_HID, dset_id_non_native = H5I_INVALID_HID;
+@@ -1697,9 +1699,11 @@ test_create_dataset_enum_types(void H5_ATTR_UNUSED *params)
+         goto error;
+     }
+ 
+-    for (i = 0; i < ARRAY_LENGTH(enum_type_test_table); i++)
+-        if (H5Tenum_insert(enum_native, enum_type_test_table[i], &i) < 0)
++    for (i = 0; i < ARRAY_LENGTH(enum_type_test_table); i++) {
++        enum_int_val = (int)i;
++        if (H5Tenum_insert(enum_native, enum_type_test_table[i], &enum_int_val) < 0)
+             TEST_ERROR;
++    }
+ 
+     if ((enum_non_native = H5Tenum_create(H5T_STD_U32LE)) < 0) {
+         H5_FAILED();
+@@ -1712,7 +1716,8 @@ test_create_dataset_enum_types(void H5_ATTR_UNUSED *params)
+ 
+         snprintf(val_name, 15, "%s%zu", DATASET_ENUM_TYPE_TEST_VAL_BASE_NAME, i);
+ 
+-        if (H5Tenum_insert(enum_non_native, val_name, &i) < 0)
++        enum_u32_val = (uint32_t)i;
++        if (H5Tenum_insert(enum_non_native, val_name, &enum_u32_val) < 0)
+             TEST_ERROR;
+     }
+ 
+diff --git a/test/ttsafe_rwlock.c b/test/ttsafe_rwlock.c
+index de2ab79bad07..e7119c8c86c5 100644
+--- a/test/ttsafe_rwlock.c
++++ b/test/ttsafe_rwlock.c
+@@ -145,8 +145,12 @@ verify_counting(void *_counter)
+             result = H5TS_rwlock_rdunlock(&counter->lock);
+             CHECK_I(result, "H5TS_rdlock_wrunlock");
+ 
+-            /* Give the writers a chance to make progress */
+-            H5TS_thread_yield();
++            /* Give the writers a chance to make progress.  Yielding is not
++             * enough: with a reader-preferring lock (glibc's default), the
++             * readers' critical sections keep overlapping and the writers
++             * can starve.  Sleeping briefly leaves gaps where the lock is free.
++             */
++            H5_nanosleep(10000);
+         } while (last_val < (NUM_WRITERS * COUNT_MAX));
+ 
+         /* Wait at barrier, to ensure all threads have finishend counting up */
+@@ -168,8 +172,8 @@ verify_counting(void *_counter)
+             result = H5TS_rwlock_rdunlock(&counter->lock);
+             CHECK_I(result, "H5TS_rdlock_wrunlock");
+ 
+-            /* Give the writers a chance to make progress */
+-            H5TS_thread_yield();
++            /* Give the writers a chance to make progress (see above) */
++            H5_nanosleep(10000);
+         } while (last_val > 0);
+     }
+ 
+

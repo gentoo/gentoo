@@ -37,6 +37,10 @@ BDEPEND="
 	dev-lang/perl
 "
 
+PATCHES=(
+	"${FILESDIR}"/${P}-big-endian-tests.patch
+)
+
 pkg_setup() {
 	use fortran && fortran-2_pkg_setup
 
