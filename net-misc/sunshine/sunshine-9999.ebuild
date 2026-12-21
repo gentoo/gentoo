@@ -15,7 +15,7 @@ TRAY_COMMIT="v2026.906.164042"
 VHID_COMMIT="v2026.914.1218.10"
 SWS_COMMIT="546895a93a29062bb178367b46c7afb72da9881e"
 WLRP_COMMIT="bf4fc79abc359eea5a0edec0ac6d4a2b2955f82a"
-FFMPEG_VERSION="9.0.2"
+FFMPEG_VERSION="9.1"
 
 # To make the assets tarball:
 # PV=
@@ -220,6 +220,10 @@ BDEPEND="
 	')
 "
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-cpm.patch
+)
+
 # Make this mess a bit simpler.
 CMAKE_IN_SOURCE_BUILD=1
 
@@ -239,27 +243,49 @@ python_check_deps() {
 
 src_unpack() {
 	if [[ ${PV} = 9999* ]]; then
-		local EGIT_REPO_URI="https://github.com/LizardByte/build-deps.git"
-		local EGIT_SUBMODULES=( '-*' )
-		local EGIT_CHECKOUT_DIR=${S}/third-party/build-deps
+		local EGIT_REPO_URI="https://github.com/LizardByte/Sunshine.git"
+		local EGIT_SUBMODULES=( third-party/lizardbyte-common )
 		git-r3_src_unpack
+
+		# The following must download things in src_unpack to avoid the sandbox.
+		cd "${S}" || die
+
+		cmake -P /dev/stdin <<-EOF | tee "${T}"/cmake-git.sh >/dev/null || die
+		include(cmake/cpm/CPM.cmake)
+		include(package-lock.cmake)
+		foreach(PKG IN ITEMS build_deps glad libdisplaydevice libvirtualhid moonlight-common-c simple_web_server tray wlr_protocols)
+			cmake_parse_arguments(PKG "" "GIT_REPOSITORY;GIT_TAG;DOWNLOAD_ONLY;GIT_CONFIG;GIT_SHALLOW;GIT_SUBMODULES_RECURSE;NAME" "GIT_SUBMODULES" \${CPM_DECLARATION_\${PKG}})
+			list(JOIN PKG_GIT_SUBMODULES " " PKG_GIT_SUBMODULES)
+			string(REPLACE "-" "_" PKG_ENV_NAME "\${PKG}")
+			file(WRITE /dev/stdout "
+				local EGIT_REPO_URI='\${PKG_GIT_REPOSITORY}'
+				local EGIT_COMMIT='\${PKG_GIT_TAG}'
+				local EGIT_SUBMODULES=( \${PKG_GIT_SUBMODULES} )
+				local EGIT_CHECKOUT_DIR='${WORKDIR}/\${PKG}'
+				unset EGIT_BRANCH
+				git-r3_src_unpack
+				export CPM_\${PKG_ENV_NAME}_SOURCE=\"\\\${EGIT_CHECKOUT_DIR}\"
+			")
+		endforeach()
+		EOF
+
+		source "${T}"/cmake-git.sh || die
+		npm install || die
+
+		cd "${CPM_build_deps_SOURCE}" || die
+		cmake -P /dev/stdin <<-EOF | tee "${T}"/cmake-git.sh >/dev/null || die
+			$(grep -Fi 'set(FFMPEG_TAG' package-lock.cmake)
+			file(WRITE /dev/stdout "local EGIT_COMMIT='\${FFMPEG_TAG}'")
+		EOF
 
 		# Use upstream server like our ffmpeg package does, not GitHub.
 		local EGIT_REPO_URI="https://git.ffmpeg.org/ffmpeg.git"
-		local EGIT_SUBMODULES=( '-*' )
-		local EGIT_CHECKOUT_DIR=${S}/third-party/build-deps/third-party/FFmpeg/FFmpeg
-		local EGIT_COMMIT=$(git --git-dir=build-deps/.git rev-parse HEAD:third-party/FFmpeg/FFmpeg)
-		local EGIT_BRANCH=release/$(ver_cut 1-2 ${FFMPEG_VERSION})
+		local EGIT_SUBMODULES=()
+		local EGIT_CHECKOUT_DIR="${WORKDIR}/FFmpeg"
+		local EGIT_BRANCH="release/$(ver_cut 1-2 ${FFMPEG_VERSION})"
+		source "${T}"/cmake-git.sh || die
 		git-r3_src_unpack
-
-		local EGIT_REPO_URI="https://github.com/LizardByte/Sunshine.git"
-		local EGIT_SUBMODULES=( third-party/{glad,libdisplaydevice,libvirtualhid,lizardbyte-common,moonlight-common-c{,/enet,/nanors},tray,Simple-Web-Server,wlr-protocols} )
-		unset EGIT_CHECKOUT_DIR EGIT_COMMIT EGIT_BRANCH
-		git-r3_src_unpack
-
-		# This downloads things so must go in src_unpack to avoid the sandbox.
-		cd "${S}" || die
-		npm install || die
+		export CPM_ffmpeg_SOURCE="${EGIT_CHECKOUT_DIR}"
 	else
 		default
 		find moonlight-common-c-${MOONLIGHT_COMMIT} "${S}"/third-party \
@@ -282,29 +308,27 @@ src_unpack() {
 }
 
 src_prepare() {
-	# Avoid CMake compatibility warning.
-	rm third-party/moonlight-common-c/CMakeLists.txt || die
-	find third-party/glad/{example,test} -name CMakeLists.txt -delete || die
+	pushd "${CPM_ffmpeg_SOURCE}" >/dev/null || die
+	eapply "${CPM_build_deps_SOURCE}"/patches/FFmpeg/FFmpeg/*/*.patch
+	popd >/dev/null || die
 
-	CMAKE_USE_DIR="${S}"/third-party/build-deps cmake_src_prepare
+	CMAKE_USE_DIR="${CPM_build_deps_SOURCE}" cmake_src_prepare
 	default_src_prepare() { :; } # Hack to avoid double patching! :(
 	CMAKE_USE_DIR="${S}" cmake_src_prepare
 }
 
 src_configure() {
-	local build_deps="${S}"/third-party/build-deps/dist
-
 	# The build assumes these files are bundled.
-	mkdir -p "${build_deps}"/ffmpeg/include third-party/plasma-wayland-protocols/src || die
-	ln -snf "${ESYSROOT}"/usr/include/ffnvcodec "${build_deps}"/ffmpeg/include/ || die
-	ln -snf "${ESYSROOT}"/usr/share/plasma-wayland-protocols third-party/plasma-wayland-protocols/src/protocols || die
+	export CPM_plasma_wayland_protocols_SOURCE="${WORKDIR}"/plasma-wayland-protocols
+	mkdir -p "${CPM_build_deps_SOURCE}"/dist/ffmpeg/include "${CPM_plasma_wayland_protocols_SOURCE}"/src || die
+	ln -snf "${ESYSROOT}"/usr/include/ffnvcodec "${CPM_build_deps_SOURCE}"/dist/ffmpeg/include/ || die
+	ln -snf "${ESYSROOT}"/usr/share/plasma-wayland-protocols "${CPM_plasma_wayland_protocols_SOURCE}"/src/protocols || die
 
 	local mycmakeargs=(
 		-DBASH_EXECUTABLE="${BROOT}"/bin/true
 		-DBUILD_ALL_SUNSHINE=no
 		-DBUILD_ALL=no
 		-DBUILD_FFMPEG=on
-		-DBUILD_FFMPEG_ALL_PATCHES=yes
 		-DBUILD_FFMPEG_AMF=no
 		-DBUILD_FFMPEG_CBS=yes
 		-DBUILD_FFMPEG_DAV1D=no
@@ -318,12 +342,12 @@ src_configure() {
 		-DBUILD_FFMPEG_X264=no
 		-DBUILD_FFMPEG_X265=no
 		-DBUILD_SHARED_LIBS=no
-		-DCMAKE_INSTALL_PREFIX="${build_deps}"
+		-DCMAKE_INSTALL_PREFIX="${CPM_build_deps_SOURCE}"/dist
 	)
-	CMAKE_USE_DIR="${S}"/third-party/build-deps cmake_src_configure
+	CMAKE_USE_DIR="${CPM_build_deps_SOURCE}" cmake_src_configure
 
 	local myconf=(
-		--prefix="${S}"/third-party/build-deps/FFmpeg
+		--prefix="${CPM_build_deps_SOURCE}"/FFmpeg
 		--cc="$(tc-getCC)"
 		--cxx="$(tc-getCXX)"
 		--ar="$(tc-getAR)"
@@ -397,7 +421,7 @@ src_configure() {
 		esac
 	fi
 
-	cd "${S}"/third-party/build-deps/FFmpeg/FFmpeg || die
+	cd "${CPM_ffmpeg_SOURCE}" || die
 	echo ./configure "${myconf[@]}"
 	./configure "${myconf[@]}" || die
 
@@ -407,7 +431,7 @@ src_configure() {
 		-DBUILD_DOCS=no
 		-DBUILD_TESTS=no
 		-DFFMPEG_PLATFORM_LIBRARIES="$(usev svt-av1 SvtAv1Enc);$(usev vaapi 'va;va-drm');$(usev vulkan);$(usev x264);$(usev x265)"
-		-DFFMPEG_PREPARED_BINARIES="${build_deps}"/ffmpeg
+		-DFFMPEG_PREPARED_BINARIES="${CPM_build_deps_SOURCE}"/dist/ffmpeg
 		-DGLAD_SKIP_PIP_INSTALL=yes
 		-DSUNSHINE_ASSETS_DIR=share/${PN}
 		-DSUNSHINE_ENABLE_CUDA=$(usex cuda)
@@ -444,10 +468,10 @@ src_configure() {
 }
 
 src_compile() {
-	emake -C "${S}"/third-party/build-deps/FFmpeg/FFmpeg V=1
-	emake -C "${S}"/third-party/build-deps/FFmpeg/FFmpeg V=1 install
-	CMAKE_USE_DIR="${S}"/third-party/build-deps cmake_src_compile cbs
-	CMAKE_USE_DIR="${S}"/third-party/build-deps cmake_build install cbs
+	emake -C "${CPM_ffmpeg_SOURCE}" V=1
+	emake -C "${CPM_ffmpeg_SOURCE}" V=1 install
+	CMAKE_USE_DIR="${CPM_build_deps_SOURCE}" cmake_src_compile cbs
+	CMAKE_USE_DIR="${CPM_build_deps_SOURCE}" cmake_build install cbs
 	CMAKE_USE_DIR="${S}" npm_config_offline=1 cmake_src_compile
 }
 
