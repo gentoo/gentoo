@@ -48,7 +48,7 @@ src_prepare() {
 src_configure() {
 	local myeconfargs=(
 		--enable-dependency-linking
-		--with-coin-instdir="${ED}"/usr
+		--with-coin-instdir="${EPREFIX}"/usr
 		$(use_with doc dot)
 	)
 
