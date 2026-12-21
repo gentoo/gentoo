@@ -21,7 +21,7 @@ LICENSE="
 	voro? ( BSD )
 "
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="amd64 ~x86"
 ## cgns is not compiling ATM, maybe fix cgns lib first
 IUSE="+alglib +blas cgns eigen examples +gmm gui jpeg med metis mpi mumps netgen opencascade petsc pdf png python shared slepc voro zlib"
 
