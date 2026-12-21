@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake toolchain-funcs
+inherit cmake
 
 DESCRIPTION="The Pi-hole FTL engine"
 HOMEPAGE="https://pi-hole.net/"
@@ -20,17 +20,19 @@ DEPEND="dev-libs/nettle:=[gmp]
 	conntrack? ( net-libs/libnetfilter_conntrack )
 	dbus? ( sys-apps/dbus )
 	nftables? ( net-firewall/nftables:= )
-	readline? ( sys-libs/ncurses:= sys-libs/readline:= )"
+	readline? ( sys-libs/readline:= )"
 
 RDEPEND="${DEPEND}
 	acct-group/pihole
 	acct-user/pihole"
 
 BDEPEND="dev-util/xxd
-	dbus? ( virtual/pkgconfig )
-	readline? ( virtual/pkgconfig )"
+	dbus? ( virtual/pkgconfig )"
 
-PATCHES=( "${FILESDIR}/${PN}-6.9-sanitize-paths.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-6.9-sanitize-paths.patch"
+	"${FILESDIR}/${PN}-6.9.1-no-termcap.patch"
+)
 
 src_prepare() {
 	sed -i "s/-Werror//g" src/CMakeLists.txt || die
@@ -48,11 +50,6 @@ src_configure() {
 		# the libraries fail anyway, but make the disabling explicit).
 		-DUSE_MBED_TLS=OFF
 	)
-	if use readline; then
-		local curseslibs
-		curseslibs=$("$(tc-getPKG_CONFIG)" --libs ncurses) || die
-		mycmakeargs+=( -DLIBTERMCAP="${curseslibs// /;}" )
-	fi
 	cmake_src_configure
 }
 

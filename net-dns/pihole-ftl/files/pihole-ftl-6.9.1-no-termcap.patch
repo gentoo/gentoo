@@ -1,0 +1,22 @@
+LIBTERMCAP is not used directly but only via readline.
+Depending on its unicode flag, readline will link against libtinfo.so
+or libtinfow.so, so we could even end up with the wrong library.
+
+--- FTL-6.9.1/src/CMakeLists.txt
++++ FTL-6.9.1/src/CMakeLists.txt
+@@ -569,13 +569,12 @@
+ 
+ find_library(LIBREADLINE NAMES libreadline${LIBRARY_SUFFIX} readline)
+ find_library(LIBHISTORY NAMES libhistory${LIBRARY_SUFFIX} history)
+-find_library(LIBTERMCAP NAMES libtermcap${LIBRARY_SUFFIX} termcap)
+-if(LIBREADLINE AND LIBHISTORY AND LIBTERMCAP AND USE_READLINE)
++if(LIBREADLINE AND LIBHISTORY AND USE_READLINE)
+     message(STATUS "Building FTL with readline support: YES")
+     target_compile_definitions(lua PRIVATE LUA_USE_READLINE)
+     target_compile_definitions(ftl_lua PRIVATE LUA_USE_READLINE)
+     target_compile_definitions(sqlite3 PRIVATE HAVE_READLINE)
+-    target_link_libraries(pihole-FTL ${LIBREADLINE} ${LIBHISTORY} ${LIBTERMCAP})
++    target_link_libraries(pihole-FTL ${LIBREADLINE} ${LIBHISTORY})
+ else()
+     message(STATUS "Building FTL with readline support: NO")
+ endif()
