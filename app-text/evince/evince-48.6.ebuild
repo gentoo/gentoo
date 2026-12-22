@@ -63,7 +63,10 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
-PATCHES=( "${FILESDIR}/${P}-test-gtkprint.patch" )
+PATCHES=(
+	"${FILESDIR}/${P}-test-gtkprint.patch"
+	"${FILESDIR}/${P}-test-musl-compat.patch"
+)
 
 src_prepare() {
 	default

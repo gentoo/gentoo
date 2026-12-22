@@ -1,0 +1,39 @@
+From 6dd7092f20f3698b2cebcb5abacfca24860ce282 Mon Sep 17 00:00:00 2001
+From: Khem Raj <khem.raj@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 10:40:54 -0800
+Subject: [PATCH] test: Only use __GLIBC_PREREQ when __GLIBC__ is defined
+
+The preprocessor parses both operands of && in an #if, so with C
+libraries that do not define __GLIBC_PREREQ, such as musl, clang
+fails to build test-ev-backends.c:
+
+  error: function-like macro '__GLIBC_PREREQ' is not defined
+
+Nest the version check inside the __GLIBC__ check.
+
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ test/test-ev-backends.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/test/test-ev-backends.c b/test/test-ev-backends.c
+index ed9a7b139..6a11b2f1a 100644
+--- a/test/test-ev-backends.c
++++ b/test/test-ev-backends.c
+@@ -19,10 +19,12 @@
+ 
+ #include "ev-test-utils.h"
+ 
+-#if defined (__GLIBC__) && __GLIBC_PREREQ (2, 33)
++#if defined (__GLIBC__)
++#if __GLIBC_PREREQ (2, 33)
+ #include <malloc.h>
+ #define HAVE_MALLINFO2 1
+ #endif
++#endif
+ 
+ #define RED   0xff0000
+ #define GREEN 0x00ff00
+-- 
+GitLab
+
