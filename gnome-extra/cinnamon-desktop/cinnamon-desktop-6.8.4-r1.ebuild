@@ -81,6 +81,7 @@ src_install() {
 	# Update defaults
 	insinto /usr/share/glib-2.0/schemas
 	doins "${FILESDIR}"/org.cinnamon.desktop.interface.gschema.override
+	doins "${FILESDIR}"/org.cinnamon.desktop.default-applications.gschema.override
 }
 
 pkg_postinst() {
