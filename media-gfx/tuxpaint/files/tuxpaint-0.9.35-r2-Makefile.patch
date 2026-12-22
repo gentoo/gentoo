@@ -1,0 +1,24 @@
+# Fix bash completion name
+# Filter flags
+--- a/Makefile
++++ b/Makefile
+@@ -851,8 +851,8 @@ install-bash-completion:
+ 	@echo
+ 	@echo "...Installing BASH completion file..."
+ 	@install -d $(COMPLETIONDIR)
+-	@cp src/tuxpaint-completion.bash $(COMPLETIONDIR)/010_tuxpaint-completion.bash
+-	@chmod 644 $(COMPLETIONDIR)/010_tuxpaint-completion.bash
++	@cp src/tuxpaint-completion.bash $(COMPLETIONDIR)/tuxpaint
++	@chmod 644 $(COMPLETIONDIR)/tuxpaint
+ 
+ 
+ # Install example stamps
+@@ -1516,7 +1516,7 @@ linux_PLUGIN_LIBS:=
+ netbsd_PLUGIN_LIBS:=
+ PLUGIN_LIBS:=$($(OS)_PLUGIN_LIBS)
+ 
+-MAGIC_CFLAGS:=-g3 -O2 $(FASTMATH) -fno-common -W -Wstrict-prototypes -Wmissing-prototypes -Wall $(MAGIC_SDL_CPPFLAGS) -Isrc/ $(ARCH_CFLAGS)
++MAGIC_CFLAGS:=$(FASTMATH) -fno-common -W -Wstrict-prototypes -Wmissing-prototypes -Wall $(MAGIC_SDL_CPPFLAGS) -Isrc/ $(ARCH_CFLAGS)
+ SHARED_FLAGS:=-shared -fpic -lm
+ 
+ MAGIC_C:=$(wildcard magic/src/*.c)
