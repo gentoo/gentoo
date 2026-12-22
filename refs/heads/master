@@ -1,16 +1,14 @@
 certificate version 0.1
-pusher Eli Schwartz <eschwartz@gentoo.org> 1797959518 -0500
-pushee git+ssh://git.gentoo.org/repo/gentoo.git
-nonce 1797959518-cfc5c9badbf122307db965c13ee651f5b647573b
+pusher DF84256885283521 1797961200 +0100
+pushee git.gentoo.org:repo/gentoo.git
+nonce 1797961199-46467a16ef6b7dd1a06c7cfdbb827fe2005c8d2c
 
-b77ee4296d5e0b00bf5cc34f33ca2b73fdf54565 aa0896b9a6ca867aaecc4af2510ce0dd967f3cd3 refs/heads/master
+aa0896b9a6ca867aaecc4af2510ce0dd967f3cd3 197f48abbfb1fb72b246c781e627b7a135f0f52c refs/heads/master
 -----BEGIN PGP SIGNATURE-----
 
-iQEHBAAWCgCvFiEE5xTZ5itEz2R515t6hKfRK3ANL1cFAmsqr14bFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyXxSAAAAAAC4AKGlzc3Vlci1mcHJAbm90YXRpb25z
-Lm9wZW5wZ3AuZmlmdGhob3JzZW1hbi5uZXRFNzE0RDlFNjJCNDRDRjY0NzlENzlC
-N0E4NEE3RDEyQjcwMEQyRjU3FRxlc2Nod2FydHpAZ2VudG9vLm9yZwAKCRCEp9Er
-cA0vV5wZAP4wyF33KLWTo4v/qj0iiwnWhLmTKcdRwVnp1TJ/wLgMqAD+JrBOlPqo
-/I3mCXV5IZGCF54TpaBWUqbxDh6XZ0v2BAA=
-=S2bN
+iJEEABYKADkWIQQcFD0bEK7NPNmWHtiOMjR69AVa6AUCayq18BsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDIACgkQjjI0evQFWuhH1QD/WTIwwKgtznQhffGhid6k
+jypMnHVe24y3yfYStErxxX4A/i1/+QiIK8A4JzSGCMWP1zmZKt9VqtEx5zZX+4QQ
+rR4B
+=5e2c
 -----END PGP SIGNATURE-----
