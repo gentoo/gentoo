@@ -19,7 +19,7 @@ S="${WORKDIR}/${PN}-${MY_COMMIT_ID}/src"
 LICENSE="GPL-2 BSD-2"
 SLOT="0"
 
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="amd64 ~arm64"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-0.9-makefile.patch
