@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit gnome.org gnome2-utils meson shell-completion systemd virtualx xdg
+inherit gnome.org gnome2-utils meson shell-completion systemd xdg
 
 DESCRIPTION="Simple low-level configuration system"
 HOMEPAGE="https://wiki.gnome.org/Projects/dconf"
@@ -12,7 +12,6 @@ LICENSE="LGPL-2.1+"
 SLOT="0"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="gtk-doc"
-RESTRICT="!test? ( test )" # IUSE=test comes from virtualx.eclass
 
 RDEPEND="
 	>=dev-libs/glib-2.76:2
@@ -59,10 +58,6 @@ src_install() {
 	echo 'GSETTINGS_BACKEND="dconf"' >> 51dconf
 	doenvd 51dconf
 }
-
-#src_test() {
-#	virtx meson_src_test
-#}
 
 pkg_postinst() {
 	xdg_pkg_postinst
