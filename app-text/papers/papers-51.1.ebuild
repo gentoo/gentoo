@@ -103,8 +103,16 @@ src_configure() {
 	ln -s "${CARGO_HOME}" "${BUILD_DIR}/cargo-home" || die
 }
 
+src_compile() {
+	cargo_env meson_src_compile
+}
+
+src_test() {
+	cargo_env meson_src_test
+}
+
 src_install() {
-	meson_src_install
+	cargo_env meson_src_install
 	if use doc; then
 		mv "${ED}"/usr/share/doc/{libpps*,${PF}/.} || die
 	fi
