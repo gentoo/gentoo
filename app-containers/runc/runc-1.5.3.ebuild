@@ -15,7 +15,7 @@ SRC_URI="https://github.com/opencontainers/${PN}/archive/v${PV}.tar.gz -> ${P}.t
 
 LICENSE="Apache-2.0 BSD-2 BSD MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~arm arm64 ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 ~arm arm64 ~ppc64 ~riscv ~x86"
 IUSE="apparmor +seccomp selinux test"
 
 # tests need busybox binary, and portage namespace
