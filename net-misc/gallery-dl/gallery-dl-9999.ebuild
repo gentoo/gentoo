@@ -10,8 +10,7 @@ DISTUTILS_USE_PEP517="setuptools"
 inherit distutils-r1 optfeature
 
 DESCRIPTION="Download image galleries and collections from several image hosting sites"
-HOMEPAGE="https://codeberg.org/mikf/gallery-dl/
-	https://github.com/mikf/gallery-dl/"
+HOMEPAGE="https://codeberg.org/mikf/gallery-dl/"
 
 if [[ "${PV}" == *9999* ]]; then
 	inherit git-r3
