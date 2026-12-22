@@ -5,7 +5,7 @@ EAPI=8
 
 FINDLIB_USE="ocaml"
 LUA_COMPAT=( lua5-4 )
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit autotools elisp-common findlib java-pkg-opt-2 linux-info lua-single python-r1 tmpfiles toolchain-funcs udev
 
