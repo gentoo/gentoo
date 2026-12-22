@@ -2,8 +2,10 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 PYTHON_COMPAT=( python3_{12..14} )
 GNOME_ORG_MODULE="vte"
+MESON_MIN_VER="1.3.2"
 
 inherit flag-o-matic gnome.org meson python-any-r1
 
