@@ -12,10 +12,10 @@ HOMEPAGE="https://github.com/dkaraush/tinyasr"
 TINYASR_COMMIT="bcf0eb100590d737f07952736d9391fa18d88c49" #Newer commits won't work with Telegram 7.5.3
 MY_P="${PN}-${TINYASR_COMMIT}"
 
+SRC_URI="https://github.com/dkaraush/tinyasr/archive/${TINYASR_COMMIT}.tar.gz -> tinyasr-${TINYASR_COMMIT}.tar.gz"
+
 SV="${PV//_p/.}"
 SLOT="0/${SV}"
-
-SRC_URI="https://github.com/dkaraush/tinyasr/archive/${TINYASR_COMMIT}.zip -> tinyasr-${TINYASR_COMMIT}.zip"
 
 S="${WORKDIR}/${MY_P}"
 
@@ -41,5 +41,5 @@ src_install() {
 	dosym lib${PN}.so.${SV} /usr/$(get_libdir)/lib${PN}.so
 
 	insinto /usr/include/${PN}
-	doins ${S}/include/${PN}.h
+	doins "${S}/include/${PN}.h"
 }
