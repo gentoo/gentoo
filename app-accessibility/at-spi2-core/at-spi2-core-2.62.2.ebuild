@@ -53,9 +53,11 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
-multilib_src_configure() {
+pkg_setup() {
 	python_setup
+}
 
+multilib_src_configure() {
 	local emesonargs=(
 		-Ddefault_bus=$(usex dbus-broker dbus-broker dbus-daemon)
 		$(meson_use systemd use_systemd)
@@ -79,6 +81,9 @@ multilib_src_test() {
 
 multilib_src_install_all() {
 	einstalldocs
+	python_moduleinto gi/overrides/
+	python_foreach_impl python_domodule python/Atspi.py
+
 	python_optimize
 
 	if use gtk-doc; then
