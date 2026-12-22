@@ -89,6 +89,8 @@ src_install() {
 	sed -i -e 's:^#!.*python3:#!/usr/bin/env python3:' "${ED}"/usr/bin/* || die
 	python_fix_shebang "${ED}"/usr/bin
 
+	python_optimize "${ED}"/usr/share/gtk-doc/python/gtkdoc
+
 	# Don't install this file, it's in gtk-doc-am now
 	rm "${ED}"/usr/share/aclocal/gtk-doc.m4 || die "failed to remove gtk-doc.m4"
 	rmdir "${ED}"/usr/share/aclocal || die
