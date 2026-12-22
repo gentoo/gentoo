@@ -44,6 +44,9 @@ src_install() {
 	insinto /usr/share/${MY_PN}
 	doins -r public conf
 
+	insinto /usr/share/${MY_PN}/data
+	doins -r data/plugins-bundled
+
 	# Upstream packaging changes in v13; "cli" and "server" are commands ideally
 	exeinto /usr/share/grafana/bin
 	doexe bin/grafana
