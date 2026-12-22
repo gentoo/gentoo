@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit gnome.org gnome2-utils meson xdg
+inherit gnome.org gnome2-utils meson virtualx xdg
 
 DESCRIPTION="Unicode character map viewer and library"
 HOMEPAGE="https://apps.gnome.org/Characters/"
@@ -36,7 +36,7 @@ BDEPEND="
 "
 
 src_test() {
-	meson test -C "${BUILD_DIR}" || die 'tests failed'
+	virtx meson_src_test
 }
 
 pkg_postinst() {
