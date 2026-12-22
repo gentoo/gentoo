@@ -21,7 +21,7 @@ else
 		https://networkupstools.org/source/${PV%.*}/${MY_P}.tar.gz
 		verify-sig? ( https://networkupstools.org/source/${PV%.*}/${MY_P}.tar.gz.sig )
 	"
-	KEYWORDS="amd64 arm ~arm64 ppc ~ppc64 ~riscv ~x86"
+	KEYWORDS="amd64 arm ~arm64 ppc ~ppc64 ~riscv x86"
 fi
 
 S="${WORKDIR}/${MY_P}"
