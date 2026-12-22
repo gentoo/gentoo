@@ -10,12 +10,13 @@ DESCRIPTION="Spoken language identification from audio speech, as small 4MB mode
 HOMEPAGE="https://github.com/dkaraush/tinylid"
 
 TINYLID_COMMIT="64739ceb84a49d2b57bf2b017ac5a70cb6659a4f"
+SRC_URI="https://github.com/dkaraush/tinylid/archive/${TINYLID_COMMIT}.tar.gz -> tinylid-${TINYLID_COMMIT}.tar.gz"
+
 MY_P="${PN}-${TINYLID_COMMIT}"
 
 SV="${PV//_p/.}"
 SLOT="0/${SV}"
 
-SRC_URI="https://github.com/dkaraush/tinylid/archive/${TINYLID_COMMIT}.zip -> tinylid-${TINYLID_COMMIT}.zip"
 S="${WORKDIR}/${MY_P}"
 
 LICENSE="GPL-3"
@@ -40,5 +41,5 @@ src_install() {
 	dosym lib${PN}.so.${SV} /usr/$(get_libdir)/lib${PN}.so
 
 	insinto /usr/include/${PN}
-	doins ${S}/include/${PN}.h
+	doins "${S}/include/${PN}.h"
 }
