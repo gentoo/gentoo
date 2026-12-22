@@ -472,6 +472,10 @@ src_test() {
 
 		# Reason: fails with app-crypt/freepg
 		%lisp/epg-tests.el
+
+		# Reason: 1900-01-01 is not representable in 32-bit time_t
+		# icalendar-test-recur-tz-observance-on
+		%lisp/calendar/icalendar-recur-tests.el
 	)
 	use threads || exclude_tests+=(
 			%src/emacs-module-tests.el
