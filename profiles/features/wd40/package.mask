@@ -602,6 +602,7 @@ dev-util/blueprint-compiler
 dev-util/sysprof
 games-arcade/gnome-nibbles
 >=games-arcade/gnome-robots-50
+>=games-board/iagno-50
 games-board/gnome-mines
 games-kids/gmult
 games-puzzle/gnome-sudoku
