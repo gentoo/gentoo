@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
+MESON_MIN_VER="1.3.2"
 
 inherit flag-o-matic gnome.org meson python-any-r1 vala xdg
 
