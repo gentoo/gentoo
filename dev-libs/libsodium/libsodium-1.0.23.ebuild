@@ -23,10 +23,9 @@ if [[ ${PV} == *_p* ]] ; then
 	S="${WORKDIR}"/${PN}-stable
 else
 	SRC_URI="
-		https://download.libsodium.org/${PN}/releases/${P}.tar.gz
-		verify-sig? ( https://download.libsodium.org/${PN}/releases/${P}.tar.gz.minisig )
+		https://download.libsodium.org/${PN}/releases/${P}.tar.gz -> ${P}-1.tar.gz
+		verify-sig? ( https://download.libsodium.org/${PN}/releases/${P}.tar.gz.minisig -> ${P}-1.tar.gz.minisig )
 	"
-	S="${WORKDIR}"/${P//./,}
 fi
 
 LICENSE="ISC"
