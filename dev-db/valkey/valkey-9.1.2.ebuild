@@ -129,6 +129,14 @@ src_test() {
 		# Missing tmp in string
 		--skiptest "Process title set as expected"
 
+		# Tests relying on deliberate crashes are unreliable across arches
+		# and in sandbox.
+		--skiptest "/Test module crash when info crashes with.*"
+		--skiptest "/Crash report generated on DEBUG SEGFAULT.*"
+		--skiptest "/Server is able to generate a stack trace.*"
+		--skiptest "/Crash report generated on.*"
+		--skiptest "/Generate stacktrace.*"
+
 		# Unclear failure
 		--tags -external:skip
 	)
