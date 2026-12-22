@@ -31,7 +31,6 @@ RDEPEND="
 	!<app-containers/podman-6.0.0
 	!<app-containers/skopeo-1.23
 "
-DEPEND="${RDEPEND}"
 BDEPEND=">=dev-go/go-md2man-2.0.7"
 PATCHES=(
 	"${FILESDIR}"/c-libs-0.70.0-remove-go-cc.patch
