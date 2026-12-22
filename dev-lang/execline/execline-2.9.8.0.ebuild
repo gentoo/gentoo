@@ -13,7 +13,7 @@ LICENSE="ISC"
 SLOT="0/$(ver_cut 1-2).4"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~mips ~ppc ~ppc64 ~riscv ~x86"
 
-RDEPEND=">=dev-libs/skalibs-2.14.5.0:="
+RDEPEND="=dev-libs/skalibs-2.14.5*:="
 DEPEND="${RDEPEND}"
 
 HTML_DOCS=( doc/. )
