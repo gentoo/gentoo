@@ -1,6 +1,10 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Pacho Ramos <pacho@gentoo.org> (2026-12-22)
+# Recent orca is not keyworded, bug #967858
+gnome-base/gdm accessibility
+
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
 # Dependencies are not keyworded here
 xfce-base/xfce4-polkit kde lxqt
