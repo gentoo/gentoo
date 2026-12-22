@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -12,7 +12,7 @@ S="${WORKDIR}/${P}/src"
 
 LICENSE="LGPL-2.1+"
 SLOT="0/45"
-KEYWORDS="~amd64 ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86 ~x64-macos"
+KEYWORDS="~amd64 ~arm64 ~loong ppc ~ppc64 ~riscv ~x86 ~x64-macos"
 IUSE="doc threads"
 
 BDEPEND="dev-lang/perl"
