@@ -13,3 +13,12 @@
  
  OBJ = sdmon.o json.o json-builder.o
  BIN = sdmon
+@@ -12,7 +12,7 @@
+ 	$(CC) $(CFLAGS) -o $(BIN) $(OBJ) $(LDFLAGS)
+ 
+ %.o: %.c
+-	$(CC) $(CFLAGS) -c $<
++	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
+ 
+ .PHONY: clean
+ clean:
