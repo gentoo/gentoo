@@ -34,6 +34,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.3.0-no-Werror.patch"
 	"${FILESDIR}/${PN}-1.3.0-openssl-4.patch"
 	"${FILESDIR}/${PN}-1.3.0-openssl-4.1.patch"
+	"${FILESDIR}/${PN}-1.3.0-tests-limit-parallelism-with-simulator.patch"
 )
 
 src_prepare() {
