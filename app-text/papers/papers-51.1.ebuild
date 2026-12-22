@@ -31,8 +31,8 @@ SLOT="0/ppsd4.0.6-ppsv4.0.5"
 
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
-IUSE="+comics djvu doc gnome-keyring introspection nautilus +spell sysprof test tiff"
-REQUIRED_USE="doc? ( introspection )"
+IUSE="+comics djvu gnome-keyring gtk-doc introspection nautilus +spell sysprof test tiff"
+REQUIRED_USE="gtk-doc? ( introspection )"
 
 RESTRICT="!test? ( test )"
 
@@ -42,7 +42,7 @@ BDEPEND="
 	dev-util/blueprint-compiler
 	dev-libs/appstream
 	dev-libs/appstream-glib
-	doc? ( dev-util/gi-docgen )
+	gtk-doc? ( dev-util/gi-docgen )
 "
 
 # sys-crates in pycargoebuild order
@@ -92,8 +92,8 @@ src_configure() {
 		-Dpdf=enabled
 		$(meson_feature tiff)
 		$(meson_use test tests)
-		$(meson_use doc documentation)
-		$(meson_use doc user_doc)
+		$(meson_use gtk-doc documentation)
+		$(meson_use gtk-doc user_doc)
 		$(meson_feature introspection)
 		$(meson_feature sysprof)
 		$(meson_feature gnome-keyring keyring)
@@ -113,8 +113,9 @@ src_test() {
 
 src_install() {
 	cargo_env meson_src_install
-	if use doc; then
-		mv "${ED}"/usr/share/doc/{libpps*,${PF}/.} || die
+	if use gtk-doc; then
+		mkdir -p "${ED}"/usr/share/gtk-doc/html/ || die
+		mv "${ED}"/usr/share/doc/{libppsview,libppsdocument} "${ED}"/usr/share/gtk-doc/html/ || die
 	fi
 }
 
