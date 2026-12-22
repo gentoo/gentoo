@@ -32,7 +32,6 @@ BDEPEND="
 	dev-util/glib-utils
 	>=sys-devel/gettext-0.19.8
 	virtual/pkgconfig
-	test? ( x11-misc/xvfb-run )
 "
 
 pkg_postinst() {
