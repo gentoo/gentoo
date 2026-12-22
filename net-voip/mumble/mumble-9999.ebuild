@@ -107,7 +107,6 @@ src_configure() {
 		-Dbundled-cli11="OFF"
 		-Dbundled-json="OFF"
 		-Dbundled-rnnoise="OFF"
-		-Dbundled-soci="OFF"
 		-Dbundled-spdlog="OFF"
 		-Dbundled-speex="OFF"
 		-Dbundled-utfcpp="OFF"
