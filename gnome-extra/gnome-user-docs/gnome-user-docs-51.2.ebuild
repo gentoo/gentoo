@@ -3,7 +3,9 @@
 
 EAPI=8
 
-inherit gnome2
+MESON_MIN_VER="1.7"
+
+inherit gnome.org meson
 
 DESCRIPTION="GNOME end user documentation"
 HOMEPAGE="https://gitlab.gnome.org/GNOME/gnome-user-docs"
@@ -13,27 +15,33 @@ SLOT="0"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 IUSE="test"
 
-BDEPEND="test? ( dev-libs/libxml2 )"
-# eautoreconf requires:
-#	app-text/yelp-tools
-# rebuilding translations requires:
-#	app-text/yelp-tools
-#	dev-util/gettext
+BDEPEND="
+	dev-util/itstool
+	sys-devel/gettext
+	test? (
+		app-text/yelp-tools
+		dev-libs/libxml2:2
+	)
+"
 
 # This ebuild does not install any binaries
-RESTRICT="binchecks strip
-	!test? ( test )"
+RESTRICT="
+	binchecks strip
+	!test? ( test )
+"
 
 src_configure() {
-	# itstool is only needed for rebuilding translations
-	# xmllint is only needed for tests
-	gnome2_src_configure \
-		$(usex test "" XMLLINT=$(type -P true)) \
-		ITSTOOL=$(type -P true)
+	local emesonargs=(
+		$(meson_use test tests)
+	)
+	meson_src_configure
 }
 
-src_compile() {
-	# Do not compile; "make all" with unset LINGUAS rebuilds all translations,
-	# which can take > 2 hours on a Core i7.
-	return
+src_test() {
+	# yelp-check validate tries to fetch the Mallard Relax-NG schema
+	local EMESON_SKIP_TESTS=(
+		gnome-help-validate-check
+		sysadmin-help-validate-check
+	)
+	meson_src_test
 }
