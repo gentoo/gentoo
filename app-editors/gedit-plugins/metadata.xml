@@ -5,10 +5,6 @@
     <email>gnome@gentoo.org</email>
     <name>Gentoo GNOME Desktop</name>
   </maintainer>
-  <use>
-    <flag name="charmap">Insert special characters just by clicking on them</flag>
-    <flag name="terminal">Embed a terminal in the bottom pane</flag>
-  </use>
   <upstream>
     <remote-id type="gnome-gitlab">GNOME/gedit-plugins</remote-id>
   </upstream>
