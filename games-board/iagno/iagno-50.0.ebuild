@@ -16,7 +16,7 @@ RDEPEND="
 	>=dev-libs/glib-2.78.0:2
 	>=gui-libs/gtk-4.12.0:4
 	>=gui-libs/libadwaita-1.7:1
-	media-libs/glycin:2[gtk]
+	media-libs/glycin:2[gtk,vala]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
