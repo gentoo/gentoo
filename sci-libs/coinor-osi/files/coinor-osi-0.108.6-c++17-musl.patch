@@ -1,0 +1,28 @@
+From 2420bb864d039a03e11c579b0c9087adbdaa26db Mon Sep 17 00:00:00 2001
+From: Stefan Vigerske <svigerske@users.noreply.github.com>
+Date: Tue, 16 Apr 2024 17:09:36 +0200
+Subject: [PATCH] replace reinterpret_cast of NULL by simple cast
+
+fixes #190
+---
+ test/OsiTestSolverInterfaceIO.cpp | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/test/OsiTestSolverInterfaceIO.cpp b/test/OsiTestSolverInterfaceIO.cpp
+index dbcba0bac..4059c75d4 100644
+--- a/test/OsiTestSolverInterfaceIO.cpp
++++ b/test/OsiTestSolverInterfaceIO.cpp
+@@ -422,10 +422,10 @@ OsiTestSolverInterface::writeMps(const char *filename,
+    writer.setMpsData(*getMatrixByCol(), getInfinity(),
+ 		     getColLower(), getColUpper(),
+ 		     getObjCoefficients(), 
+-		     reinterpret_cast<const char *> (NULL) /*integrality*/,
++		     NULL /*integrality*/,
+ 		     getRowLower(), getRowUpper(),
+-		     reinterpret_cast<const char **> (NULL) /*colnam*/, 
+-		     reinterpret_cast<const char **> (NULL) /*rownam*/);
++		     NULL /*colnam*/,
++		     NULL /*rownam*/);
+    std::string fname = filename;
+    if (extension)
+    { if (extension[0] != '\0' && extension[0] != '.')
