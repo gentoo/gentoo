@@ -1,0 +1,13 @@
+diff --git a/test/run-with-simulator b/test/run-with-simulator
+index e29b591..de30a9a 100755
+--- a/test/run-with-simulator
++++ b/test/run-with-simulator
+@@ -100,7 +100,7 @@ make_check () {
+     echo "Running make check"
+     openssl version
+     tpm2_getcap properties-fixed | head -n 20
+-    make check
++    make -j1 check
+ }
+ 
+ function cleanup()
