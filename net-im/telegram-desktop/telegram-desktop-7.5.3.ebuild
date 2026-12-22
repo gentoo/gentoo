@@ -91,8 +91,8 @@ DEPEND="${CDEPEND}
 	dev-cpp/range-v3
 	>=dev-libs/protobuf-21.12
 	dev-libs/tmarkdown
-	<=dev-libs/tmath-0.1.0_p20261210
-	<=media-libs/tinyasr-0.1.0_p20261210
+	<=dev-libs/tmath-0.1.0_p20261210-r9999
+	<=media-libs/tinyasr-0.1.0_p20261210-r9999
 	media-libs/tinylid
 "
 BDEPEND="
