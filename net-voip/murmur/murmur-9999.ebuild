@@ -117,7 +117,6 @@ src_configure() {
 		-DBUILD_TESTING="$(usex test)"
 		-Dbundled-cli11="OFF"
 		-Dbundled-json="OFF"
-		-Dbundled-soci="OFF"
 		-Dbundled-spdlog="OFF"
 		-Dbundled-utfcpp="OFF"
 		-Dclient="OFF"
