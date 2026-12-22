@@ -35,7 +35,7 @@ if [[ ${PV} == *9999 ]] ; then
 	EGIT_REPO_URI="https://git.ffmpeg.org/rtmpdump.git"
 	inherit git-r3
 else
-	KEYWORDS="~amd64 arm ~arm64 ~hppa ~loong ~mips ppc ~ppc64 ~riscv ~x86"
+	KEYWORDS="~amd64 arm arm64 ~hppa ~loong ~mips ppc ~ppc64 ~riscv ~x86"
 	commit="6f6bb1353fc84f4cc37138baa99f586750028a01"
 	SRC_URI="https://github.com/mirror/rtmpdump/archive/${commit}.tar.gz -> ${P}.tar.gz"
 	S="${WORKDIR}/${PN}-${commit}"
