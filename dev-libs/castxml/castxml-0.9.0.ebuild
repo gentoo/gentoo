@@ -62,7 +62,7 @@ src_test() {
 
 		# Gets confused by extra includes from our config
 		castxml1.c89.HeaderGraph
-		castxml1.c++14.HeaderGraph
+		"castxml1.c\+\+14.HeaderGraph"
 	)
 
 	cmake_src_test
