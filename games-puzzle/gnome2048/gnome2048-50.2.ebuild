@@ -191,6 +191,11 @@ BDEPEND="
 
 QA_FLAGS_IGNORED="usr/bin/gnome-2048"
 
+PATCHES=(
+	# https://gitlab.gnome.org/GNOME/gnome-2048/-/work_items/57
+	"${FILESDIR}/${PN}-50.2-meson-1.13.patch"
+)
+
 src_prepare() {
 	default
 	vala_setup
