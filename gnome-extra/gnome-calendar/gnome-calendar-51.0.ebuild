@@ -35,6 +35,11 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=(
+	# https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/763
+	"${FILESDIR}/${PN}-51.0-libical4.patch"
+)
+
 src_test() {
 	virtx meson_src_test
 }
