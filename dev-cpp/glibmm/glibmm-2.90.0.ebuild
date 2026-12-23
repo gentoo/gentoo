@@ -54,3 +54,10 @@ multilib_src_configure() {
 	)
 	meson_src_configure
 }
+
+multilib_src_install_all() {
+	if use gtk-doc; then
+		mkdir -p "${ED}"/usr/share/gtk-doc/html/ || die
+		mv "${ED}"/usr/share/doc/glibmm-2.68 "${ED}"/usr/share/gtk-doc/html/ || die
+	fi
+}
