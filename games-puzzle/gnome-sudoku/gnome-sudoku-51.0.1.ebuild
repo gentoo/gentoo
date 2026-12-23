@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.4"
+
 inherit gnome.org gnome2-utils meson vala xdg
 
 DESCRIPTION="Test your logic skills in this number grid puzzle"
