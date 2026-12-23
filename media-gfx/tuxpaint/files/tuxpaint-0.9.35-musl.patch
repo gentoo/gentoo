@@ -1,0 +1,14 @@
+Reported https://sourceforge.net/p/tuxpaint/bugs/306/
+_POSIX_PRIORITY_SCHEDULING is no longer needed for sched_yield()
+This also fixes compilation with musl
+--- a/src/fonts.c
++++ b/src/fonts.c
+@@ -128,7 +128,7 @@ static const char *problemFontExtensions[] = {
+ #include <sys/poll.h>
+ #include <sys/wait.h>
+ 
+-#if defined(_POSIX_PRIORITY_SCHEDULING) && !defined(__OS2__)
++#ifndef __OS2__
+ #include <sched.h>
+ #else
+ #define sched_yield()

@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop optfeature shell-completion toolchain-funcs xdg
+inherit desktop flag-o-matic optfeature shell-completion toolchain-funcs xdg
 
 DESCRIPTION="Drawing program designed for young children"
 HOMEPAGE="https://tuxpaint.org/"
@@ -46,6 +46,7 @@ PATCHES=(
 	"${FILESDIR}"/${P}-r2-Makefile.patch
 	"${FILESDIR}"/${P}-glibc-2.43.patch
 	"${FILESDIR}"/${P}-rgblinear.patch
+	"${FILESDIR}"/${PN}-0.9.35-musl.patch
 )
 
 src_prepare() {
@@ -55,6 +56,7 @@ src_prepare() {
 }
 
 src_compile() {
+	append-cppflags -D_GNU_SOURCE # strcasestr() for musl
 	MYEMAKEARGS=(
 		CC="$(tc-getCC)"
 		PKG_CONFIG="$(tc-getPKG_CONFIG)"
