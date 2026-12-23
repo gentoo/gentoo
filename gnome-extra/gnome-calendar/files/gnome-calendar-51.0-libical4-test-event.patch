@@ -1,0 +1,14 @@
+--- a/tests/test-event.c
++++ b/tests/test-event.c
+@@ -353,7 +353,11 @@ event_date_create_tzid (void)
+ 
+   ical_string = i_cal_component_as_ical_string (ical_comp);
+   g_assert_true (strstr (ical_string, "DTSTART;TZID=Europe/London:20170818T010000\r\n") != NULL);
++#if ICAL_CHECK_VERSION(4, 0, 0)
++  g_assert_true (strstr (ical_string, "DTEND;TZID=/freeassociation.sourceforge.net/Europe/London:20170818T030000\r\n") != NULL);
++#else
+   g_assert_true (strstr (ical_string, "DTEND;TZID=/freeassociation.sourceforge.net/Europe/London:\r\n 20170818T030000\r\n") != NULL);
++#endif
+   g_clear_pointer (&ical_string, g_free);
+ 
+   g_setenv ("TZ", "UTC", TRUE);
