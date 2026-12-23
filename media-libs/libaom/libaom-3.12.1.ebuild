@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -124,7 +124,7 @@ multilib_src_configure() {
 	# On ARM32-on-ARM64, things end up failing if NEON is off, bug #835456
 	# Just force generic, given it's a niche situation.
 	# TODO: could try forcing armv7 or similar?
-	if use arm && ! use cpu_flags_arm_neon && [[ $(uname -p) == "aarch64" ]] ; then
+	if use arm && ! use cpu_flags_arm_neon && [[ $(uname -a) == "aarch64" ]] ; then
 		ewarn "Forcing generic for arm32-on-arm64 build (bug #835456)"
 		mycmakeargs+=(
 			-DAOM_TARGET_CPU=generic
