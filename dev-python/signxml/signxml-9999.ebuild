@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
 PYPI_VERIFY_REPO=https://github.com/XML-Security/signxml
-PYTHON_COMPAT=( python3_{11..15} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -31,8 +31,9 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	>=dev-python/lxml-5[${PYTHON_USEDEP}]
 	<dev-python/lxml-7[${PYTHON_USEDEP}]
-	>=dev-python/cryptography-43[${PYTHON_USEDEP}]
+	>=dev-python/cryptography-50[${PYTHON_USEDEP}]
 	>=dev-python/certifi-2023.11.17[${PYTHON_USEDEP}]
+	>=dev-python/tsp-client-1.3.0[${PYTHON_USEDEP}]
 "
 
 python_test() {
