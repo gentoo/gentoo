@@ -1,0 +1,38 @@
+From aa793506344bdac1a681b2535253bc782a4361fb Mon Sep 17 00:00:00 2001
+From: Stefan Vigerske <svigerske@gams.com>
+Date: Wed, 9 Feb 2022 08:34:21 +0100
+Subject: [PATCH] remove use of register keyword
+
+- not allowed in ISO C++17
+---
+ test/OsiTestSolver.hpp | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/test/OsiTestSolver.hpp b/test/OsiTestSolver.hpp
+index 1180ceb2b..1d8c691c0 100644
+--- a/test/OsiTestSolver.hpp
++++ b/test/OsiTestSolver.hpp
+@@ -21,12 +21,12 @@
+ #endif
+ 
+ template <class T> static inline T
+-VolMax(register const T x, register const T y) {
++VolMax(const T x, const T y) {
+    return ((x) > (y)) ? (x) : (y);
+ }
+ 
+ template <class T> static inline T
+-VolAbs(register const T x) {
++VolAbs(const T x) {
+    return ((x) > 0) ? (x) : -(x);
+ }
+ 
+@@ -502,7 +502,7 @@ class VOL_alpha_factor {
+ 			const double alpha) {
+       if (alpha < parm.alphamin)
+ 	 return 1.0;
+-      register const double ll = VolAbs(lcost);
++      const double ll = VolAbs(lcost);
+       const double x = ll > 10 ? (lcost-lastvalue)/ll : (lcost-lastvalue);
+       lastvalue = lcost;
+       return (x <= 0.01) ? parm.alphafactor : 1.0;

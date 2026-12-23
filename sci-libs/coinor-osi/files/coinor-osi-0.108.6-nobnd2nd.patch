@@ -1,0 +1,42 @@
+From 2529cf6012153597649b9bc870ecf7e4c0f5f1d9 Mon Sep 17 00:00:00 2001
+From: Stefan Vigerske <svigerske@gams.com>
+Date: Tue, 21 Mar 2023 10:20:42 +0100
+Subject: [PATCH] remove use of std::bind2nd
+
+- removed from C++17
+---
+ CHANGELOG                                    | 3 +++
+ src/OsiCommonTest/OsiSolverInterfaceTest.cpp | 4 ++--
+ test/OsiTestSolverInterface.cpp              | 4 ++--
+ 3 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/src/OsiCommonTest/OsiSolverInterfaceTest.cpp b/src/OsiCommonTest/OsiSolverInterfaceTest.cpp
+index 2430a6d32..d33f6736e 100644
+--- a/src/OsiCommonTest/OsiSolverInterfaceTest.cpp
++++ b/src/OsiCommonTest/OsiSolverInterfaceTest.cpp
+@@ -1321,8 +1321,8 @@ bool test16SebastianNowozin(OsiSolverInterface *si)
+   int rows_to_delete_arr[] = { 0 };
+   si->deleteRows(1, rows_to_delete_arr);
+ 
+-  std::transform(objective, objective + 4, objective,
+-    std::bind2nd(std::plus< double >(), 0.15));
++  for (int i = 0; i < 4; ++i )
++    objective[i] += 0.15;
+   si->setObjective(objective);
+   si->resolve();
+   OSIUNITTEST_ASSERT_ERROR(si->isProvenOptimal(), return false, *si, "test16SebastianNowozin second resolve");
+diff --git a/test/OsiTestSolverInterface.cpp b/test/OsiTestSolverInterface.cpp
+index efb19b243..e57bf19cd 100644
+--- a/test/OsiTestSolverInterface.cpp
++++ b/test/OsiTestSolverInterface.cpp
+@@ -464,8 +464,8 @@ OsiTestSolverInterface::resolve()
+   // Set the dual starting point
+   VOL_dvector& dsol = volprob_.dsol;
+   dsol.allocate(dsize);
+-  std::transform(rowprice_, rowprice_+dsize, dsol.v,
+-		 std::bind2nd(std::multiplies<double>(), objsense_));
++  for (i = 0; i < dsize; ++i)
++    dsol.v[i] = rowprice_[i] * objsense_;
+ 
+   // adjust the dual vector (if necessary) to be sure it's feasible
+   double * dv = dsol.v;
