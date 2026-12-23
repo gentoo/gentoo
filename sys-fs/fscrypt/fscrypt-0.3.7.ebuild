@@ -22,7 +22,7 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 
 DEPEND="sys-libs/pam"
 RDEPEND="${DEPEND}"
-BDEPEND=">=dev-lang/go-1.25:="
+BDEPEND=">=dev-lang/go-1.25.0:="
 
 src_compile() {
 	# Set GO_LINK_FLAGS to the empty string, as fscrypt strips the
