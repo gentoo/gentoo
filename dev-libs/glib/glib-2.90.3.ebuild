@@ -25,7 +25,7 @@ INTROSPECTION_BUILD_DIR="${WORKDIR}/${INTROSPECTION_P}-build"
 LICENSE="LGPL-2.1+"
 SLOT="2"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~arm64-macos ~x64-macos ~x64-solaris"
-IUSE="dbus debug +elf doc +introspection +mime selinux static-libs sysprof systemtap test utils xattr"
+IUSE="dbus debug +elf gtk-doc +introspection +mime selinux static-libs sysprof systemtap test utils xattr"
 RESTRICT="!test? ( test )"
 
 # * elfutils (via libelf) does not build on Windows. gresources are not embedded
@@ -60,7 +60,7 @@ BDEPEND="
 	app-text/docbook-xsl-stylesheets
 	dev-libs/libxslt
 	>=sys-devel/gettext-0.19.8
-	doc? ( >=dev-util/gi-docgen-2026.1 )
+	gtk-doc? ( >=dev-util/gi-docgen-2026.1 )
 	dev-python/docutils
 	systemtap? ( >=dev-debug/systemtap-1.3 )
 	${PYTHON_DEPS}
@@ -350,7 +350,7 @@ multilib_src_configure() {
 		$(meson_feature systemtap dtrace)
 		$(meson_feature systemtap)
 		$(meson_feature sysprof)
-		$(meson_use doc documentation)
+		$(meson_use gtk-doc documentation)
 		$(meson_use test tests)
 		-Dinstalled_tests=false
 		-Dnls=enabled
@@ -413,6 +413,14 @@ multilib_src_install_all() {
 	rm "${ED}/usr/share/man/man1/gtester-report.1" || die
 	# gdbus-codegen manpage installed by dev-util/gdbus-codegen
 	rm "${ED}/usr/share/man/man1/gdbus-codegen.1" || die
+
+	if use gtk-doc; then
+		mkdir -p "${ED}"/usr/share/gtk-doc/html/ || die
+		local doc
+		for doc in {gio,glib}{,-unix}-2.0 girepository-2.0 g{module,object}-2.0; do
+			mv "${ED}/usr/share/doc/${doc}" "${ED}/usr/share/gtk-doc/html/" || die
+		done
+	fi
 }
 
 pkg_preinst() {
