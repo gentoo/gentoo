@@ -202,6 +202,7 @@ src_test() {
 	addwrite /dev/dri
 
 	export LIBGL_ALWAYS_SOFTWARE=true
+	export GDK_DISABLE=vulkan
 
 	# Note that skipping gsk-compare entirely means we do run *far*
 	# fewer tests, but a reliable testsuite for us is more important
