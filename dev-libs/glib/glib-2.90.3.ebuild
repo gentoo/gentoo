@@ -5,6 +5,7 @@ EAPI=8
 
 PYTHON_REQ_USE="xml(+)"
 PYTHON_COMPAT=( python3_{12..15} )
+MESON_MIN_VER="1.4.0"
 
 inherit dot-a eapi9-ver gnome.org gnome2-utils linux-info meson-multilib multilib python-any-r1 toolchain-funcs xdg
 
@@ -57,7 +58,6 @@ DEPEND="
 # libxml2 used for optional tests that get automatically skipped
 BDEPEND="
 	app-text/docbook-xsl-stylesheets
-	>=dev-build/meson-1.4.0
 	dev-libs/libxslt
 	>=sys-devel/gettext-0.19.8
 	doc? ( >=dev-util/gi-docgen-2026.1 )
