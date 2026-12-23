@@ -22,7 +22,7 @@ LICENSE="LGPL-2.1 wxWinLL-3.1 FLTK"
 
 SLOT="0"
 
-RDEPEND="
+COMMON_DEPEND="
 	media-libs/libjpeg-turbo[${MULTILIB_USEDEP}]
 	x11-libs/libX11[${MULTILIB_USEDEP}]
 	x11-libs/libXext[${MULTILIB_USEDEP}]
@@ -44,8 +44,11 @@ RDEPEND="
 		>=virtual/opengl-7.0-r1[abi_x86_32]
 	) )
 "
-DEPEND="${RDEPEND}
+DEPEND="${COMMON_DEPEND}
 	dev-util/opencl-headers
+"
+RDEPEND="${COMMON_DEPEND}
+	x11-apps/xauth
 "
 
 src_prepare() {
