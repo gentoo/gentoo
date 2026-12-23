@@ -51,6 +51,16 @@ pkg_setup() {
 	use test && python-any-r1_pkg_setup
 }
 
+src_prepare() {
+	default
+
+	# Skip flacky tests that fail under userpriv and other permission
+	# errors, bug #984572
+	sed -i \
+		-e 's/def test_ro_bind_root_is_recursive/def disabled_test_ro_bind_root_is_recursive/' \
+		tests/test-sandbox.py || die
+}
+
 src_configure() {
 	local emesonargs=(
 		# We could write up -Dassume_kernel like in glibc if
