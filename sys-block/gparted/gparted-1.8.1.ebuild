@@ -83,7 +83,6 @@ pkg_postinst() {
 	optfeature "JFS support"                     sys-fs/jfsutils
 	optfeature "MDADM support"                   sys-fs/mdadm
 	optfeature "NTFS support"                    sys-fs/ntfs3g[ntfsprogs]
-	optfeature "Reiser4 support"                 sys-fs/reiser4progs
 	optfeature "ReiserFS support"                sys-fs/reiserfsprogs
 	optfeature "UDF support"                     sys-fs/udftools
 	optfeature "XFS support"                     sys-fs/xfsprogs sys-fs/xfsdump
