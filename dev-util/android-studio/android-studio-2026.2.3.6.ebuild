@@ -109,8 +109,8 @@ src_install() {
 	make_desktop_entry ${PN} "Android Studio" ${PN} "Development;IDE" "StartupWMClass=jetbrains-studio"
 
 	# recommended by: https://confluence.jetbrains.com/display/IDEADEV/Inotify+Watches+Limit
-	mkdir -p "${D}/etc/sysctl.d/" || die
-	echo "fs.inotify.max_user_watches = 524288" > "${D}/etc/sysctl.d/30-android-studio-inotify-watches.conf" || die
+	mkdir -p "${ED}/etc/sysctl.d/" || die
+	echo "fs.inotify.max_user_watches = 524288" > "${ED}/etc/sysctl.d/30-android-studio-inotify-watches.conf" || die
 }
 
 pkg_postrm() {
