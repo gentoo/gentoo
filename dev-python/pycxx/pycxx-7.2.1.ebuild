@@ -98,8 +98,8 @@ python_install() {
 
 	# Move misplaced files into place
 	dodir "/usr/share/${EPYTHON}"
-	mv "${D}/usr/CXX" "${D}/usr/share/${EPYTHON}/CXX" || die
-	mv "${D}/usr/include/${EPYTHON}"/{cxx,CXX} || die
+	mv "${ED}/usr/CXX" "${ED}/usr/share/${EPYTHON}/CXX" || die
+	mv "${ED}/usr/include/${EPYTHON}"/{cxx,CXX} || die
 }
 
 python_install_all() {
