@@ -139,6 +139,13 @@ src_prepare() {
 
 		# Play nice with network-sandbox, but this approach would defeat the purpose of the test
 		#sed -i -e "s/localhost/127.0.0.1/g" gio/tests/gsocketclient-slow.c || die
+
+		# Keep Unix socket path below 108-byte sun_path limit under Portage's
+		# TMPDIR, otherwise memory-monitor-psi-env-set can fail.
+		sed -i \
+			-e 's/"memory-monitor-psi-env-set-XXXXXX"/"p-XXXXXX"/' \
+			-e 's/"memory-monitor-socket"/"s"/' \
+			gio/tests/memory-monitor-psi-env-set.c || die
 	else
 		# Don't build tests, also prevents extra deps, bug #512022
 		sed -i -e '/subdir.*tests/d' {.,gio,glib}/meson.build || die
