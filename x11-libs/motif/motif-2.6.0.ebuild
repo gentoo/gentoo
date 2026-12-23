@@ -102,8 +102,8 @@ multilib_src_install() {
 
 	if multilib_is_native_abi && use examples; then
 		emake -C demos DESTDIR="${D}" install-data
-		dodir /usr/share/doc/${PF}/demos
-		mv "${ED}"/usr/share/Xm/* "${ED}"/usr/share/doc/${PF}/demos || die
+		dodir /usr/share/doc/${PF}
+		mv "${ED}"/usr/share/motif/demos "${ED}"/usr/share/doc/${PF}/ || die
 	fi
 }
 
