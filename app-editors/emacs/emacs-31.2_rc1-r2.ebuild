@@ -475,7 +475,9 @@ src_test() {
 
 		# Reason: 1900-01-01 is not representable in 32-bit time_t
 		# icalendar-test-recur-tz-observance-on
+		# gnus-icalendary-byday
 		%lisp/calendar/icalendar-recur-tests.el
+		%lisp/gnus/gnus-icalendar-tests.el
 	)
 	use threads || exclude_tests+=(
 			%src/emacs-module-tests.el
