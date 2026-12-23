@@ -1,0 +1,11 @@
+--- a/setup.py	2026-12-23 18:34:26.273990577 +0100
++++ b/setup.py	2026-12-23 18:34:53.716664566 +0100
+@@ -36,7 +36,7 @@
+             sources=[
+                 "bindings/python/tree_sitter_racket/binding.c",
+                 "src/parser.c",
+-                # NOTE: if your language uses an external scanner, add it here.
++                "src/scanner.c",
+             ],
+             extra_compile_args=[
+                 "-std=c11",
