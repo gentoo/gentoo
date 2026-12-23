@@ -17,6 +17,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
+# This ebuild provides both tsx and typescript
+# Adding python binding requires them to be unified
+RDEPEND="!dev-libs/tree-sitter-tsx"
+
 src_test() {
 	tree-sitter-grammar_src_test
 
