@@ -19,4 +19,4 @@ SRC_URI+="
 	https://networkupstools.org/source/nut-key.gpg -> ${P}-nut-key.pgp
 "
 
-KEYWORDS="amd64 arm ~arm64 ppc ~ppc64 ~riscv x86"
+KEYWORDS="amd64 arm ~arm64 ppc ppc64 ~riscv x86"
