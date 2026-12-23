@@ -76,6 +76,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-12.4.5-icu.patch
 	"${FILESDIR}"/${PN}-13.0.10-glibc-2.43-c23.patch
 	"${FILESDIR}"/${PN}-13.0.10-glib-with-glibc-2.43-c23.patch
+	"${FILESDIR}"/${PN}-13.1.0-xmlsec.patch
 )
 
 pkg_setup() {
