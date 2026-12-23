@@ -47,23 +47,7 @@ src_configure() {
 }
 
 src_test() {
-	local CMAKE_SKIP_TESTS=(
-		# Regex doesn't match the full build path
-		cmd.input-missing
-		cmd.rsp-missing
-
-		# Gets confused by extra #defines we set for hardening etc (bug #891813)
-		cmd.cc-gnu-src-cxx-E
-		cmd.cc-gnu-src-cxx-cmd
-		cmd.cc-gnu-c-src-c-E
-		cmd.cc-gnu-c-src-c-cmd
-		cmd.cc-gnu-tgt-i386-opt-E
-		cmd.cc-gnu-c-tgt-i386-opt-E
-
-		# Gets confused by extra includes from our config
-		castxml1.c89.HeaderGraph
-		"castxml1.c\+\+14.HeaderGraph"
-	)
-
+	# Some tests fail because of additional includes and #defines.
+	local -x CLANG_NO_DEFAULT_CONFIG=1
 	cmake_src_test
 }
