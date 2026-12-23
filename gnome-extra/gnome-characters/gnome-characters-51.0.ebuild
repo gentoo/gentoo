@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit gnome.org gnome2-utils meson xdg
+inherit gnome.org gnome2-utils meson virtualx xdg
 
 DESCRIPTION="Unicode character map viewer and library"
 HOMEPAGE="https://apps.gnome.org/Characters/"
@@ -33,6 +33,11 @@ BDEPEND="
 	>=sys-devel/gettext-0.19.8
 	virtual/pkgconfig
 "
+
+src_test() {
+	# Avoid Vulkan issues inside containers/chroots when running under Xvfb
+	GDK_DISABLE=vulkan virtx meson_src_test
+}
 
 pkg_postinst() {
 	xdg_pkg_postinst
