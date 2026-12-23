@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit gnome.org gnome2-utils meson readme.gentoo-r1 virtualx xdg
+inherit gnome.org gnome2-utils greadme meson virtualx xdg
 
 DESCRIPTION="Default file manager for the GNOME desktop"
 HOMEPAGE="https://apps.gnome.org/Nautilus/"
@@ -66,13 +66,7 @@ src_prepare() {
 	xdg_environment_reset
 
 	# Disable -Werror
-	sed -e '/-Werror=/d' -i meson.build ||  die
-
-	if use previewer; then
-		DOC_CONTENTS="nautilus uses gnome-extra/sushi to preview media files.
-			To activate the previewer, select a file and press space; to
-			close the previewer, press space again."
-	fi
+	sed -e '/-Werror=/d' -i meson.build || die
 }
 
 src_configure() {
@@ -90,8 +84,15 @@ src_configure() {
 }
 
 src_install() {
-	use previewer && readme.gentoo_create_doc
 	meson_src_install
+
+	if use previewer; then
+		greadme_stdin <<-'EOF'
+			nautilus uses gnome-extra/sushi to preview media files.
+			To activate the previewer, select a file and press space; to
+			close the previewer, press space again.
+		EOF
+	fi
 
 	if use gtk-doc; then
 		mkdir -p "${ED}"/usr/share/gtk-doc/html/ || die
@@ -105,12 +106,17 @@ src_test() {
 		dbus-run-session meson test -C "${BUILD_DIR}" --print-errorlogs || die
 }
 
+pkg_preinst() {
+	xdg_pkg_preinst
+	use previewer && greadme_pkg_preinst
+}
+
 pkg_postinst() {
 	xdg_pkg_postinst
 	gnome2_schemas_update
 
 	if use previewer; then
-		readme.gentoo_print_elog
+		greadme_pkg_postinst
 	else
 		elog "To preview media files, emerge nautilus with USE=previewer"
 	fi
