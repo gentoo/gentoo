@@ -147,6 +147,8 @@ src_prepare() {
 			-e "/^xfails =/a 'border-image-excess-size.ui'," \
 			testsuite/reftests/meson.build || die
 	fi
+
+	sed -i -e '/more-text-interface/d' testsuite/a11y/inscription.c || die #963855
 }
 
 src_configure() {
