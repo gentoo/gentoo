@@ -2,13 +2,14 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 PYTHON_REQ_USE="xml(+)"
 PYTHON_COMPAT=( python3_{12..15} )
 
 inherit dot-a eapi9-ver gnome.org gnome2-utils linux-info meson-multilib multilib python-any-r1 toolchain-funcs xdg
 
 DESCRIPTION="The GLib library of C routines"
-HOMEPAGE="https://www.gtk.org/"
+HOMEPAGE="https://www.gtk.org/ https://gitlab.gnome.org/GNOME/glib"
 
 INTROSPECTION_PN="gobject-introspection"
 INTROSPECTION_PV="1.86.0"
