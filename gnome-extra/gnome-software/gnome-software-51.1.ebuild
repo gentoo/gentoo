@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.6.0"
+
 inherit gnome.org gnome2-utils meson virtualx xdg
 
 DESCRIPTION="Gnome install & update software"
@@ -41,7 +43,6 @@ DEPEND="${RDEPEND}
 	test? ( >=dev-libs/libglib-testing-0.2.0 )
 "
 BDEPEND="
-	>=dev-build/meson-1.6.0
 	dev-libs/libxml2:2
 	>=dev-util/gdbus-codegen-2.80.5-r1
 	dev-util/glib-utils
