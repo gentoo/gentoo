@@ -63,7 +63,7 @@ src_test() {
 	# gci-entry-controller test tries to access it
 	addwrite /dev/dri
 	# workaround vulkan issues inside container/chroot #987840
-	GDK_DISABLE=vulkan virtx \
+	GDK_DISABLE=vulkan virtx dbus-run-session \
 		meson test -C "${BUILD_DIR}" --print-errorlogs || die 'tests failed'
 }
 
