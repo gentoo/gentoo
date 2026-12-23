@@ -3,6 +3,8 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.3"
+
 inherit fcaps meson optfeature
 
 DESCRIPTION="i3-compatible Wayland window manager"
