@@ -1,0 +1,24 @@
+Reported https://sourceforge.net/p/tuxpaint/bugs/305/
+Use command -v instead of which, see https://bugs.gentoo.org/965463
+--- a/post-install-message.sh
++++ b/post-install-message.sh
+@@ -8,7 +8,7 @@ echo
+ echo "For more information, see the 'tuxpaint' man page,"
+ echo "run 'tuxpaint --usage' or see README.txt"
+ echo
+-if [ -x "`which tuxpaint`" ]; then echo "Enjoy!"; else \
++if [ -x "`command -v tuxpaint`" ]; then echo "Enjoy!"; else \
+ 	echo "(Tux Paint doesn't appear to be installed, though!!!)"; fi
+ echo
+ 
+--- a/Makefile
++++ b/Makefile
+@@ -54,7 +54,7 @@ all:
+ 	@echo
+ 	@echo "(Run each 'make install' with 'DATA_PREFIX=path' to override.)"
+ 	@echo
+-	@if [ -x "`which tuxpaint`" ]; then echo ""; else \
++	@if [ -x "`command -v tuxpaint`" ]; then echo ""; else \
+ 	echo "(Tux Paint doesn't appear to be installed, though!!!)"; \
+ 	echo; fi
+ 
