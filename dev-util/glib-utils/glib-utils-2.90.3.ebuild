@@ -9,7 +9,7 @@ GNOME_ORG_MODULE="glib"
 inherit gnome.org python-single-r1
 
 DESCRIPTION="Build utilities for GLib using projects"
-HOMEPAGE="https://www.gtk.org/"
+HOMEPAGE="https://gitlab.gnome.org/GNOME/glib"
 
 LICENSE="LGPL-2.1+"
 SLOT="0" # /usr/bin utilities that can't be parallel installed by their nature
