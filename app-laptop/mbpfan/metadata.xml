@@ -9,7 +9,7 @@
     number of processors and fans.
   </longdescription>
   <upstream>
-    <bugs-to>https://github.com/dgraziotin/mbpfan/issues</bugs-to>
-    <remote-id type="github">dgraziotin/mbpfan</remote-id>
+    <bugs-to>https://github.com/linux-on-mac/mbpfan/issues</bugs-to>
+    <remote-id type="github">linux-on-mac/mbpfan</remote-id>
   </upstream>
 </pkgmetadata>
