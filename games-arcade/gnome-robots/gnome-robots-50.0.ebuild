@@ -168,6 +168,8 @@ BDEPEND="
 	)
 "
 
+QA_FLAGS_IGNORED="usr/bin/gnome-robots"
+
 src_configure() {
 	sed -i '/gtk4-update-icon-cache/d' data/icons/meson.build || die
 
