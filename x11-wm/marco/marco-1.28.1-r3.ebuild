@@ -34,7 +34,7 @@ COMMON_DEPEND="
 	x11-libs/cairo
 	>=x11-libs/pango-1.2[X]
 	x11-libs/gdk-pixbuf:2
-	>=x11-libs/gtk+-3.22:3
+	>=x11-libs/gtk+-3.22:3[X]
 	x11-libs/libICE
 	x11-libs/libSM
 	x11-libs/libX11
