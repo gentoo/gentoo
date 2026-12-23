@@ -8,8 +8,7 @@ EGIT_REPO_URI="https://gitlab.freedesktop.org/xorg/xserver.git"
 
 DESCRIPTION="X.Org X servers"
 SLOT="0/${PV}"
-# No KEYWORDS for release candidates (x.y.99.9xx)
-if [[ ${PV} != 9999* && ${PV} != *.99.9* ]]; then
+if [[ ${PV} != 9999* ]]; then
 	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 fi
 
@@ -18,23 +17,17 @@ IUSE="${IUSE_SERVERS} debug +elogind minimal selinux suid systemd test +udev unw
 RESTRICT="!test? ( test )"
 
 CDEPEND="
-	media-libs/libglvnd[X]
 	dev-libs/libbsd
 	dev-libs/openssl:0=
-	>=x11-apps/iceauth-1.0.2
-	>=x11-apps/xauth-1.0.3
 	x11-apps/xkbcomp
-	>=x11-libs/libdrm-2.4.109
-	>=x11-libs/libpciaccess-0.12.901
+	>=x11-libs/libdrm-2.4.89
 	>=x11-libs/libXau-1.0.4
 	>=x11-libs/libXdmcp-1.0.2
 	>=x11-libs/libXfont2-2.0.1
-	>=x11-libs/libxkbfile-1.0.4
 	>=x11-libs/libxshmfence-1.1
 	>=x11-libs/pixman-0.27.2
-	>=x11-misc/xbitmaps-1.0.1
-	>=x11-misc/xkeyboard-config-2.4.1-r3
 	xorg? (
+		>=x11-libs/libpciaccess-0.12.901
 		>=x11-libs/libxcvt-0.1.0
 	)
 	xnest? (
@@ -50,6 +43,7 @@ CDEPEND="
 		x11-libs/xcb-util-wm
 	)
 	!minimal? (
+		media-libs/libglvnd[X]
 		>=media-libs/mesa-18[X(+),egl(+),gbm(+)]
 		>=media-libs/libepoxy-1.5.4[X,egl(+)]
 	)
@@ -71,21 +65,20 @@ CDEPEND="
 	!!x11-drivers/nvidia-drivers[-libglvnd(+)]
 "
 DEPEND="${CDEPEND}
-	>=x11-base/xorg-proto-2024.1
+	>=x11-base/xorg-proto-2021.4.99.2
+	>=x11-libs/libxkbfile-1.0.4
 	>=x11-libs/xtrans-1.3.5
 	media-fonts/font-util
 	test? (
-		x11-libs/libX11
 		>=x11-libs/libxcvt-0.1.0
+		>=x11-misc/xkeyboard-config-2.4.1-r3
 	)
 "
 RDEPEND="${CDEPEND}
+	>=x11-misc/xkeyboard-config-2.4.1-r3
 	!systemd? ( gui-libs/display-manager-init )
 	selinux? ( sec-policy/selinux-xserver )
 	xorg? ( >=x11-apps/xinit-1.3.3-r1 )
-"
-BDEPEND="
-	app-alternatives/lex
 "
 PDEPEND="
 	xorg? ( >=x11-base/xorg-drivers-$(ver_cut 1-2) )"
@@ -96,26 +89,22 @@ REQUIRED_USE="!minimal? (
 	elogind? ( udev )
 	?? ( elogind systemd )"
 
+UPSTREAMED_PATCHES=(
+)
+
 PATCHES=(
 	"${UPSTREAMED_PATCHES[@]}"
 	"${FILESDIR}"/${PN}-1.12-unloadsubmodule.patch
+	# needed for new eselect-opengl, bug #541232
+	"${FILESDIR}"/${PN}-1.18-support-multiple-Files-sections.patch
+	# pending upstream backport, bug #885763
+	"${FILESDIR}"/${PN}-21.1.10-c99.patch
 )
-
-src_prepare() {
-	default
-
-	# libX11 is only used by the unit tests
-	if ! use test; then
-		sed -i -e "s/dependency('x11')/disabler()/" meson.build || die
-	fi
-}
 
 src_configure() {
 	# bug #835653
 	use x86 && replace-flags -Os -O2
 	use x86 && replace-flags -Oz -O2
-
-	use debug && EMESON_BUILDTYPE=debug
 
 	# localstatedir is used for the log location; we need to override the default
 	#	from ebuild.sh
@@ -123,6 +112,7 @@ src_configure() {
 	local XORG_CONFIGURE_OPTIONS=(
 		--localstatedir "${EPREFIX}/var"
 		--sysconfdir "${EPREFIX}/etc"
+		-Dbuildtype=$(usex debug debug plain)
 		-Db_ndebug=$(usex debug false true)
 		$(meson_use !minimal dri1)
 		$(meson_use !minimal dri2)
@@ -145,9 +135,15 @@ src_configure() {
 		-Dhal=false
 		-Dlinux_acpi=false
 		-Dlinux_apm=false
+		-Dsecure-rpc=false
 		-Dsha1=libcrypto
 		-Dxkb_output_dir="${EPREFIX}/var/lib/xkb"
 	)
+
+	if [[ ${PV} == 9999 ]] ; then
+		# Gone in 21.1.x, but not in master.
+		XORG_CONFIGURE_OPTIONS+=( -Dxwayland=false )
+	fi
 
 	if use systemd || use elogind; then
 		XORG_CONFIGURE_OPTIONS+=(
@@ -175,9 +171,10 @@ src_install() {
 	fi
 
 	if ! use xorg; then
-		rm -f "${ED}"/usr/share/man/man1/Xserver.1 \
+		rm -f "${ED}"/usr/share/man/man1/Xserver.1x \
 			"${ED}"/usr/$(get_libdir)/xserver/SecurityPolicy \
-			"${ED}"/usr/$(get_libdir)/pkgconfig/xorg-server.pc || die
+			"${ED}"/usr/$(get_libdir)/pkgconfig/xorg-server.pc \
+			"${ED}"/usr/share/man/man1/Xserver.1x || die
 	fi
 
 	# install the @x11-module-rebuild set for Portage
