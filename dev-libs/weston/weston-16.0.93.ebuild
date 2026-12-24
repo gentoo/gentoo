@@ -96,11 +96,6 @@ BDEPEND="
 	vulkan? ( dev-util/glslang )
 "
 
-PATCHES=(
-	"${FILESDIR}"/${P}-backend-default.patch
-	"${FILESDIR}"/${P}-client-buffer-sources.patch
-)
-
 pkg_setup() {
 	python-any-r1_pkg_setup
 	use lua && lua-single_pkg_setup
