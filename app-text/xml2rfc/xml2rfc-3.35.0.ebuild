@@ -14,9 +14,15 @@ HOMEPAGE="
 	https://github.com/ietf-tools/xml2rfc/
 	https://pypi.org/project/xml2rfc/
 "
+# To create the test-references tarball, run in the unpacked upstream source:
+#   grep -o 'https://bib.ietf.org[^"]*' tests/input/elements.xml | wget -i - -P ${P}-test-references
+#   tar -cJf ${P}-test-references.tar.xz ${P}-test-references
 SRC_URI="
 	https://github.com/ietf-tools/xml2rfc/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
+	test? (
+		https://dev.gentoo.org/~flow/distfiles/${PN}/${P}-test-references.tar.xz
+	)
 "
 
 LICENSE="BSD"
@@ -42,6 +48,8 @@ BDEPEND="
 		dev-python/decorator[${PYTHON_USEDEP}]
 		dev-python/dict2xml[${PYTHON_USEDEP}]
 		dev-python/weasyprint[${PYTHON_USEDEP}]
+		dev-python/pillow[lcms,${PYTHON_USEDEP}]
+		media-fonts/noto
 		media-fonts/noto-cjk
 	)
 "
@@ -53,8 +61,15 @@ src_prepare() {
 	# Upstream bumps __version__ only after tagging, so the tag archive
 	# still carries the previous version.
 	sed -i "s/^__version__ = .*/__version__ = '${PV}'/" xml2rfc/__init__.py || die
-	# Disable broken PdfWriterTests.
-	sed -i 's/ PdfWriterTests(unittest.TestCase):/ PdfWriterTests:/' test.py || die
+}
+
+src_test() {
+	# PdfWriterTests needs references from bib.ietf.org, provide them via
+	# xml2rfc's cache. Do not preserve the timestamps, as xml2rfc tries to
+	# re-download old cache entries.
+	cp -r "${WORKDIR}/${P}-test-references" "${T}/test-references" || die
+	local -x IETF_TEST_CACHE_PATH="${T}/test-references"
+	distutils-r1_src_test
 }
 
 pkg_postinst() {
