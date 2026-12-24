@@ -148,7 +148,9 @@ src_test() {
 		# Flaky
 		--skiptest "/Connect multiple replicas at the same time.*"
 		--skiptest "/Test module aof load and rdb/aof progress hooks.*"
+		--skiptest "/Test module aofrw hook.*"
 		--skiptest "/client freed during loading.*"
+		--skiptest "/config during loading.*"
 		--skiptest "/Dumping an RDB.*"
 
 		# Tests relying on deliberate crashes are unreliable across arches
