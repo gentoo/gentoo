@@ -10,7 +10,9 @@
 		<name>Yixun Lan</name>
 	</maintainer>
 	<use>
+		<flag name="server">Build the web server</flag>
 		<flag name="system-sqlite">Use the system-wide <pkg>dev-db/sqlite</pkg> instead of the bundled one</flag>
+		<flag name="terminal">Build the terminal client</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">zellij-org/zellij</remote-id>
