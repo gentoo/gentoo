@@ -1,0 +1,62 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DISTUTILS_USE_PEP517=setuptools
+PYTHON_COMPAT=( python3_{12..15} )
+
+inherit distutils-r1 optfeature
+
+DESCRIPTION="Generates RFCs and IETF drafts from document source in XML"
+HOMEPAGE="
+	https://ietf-tools.github.io/xml2rfc/
+	https://github.com/ietf-tools/xml2rfc/
+	https://pypi.org/project/xml2rfc/
+"
+SRC_URI="
+	https://github.com/ietf-tools/xml2rfc/archive/refs/tags/v${PV}.tar.gz
+		-> ${P}.gh.tar.gz
+"
+
+LICENSE="BSD"
+SLOT="0"
+KEYWORDS="~amd64"
+
+RDEPEND="
+	>=dev-python/platformdirs-3.6.0[${PYTHON_USEDEP}]
+	>=dev-python/configargparse-1.2.3[${PYTHON_USEDEP}]
+	>=dev-python/intervaltree-3.1.0[${PYTHON_USEDEP}]
+	>=dev-python/google-i18n-address-3.0.0[${PYTHON_USEDEP}]
+	>=dev-python/jinja2-3.1.2[${PYTHON_USEDEP}]
+	>=dev-python/lxml-5.3.0[${PYTHON_USEDEP}]
+	>=dev-python/natsort-8.4.0[${PYTHON_USEDEP}]
+	>=dev-python/pycountry-22.3.5[${PYTHON_USEDEP}]
+	>=dev-python/pyyaml-5.3.1[${PYTHON_USEDEP}]
+	>=dev-python/requests-2.5.0[${PYTHON_USEDEP}]
+	>=dev-python/wcwidth-0.2.5[${PYTHON_USEDEP}]
+"
+BDEPEND="
+	test? (
+		>=dev-python/pypdf-4.1.0[${PYTHON_USEDEP}]
+		dev-python/decorator[${PYTHON_USEDEP}]
+		dev-python/dict2xml[${PYTHON_USEDEP}]
+		dev-python/weasyprint[${PYTHON_USEDEP}]
+		media-fonts/noto-cjk
+	)
+"
+
+distutils_enable_tests unittest
+
+src_prepare() {
+	default
+	# Upstream bumps __version__ only after tagging, so the tag archive
+	# still carries the previous version.
+	sed -i "s/^__version__ = .*/__version__ = '${PV}'/" xml2rfc/__init__.py || die
+	# Disable broken PdfWriterTests.
+	sed -i 's/ PdfWriterTests(unittest.TestCase):/ PdfWriterTests:/' test.py || die
+}
+
+pkg_postinst() {
+	optfeature "PDF generation support" dev-python/weasyprint
+}
