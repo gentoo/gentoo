@@ -55,6 +55,7 @@ src_compile() {
 
 src_test() {
 	# Compare with https://github.com/redis/hiredis/blob/648763c36e9f6493b13a77da35eb33ef0652b4e2/Makefile#L32
+	# and test.sh.
 	local REDIS_PID="${T}"/hiredis.pid
 	local REDIS_SOCK="${T}"/hiredis.sock
 	local REDIS_PORT=56379
@@ -63,12 +64,23 @@ src_test() {
 		pidfile ${REDIS_PID}
 		port ${REDIS_PORT}
 		bind 127.0.0.1
-		unixsocket //${REDIS_SOCK}
+		unixsocket ${REDIS_SOCK}
 	"
 
 	_build hiredis-test
 
 	"${EPREFIX}"/usr/sbin/redis-server - <<< "${REDIS_TEST_CONFIG}" || die
+	local attempts=0
+	while ! [[ -S ${REDIS_SOCK} ]] ; do
+		# 2 minutes should be more than enough
+		if [[ ${attempts} -gt 120 ]] ; then
+			die "redis-server not found after 120 seconds, aborting"
+		fi
+
+		sleep 1
+		attempts=$((attempts + 1))
+	done
+
 	./hiredis-test -h 127.0.0.1 -p ${REDIS_PORT} -s ${REDIS_SOCK}
 	local ret=$?
 
