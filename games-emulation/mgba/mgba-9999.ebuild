@@ -40,7 +40,8 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	media-libs/freetype
 	media-libs/libpng:=
-	virtual/minizip:=
+	dev-libs/libzip:=
+	virtual/zlib:=
 	debug? ( dev-libs/libedit )
 	elf? ( dev-libs/elfutils )
 	ffmpeg? ( media-video/ffmpeg:= )
@@ -55,7 +56,10 @@ RDEPEND="
 		dev-qt/qtbase:6[gui,network,opengl,widgets]
 		dev-qt/qtmultimedia:6
 	)
-	sdl? ( media-libs/libsdl2[sound,joystick,gles2?,opengl?,video] )
+	sdl? (
+		media-libs/libsdl3[opengl?]
+		gles2? ( media-libs/libsdl3[opengl] )
+	)
 	sqlite? ( dev-db/sqlite:3 )
 "
 DEPEND="
@@ -106,10 +110,10 @@ src_configure() {
 		-DUSE_FFMPEG=$(usex ffmpeg)
 		-DUSE_FREETYPE=yes
 		-DUSE_JSON_C=yes
-		-DUSE_LIBZIP=no
+		-DUSE_LIBZIP=yes
 		$(usev lua -DUSE_LUA="${ELUA#lua}")
 		-DUSE_LZMA=yes
-		-DUSE_MINIZIP=yes
+		-DUSE_MINIZIP=no # always unused with libzip, see also bug #987851
 		-DUSE_PNG=yes
 		-DUSE_SQLITE3=$(usex sqlite)
 		-DUSE_ZLIB=yes
@@ -133,15 +137,4 @@ src_install() {
 	use !test || rm "${ED}"/usr/bin/mgba-cinema || die
 
 	rm -r -- "${ED}"/usr/share/doc/${PF}/{LICENSE,licenses} || die
-}
-
-pkg_preinst() {
-	xdg_pkg_preinst
-
-	# hack: .shader/ were directories in <0.11 and are now single (zip) files
-	# named the same, that leads to portage mis-merging and leaving an empty
-	# directory behind rather than the new file
-	if use gui && has_version '<games-emulation/mgba-0.11[gui]'; then
-		rm -rf -- "${EROOT}"/usr/share/mgba/shaders/*.shader/ || die
-	fi
 }
