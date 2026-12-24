@@ -13,10 +13,14 @@ import tree_sitter_java
 import tree_sitter_javascript
 import tree_sitter_lua
 import tree_sitter_markdown
+import tree_sitter_ocaml
+import tree_sitter_php
 import tree_sitter_python
+import tree_sitter_racket
 import tree_sitter_ruby
 import tree_sitter_rust
 import tree_sitter_scala
+import tree_sitter_typescript
 import tree_sitter_xml
 
 USING_TSL_PACK = True
@@ -38,10 +42,16 @@ LANGUAGE_MAPPING = {
         "lua": tree_sitter_lua.language(),
         "markdown": tree_sitter_markdown.language(),
         "markdown_inline": tree_sitter_markdown.inline_language(),
+        "ocaml": tree_sitter_ocaml.language_ocaml(),
+        "ocaml_interface": tree_sitter_ocaml.language_ocaml_interface(),
+        "php": tree_sitter_php.language_php(),
         "python": tree_sitter_python.language(),
+        "racket": tree_sitter_racket.language(),
         "ruby": tree_sitter_ruby.language(),
         "rust": tree_sitter_rust.language(),
         "scala": tree_sitter_scala.language(),
+        "tsx": tree_sitter_typescript.language_tsx(),
+        "typescript": tree_sitter_typescript.language_typescript(),
         "xml": tree_sitter_xml.language_xml(),
 }
 

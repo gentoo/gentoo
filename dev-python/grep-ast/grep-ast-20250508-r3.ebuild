@@ -28,11 +28,7 @@ KEYWORDS="~amd64"
 #"json",
 #"julia",
 #"kconfig",
-#"ocaml",
-#"php",
 #"powershell",
-#"racket",
-#"typescript",
 #"vim",
 
 RDEPEND="
@@ -51,10 +47,14 @@ RDEPEND="
 	dev-libs/tree-sitter-javascript[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-lua[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-markdown[python(-),${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-ocaml[python(-),${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-php[python(-),${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-python[python,${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-racket[python(-),${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-ruby[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-rust[python,${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-scala[python(-),${PYTHON_USEDEP}]
+	dev-libs/tree-sitter-typescript[python(-),${PYTHON_USEDEP}]
 	dev-libs/tree-sitter-xml[python,${PYTHON_USEDEP}]
 "
 
