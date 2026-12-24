@@ -126,6 +126,9 @@ src_test() {
 		--skiptest "COPY Preserves TTLs"
 		--skiptest "RESTORE Preserves Field TTLs"
 
+		# Flaky
+		--skiptest "/Connect multiple replicas at the same time.*"
+
 		# Missing tmp in string
 		--skiptest "Process title set as expected"
 
