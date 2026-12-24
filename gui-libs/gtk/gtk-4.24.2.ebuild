@@ -121,6 +121,9 @@ PATCHES=(
 
 	# https://gitlab.gnome.org/GNOME/gtk/-/work_items/8656
 	"${FILESDIR}"/${PN}-4.24.2-waylandsocket-wayland-only.patch
+
+	# https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/10772, bug #989268
+	"${FILESDIR}"/${P}-gstsink-fix-building-for-wayland.patch
 )
 
 python_check_deps() {
