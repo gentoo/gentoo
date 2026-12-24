@@ -1,0 +1,24 @@
+--- a/testsuite/gdk/meson.build
++++ b/testsuite/gdk/meson.build
+@@ -86,7 +86,9 @@
+   internal_tests += { 'name': 'dmabufformats' }
+   internal_tests += { 'name': 'dmabuftexture', 'suites': 'failing' }
+ 
+-  internal_test_executables += { 'name': 'waylandsocket' }
++  if wayland_enabled
++    internal_test_executables += { 'name': 'waylandsocket' }
++  endif
+ endif
+ 
+ foreach t : internal_tests
+--- a/testsuite/headless/meson.build
++++ b/testsuite/headless/meson.build
+@@ -20,7 +20,7 @@
+     env: env,
+   )
+ 
+-  if os_linux
++  if os_linux and wayland_enabled
+     test('waylandsocket',
+       find_program('run-headless-wayland-tests.sh', dirs: meson.current_source_dir()),
+       args: [test_executables['waylandsocket'].full_path()],

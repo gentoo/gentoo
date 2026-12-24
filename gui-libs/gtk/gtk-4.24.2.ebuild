@@ -118,6 +118,9 @@ PATCHES=(
 	# such support.
 	# https://bugs.gentoo.org/624960
 	"${FILESDIR}"/0001-gdk-add-a-poison-macro-to-hide-GDK_WINDOWING_ge_4.18.5.patch
+
+	# https://gitlab.gnome.org/GNOME/gtk/-/work_items/8656
+	"${FILESDIR}"/${PN}-4.24.2-waylandsocket-wayland-only.patch
 )
 
 python_check_deps() {
