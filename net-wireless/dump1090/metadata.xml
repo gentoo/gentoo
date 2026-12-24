@@ -14,6 +14,7 @@
 		<flag name="hackrf">Build with Great Scott Gadgets HackRF support</flag>
 		<flag name="minimal">Exclude all HTML/webserver extras for a tiny build, e.g. to export data only</flag>
 		<flag name="rtlsdr">Build with Realtek RTL2832U (rtlsdr) support</flag>
+		<flag name="soapy">Build with SoapySDR support</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">flightaware/dump1090</remote-id>
