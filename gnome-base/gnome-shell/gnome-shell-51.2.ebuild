@@ -46,7 +46,7 @@ DEPEND="
 	pipewire? ( >=media-video/pipewire-0.3.49:= )
 	systemd? (
 		>=sys-apps/systemd-246:=
-		>=gnome-base/gnome-desktop-3.34.2:3=[systemd]
+		>=gnome-base/gnome-desktop-3.34.2:4=[systemd]
 	)
 	elogind? ( >=sys-auth/elogind-237 )
 
