@@ -14,24 +14,23 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://gitlab.gnome.org/GNOME/mutter.git"
 	SRC_URI=""
-	SLOT="0/18" # This can get easily out of date, but better than 9967
+	SLOT="0/51" # This can get easily out of date, but better than 9967
 else
 	KEYWORDS="~amd64 ~arm ~arm64 ~riscv ~x86"
 	# 0/libmutter_api_version - ONLY gnome-shell or anything using mutter-clutter-<api_version>.pc
 	# should use the subslot
-	SLOT="0/$(($(ver_cut 1) - 32))"
+	SLOT="0/$(ver_cut 1)"
 fi
 
 IUSE="bash-completion debug devkit elogind gnome gtk-doc input_devices_wacom +introspection
-screencast selinux sysprof systemd test video_cards_nvidia +xwayland"
+screencast selinux sysprof systemd test +xwayland"
 
 # native backend requires a logind provider
 REQUIRED_USE="
 	devkit? ( screencast )
 	gtk-doc? ( introspection )
 	^^ ( elogind systemd )
-	test? ( screencast )
-"
+	test? ( screencast )"
 RESTRICT="!test? ( test )"
 
 # gnome-settings-daemon is build checked but used at runtime only for org.gnome.settings-daemon.peripherals.keyboard
@@ -46,14 +45,13 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	>=media-libs/graphene-1.10.2[introspection?]
 	>=x11-libs/pango-1.46[introspection?]
-	>=x11-libs/cairo-1.14
 	>=x11-libs/pixman-0.42
-	>=gui-libs/gtk-4.14.0:4[introspection?,wayland]
+	>=gui-libs/gtk-4.14.0:4[introspection?]
 	>=dev-libs/fribidi-1.0.0
-	>=gnome-base/gsettings-desktop-schemas-47_beta[introspection?]
+	>=gnome-base/gsettings-desktop-schemas-51_rc[introspection?]
 	>=dev-libs/glib-2.81.1:2
 	gnome-base/gnome-settings-daemon
-	>=x11-libs/libxkbcommon-1.8.0[wayland]
+	>=x11-libs/libxkbcommon-1.8.0
 	>=app-accessibility/at-spi2-core-2.46:2[introspection?]
 	sys-apps/dbus
 	>=x11-misc/colord-1.4.5:=
@@ -61,7 +59,6 @@ RDEPEND="
 	>=media-libs/harfbuzz-2.6.0:=
 	>=dev-libs/libei-1.3.901
 	>=media-libs/libdisplay-info-0.2:=
-	>=media-libs/glycin-2.0_beta_p2:=
 
 	devkit? (
 		gui-libs/libadwaita
@@ -72,16 +69,15 @@ RDEPEND="
 
 	media-libs/libglvnd
 
-	>=dev-libs/wayland-1.24.0
-	>=dev-libs/wayland-protocols-1.47
+	>=dev-libs/wayland-1.26.0
+	>=dev-libs/wayland-protocols-1.48
 
 	>=x11-libs/libdrm-2.4.118
 	media-libs/mesa[gbm(+)]
-	>=dev-libs/libinput-1.30.0:=
+	>=dev-libs/libinput-1.31.0:=
 
 	elogind? ( sys-auth/elogind )
 	xwayland? ( >=x11-base/xwayland-23.2.1[libei(+)] )
-	video_cards_nvidia? ( gui-libs/egl-wayland )
 	>=virtual/libudev-232-r1:=
 	>=dev-libs/libgudev-238
 	systemd? ( sys-apps/systemd )
@@ -168,11 +164,9 @@ src_configure() {
 	local emesonargs=(
 		-Degl=true
 		-Dfonts=true
-		-Dnative_backend=true
 		-Dopengl=true
 		$(meson_use screencast remote_desktop)
 		$(meson_use gnome libgnome_desktop)
-		-Dudev=true
 		-Dudev_dir=$(get_udevdir)
 		$(meson_use input_devices_wacom libwacom)
 		-Dsound_player=true
@@ -197,24 +191,6 @@ src_configure() {
 		# Xgrab access (mostly virtual managers and remote desktops)
 		#xwayland_grab_default_access_rules
 	)
-
-	if use elogind || use systemd; then
-		emesonargs+=(
-			-Dlogind=true
-		)
-	fi
-
-	if use video_cards_nvidia; then
-		emesonargs+=(
-			-Degl_device=true
-			-Dwayland_eglstream=true
-		)
-	else
-		emesonargs+=(
-			-Degl_device=false
-			-Dwayland_eglstream=false
-		)
-	fi
 
 	meson_src_configure
 }
