@@ -29,7 +29,7 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 BDEPEND="virtual/pkgconfig"
-PDEPEND="python? ( =dev-python/yara-python-$(ver_cut 1)* )"
+PDEPEND="python? ( dev-python/yara-python )"
 
 src_prepare() {
 	default
