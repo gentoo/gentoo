@@ -139,6 +139,7 @@ src_test() {
 		--skiptest "/Server is able to generate a stack trace.*"
 		--skiptest "/Crash report generated on.*"
 		--skiptest "/Generate stacktrace.*"
+		--skiptest "/Stacktraces generated.*"
 
 		# Unclear failure
 		--tags -external:skip
