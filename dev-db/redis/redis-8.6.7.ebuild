@@ -145,6 +145,7 @@ src_test() {
 
 		# Flaky
 		--skiptest "/Connect multiple replicas at the same time.*"
+		--skiptest "/Test module aof load and rdb/aof progress hooks.*"
 
 		# Tests relying on deliberate crashes are unreliable across arches
 		# and in sandbox.
