@@ -1,4 +1,4 @@
-From ebfc55d16e24bf5f28e7dd26f2f2b185d760d7b5 Mon Sep 17 00:00:00 2001
+From 8eab07946b92769e4e8f0ce4c94e5a068e1685b8 Mon Sep 17 00:00:00 2001
 From: Matt Whitlock <bitcoin@mattwhitlock.name>
 Date: Sun, 17 Sep 2023 10:02:20 -0400
 Subject: [PATCH] contrib/init: improve OpenRC scripts and systemd service unit
@@ -10,7 +10,7 @@ Subject: [PATCH] contrib/init: improve OpenRC scripts and systemd service unit
  3 files changed, 84 insertions(+), 72 deletions(-)
 
 diff --git a/contrib/init/bitcoind.openrc b/contrib/init/bitcoind.openrc
-index ae9dbf46e6..14424f830e 100644
+index ae9dbf46e6..42e81c8d5a 100644
 --- a/contrib/init/bitcoind.openrc
 +++ b/contrib/init/bitcoind.openrc
 @@ -1,77 +1,84 @@
@@ -123,7 +123,7 @@ index ae9dbf46e6..14424f830e 100644
 +		--pidfile="${BITCOIND_PIDFILE}" \
 +		--chdir="${BITCOIND_DATADIR}" \
 +		--user="${BITCOIND_USER}:${BITCOIND_GROUP}" \
-+		--nice="${SSD_NICELEVEL:-${BITCOIND_NICE:-${NICELEVEL:-0}}}"
++		--nice="${SSD_NICELEVEL:-${BITCOIND_NICE:-${NICELEVEL:-0}}}" \
 +		--exec="${BITCOIND_BIN:-/usr/bin/bitcoind}" \
 +		-- \
 +		-daemonwait \
@@ -230,5 +230,5 @@ index 1845208cbb..6f678c96ff 100644
  StateDirectory=bitcoind
  StateDirectoryMode=0710
 -- 
-2.56.1
+2.98.0
 
