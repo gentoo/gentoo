@@ -17,7 +17,7 @@ LICENSE="GPL-2+ CC-BY-SA-2.5"
 SLOT="2"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
 
-IUSE="+bluetooth +cups debug elogind +gnome-online-accounts +ibus input_devices_wacom kerberos +geolocation networkmanager systemd test"
+IUSE="X +bluetooth +cups debug elogind +gnome-online-accounts +ibus input_devices_wacom kerberos +geolocation networkmanager systemd test"
 REQUIRED_USE="
 	^^ ( elogind systemd )
 " # Theoretically "?? ( elogind systemd )" is fine too, lacking some functionality at runtime,
@@ -33,10 +33,11 @@ RESTRICT="!test? ( test )"
 # Second block is dependency() from subdir meson.builds, sorted by directory name occurrence order
 # TODO: add >=gnome-base/gmobile-0.6.0 above the accountsservice dep line
 # when packaged.
+# libgxdp need dev-libs/wayland and x11-libs/libX11
 DEPEND="
 	gnome-online-accounts? ( >=net-libs/gnome-online-accounts-3.51.0:= )
 	>=media-libs/libpulse-2.0[glib]
-	>=gui-libs/gtk-4.23.0:4[X,wayland]
+	>=gui-libs/gtk-4.23.0:4[X?,wayland]
 	>=gui-libs/libadwaita-1.8_alpha:1
 	>=sys-apps/accountsservice-26.27.3:=
 	>=x11-misc/colord-0.1.34:0=
@@ -76,6 +77,9 @@ DEPEND="
 	media-libs/gsound
 
 	x11-libs/pango
+
+	dev-libs/wayland
+	X? ( x11-libs/libX11 )
 "
 # media-libs/libcanberra[pulseaudio,sound] needed for Speaker tests in
 # Settings/Sound/Output/Output Device, bug #814110
@@ -117,7 +121,7 @@ BDEPEND="${PYTHON_DEPS}
 	dev-libs/libxslt
 	app-text/docbook-xsl-stylesheets
 	app-text/docbook-xml-dtd:4.2
-	x11-base/xorg-proto
+	X? ( x11-base/xorg-proto )
 	dev-libs/libxml2:2
 	>=dev-util/blueprint-compiler-0.19
 	dev-util/gdbus-codegen
@@ -138,6 +142,9 @@ PATCHES=(
 	# https://bugzilla.gnome.org/686840, 697478, 700145
 	# Fix some absolute paths to be appropriate for Gentoo
 	"${WORKDIR}"/patches/
+
+	# https://gitlab.gnome.org/GNOME/libgxdp/-/work_items/7
+	"${FILESDIR}"/${PN}-51.2.1-libgxdp-x11-automagic.patch
 )
 
 python_check_deps() {
@@ -177,6 +184,8 @@ src_configure() {
 		-Dmalcontent=false # unpackaged in the main tree
 		-Ddistributor_logo=/usr/share/pixmaps/gnome-control-center-gentoo-logo.svg
 		-Ddark_mode_distributor_logo=/usr/share/pixmaps/gnome-control-center-gentoo-logo-dark.svg
+		-Dlibgxdp:tests=false
+		$(meson_feature X libgxdp:x11)
 	)
 	meson_src_configure
 }

@@ -1,0 +1,24 @@
+--- a/subprojects/libgxdp/meson.options
++++ b/subprojects/libgxdp/meson.options
+@@ -2,4 +2,10 @@ option('tests',
+   type: 'boolean',
+   value: true,
+   description: 'Enable tests'
+ )
++
++option('x11',
++  type: 'feature',
++  value: 'auto',
++  description: 'Enable X11 support'
++)
+--- a/subprojects/libgxdp/src/meson.build
++++ b/subprojects/libgxdp/src/meson.build
+@@ -70,7 +70,7 @@ if gtk_wayland_dep.found()
+   cdata.set('GXDP_HAVE_GTK_WAYLAND', true)
+ endif
+ 
+-gtk_x11_dep = dependency('gtk4-x11', required: false)
++gtk_x11_dep = dependency('gtk4-x11', required: get_option('x11'))
+ if gtk_x11_dep.found()
+   sources += files('gxdp-external-window-x11.c')
+   dependencies += [
