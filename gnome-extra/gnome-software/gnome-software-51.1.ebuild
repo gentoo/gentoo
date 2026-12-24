@@ -37,7 +37,6 @@ RDEPEND="
 		>=sys-libs/snapd-glib-1.64:=
 	)
 	udev? ( dev-libs/libgudev )
-	>=gnome-base/gsettings-desktop-schemas-3.18.0
 "
 DEPEND="${RDEPEND}
 	test? ( >=dev-libs/libglib-testing-0.2.0 )
