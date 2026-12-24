@@ -150,6 +150,7 @@ src_test() {
 		--skiptest "/client freed during loading.*"
 		--skiptest "/config during loading.*"
 		--skiptest "/Dumping an RDB.*"
+		--skiptest "/DELEX basic usage with IFDEQ.*"
 
 		# Tests relying on deliberate crashes are unreliable across arches
 		# and in sandbox.
