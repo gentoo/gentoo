@@ -3,8 +3,8 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..15} )
-MESON_MIN_VER="1.8.0"
+PYTHON_COMPAT=( python3_{12..14} )
+MESON_MIN_VER="1.5.0"
 inherit flag-o-matic gnome.org gnome2-utils meson optfeature python-any-r1 toolchain-funcs virtualx xdg
 
 DESCRIPTION="GTK is a multi-platform toolkit for creating graphical user interfaces"
@@ -17,15 +17,15 @@ REQUIRED_USE="
 	gtk-doc? ( introspection )
 	test? ( introspection )
 "
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ppc ppc64 ~riscv ~sparc x86"
 IUSE="aqua broadway cloudproviders colord cups examples gstreamer gtk-doc +introspection sysprof test vulkan wayland +X cpu_flags_x86_f16c"
 
 # NOTE: Add below libcloudproviders once accesskit-c is in ::gentoo:
 # accesskit? ( app-accessibility/accesskit-c:0.18 )
 COMMON_DEPEND="
-	>=dev-libs/glib-2.90:2
+	>=dev-libs/glib-2.84:2
 	>=x11-libs/cairo-1.18.2[aqua?,glib,svg(+),X?]
-	>=x11-libs/pango-1.58.0[introspection?]
+	>=x11-libs/pango-1.56.0[introspection?]
 	>=dev-libs/fribidi-1.0.6
 	>=media-libs/harfbuzz-8.4.0:=
 	>=x11-libs/gdk-pixbuf-2.30:2[introspection?]
@@ -43,18 +43,18 @@ COMMON_DEPEND="
 	cups? ( >=net-print/cups-2.0 )
 	examples? ( gnome-base/librsvg:2 )
 	gstreamer? (
-		>=media-libs/gstreamer-1.28.0:1.0
-		>=media-libs/gst-plugins-bad-1.28.0:1.0
+		>=media-libs/gstreamer-1.24.0:1.0
+		>=media-libs/gst-plugins-bad-1.24.0:1.0
 		|| (
-			>=media-libs/gst-plugins-base-1.28.0:1.0[gles2,wayland?]
-			>=media-libs/gst-plugins-base-1.28.0:1.0[opengl,wayland?]
+			>=media-libs/gst-plugins-base-1.24.0:1.0[gles2,wayland?,X?]
+			>=media-libs/gst-plugins-base-1.24.0:1.0[opengl,wayland?,X?]
 		)
 	)
 	introspection? ( >=dev-libs/gobject-introspection-1.84:= )
 	vulkan? ( >=media-libs/vulkan-loader-1.3:=[wayland?,X?] )
 	wayland? (
 		>=dev-libs/wayland-1.24.0
-		>=dev-libs/wayland-protocols-1.48
+		>=dev-libs/wayland-protocols-1.44
 		>=x11-libs/libxkbcommon-0.2
 	)
 	X? (
@@ -118,12 +118,6 @@ PATCHES=(
 	# such support.
 	# https://bugs.gentoo.org/624960
 	"${FILESDIR}"/0001-gdk-add-a-poison-macro-to-hide-GDK_WINDOWING_ge_4.18.5.patch
-
-	# https://gitlab.gnome.org/GNOME/gtk/-/work_items/8656
-	"${FILESDIR}"/${PN}-4.24.2-waylandsocket-wayland-only.patch
-
-	# https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/10772, bug #989268
-	"${FILESDIR}"/${P}-gstsink-fix-building-for-wayland.patch
 )
 
 python_check_deps() {
@@ -153,12 +147,10 @@ src_prepare() {
 			-e "/^xfails =/a 'border-image-excess-size.ui'," \
 			testsuite/reftests/meson.build || die
 	fi
-
-	sed -i -e '/more-text-interface/d' testsuite/a11y/inscription.c || die #963855
 }
 
 src_configure() {
-	use x86 && append-flags -DDISABLE_X64=1 #943705 https://gitlab.gnome.org/GNOME/gtk/-/work_items/4173
+	use x86 && append-flags -DDISABLE_X64=1 #943705 https://gitlab.gnome.org/GNOME/gtk/-/issues/4173
 
 	local emesonargs=(
 		# GDK backends
@@ -210,7 +202,6 @@ src_test() {
 	addwrite /dev/dri
 
 	export LIBGL_ALWAYS_SOFTWARE=true
-	export GDK_DISABLE=vulkan
 
 	# Note that skipping gsk-compare entirely means we do run *far*
 	# fewer tests, but a reliable testsuite for us is more important
