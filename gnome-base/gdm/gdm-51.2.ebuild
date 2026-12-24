@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop gnome.org gnome2-utils meson pam readme.gentoo-r1 systemd xdg
+inherit desktop gnome.org gnome2-utils greadme meson pam systemd xdg
 
 DESCRIPTION="GNOME Display Manager for managing graphical display servers and user logins"
 HOMEPAGE="https://gitlab.gnome.org/GNOME/gdm"
@@ -93,22 +93,6 @@ BDEPEND="
 	test? ( >=dev-libs/check-0.9.4 )
 "
 
-DOC_CONTENTS="
-	To start GDM at boot with systemd, run:\n
-	# systemctl enable gdm.service\n
-	\n
-	To start GDM at boot with OpenRC, set DISPLAYMANAGER=\"gdm\"\n
-	in /etc/conf.d/display-manager and enable the display-manager service:\n
-	# rc-update add display-manager\n
-	\n
-	For passwordless login to unlock your keyring, you need to install
-	sys-auth/pambase with USE=gnome-keyring and set an empty password
-	on your keyring. Use app-crypt/seahorse for that.\n
-	\n
-	You may need to install app-crypt/coolkey and sys-auth/pam_pkcs11
-	for smartcard support
-"
-
 src_prepare() {
 	default
 
@@ -173,7 +157,26 @@ src_install() {
 
 	use branding && newicon "${WORKDIR}/tango-gentoo-v1.1/scalable/gentoo.svg" gentoo-gdm.svg
 
-	readme.gentoo_create_doc
+	greadme_stdin <<-'EOF'
+		To start GDM at boot with systemd, run:
+		# systemctl enable gdm.service
+
+		To start GDM at boot with OpenRC, set DISPLAYMANAGER="gdm"
+		in /etc/conf.d/display-manager and enable the display-manager service:
+		# rc-update add display-manager
+
+		For passwordless login to unlock your keyring, you need to install
+		sys-auth/pambase with USE=gnome-keyring and set an empty password
+		on your keyring. Use app-crypt/seahorse for that.
+
+		You may need to install app-crypt/coolkey and sys-auth/pam_pkcs11
+		for smartcard support.
+	EOF
+}
+
+pkg_preinst() {
+	xdg_pkg_preinst
+	greadme_pkg_preinst
 }
 
 pkg_postinst() {
@@ -181,8 +184,7 @@ pkg_postinst() {
 	gnome2_schemas_update
 
 	systemd_reenable gdm.service
-	readme.gentoo_print_elog
-
+	greadme_pkg_postinst
 }
 
 pkg_postrm() {
