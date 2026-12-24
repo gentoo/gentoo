@@ -142,6 +142,14 @@ src_test() {
 		# --with-lg-quantum=3 parameter in order to provide additional size
 		# classes which are not 16 byte alligned.
 		--skiptest "Check MEMORY USAGE for embedded key strings with jemalloc"
+
+		# Tests relying on deliberate crashes are unreliable across arches
+		# and in sandbox.
+		--skiptest "/Test module crash when info crashes with.*"
+		--skiptest "/Crash report generated on DEBUG SEGFAULT.*"
+		--skiptest "/Server is able to generate a stack trace.*"
+		--skiptest "/Crash report generated on.*"
+		--skiptest "/Generate stacktrace.*"
 	)
 
 	if has usersandbox ${FEATURES} || ! has userpriv ${FEATURES}; then
