@@ -153,6 +153,9 @@ src_prepare() {
 		sed -i -e '/subdir.*tests/d' {.,gio,glib}/meson.build || die
 	fi
 
+	# -Werror=format can raise false positives, bug #983210
+	sed -i -e '/Werror=format/d' meson.build || die
+
 	# Don't build fuzzing binaries - not used
 	sed -i -e '/subdir.*fuzzing/d' meson.build || die
 
