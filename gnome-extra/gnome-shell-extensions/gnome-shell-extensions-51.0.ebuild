@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit gnome.org readme.gentoo-r1 meson xdg
+inherit gnome.org greadme meson xdg
 
 DESCRIPTION="JavaScript extensions for GNOME Shell"
 HOMEPAGE="https://gitlab.gnome.org/GNOME/gnome-shell-extensions"
@@ -36,17 +36,6 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
-DISABLE_AUTOFORMATTING="yes"
-DOC_CONTENTS="Installed extensions installed are initially disabled by default.
-To change the system default and enable some extensions, you can use
-# eselect gnome-shell-extensions
-
-Alternatively, to enable/disable extensions on a per-user basis,
-you can use the gnome-extensions-app (included with gnome-shell),
-https://extensions.gnome.org/ web interface, or modify the
-org.gnome.shell enabled-extensions gsettings key from the command
-line or a script."
-
 src_configure() {
 	local emesonargs=(
 		-Dextension_set=all
@@ -57,7 +46,23 @@ src_configure() {
 
 src_install() {
 	meson_src_install
-	readme.gentoo_create_doc
+
+	greadme_stdin <<-'EOF'
+		Installed extensions are initially disabled by default.
+		To change the system default and enable some extensions, you can use
+		# eselect gnome-shell-extensions
+
+		Alternatively, to enable/disable extensions on a per-user basis,
+		you can use the gnome-extensions-app (included with gnome-shell),
+		https://extensions.gnome.org/ web interface, or modify the
+		org.gnome.shell enabled-extensions gsettings key from the command
+		line or a script.
+	EOF
+}
+
+pkg_preinst() {
+	xdg_pkg_preinst
+	greadme_pkg_preinst
 }
 
 pkg_postinst() {
@@ -67,5 +72,5 @@ pkg_postinst() {
 	eselect gnome-shell-extensions update
 	eend $?
 
-	readme.gentoo_print_elog
+	greadme_pkg_postinst
 }
