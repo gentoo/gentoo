@@ -8,7 +8,7 @@ inherit desktop xdg
 DESCRIPTION="Digital audio workstation"
 HOMEPAGE="https://www.reaper.fm"
 
-WDL_COMMIT="44014fc374ac230008ba9c9397a8513c907cd011"
+WDL_COMMIT="dedd6362a199b677e1dc7877123816d6bdedd424"
 
 if [[ $(ver_cut 3) == p ]]; then
 	SRC_URI="
