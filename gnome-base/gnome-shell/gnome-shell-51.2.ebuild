@@ -14,12 +14,11 @@ LICENSE="GPL-2+ LGPL-2+"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~riscv ~x86"
 
-IUSE="elogind gtk-doc +ibus +networkmanager pipewire selinux systemd test xwayland"
+IUSE="elogind gtk-doc +ibus +networkmanager pipewire selinux systemd test +xwayland"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}
 	?? ( elogind systemd )"
 RESTRICT="!test? ( test )"
 
-# libXfixes-5.0 needed for pointer barriers and #include <X11/extensions/Xfixes.h>
 DEPEND="
 	>=gnome-extra/evolution-data-server-3.46.0:=
 	>=app-crypt/gcr-3.90.0:4=[introspection]
@@ -27,7 +26,7 @@ DEPEND="
 	>=dev-libs/gobject-introspection-1.86.0:=
 	>=dev-libs/gjs-1.87.1[cairo(+)]
 	>=gui-libs/gtk-4:4[introspection,wayland]
-	>=x11-wm/mutter-50.0:0/51[introspection,test?]
+	>=x11-wm/mutter-51.0:0/51[introspection,test?,xwayland?]
 	>=sys-auth/polkit-0.120_p20220509[introspection]
 	>=gnome-base/gsettings-desktop-schemas-50_alpha[introspection]
 	>=media-libs/glycin-2.0
@@ -175,20 +174,22 @@ src_configure() {
 src_test() {
 	gnome2_environment_reset
 
-	# Some tests fail when /var/tmp/portage is used as PORTAGE_TMPDIR
-	# due to PATH becoming too long: OSError: AF_UNIX path too long
-	# Intercept system mutter_dbusrunner.py to shorten the paths.
+	# subdir('tests') is only enabled when mutter is built with Xwayland support
+	if use xwayland; then
+		# Some tests fail when /var/tmp/portage is used as PORTAGE_TMPDIR
+		# due to PATH becoming too long: OSError: AF_UNIX path too long
+		# Intercept system mutter_dbusrunner.py to shorten the paths.
+		local custom_mutter="${T}/custom-mutter"
+		mkdir -p "${custom_mutter}" || die
+		cp -r "${EPREFIX}"/usr/share/mutter-[0-9]*/tests/* "${custom_mutter}/" || die
 
-	local custom_mutter="${T}/custom-mutter"
-	mkdir -p "${custom_mutter}" || die
-	cp -r "${EPREFIX}"/usr/share/mutter-[0-9]*/tests/* "${custom_mutter}/" || die
+		sed -i -e "s/prefix='mutter-testroot-'/prefix='m-'/g" \
+			-e "s/'xdg_runtime_dir'/'run'/g" \
+			"${custom_mutter}/mutter_dbusrunner.py" || die
 
-	sed -i -e "s/prefix='mutter-testroot-'/prefix='m-'/g" \
-		-e "s/'xdg_runtime_dir'/'run'/g" \
-		"${custom_mutter}/mutter_dbusrunner.py" || die
-
-	sed -i -e "s|/usr/share/mutter-[0-9]*/tests|${custom_mutter}|g" \
-		"${BUILD_DIR}/tests/gnome-shell-dbus-runner.py" || die
+		sed -i -e "s|/usr/share/mutter-[0-9]*/tests|${custom_mutter}|g" \
+			"${BUILD_DIR}/tests/gnome-shell-dbus-runner.py" || die
+	fi
 
 	dbus-run-session meson test -C "${BUILD_DIR}" --print-errorlogs -t 20 || die
 }
