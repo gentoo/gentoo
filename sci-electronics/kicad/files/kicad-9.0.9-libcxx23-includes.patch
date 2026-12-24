@@ -1,0 +1,95 @@
+# Missing standard header includes for libc++ 23.
+# Upstream: https://gitlab.com/kicad/code/kicad/-/work_items/26360
+# Bug: https://bugs.gentoo.org/989206
+
+diff --git a/eeschema/sim/spice_library_parser.h b/eeschema/sim/spice_library_parser.h
+index 6fedf86..973ee47 100644
+--- a/eeschema/sim/spice_library_parser.h
++++ b/eeschema/sim/spice_library_parser.h
+@@ -27,6 +27,8 @@
+ 
+ #include <wx/string.h>
+ 
++#include <vector>
++
+ class SIM_LIBRARY_SPICE;
+ class REPORTER;
+ 
+diff --git a/include/kicad_curl/kicad_curl_easy.h b/include/kicad_curl/kicad_curl_easy.h
+index e9327f4..0fd3757 100644
+--- a/include/kicad_curl/kicad_curl_easy.h
++++ b/include/kicad_curl/kicad_curl_easy.h
+@@ -41,6 +41,8 @@
+ #include <cstdint>
+ #include <shared_mutex>
+ 
++#include <vector>
++
+ typedef void CURL;
+ struct curl_slist;
+ 
+diff --git a/include/template_fieldnames.h b/include/template_fieldnames.h
+index c2db03a..c201cc4 100644
+--- a/include/template_fieldnames.h
++++ b/include/template_fieldnames.h
+@@ -26,6 +26,8 @@
+ 
+ #include <wx/string.h>
+ 
++#include <vector>
++
+ class OUTPUTFORMATTER;
+ class TEMPLATE_FIELDNAMES_LEXER;
+ 
+diff --git a/libs/kimath/include/geometry/shape_compound.h b/libs/kimath/include/geometry/shape_compound.h
+index e6b4af1..d56c0fc 100644
+--- a/libs/kimath/include/geometry/shape_compound.h
++++ b/libs/kimath/include/geometry/shape_compound.h
+@@ -33,6 +33,8 @@
+ #include <memory>
+ #include "eda_angle.h"
+ 
++#include <iterator>
++
+ class SHAPE_SIMPLE;
+ 
+ class SHAPE_COMPOUND : public SHAPE
+diff --git a/libs/kinng/include/kinng.h b/libs/kinng/include/kinng.h
+index b921737..95ae964 100644
+--- a/libs/kinng/include/kinng.h
++++ b/libs/kinng/include/kinng.h
+@@ -27,6 +27,8 @@
+ #include <mutex>
+ #include <thread>
+ 
++#include <string>
++
+ 
+ class KINNG_REQUEST_SERVER
+ {
+diff --git a/pcbnew/exporters/export_d356.h b/pcbnew/exporters/export_d356.h
+index 8e0e264..a5f9243 100644
+--- a/pcbnew/exporters/export_d356.h
++++ b/pcbnew/exporters/export_d356.h
+@@ -20,6 +20,8 @@
+ 
+ #include <wx/string.h>
+ 
++#include <vector>
++
+ class BOARD;
+ class wxWindow;
+ 
+diff --git a/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h b/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h
+index 6bc1341..dcfeda3 100644
+--- a/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h
++++ b/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h
+@@ -21,6 +21,8 @@
+ #include <numeric>
+ #include "clipper2/clipper.version.h"
+ 
++#include <iterator>
++
+ namespace Clipper2Lib
+ {
+ 

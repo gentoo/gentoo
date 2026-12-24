@@ -1,0 +1,145 @@
+# Missing standard header includes for libc++ 23.
+# Upstream: https://gitlab.com/kicad/code/kicad/-/work_items/26360
+# Bug: https://bugs.gentoo.org/989206
+
+diff --git a/eeschema/sim/spice_library_parser.h b/eeschema/sim/spice_library_parser.h
+index db69d4f..cf56b2a 100644
+--- a/eeschema/sim/spice_library_parser.h
++++ b/eeschema/sim/spice_library_parser.h
+@@ -27,6 +27,8 @@
+ 
+ #include <wx/string.h>
+ 
++#include <vector>
++
+ class SIM_LIBRARY_SPICE;
+ class REPORTER;
+ 
+diff --git a/include/kicad_curl/kicad_curl_easy.h b/include/kicad_curl/kicad_curl_easy.h
+index 79386e9..cef9f81 100644
+--- a/include/kicad_curl/kicad_curl_easy.h
++++ b/include/kicad_curl/kicad_curl_easy.h
+@@ -41,6 +41,8 @@
+ #include <cstdint>
+ #include <shared_mutex>
+ 
++#include <vector>
++
+ typedef void CURL;
+ struct curl_slist;
+ 
+diff --git a/include/libraries/library_manager.h b/include/libraries/library_manager.h
+index 56ca0ae..bd7b4db 100644
+--- a/include/libraries/library_manager.h
++++ b/include/libraries/library_manager.h
+@@ -30,6 +30,7 @@
+ #include <libraries/library_table.h>
+ #include <io/io_base.h>
+ 
++#include <atomic>
+ 
+ class LIBRARY_MANAGER;
+ class PROJECT;
+diff --git a/include/page_info.h b/include/page_info.h
+index fad1e33..cefbacd 100644
+--- a/include/page_info.h
++++ b/include/page_info.h
+@@ -30,6 +30,8 @@
+ #include <wx/string.h>
+ #include <math/vector2d.h>
+ 
++#include <vector>
++
+ /// Min and max page sizes for clamping, in mils.
+ #define MIN_PAGE_SIZE_MILS          1000
+ #define MAX_PAGE_SIZE_PCBNEW_MILS   48000
+diff --git a/include/pgm_base.h b/include/pgm_base.h
+index caf901a..03182d3 100644
+--- a/include/pgm_base.h
++++ b/include/pgm_base.h
+@@ -43,6 +43,8 @@
+ #include <settings/environment.h>
+ #include <wx/filename.h>
+ 
++#include <atomic>
++
+ class wxApp;
+ class wxMenu;
+ class wxWindow;
+diff --git a/include/property_holder.h b/include/property_holder.h
+index 7d876a4..e67d7aa 100644
+--- a/include/property_holder.h
++++ b/include/property_holder.h
+@@ -32,6 +32,7 @@
+ #include <concepts>
+ #include <cstdint>
+ 
++#include <vector>
+ 
+ /**
+  * @brief A C++20 property system for arbitrary key-value storage with type safety.
+diff --git a/include/template_fieldnames.h b/include/template_fieldnames.h
+index b5944ee..fe5dd8e 100644
+--- a/include/template_fieldnames.h
++++ b/include/template_fieldnames.h
+@@ -28,6 +28,8 @@
+ 
+ #include <wx/string.h>
+ 
++#include <vector>
++
+ class OUTPUTFORMATTER;
+ class TEMPLATE_FIELDNAMES_LEXER;
+ 
+diff --git a/libs/kimath/include/geometry/shape_compound.h b/libs/kimath/include/geometry/shape_compound.h
+index e6b4af1..d56c0fc 100644
+--- a/libs/kimath/include/geometry/shape_compound.h
++++ b/libs/kimath/include/geometry/shape_compound.h
+@@ -33,6 +33,8 @@
+ #include <memory>
+ #include "eda_angle.h"
+ 
++#include <iterator>
++
+ class SHAPE_SIMPLE;
+ 
+ class SHAPE_COMPOUND : public SHAPE
+diff --git a/libs/kinng/include/kinng.h b/libs/kinng/include/kinng.h
+index b921737..95ae964 100644
+--- a/libs/kinng/include/kinng.h
++++ b/libs/kinng/include/kinng.h
+@@ -27,6 +27,8 @@
+ #include <mutex>
+ #include <thread>
+ 
++#include <string>
++
+ 
+ class KINNG_REQUEST_SERVER
+ {
+diff --git a/pcbnew/exporters/export_d356.h b/pcbnew/exporters/export_d356.h
+index 6f52a0a..88be6a0 100644
+--- a/pcbnew/exporters/export_d356.h
++++ b/pcbnew/exporters/export_d356.h
+@@ -20,6 +20,8 @@
+ 
+ #include <wx/string.h>
+ 
++#include <vector>
++
+ class BOARD;
+ class wxWindow;
+ 
+diff --git a/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h b/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h
+index 6bc1341..dcfeda3 100644
+--- a/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h
++++ b/thirdparty/clipper2/Clipper2Lib/include/clipper2/clipper.core.h
+@@ -21,6 +21,8 @@
+ #include <numeric>
+ #include "clipper2/clipper.version.h"
+ 
++#include <iterator>
++
+ namespace Clipper2Lib
+ {
+ 

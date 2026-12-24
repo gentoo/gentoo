@@ -127,6 +127,7 @@ src_unpack() {
 PATCHES=(
 	"${FILESDIR}"/${PN}-10.0.0-fix-clang-build.patch
 	"${FILESDIR}"/${PN}-10.0.0-fix-cmake4-compat.patch # Bug 970924
+	"${FILESDIR}"/${PN}-10.0.8-libcxx23-includes.patch # Bug 989206
 )
 
 src_prepare() {

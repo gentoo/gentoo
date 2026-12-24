@@ -125,6 +125,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-9.0.6-fix-cmake4-compat.patch # Bug 970924
 	"${FILESDIR}"/${P}-gcc16-bitmap2component-link.patch
 	"${FILESDIR}"/${PN}-9.0.9-qa-gerbview-underlink.patch # Bug 980747
+	"${FILESDIR}"/${PN}-9.0.9-libcxx23-includes.patch # Bug 989206
 )
 
 src_prepare() {
