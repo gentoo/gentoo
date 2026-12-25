@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 MESON_MIN_VER="1.5.0"
 
 inherit gnome.org gnome2-utils meson python-any-r1 udev xdg
