@@ -1,0 +1,64 @@
+From d2839e19ea481ae085996f0ed9358f065a1a9459 Mon Sep 17 00:00:00 2001
+From: Michel Lind <salimma@fedoraproject.org>
+Date: Tue, 3 Nov 2026 21:49:42 +0000
+Subject: [PATCH] clock: fix build with libical 4
+
+libical-glib 4 changed two APIs used by the calendar client:
+
+- the i_cal_property_get_*() getters now take a const ICalProperty *,
+  which no longer matches the get_time_from_property() callback type
+  (an error with GCC 16's -Wincompatible-pointer-types)
+- i_cal_duration_as_int() was removed; use
+  i_cal_duration_as_utc_seconds(), which keeps counting a day as 24
+  hours (i_cal_duration_as_seconds() treats days/weeks as an error,
+  which would break the all-day check for DURATION:P1D events)
+
+Same fix as gnome-shell's calendar server, see b34766f39
+("calendar-server: Fix build failure with libical 4") by Xi Ruoyao.
+Both changes are conditional on ICAL_CHECK_VERSION(4, 0, 0), so this
+still builds against libical 3.
+
+Closes: #57
+---
+ modules/clock/calendar-client.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/modules/clock/calendar-client.c b/modules/clock/calendar-client.c
+index b3c08e6f5..43d115f60 100644
+--- a/modules/clock/calendar-client.c
++++ b/modules/clock/calendar-client.c
+@@ -457,10 +457,16 @@ make_isodate_for_day_begin (int day,
+   return utctime != -1 ? isodate_from_time_t (utctime) : NULL;
+ }
+ 
++#if ICAL_CHECK_VERSION(4, 0, 0)
++typedef ICalTime * (* GetICalPropFunc) (const ICalProperty *prop);
++#else
++typedef ICalTime * (* GetICalPropFunc) (ICalProperty *prop);
++#endif
++
+ static time_t
+ get_time_from_property (ICalComponent    *icomp,
+                         ICalPropertyKind  prop_kind,
+-                        ICalTime         * (* get_prop_func) (ICalProperty *prop),
++                        GetICalPropFunc   get_prop_func,
+                         ICalTimezone     *default_zone)
+ {
+   ICalProperty *prop;
+@@ -622,7 +628,13 @@ get_component_is_all_day (ICalComponent *component,
+   duration = i_cal_property_get_duration (prop);
+   g_object_unref (prop);
+ 
++#if ICAL_CHECK_VERSION(4, 0, 0)
++  /* as_seconds() rejects days/weeks; as_utc_seconds() keeps the old
++   * as_int() behaviour of counting a day as 24 hours */
++  is_all_day = i_cal_duration_as_utc_seconds (duration) % 86400 == 0;
++#else
+   is_all_day = i_cal_duration_as_int (duration) % 86400 == 0;
++#endif
+   g_object_unref (duration);
+ 
+   return is_all_day;
+-- 
+GitLab
+
