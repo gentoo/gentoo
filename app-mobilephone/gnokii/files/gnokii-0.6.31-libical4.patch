@@ -1,0 +1,103 @@
+Source: https://src.fedoraproject.org/rpms/gnokii/blob/rawhide/f/gnokii-0.6.31-libical4.patch
+
+From 0d0843a07c42c3bd12e233536c81363459b87409 Mon Sep 17 00:00:00 2001
+From: Michel Lind <salimma@fedoraproject.org>
+Date: Nov 03 2026 22:14:35 +0000
+Subject: Fix build with libical 4
+
+
+libical 4 changed the APIs gnokii's vCalendar code uses:
+
+- icalrecurrencetype_from_string() was replaced by the reference
+  counted icalrecurrencetype_new_from_string(); the RRULE property
+  takes its own reference, so drop ours after adding it
+- icalproperty_get_rrule() now returns a pointer owned by the property
+  instead of a struct
+- icaltime_add() was renamed to icalduration_extend()
+- icalcomponent_vanew() is now marked as needing a NULL sentinel;
+  the plain 0 terminators are not safe for a variadic pointer list
+  on 64-bit platforms
+
+Signed-off-by: Michel Lind <salimma@fedoraproject.org>
+
+--- a/common/vcal.c
++++ b/common/vcal.c
+@@ -136,7 +136,7 @@
+ 	vevent = icalcomponent_vanew(ICAL_VEVENT_COMPONENT,
+ 				     icalproperty_new_uid(compuid),
+ 				     icalproperty_new_categories("GNOKII"),
+-				     0);
++				     NULL);
+ 	if (!vevent) {
+ 		dprintf("ERROR in icalcomponent_vanew() creating VEVENT\n");
+ 		return NULL;
+@@ -224,7 +224,19 @@
+ 			snprintf(rrule, sizeof(rrule), "FREQ=%s;INTERVAL=%d", freq, interval);
+ 		else
+ 			snprintf(rrule, sizeof(rrule), "FREQ=%s;COUNT=%d;INTERVAL=%d", freq, calnote->occurrences, interval);
++#if ICAL_MAJOR_VERSION >= 4
++		{
++			/* the property takes its own reference */
++			struct icalrecurrencetype *recur = icalrecurrencetype_new_from_string(rrule);
++
++			if (recur) {
++				icalcomponent_add_property(vevent, icalproperty_new_rrule(recur));
++				icalrecurrencetype_unref(recur);
++			}
++		}
++#else
+ 		icalcomponent_add_property(vevent, icalproperty_new_rrule(icalrecurrencetype_from_string(rrule)));
++#endif
+ 	}
+ norecurrence:
+ 
+@@ -258,7 +270,7 @@
+ 				    icalproperty_new_version("2.0"),
+ 				    icalproperty_new_prodid(get_prodid()),
+ 				    vevent,
+-				    0);
++				    NULL);
+ 
+ 	if (pIcal) {
+ 		char *icalstrbuf = NULL;
+@@ -495,7 +507,11 @@
+ 					}
+ 					if (!(icaldurationtype_is_bad_duration(trigger_value.duration) ||
+ 							icaldurationtype_is_null_duration(trigger_value.duration))) {
++#if ICAL_MAJOR_VERSION >= 4
++						alarm_start = icalduration_extend(alarm_start, trigger_value.duration);
++#else
+ 						alarm_start = icaltime_add(alarm_start, trigger_value.duration);
++#endif
+ 					}
+ 					calnote->alarm.enabled = 1;
+ 					calnote->alarm.timestamp.year = alarm_start.year;
+@@ -514,8 +530,17 @@
+ 
+ 		/* recurrence */
+ 		rrule = icalcomponent_get_first_property(compresult, ICAL_RRULE_PROPERTY);
++#if ICAL_MAJOR_VERSION >= 4
++		if (rrule && !icalproperty_get_rrule(rrule))
++			rrule = NULL;
++#endif
+ 		if (rrule) {
++#if ICAL_MAJOR_VERSION >= 4
++			/* borrowed from the property; only scalar fields are read */
++			recur = *icalproperty_get_rrule(rrule);
++#else
+ 			recur = icalproperty_get_rrule(rrule);
++#endif
+ 			calnote->occurrences = recur.count;
+ 			switch (recur.freq) {
+ 			case ICAL_SECONDLY_RECURRENCE:
+@@ -666,8 +691,8 @@
+ 							icalproperty_new_categories("GNOKII"),
+ 							icalproperty_new_priority(ctodo->priority),
+ 							icalproperty_new_summary(ctodo->text),
+-							0),
+-				    0);
++							NULL),
++				    NULL);
+ 
+ 	if (pIcal) {
+ 		char *icalstrbuf = NULL;

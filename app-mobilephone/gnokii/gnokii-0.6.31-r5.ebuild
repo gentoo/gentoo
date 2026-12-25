@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -8,6 +8,7 @@ inherit autotools desktop linux-info strip-linguas
 HOMEPAGE="https://www.gnokii.org/"
 DESCRIPTION="User space driver and tools for use with mobile phones"
 SRC_URI="https://www.gnokii.org/download/${PN}/${P}.tar.bz2"
+S="${WORKDIR}/${PN}-${PV%.1}"
 
 LICENSE="GPL-2"
 SLOT="0"
@@ -37,8 +38,6 @@ BDEPEND="
 
 CONFIG_CHECK="~UNIX98_PTYS"
 
-S="${WORKDIR}/${PN}-${PV%.1}"
-
 # Supported languages and translated documentation
 # Be sure all languages are prefixed with a single space!
 MY_AVAILABLE_LINGUAS=" cs de et fi fr it nl pl pt sk sl sv zh_CN"
@@ -48,8 +47,9 @@ PATCHES=(
 	"${FILESDIR}"/${P}-fix_xgnokii_inclusion.patch
 	"${FILESDIR}"/${P}-gcc5.patch
 	"${FILESDIR}"/${P}-gcc7.patch
-	"${FILESDIR}"/${PN}-0.6.31-sqlite-typo.patch
-	"${FILESDIR}"/${PN}-0.6.31-conf-intrinsic.patch
+	"${FILESDIR}"/${P}-sqlite-typo.patch
+	"${FILESDIR}"/${P}-conf-intrinsic.patch
+	"${FILESDIR}"/${P}-libical4.patch # bug 987595
 )
 
 src_prepare() {
