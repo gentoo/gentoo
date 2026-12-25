@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -19,6 +19,7 @@ IUSE="X libnotify"
 
 DEPEND="
 	>=dev-libs/glib-2.74.0
+	<dev-libs/libical-4
 	>=dev-libs/libical-3.0.16:=
 	>=x11-libs/gtk+-3.24.0:3
 	x11-libs/libX11

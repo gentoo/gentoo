@@ -19,6 +19,7 @@ IUSE="X libnotify"
 
 DEPEND="
 	>=dev-libs/glib-2.58.0
+	<dev-libs/libical-4
 	>=dev-libs/libical-3.0.16:=
 	>=x11-libs/gtk+-3.24.0:3=
 	x11-libs/libX11
