@@ -439,6 +439,8 @@ dev-python/apprise
 dev-python/bitstring
 dev-python/cramjam
 dev-python/dirty-equals
+dev-python/fastmin
+dev-python/flask-htmlmin
 dev-python/hatch-jupyter-builder
 dev-python/inflect
 dev-python/inline-snapshot
