@@ -4,6 +4,8 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
+MESON_MIN_VER="1.5.0"
+
 inherit gnome.org gnome2-utils meson python-any-r1 udev xdg
 
 DESCRIPTION="GNOME compositing window manager based on Clutter"
@@ -120,7 +122,6 @@ DEPEND="${RDEPEND}
 "
 RDEPEND+=" selinux? ( sec-policy/selinux-wm )"
 BDEPEND="
-	>=dev-build/meson-1.5.0
 	dev-util/wayland-scanner
 	dev-util/gdbus-codegen
 	dev-util/glib-utils
