@@ -18,7 +18,7 @@ fi
 
 LICENSE="BSD GPL-2+"
 SLOT="0"
-IUSE="bladerf hackrf minimal +rtlsdr"
+IUSE="bladerf hackrf minimal +rtlsdr soapy"
 
 DEPEND="
 	sys-libs/ncurses:=[tinfo]
@@ -37,13 +37,14 @@ DEPEND="
 		)
 		virtual/libusb:1
 	)
+	soapy? (
+		net-wireless/soapysdr:=
+	)
 "
 RDEPEND="${DEPEND}"
 BDEPEND="virtual/pkgconfig"
 
-PATCHES=(
-	"${FILESDIR}"/${PN}-6.1-libdir.patch
-)
+PATCHES=( "${FILESDIR}"/${PN}-6.1-libdir.patch )
 
 src_prepare() {
 	default
@@ -62,6 +63,7 @@ src_compile() {
 		HACKRF="$(usex hackrf)"
 		LIMESDR="no"
 		RTLSDR="$(usex rtlsdr)"
+		SOAPYSDR="$(usex soapy)"
 	)
 
 	emake "${myemakeargs[@]}"
