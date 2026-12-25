@@ -1,0 +1,11 @@
+--- a/setup.py	2026-12-24 18:52:59.676834085 +0100
++++ b/setup.py	2026-12-24 18:53:18.461611826 +0100
+@@ -36,7 +36,7 @@
+             sources=[
+                 "bindings/python/tree_sitter_d/binding.c",
+                 "src/parser.c",
+-                # NOTE: if your language uses an external scanner, add it here.
++                "src/scanner.c",
+             ],
+             extra_compile_args=(
+                 ["-std=c11"] if system() != 'Windows' else []

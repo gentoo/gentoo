@@ -1,0 +1,19 @@
+{
+	"grammars": [
+		{
+			"name": "d",
+			"camelcase": "D",
+			"scope": "source.d",
+			"file-types": [ "d", "dd" ],
+			"path": ".",
+			"highlights": [ "queries/highlights.scm" ],
+			"injections": [ "queries/injections.scm" ],
+			"tags": [ "queries/tags.scm" ]
+		}
+	],
+	"metadata": {
+		"version": "0.0.0",
+		"license": "MIT",
+		"description": "d grammar for tree-sitter"
+	}
+}
