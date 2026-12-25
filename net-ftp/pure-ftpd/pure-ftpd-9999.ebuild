@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -56,7 +56,7 @@ src_prepare() {
 	default
 
 	# Don't hardcode FORTIFY_SOURCE
-	sed -e '/-D_FORTIFY_SOURCE=2/d' -i configure.ac || die
+	sed -e '/-D_FORTIFY_SOURCE=2/d' -i configure || die
 
 	[[ "${PV}" == 9999 ]] && eautoreconf
 }
@@ -116,7 +116,7 @@ src_install() {
 	newinitd "${FILESDIR}/pure-ftpd.initd-r12" pure-ftpd
 	newconfd "${FILESDIR}/pure-ftpd.confd-r4" pure-ftpd
 
-	newinitd "${FILESDIR}/pure-uploadscript.initd-r1" pure-uploadscript
+	newinitd "${FILESDIR}/pure-uploadscript.initd-r2" pure-uploadscript
 	newconfd "${FILESDIR}/pure-uploadscript.confd" pure-uploadscript
 
 	if use implicittls ; then
