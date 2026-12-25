@@ -38,6 +38,10 @@ DEPEND="${PYTHON_DEPS}
 
 RDEPEND="${DEPEND}"
 
+PATCHES=(
+	"${FILESDIR}/${P}-fix-build-with-opencc.patch"
+)
+
 pkg_setup() {
 	python-single-r1_pkg_setup
 

@@ -1,0 +1,21 @@
+From 42ad7d20b803c10ce6d8921ccff5c6282bb4818c Mon Sep 17 00:00:00 2001
+From: Peng Wu <alexepico@gmail.com>
+Date: Tue, 11 Aug 2026 14:48:32 +0800
+Subject: [PATCH] Fix build with opencc library
+
+---
+ src/Makefile.am | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/Makefile.am b/src/Makefile.am
+index a241bead..e828b235 100644
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -159,7 +159,6 @@ ibus_engine_libpinyin_CXXFLAGS += \
+ 	$(NULL)
+ else
+ ibus_engine_libpinyin_CXXFLAGS += \
+-	-std=c++0x \
+ 	$(NULL)
+ endif
+ 
