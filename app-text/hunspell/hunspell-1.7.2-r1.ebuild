@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -13,8 +13,8 @@ SRC_URI="https://github.com/hunspell/hunspell/releases/download/v${PV}/${P}.tar.
 
 LICENSE="|| ( MPL-1.1 GPL-2+ LGPL-2.1+ )"
 SLOT="0/$(ver_cut 1-2)"
-IUSE="ncurses nls readline static-libs"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~sparc x86 ~x64-macos ~x64-solaris"
+IUSE="ncurses nls readline static-libs"
 
 RDEPEND="
 	virtual/libiconv
@@ -26,7 +26,6 @@ BDEPEND="
 	>=sys-devel/gettext-0.18
 "
 
-PDEPEND=""
 for lang in ${LANGS}; do
 	IUSE+=" l10n_${lang}"
 	case ${lang} in
