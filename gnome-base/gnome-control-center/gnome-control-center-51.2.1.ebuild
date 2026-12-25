@@ -43,7 +43,7 @@ DEPEND="
 	>=x11-misc/colord-0.1.34:0=
 	>=x11-libs/gdk-pixbuf-2.23.0:2
 	>=dev-libs/glib-2.76.6:2
-	>=gnome-base/gnome-desktop-51_alpha
+	>=gnome-base/gnome-desktop-51_alpha:4
 	>=gnome-base/gnome-settings-daemon-48_rc
 	>=gnome-base/gsettings-desktop-schemas-51_beta
 	dev-libs/libxml2:2=
