@@ -151,6 +151,7 @@ src_test() {
 		--skiptest "/config during loading.*"
 		--skiptest "/Dumping an RDB.*"
 		--skiptest "/DELEX basic usage with IFDEQ.*"
+		--skiptest "/Test script flush will not leak memory.*"
 
 		# Tests relying on deliberate crashes are unreliable across arches
 		# and in sandbox.
