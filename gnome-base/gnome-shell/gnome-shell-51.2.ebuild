@@ -4,6 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
+MESON_MIN_VER="1.3.0"
 
 inherit flag-o-matic gnome.org gnome2-utils meson optfeature python-single-r1 xdg
 
@@ -123,7 +124,6 @@ PDEPEND="
 	>=gnome-base/gnome-control-center-3.26[networkmanager(+)?]
 "
 BDEPEND="
-	>=dev-build/meson-1.3.0
 	dev-libs/libxslt
 	>=dev-util/gdbus-codegen-2.80.5-r1
 	dev-util/glib-utils
