@@ -1,0 +1,31 @@
+#!/sbin/openrc-run
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+ftpd_configfile="/etc/pure-ftpd.conf"
+pidfile="/run/pure-uploadscript.pid"
+
+command="/usr/sbin/pure-uploadscript"
+command_args="-r ${UPLOADSCRIPT}"
+command_background="true"
+
+depend() {
+	before pure-ftpd
+	need localmount
+	use netmount
+}
+
+start_pre() {
+	if [ ! -x "${UPLOADSCRIPT}" ] ; then
+		eerror "The file ${UPLOADSCRIPT} is not executable!"
+		eerror "Please create and configure the uploadscript file."
+		return 1
+	fi
+
+	if ! egrep -q "^CallUploadScript[ \t]*yes" "${ftpd_configfile}" ; then
+		eerror "You cannot start this uploadscript,"
+		eerror "unless you enable the option CallUploadScript"
+		eerror "in your main Pure-FTPd configuration file ${ftpd_configfile}"
+		return 1
+	fi
+}
