@@ -1,0 +1,40 @@
+--- a/meson.build
++++ b/meson.build
+@@ -159,11 +159,12 @@ libadwaita = dependency('libadwaita-1',
+     'vapi=false',
+   ]
+ )
+-libglib_testing = dependency('glib-testing-0',
+-  version: '>= 0.2.0',
+-  fallback: ['libglib-testing', 'libglib_testing_dep'],
+-  required: get_option('webapps') or get_option('systemd-sysupdate'),
+-)
++if get_option('tests') and (get_option('webapps') or get_option('systemd-sysupdate'))
++  libglib_testing = dependency('glib-testing-0',
++    version: '>= 0.2.0',
++    fallback: ['libglib-testing', 'libglib_testing_dep'],
++  )
++endif
+ 
+ # This should be available in GLib 2.74
+ if meson.get_compiler('c').has_header_symbol('glib.h', 'G_FORMAT_SIZE_ONLY_VALUE', dependencies: glib)
+--- a/plugins/epiphany/meson.build
++++ b/plugins/epiphany/meson.build
+@@ -33,4 +33,6 @@ i18n.merge_file(
+   install_dir: join_paths(get_option('datadir'), 'metainfo'),
+ )
+ 
+-subdir('tests')
++if get_option('tests')
++  subdir('tests')
++endif
+--- a/plugins/systemd-sysupdate/meson.build
++++ b/plugins/systemd-sysupdate/meson.build
+@@ -40,4 +40,6 @@ gs_plugin_systemd_sysupdate = shared_module(
+   dependencies : plugin_libs,
+ )
+ 
+-subdir('tests')
++if get_option('tests')
++  subdir('tests')
++endif

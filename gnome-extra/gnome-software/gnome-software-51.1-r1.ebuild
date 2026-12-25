@@ -53,6 +53,11 @@ BDEPEND="
 	)
 "
 
+PATCHES=(
+	# https://gitlab.gnome.org/GNOME/gnome-software/-/work_items/3066
+	"${FILESDIR}"/${PN}-51.1-glib-testing-tests-only.patch
+)
+
 src_prepare() {
 	default
 	xdg_environment_reset
