@@ -4,6 +4,8 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
+MESON_MIN_VER="1.5.0"
+
 inherit gnome.org gnome2-utils meson python-any-r1 udev xdg
 
 DESCRIPTION="GNOME compositing window manager based on Clutter"
@@ -30,7 +32,7 @@ REQUIRED_USE="
 	devkit? ( screencast )
 	gtk-doc? ( introspection )
 	^^ ( elogind systemd )
-	test? ( screencast )"
+	test? ( screencast xwayland )"
 RESTRICT="!test? ( test )"
 
 # gnome-settings-daemon is build checked but used at runtime only for org.gnome.settings-daemon.peripherals.keyboard
@@ -120,7 +122,6 @@ DEPEND="${RDEPEND}
 "
 RDEPEND+=" selinux? ( sec-policy/selinux-wm )"
 BDEPEND="
-	>=dev-build/meson-1.5.0
 	dev-util/wayland-scanner
 	dev-util/gdbus-codegen
 	dev-util/glib-utils
@@ -147,7 +148,10 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/mutter-50.3-meta-wayland-touch.patch
+	"${FILESDIR}"/${PN}-50.3-meta-wayland-touch.patch
+	# monitor-backlight sysfs subtests rely on umockdev uevents, which fail
+	# under sandbox
+	"${FILESDIR}"/${PN}-51.2-skip-monitor-backlight-test.patch
 )
 
 python_check_deps() {
