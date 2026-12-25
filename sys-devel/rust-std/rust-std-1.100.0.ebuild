@@ -132,8 +132,10 @@ src_configure() {
 		dist-src = false
 		remap-debuginfo = true
 		jemalloc = false
+		deny-warnings = false
 		[dist]
 		src-tarball = false
+		compression-formats = ["gz"]
 		[target.${rtarget}]
 		ar = "$(tc-getAR ${CTARGET})"
 		cc = "$(tc-getCC ${CTARGET})"
@@ -153,9 +155,11 @@ src_configure() {
 }
 
 src_compile() {
+	# use dist since otherwise build would require to hand-parse the stamp file to pick the
+	# correct files for the target.
 	edo env RUST_BACKTRACE=1 \
-		"${EPYTHON}" ./x.py build -vv --config="${S}"/bootstrap.toml -j$(makeopts_jobs) \
-		library/std --stage 0
+		"${EPYTHON}" ./x.py dist -vv --config="${S}"/bootstrap.toml -j$(makeopts_jobs) \
+		rust-std --stage 0
 }
 
 src_test() {
@@ -163,9 +167,8 @@ src_test() {
 }
 
 src_install() {
-	local rustlib="lib/rust/${PV}/lib/rustlib"
-	dodir "/usr/${rustlib}"
-	pushd "build/${rhost}/stage0-sysroot/lib/rustlib" > /dev/null || die
-	cp -pPRv "${rtarget}" "${ED}/usr/${rustlib}" || die
-	popd > /dev/null || die
+	local libdir="/usr/lib/rust/${PV}/lib"
+	dodir "${libdir}"
+	tar -xvf build/dist/rust-std-*-"${rtarget}".tar.gz --no-same-owner --strip-components=3 \
+		-C "${ED}${libdir}" || die
 }
