@@ -556,7 +556,7 @@ src_install() {
 	X	(re "\\\\\`${EPREFIX}/usr/share\\\\>"))
 	X    (and path
 	X	 ;; move Emacs Info dir before anything else in /usr/share
-	X	 (let* ((p (cons nil (split-string path ":" t))) (q p))
+	X	 (let* ((p (cons nil (split-string path ":"))) (q p))
 	X	   (while (and (cdr q) (not (string-match re (cadr q))))
 	X	     (setq q (cdr q)))
 	X	   (setcdr q (cons dir (delete dir (cdr q))))
