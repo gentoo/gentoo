@@ -20,7 +20,7 @@ RESTRICT="!test? ( test )"
 
 RDEPEND="
 	>=app-i18n/fcitx-5.1.22:5
-	>=app-i18n/libime-1.1.14:5[data?]
+	>=app-i18n/libime-1.1.15:5[data?]
 	>=dev-libs/boost-1.61:=
 	cloudpinyin? (
 		>=dev-cpp/nlohmann_json-3.2
