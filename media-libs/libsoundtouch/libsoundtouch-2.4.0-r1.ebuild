@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -34,7 +34,9 @@ src_prepare() {
 
 	tc-is-clang && use openmp && append-libs omp
 
-	eautoreconf
+	# Czech collation treats “ch” as one element, so Autoconf derives
+	# PACKAGE_TARNAME=soundtou- and installs headers in the wrong directory.
+	LC_COLLATE=C eautoreconf
 }
 
 multilib_src_configure() {
