@@ -147,7 +147,10 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/mutter-50.3-meta-wayland-touch.patch
+	"${FILESDIR}"/${PN}-50.3-meta-wayland-touch.patch
+	# monitor-backlight sysfs subtests rely on umockdev uevents, which fail
+	# under sandbox
+	"${FILESDIR}"/${PN}-51.2-skip-monitor-backlight-test.patch
 )
 
 python_check_deps() {

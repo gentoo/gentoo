@@ -1,0 +1,17 @@
+--- a/src/tests/meson.build
++++ b/src/tests/meson.build
+@@ -465,14 +465,6 @@ test_cases += [
+     'suite': 'unit',
+     'sources': [ 'monitor-util-tests.c', ],
+   },
+-  {
+-    'name': 'monitor-backlight',
+-    'suite': 'backend',
+-    'sources': [ 'monitor-backlight-tests.c', ],
+-    'depends': [
+-      backlight_client,
+-    ],
+-  },
+   {
+     'name': 'monitor-gdctl',
+     'suite': 'backend',
