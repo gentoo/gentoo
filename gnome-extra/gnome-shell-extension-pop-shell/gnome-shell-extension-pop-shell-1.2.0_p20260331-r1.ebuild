@@ -11,8 +11,7 @@ EGIT_COMMIT="7898b65c20735057faf0797f8ed056704ca55f0d"
 
 DESCRIPTION="Keyboard-driven layer for GNOME Shell with tiling support"
 HOMEPAGE="https://github.com/pop-os/shell"
-SRC_URI="https://github.com/pop-os/shell/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz
-	https://patch-diff.githubusercontent.com/raw/pop-os/shell/pull/1830.patch -> ${P}-gnome51.patch"
+SRC_URI="https://github.com/pop-os/shell/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/shell-${EGIT_COMMIT}"
 
 LICENSE="GPL-3"
@@ -26,7 +25,7 @@ RDEPEND="
 "
 BDEPEND="dev-lang/typescript"
 
-PATCHES=( "${DISTDIR}/${P}-gnome51.patch" )
+PATCHES=( "${FILESDIR}/${P}-gnome51.patch" )
 
 src_install() {
 	default
