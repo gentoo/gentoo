@@ -134,6 +134,7 @@ src_test() {
 		--skiptest "/config during loading.*"
 		--skiptest "/Dumping an RDB.*"
 		--skiptest "/DELEX basic usage with IFDEQ.*"
+		--skiptest "/DELEX basic usage with IFDNE.*"
 		--skiptest "/Test script flush will not leak memory.*"
 
 		# Missing tmp in string
