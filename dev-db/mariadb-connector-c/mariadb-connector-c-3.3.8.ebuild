@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -109,7 +109,7 @@ multilib_src_test() {
 	mysqld --no-defaults --datadir="${T}/mysql/data" --socket="${T}/mysql/mysql.sock" --skip-grant-tables --skip-networking &
 
 	local attempts=0
-	while ! mysqladmin ping --socket="${T}/mysql/mysql.sock" --silent ; do
+	while ! mysqladmin --no-defaults ping --socket="${T}/mysql/mysql.sock" --silent ; do
 		# 5 minutes should be more than enough
 		if [[ ${attempts} -gt 300 ]] ; then
 			die "mysqld not found after 300 seconds, aborting"
