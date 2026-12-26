@@ -10,23 +10,20 @@ HOMEPAGE="https://aranym.github.io"
 SRC_URI="https://github.com/${PN}/${PN}/releases/download/${PN^^}_${PV//./_}/${PN}_${PV}.orig.tar.gz"
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~x86"
 IUSE="+clipboard +jit jpeg lilo opengl pmmu +standard usb"
 REQUIRED_USE="|| ( jit pmmu standard ) lilo? ( pmmu )"
-
-# LILO can be used without zlib but the zlib dependency is automagic so
-# we just require it unconditionally.
 
 RDEPEND="
 	dev-libs/gmp:0=
 	media-libs/libsdl2[video]
+	virtual/zlib:=
 	clipboard? (
 		media-libs/libsdl2[X]
 		x11-libs/libX11
 	)
 	jpeg? ( media-libs/libjpeg-turbo:= )
 	kernel_linux? ( virtual/libudev )
-	lilo? ( virtual/zlib:= )
 	opengl? ( virtual/opengl[X] )
 	pmmu? ( dev-libs/mpfr:0= )
 	usb? ( virtual/libusb:1 )
