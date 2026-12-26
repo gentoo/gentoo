@@ -1,0 +1,34 @@
+# Get udev version with udevadm and install rules to /lib instead of /etc
+
+diff -u a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -1015,7 +1015,7 @@
+ 	#
+ 	#	remove HPLIP (proprietary) files and install our version
+ 	#
+-	if [ -d $(UDEVDIR) ]; then \
++	if [ -d $(UDEVDIR) -o -d $(LIBUDEVDIR) ]; then \
+ 	    rm -f $(UDEVDIR)/*hpmud*laserjet_1000*; \
+ 	    rm -f $(UDEVDIR)/*hpmud*laserjet_1005*; \
+ 	    rm -f $(UDEVDIR)/*hpmud*laserjet_1018*; \
+@@ -1038,15 +1038,17 @@
+ 		version=`/lib/systemd/systemd-udevd --version 2>/dev/null`; \
+ 	    elif [ -x /usr/lib/systemd/systemd-udevd ]; then \
+ 		version=`/usr/lib/systemd/systemd-udevd --version 2>/dev/null`; \
++	    elif [ -x /usr/bin/udevadm ]; then \
++		version=`/usr/bin/udevadm --version 2>/dev/null`; \
+ 	    fi; \
+ 	    if [ "$$version" = "" ]; then version=0; fi; \
+ 	    echo "***"; \
+ 	    echo "*** udev version $$version"; \
+ 	    echo "***"; \
+ 	    if [ "$$version" -lt 148 ]; then \
+-		$(INSTALL) -c -m 644 $(RULES).old $(UDEVDIR)/11-$(RULES); \
++		$(INSTALL) -c -m 644 $(RULES).old $(LIBUDEVDIR)/11-$(RULES); \
+ 	    else \
+-		$(INSTALL) -c -m 644 $(RULES) $(UDEVDIR)/11-$(RULES); \
++		$(INSTALL) -c -m 644 $(RULES) $(LIBUDEVDIR)/11-$(RULES); \
+ 	    fi \
+ 	fi
+ 	if [ -d $(DEVDDIR) ]; then \
