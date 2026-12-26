@@ -1,0 +1,26 @@
+https://github.com/ihhub/fheroes2/pull/11211
+
+From 5981575f6b1331624fd8cba32ac0278836e61805 Mon Sep 17 00:00:00 2001
+From: Ihar Hubchyk <ihar.hubchyk@gmail.com>
+Date: Sun, 27 Dec 2026 23:13:45 +1100
+Subject: [PATCH] Fix incorrect message being used for event's interaction
+ while giving monsters
+
+---
+ src/fheroes2/heroes/heroes_action.cpp | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/src/fheroes2/heroes/heroes_action.cpp b/src/fheroes2/heroes/heroes_action.cpp
+index c43736efa02..26c2d6bf64a 100644
+--- a/src/fheroes2/heroes/heroes_action.cpp
++++ b/src/fheroes2/heroes/heroes_action.cpp
+@@ -2923,8 +2923,7 @@ namespace
+         if ( mapEvent->troop.isValid() && !hero.GetArmy().JoinTroop( mapEvent->troop ) ) {
+             assert( troopUI );
+ 
+-            const fheroes2::Text monsterBody( _( "The monsters cannot join your full army. Insulted by this, they run away." ), fheroes2::FontType::normalWhite(),
+-                                              Settings::Get().getCurrentMapInfo().getSupportedLanguage() );
++            const fheroes2::Text monsterBody( _( "The monsters cannot join your full army. Insulted by this, they run away." ), fheroes2::FontType::normalWhite() );
+ 
+             fheroes2::showMessage( emptyText, monsterBody, Dialog::OK, elementUI );
+         }
