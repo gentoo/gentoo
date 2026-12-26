@@ -36,6 +36,17 @@
 
 #--- END OF EXAMPLES ---
 
+# Michał Górny <mgorny@gentoo.org> (2026-12-26)
+# Broken Gentoo patchset.  Please upgrade to _p1.
+=sys-kernel/gentoo-kernel-6.18.70
+=sys-kernel/gentoo-kernel-6.18.71
+=sys-kernel/gentoo-kernel-bin-6.18.70
+=sys-kernel/gentoo-kernel-bin-6.18.71
+=sys-kernel/gentoo-kernel-modprep-6.18.70
+=sys-kernel/gentoo-kernel-modprep-6.18.71
+=virtual/dist-kernel-6.18.70
+=virtual/dist-kernel-6.18.71
+
 # Michał Górny <mgorny@gentoo.org> (2026-12-25)
 # Abandoned and archived in 2022.  No revdeps left.
 # Removal on 2027-01-24.  Bug #989329.
