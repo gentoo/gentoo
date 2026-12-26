@@ -17,7 +17,7 @@ SRC_URI="
 
 S="${WORKDIR}"
 
-LICENSE="Apache-2.0"
+LICENSE="|| ( AGPL-3+ GPL-3+ )"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
 RESTRICT="splitdebug"
@@ -35,7 +35,7 @@ RDEPEND="
 	media-libs/mesa[gbm(+)]
 	net-print/cups
 	sys-apps/dbus
-	virtual/udev
+	virtual/libudev
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
 	x11-libs/gtk+:3
@@ -60,7 +60,8 @@ QA_PREBUILT="opt/Element/chrome-sandbox
 	opt/Element/libffmpeg.so
 	opt/Element/libvk_swiftshader.so
 	opt/Element/libvulkan.so.1
-	opt/Element/resources/app.asar.unpacked/node_modules/matrix-seshat/index.node"
+	opt/Element/resources/app.asar.unpacked/node_modules/@matrix-org/seshat-linux-*/index.node
+	opt/Element/resources/app.asar.unpacked/node_modules/pkcs11js/build/Release/pkcs11.node"
 
 src_prepare() {
 	default
