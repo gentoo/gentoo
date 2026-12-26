@@ -1359,6 +1359,14 @@ toolchain_src_configure() {
 			#   we can change this to yes,extra.
 			confgcc+=( --enable-checking="${GCC_CHECKS_LIST:-$(usex debug yes,extra,rtl release)}" )
 		fi
+
+		# -fchecking=1 vs -fno-checking exposes debug info (at least) differences
+		# depending on flags like -march=native or LTO, bug #983411 (PR126526).
+		#
+		# Use -fchecking=1 instead of -fno-checking for both stage2+stage 3
+		# to workaround this.
+		sed -i -e '/^STAGE2_.*FLAGS/s:-fno-checking:-fchecking=1:' \
+			Makefile.in || die
 	fi
 
 	# Branding
