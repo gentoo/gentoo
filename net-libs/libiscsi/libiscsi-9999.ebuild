@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit autotools
 
@@ -39,10 +39,6 @@ DEPEND="
 	test? ( dev-util/cunit )
 "
 BDEPEND="test? ( >=sys-block/tgt-1.0.58 )"
-
-PATCHES=(
-	"${FILESDIR}"/${PN}-1.19.0_p20230208-fix-rdma-automagic.patch
-)
 
 src_prepare() {
 	default
