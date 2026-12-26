@@ -575,7 +575,7 @@ src_test() {
 	sed \
 		-e "s/@GENTOO_PORTAGE_EPREFIX@/${EPREFIX}/" \
 		-e "s/@DATADIR@/${MY_DATADIR}/" \
-		"${FILESDIR}"/my.cnf-10.2.distro-server > "${T}"/my.cnf || die
+		"${FILESDIR}"/my.cnf.distro-server > "${T}"/my.cnf || die
 
 	# create directories because mysqladmin might run out of order
 	mkdir -p "${T}"/var-tests{,/log} || die
