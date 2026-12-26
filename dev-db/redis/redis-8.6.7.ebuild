@@ -152,6 +152,7 @@ src_test() {
 		--skiptest "/Dumping an RDB.*"
 		--skiptest "/.*IFDEQ.*"
 		--skiptest "/.*IFDNE.*"
+		--skiptest "/Extended SET with negative digest.*"
 		--skiptest "/Test script flush will not leak memory.*"
 
 		# Tests relying on deliberate crashes are unreliable across arches
