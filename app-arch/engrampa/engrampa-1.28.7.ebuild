@@ -5,13 +5,14 @@ EAPI=8
 
 MINOR=$(($(ver_cut 2) % 2))
 if [[ ${MINOR} -eq 0 ]]; then
-	KEYWORDS="amd64 ~arm ~arm64 ~loong ~riscv x86"
+	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~riscv ~x86"
 fi
 
 inherit mate optfeature
 
 DESCRIPTION="Engrampa archive manager for MATE"
 HOMEPAGE="https://mate-desktop.org/ https://github.com/mate-desktop/engrampa"
+SRC_URI="https://github.com/mate-desktop/engrampa/releases/download/v${PV}/${P}.tar.xz"
 
 LICENSE="FDL-1.1+ GPL-2+ LGPL-2+"
 SLOT="0"
