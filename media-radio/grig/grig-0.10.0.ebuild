@@ -31,6 +31,6 @@ src_configure() {
 
 src_install() {
 	default
-	make_desktop_entry ${PN} "GRig" "/usr/share/pixmaps/grig/grig-logo.png" "HamRadio"
+	make_desktop_entry ${PN} -n "GRig" -i "/usr/share/pixmaps/grig/grig-logo.png" -c "HamRadio"
 	rm -rf "${ED}/usr/share/grig" || die "cleanup docs failed"
 }
