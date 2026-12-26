@@ -33,7 +33,7 @@ RDEPEND="
 	zstd? ( app-arch/zstd:= )
 	libguestfs? ( app-emulation/libguestfs:= )
 	ext2? ( sys-fs/e2fsprogs )
-	torrent? ( net-libs/libtorrent-rasterbar:= )
+	torrent? ( <net-libs/libtorrent-rasterbar-2.1:= )
 	python? ( ${PYTHON_DEPS} )
 "
 DEPEND="
@@ -46,6 +46,10 @@ BDEPEND="
 "
 
 REQUIRED_USE="python? ( ${PYTHON_REQUIRED_USE} )"
+
+PATCHES=(
+	"${FILESDIR}/${PN}-1.48.2-Ignore-windmc-for-non-Windows-builds.patch"
+)
 
 src_prepare() {
 	default

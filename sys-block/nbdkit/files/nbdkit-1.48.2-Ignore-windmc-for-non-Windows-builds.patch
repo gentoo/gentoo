@@ -1,0 +1,33 @@
+From c0574d3eaf8a31385fcf0d927514a857e2c46140 Mon Sep 17 00:00:00 2001
+From: Christopher Byrne <salah.coronya@gmail.com>
+Date: Fri, 25 Dec 2026 23:54:31 -0600
+Subject: [PATCH] configure.ac: Ignore windmc for non-Windows builds
+
+If windmc is present but the host isn't Windows, the build
+process will try to rebuild the message for a non-PE file
+which will fail with "Can't detect architecture".
+
+Signed-off-by: Christopher Byrne <salah.coronya@gmail.com>
+---
+ configure.ac | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/configure.ac b/configure.ac
+index 20f2c61a..67f2eab3 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -727,7 +727,10 @@ AC_DEFINE_UNQUOTED([DIR_SEPARATOR_STR],["$DIR_SEPARATOR_STR"],
+ AM_CONDITIONAL([IS_WINDOWS],[test "x$is_windows" = "xyes"])
+ 
+ dnl Look for the mc/windmc utility (optional).
+-AC_CHECK_TOOLS([MC],[windmc mc.exe],[no])
++MC=no
++AS_IF([test "x$is_windows" = "xyes"], [
++    AC_CHECK_TOOLS([MC], [windmc mc.exe], [no])
++])
+ AM_CONDITIONAL([HAVE_MC],[test "x$MC" != "xno"])
+ 
+ dnl On Windows look for dlltool.
+-- 
+2.56.1
+
