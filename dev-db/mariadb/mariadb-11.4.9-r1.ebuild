@@ -617,6 +617,22 @@ src_test() {
 		# This issue will be fixed in next release
 		# see also https://github.com/MariaDB/server/pull/4429
 		"main.func_regexp_pcre;MDEV-38046;Fails with PCRE2 10.47"
+
+		# uses /etc/mysql (which may have a my.cnf referencing
+		# non-existent mysql.d instead of mariadb.d) despite --defaults-file
+		"main.long_unique;0;Uses system config"
+		"main.multi_update;0;Uses system config"
+		"main.myisam-system;0;Uses system config"
+		"main.myisam;0;Uses system config"
+		"main.myisampack;0;Uses system config"
+		"main.mysql_tzinfo_to_sql_symlink;0;Uses system config"
+		"main.mysqld--defaults-file;0;Uses system config"
+		"main.mysqldump;0;Uses system config"
+		"maria.maria-autozerofill;0;Uses system config"
+		"maria.maria-page-checksum;0;Uses system config"
+		"maria.maria;0;Uses system config"
+		"unit.ma_test_loghandler_readonly;0;Uses system config"
+		"vcol.vcol_keys_myisam;0;Uses system config"
 	)
 
 	use latin1 || disabled_tests+=(
@@ -644,11 +660,13 @@ src_test() {
 
 	# Enable force restart to ensure success when tests don't cleanup sufficiently.
 	# Anything touching gtid_executed is negatively affected if you have unlucky ordering
+	# mariabackup doesn't use --defaults-file and uses the system config.
 	nonfatal edo perl mysql-test-run.pl \
 		--force --force-restart \
 		--vardir="${VARDIR}" --tmpdir="${T}/tmp-tests" \
 		--defaults-file="${T}/my.cnf" \
 		--skip-test=tokudb --skip-test-list="${T}/disabled.def" \
+		--skip-test=".*mariabackup.*" \
 		--max-test-fail=0 --max-save-core=1 --max-save-datadir=1 \
 		--retry=3 --retry-failure=2
 	retstatus_tests=$?
