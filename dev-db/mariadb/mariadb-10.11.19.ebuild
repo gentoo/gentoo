@@ -637,7 +637,7 @@ src_test() {
 		--vardir="${VARDIR}" --tmpdir="${T}/tmp-tests" \
 		--defaults-file="${T}/my.cnf" \
 		--skip-test=tokudb --skip-test-list="${T}/disabled.def" \
-		--max-test-fail=0 \
+		--max-test-fail=0 --max-save-core=1 --max-save-datadir=1 \
 		--retry=3 --retry-failure=2
 	retstatus_tests=$?
 	if [[ ${retstatus_tests} -ne 0 ]]; then
