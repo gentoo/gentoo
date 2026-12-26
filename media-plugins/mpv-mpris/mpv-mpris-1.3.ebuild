@@ -35,7 +35,7 @@ BDEPEND="
 		net-misc/socat
 		sys-apps/dbus
 		x11-apps/xauth
-		x11-base/xorg-server[xvfb]
+		x11-misc/xvfb-run
 		x11-themes/sound-theme-freedesktop
 	)
 "
