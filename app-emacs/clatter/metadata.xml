@@ -3,8 +3,8 @@
 
 <pkgmetadata>
   <maintainer type="person">
-	<email>laumann@gentoo.org</email>
-	<name>Thomas Bracht Laumann Jespersen</name>
+    <email>laumann@gentoo.org</email>
+    <name>Thomas Bracht Laumann Jespersen</name>
   </maintainer>
   <maintainer type="project">
     <email>gnu-emacs@gentoo.org</email>
