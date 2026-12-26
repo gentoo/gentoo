@@ -1,0 +1,39 @@
+From 0941abcaf6e44fa7418608fce6cdfa0cdc529528 Mon Sep 17 00:00:00 2001
+From: Jeffrey Knockel <24300095+jknockel@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 16:15:07 -0500
+Subject: [PATCH] x11: Restore monitor size check (#932)
+
+This commit restores checking the monitor size before unredirecting
+windows.
+
+This fixes a regression in 120ade84, which removed the old monitor size
+check.
+
+Applications such as SDL2 games can request to bypass the compositor.
+After leaving fullscreen, these windows may remain erroneously eligible
+to bypass the compositor, causing their contents to be clipped to their
+previous location when moved.
+
+A quick reproducer on Mint 27 is: open supertux2, press alt+enter to
+switch to full screen, then press alt+enter to switch to windowed, then
+move the supertux2 window around.
+
+This commit restores checking the monitor size before bypassing the
+compositor.
+---
+ src/x11/window-x11.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/x11/window-x11.c b/src/x11/window-x11.c
+index 3680121a1..461a38732 100644
+--- a/src/x11/window-x11.c
++++ b/src/x11/window-x11.c
+@@ -4324,7 +4324,7 @@ meta_window_x11_can_unredirect (MetaWindowX11 *window_x11)
+   if (window->shape_region != NULL)
+     return FALSE;
+ 
+-  if (!window->monitor)
++  if (!meta_window_is_monitor_sized (window))
+     return FALSE;
+ 
+   if (has_requested_bypass_compositor (window_x11))

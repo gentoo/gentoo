@@ -1,0 +1,2 @@
+[org.cinnamon.desktop.default-applications.terminal]
+exec='gnome-terminal'
