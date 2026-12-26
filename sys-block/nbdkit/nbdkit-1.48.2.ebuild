@@ -33,7 +33,7 @@ RDEPEND="
 	zstd? ( app-arch/zstd:= )
 	libguestfs? ( app-emulation/libguestfs:= )
 	ext2? ( sys-fs/e2fsprogs )
-	torrent? ( net-libs/libtorrent-rasterbar:= )
+	torrent? ( <net-libs/libtorrent-rasterbar-2.1:= )
 	python? ( ${PYTHON_DEPS} )
 "
 DEPEND="
@@ -62,6 +62,7 @@ src_prepare() {
 
 src_configure() {
 	local myeconfargs=(
+		MC=no
 		--with-extra=Gentoo
 
 		--with-iconv
