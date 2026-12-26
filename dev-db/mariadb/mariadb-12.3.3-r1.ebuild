@@ -574,6 +574,13 @@ src_test() {
 		einfo "MTR_PARALLEL is set to '${MTR_PARALLEL}'"
 	fi
 
+	# Include config for tests, this is for scenarios where mariadb wasn't installed previously or if the
+	# configuration was from an older version.
+	sed \
+		-e "s/@GENTOO_PORTAGE_EPREFIX@/${EPREFIX}/" \
+		-e "s/@DATADIR@/${MY_DATADIR}/" \
+		"${FILESDIR}"/my.cnf-10.2.distro-server > "${T}"/my.cnf || die
+
 	# create directories because mysqladmin might run out of order
 	mkdir -p "${T}"/var-tests{,/log} || die
 
@@ -629,6 +636,7 @@ src_test() {
 	nonfatal edo perl mysql-test-run.pl \
 		--force --force-restart \
 		--vardir="${VARDIR}" --tmpdir="${T}/tmp-tests" \
+		--defaults-file="${T}/my.cnf" \
 		--skip-test=tokudb --skip-test-list="${T}/disabled.def" \
 		--max-test-fail=0 \
 		--retry=3 --retry-failure=2
