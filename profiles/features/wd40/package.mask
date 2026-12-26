@@ -444,6 +444,7 @@ dev-python/flask-htmlmin
 dev-python/hatch-jupyter-builder
 dev-python/inflect
 dev-python/inline-snapshot
+dev-python/ipympl
 dev-python/ipyparallel
 dev-python/ipywidgets
 dev-python/jaraco-itertools
