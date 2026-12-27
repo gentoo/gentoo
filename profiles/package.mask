@@ -37,6 +37,11 @@
 #--- END OF EXAMPLES ---
 
 # Pacho Ramos <pacho@gentoo.org> (2026-12-27)
+# Upstream dead for ages, unmaintained, still using the old gtk2 suite
+# Removal on 2027-01-26.  Bug #983386.
+app-arch/gtk-splitter
+
+# Pacho Ramos <pacho@gentoo.org> (2026-12-27)
 # Obsolete and replaced by net-print/cnrdrvcups-lb.
 # Removal on 2027-01-26.  Bug #947520.
 net-print/cndrvcups-common-lb
