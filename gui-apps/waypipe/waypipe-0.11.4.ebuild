@@ -3,6 +3,7 @@
 
 EAPI=8
 
+COMMIT="9a8cb2d334708d72c698b8e223cad92acd7e0695"
 PYTHON_COMPAT=( python3_{13..15} )
 RUST_MIN_VER="1.77.0"
 
@@ -12,10 +13,10 @@ DESCRIPTION="Transparent network proxy for Wayland compositors"
 HOMEPAGE="https://gitlab.freedesktop.org/mstoeckl/waypipe"
 
 SRC_URI="
-	https://gitlab.freedesktop.org/mstoeckl/waypipe/-/archive/v${PV}/${P}.tar.bz2
+	https://gitlab.freedesktop.org/mstoeckl/waypipe/-/archive/v${PV}/${P}-${COMMIT}.tar.bz2
 	https://github.com/gentoo-crate-dist/${PN}/releases/download/v${PV}/${P}-crates.tar.xz
 "
-S="${WORKDIR}/${PN}-v${PV}"
+S="${WORKDIR}/${PN}-v${PV}-${COMMIT}"
 
 LICENSE="GPL-3+"
 # Dependent crate licenses
