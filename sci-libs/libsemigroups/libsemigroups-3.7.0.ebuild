@@ -9,7 +9,7 @@ SRC_URI="https://github.com/${PN}/${PN}/releases/download/v${PV}/${P}.tar.gz"
 
 # Source headers have "or any later version"
 LICENSE="GPL-3+"
-SLOT="0/3"
+SLOT="0/3"  # soname major
 KEYWORDS="~amd64 ~riscv ~x86"
 IUSE="cpu_flags_x86_popcnt eigen test"
 
@@ -41,7 +41,7 @@ src_prepare() {
 	# Ensure that these are unbundled.
 	cd third_party || die
 	rm -r Catch2-3.14.0 HPCombi-1.1.2 backward-cpp \
-		eigen-5.0.1 fmt-11.1.4 magic_enum-0.9.7 \
+		eigen-5.0.1 fmt-12.1.0 magic_enum-0.9.7 \
 		|| die
 }
 
