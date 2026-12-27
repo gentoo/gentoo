@@ -55,6 +55,7 @@ BDEPEND="
 	app-text/docbook-xml-dtd:4.5
 	app-text/yelp-tools
 	dev-build/gtk-doc-am
+	dev-util/glib-utils
 	>=dev-util/intltool-0.35.0
 	dev-util/itstool
 	virtual/pkgconfig
