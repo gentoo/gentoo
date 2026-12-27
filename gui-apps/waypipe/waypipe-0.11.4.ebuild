@@ -21,7 +21,7 @@ LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+=" ISC MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="debug ffmpeg +lz4 +man +opengl +vulkan +zstd"
 
 # The video feature requires Vulkan, even with software encoding/decoding.
