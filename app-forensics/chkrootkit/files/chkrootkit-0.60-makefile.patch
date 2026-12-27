@@ -1,0 +1,71 @@
+--- a/Makefile
++++ b/Makefile
+@@ -5,7 +5,8 @@
+ 
+ CC       ?= cc
+ CFLAGS	 += -DHAVE_LASTLOG_H
+-STATIC   = -static
++STATIC   ?= -static
++STRIP    ?= strip
+ 
+ ###
+ ### Solaris 2.x
+@@ -40,42 +41,40 @@
+ sense: chklastlog chkwtmp ifpromisc chkproc chkdirs check_wtmpx strings-static chkutmp
+ 
+ chklastlog:   chklastlog.c
+-	${CC} ${CFLAGS} -o $@ chklastlog.c
+-	@strip $@
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chklastlog.c
++	@$(STRIP) $@
+ 
+ chkwtmp:   chkwtmp.c
+-	${CC} ${CFLAGS} -o $@ chkwtmp.c
+-	@strip $@
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkwtmp.c
++	@$(STRIP) $@
+ 
+ ifpromisc:   ifpromisc.c
+ 	@if [ -f "/usr/include/linux/if.h" ]; then \
+            ${CC} ${CFLAGS} ${LDFLAGS} -D_FILE_OFFSET_BITS=64 -o $@ ifpromisc.c; \
+-           strip $@; \
++           $(STRIP) $@; \
+         else \
+            ${CC} -o ${CFLAGS} ${LDFLAGS} -o $@ ifpromisc.c; \
+-           strip $@; \
++           $(STRIP) $@; \
+         fi
+ 
+ chkproc:   chkproc.c
+-	${CC} ${LDFLAGS} -o $@ chkproc.c
+-	@strip $@
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkproc.c
++	@$(STRIP) $@
+ 
+ chkdirs:   chkdirs.c
+-	${CC} ${LDFLAGS} -o $@ chkdirs.c
+-	@strip $@
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkdirs.c
++	@$(STRIP) $@
+ 
+ check_wtmpx:   check_wtmpx.c
+-	${CC} ${LDFLAGS} -o $@ check_wtmpx.c
+-	@strip $@
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ check_wtmpx.c
++	@$(STRIP) $@
+ 
+ chkutmp:   chkutmp.c
+-	${CC} ${LDFLAGS} -o $@ chkutmp.c
+-	@strip $@
+-
++	${CC} ${CFLAGS} ${LDFLAGS} -o $@ chkutmp.c
++	@$(STRIP) $@
+ 
+ strings-static:   strings.c
+-	${CC} ${STATIC} ${LDFLAGS} -o $@ strings.c
+-	@strip $@
+-
++	${CC} ${CFLAGS} ${STATIC} ${LDFLAGS} -o $@ strings.c
++	@$(STRIP) $@
+ clean:
+ 	rm -f ${OBJS} core chklastlog chkwtmp ifpromisc chkproc chkdirs check_wtmpx strings-static chkutmp

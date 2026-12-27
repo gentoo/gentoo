@@ -1,0 +1,15 @@
+--- a/chklastlog.c
++++ b/chklastlog.c
+@@ -66,10 +66,10 @@
+ #define LASTLOG_FILENAME "/var/log/lastlog"
+ #endif
+ #ifndef WTMP_FILENAME
+-#define WTMP_FILENAME "/var/adm/wtmp"
++#define WTMP_FILENAME "/var/log/wtmp"
+ #endif
+ #ifndef LASTLOG_FILENAME
+-#define LASTLOG_FILENAME "/var/adm/lastlog"
++#define LASTLOG_FILENAME "/var/log/lastlog"
+ #endif
+ 
+ #define TRUE 1L

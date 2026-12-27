@@ -1,0 +1,48 @@
+diff '--color=auto' -Naur a/chkutmp.c b/chkutmp.c
+--- a/chkutmp.c	2025-11-21 19:53:48.000000000 +0100
++++ b/chkutmp.c	2026-02-21 21:50:23.601787191 +0100
+@@ -44,7 +44,7 @@
+ #endif
+ #include <ctype.h>
+ 
+-#define MAXREAD 1024
++#define MAXREAD 4096
+ #define MAXBUF 4096
+ #define MAXLENGTH 256
+ #define UT_PIDSIZE 12
+@@ -59,13 +59,13 @@
+ #endif
+ 
+ struct ps_line {
+-    char ps_tty[UT_LINESIZE];
+-    char ps_user[UT_NAMESIZE];
+-    char ps_args[MAXLENGTH];
++    char ps_tty[UT_LINESIZE+1];
++    char ps_user[UT_NAMESIZE+1];
++    char ps_args[MAXLENGTH+1];
+     int ps_pid;
+ };
+ struct utmp_line {
+-    char ut_tty[UT_LINESIZE];
++    char ut_tty[UT_LINESIZE+1];
+     int ut_pid;
+     int ut_type;
+ };
+@@ -79,7 +79,7 @@
+ int fetchps(struct ps_line *psl_p)
+ {
+     FILE *ps_fp;
+-    char line[MAXREAD + 1], pid[UT_PIDSIZE];
++    char line[MAXREAD + 1], pid[UT_PIDSIZE+1];
+     char *s, *d;
+     struct ps_line *curp = &psl_p[0];
+     struct ps_line *endp = &psl_p[MAXBUF-1];
+@@ -99,7 +99,7 @@
+ 		while (isspace(*s))	/* skip spaces */
+ 		    s++;
+ 		d = pid;
+-		for (x = 0; (!isspace(*s)) && (*d++ = *s++) && x <= UT_LINESIZE; x++)	/* grab pid */
++		for (x = 0; (!isspace(*s)) && (*d++ = *s++) && x <= UT_PIDSIZE; x++)	/* grab pid */
+ 		    ;
+ 		*d = '\0';
+ 		curp->ps_pid = atoi(pid);
