@@ -60,6 +60,12 @@ src_configure() {
 	econf "${myconf[@]}"
 }
 
+src_test() {
+	# '.' expected as decimal separator
+	local -x LC_ALL=C.UTF-8
+	default
+}
+
 src_install() {
 	default
 	dodoc MAINTAINERS
