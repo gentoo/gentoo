@@ -51,7 +51,6 @@ games-arcade/thinktanks-demo
 games-emulation/gens
 games-emulation/vgba
 games-emulation/zinc
-<games-emulation/zsnes-2.3.0
 games-fps/etqw-bin
 games-fps/etqw-data
 games-fps/etqw-demo
