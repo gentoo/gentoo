@@ -286,6 +286,7 @@ gnome-extra/gnome-shell-extensions
 gui-apps/tuigreet
 gnome-base/gnome-extra-apps
 gui-apps/gtkgreet
+>=gui-apps/waypipe-0.11
 gnome-extra/pch-session
 gnome-extra/gnome-weather
 gnome-extra/gnome-shell-frippery
