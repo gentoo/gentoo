@@ -22,7 +22,7 @@ REQUIRED_USE="
 
 COMMON_DEPEND="
 	>=sys-auth/polkit-0.114[daemon(+)]
-	>=sys-libs/libblockdev-3.4.0:=[cryptsetup,lvm?,nvme,smart?]
+	>=sys-libs/libblockdev-3.6.0:=[cryptsetup,lvm?,nvme,smart?]
 	virtual/udev
 	acl? ( virtual/acl )
 	daemon? (
