@@ -559,17 +559,19 @@ src_install() {
 	X
 	(when (string-equal emacs-version "${FULL_VERSION}")
 	Y  (setq find-function-C-source-directory
-	Y	"${EPREFIX}${cdir}")
+	Y        "${EPREFIX}${cdir}")
 	X  (let ((path (getenv "INFOPATH"))
-	X	(dir "${EPREFIX}/usr/share/info/${EMACS_SUFFIX}")
-	X	(re "\\\\\`${EPREFIX}/usr/share\\\\>"))
+	X        (dir "${EPREFIX}/usr/share/info/${EMACS_SUFFIX}")
+	X        (re "\\\\\`${EPREFIX}/usr/share\\\\>"))
 	X    (and path
-	X	 ;; move Emacs Info dir before anything else in /usr/share
-	X	 (let* ((p (cons nil (split-string path ":"))) (q p))
-	X	   (while (and (cdr q) (not (string-match re (cadr q))))
-	X	     (setq q (cdr q)))
-	X	   (setcdr q (cons dir (delete dir (cdr q))))
-	X	   (setenv "INFOPATH" (mapconcat #'identity (cdr p) ":"))))))
+	X         ;; move Emacs Info dir before anything else in /usr/share
+	X         (let* ((p (cons nil (split-string path ":"))) (q p))
+	X           (while (and (cdr q)
+	X                       (not (string-match re (cadr q)))
+	X                       (not (equal (cdr q) '(""))))
+	X             (setq q (cdr q)))
+	X           (setcdr q (cons dir (delete dir (cdr q))))
+	X           (setenv "INFOPATH" (mapconcat #'identity (cdr p) ":"))))))
 	EOF
 	elisp-site-file-install "${T}/${SITEFILE}" || die
 
