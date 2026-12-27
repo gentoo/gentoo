@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>bacs@librecast.net</email>
+		<name>Brett A C Sheffield</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<longdescription>
+		LCRQ provides a C API for forward error correction (FEC) and network coding,
+		supporting RaptorQ, Random Linear Network Coding (RLNC), and Batched Sparse
+		Codes (BATS).
+	</longdescription>
+	<upstream>
+		<remote-id type="codeberg">librecast/lcrq</remote-id>
+		<remote-id type="sourcehut">~librecast/lcrq</remote-id>
+	</upstream>
+</pkgmetadata>
