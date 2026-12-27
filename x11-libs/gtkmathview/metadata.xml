@@ -10,6 +10,7 @@
     <flag name="t1lib">Enable <pkg>media-libs/t1lib</pkg> support</flag>
   </use>
   <upstream>
+    <remote-id type="github">AbiWord/gtkmathview</remote-id>
     <remote-id type="gnome-gitlab">Archive/gtkmathview</remote-id>
   </upstream>
 </pkgmetadata>
