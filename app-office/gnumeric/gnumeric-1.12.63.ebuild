@@ -66,6 +66,12 @@ src_prepare() {
 	# Manage gi overrides ourselves
 	sed '/SUBDIRS/ s/introspection//' -i Makefile.{am,in} || die
 
+	# Respect LINGUAS filtering from yelp.m4 when creating index.docbook symlinks
+	# https://gitlab.gnome.org/GNOME/gnumeric/-/work_items/911
+	sed -i \
+		-e 's/for d in C \$(HELP_LINGUAS);/for d in C $(_HELP_LINGUAS);/' \
+		doc/Makefile.{am,in} || die
+
 	elibtoolize
 
 	# Remove useless GPLv2 only file, bug #937619
