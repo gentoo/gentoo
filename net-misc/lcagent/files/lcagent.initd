@@ -1,0 +1,59 @@
+#!/sbin/openrc-run
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright 1999-2026 Gentoo Authors
+# Copyright 2026 Brett Sheffield <bacs@librecast.net>
+# Distributed under the terms of the GNU General Public License v2
+
+name="lcagent"
+description="Librecast Agent"
+command=/usr/bin/lcagent
+lcagent_config="/etc/lcagentrc"
+lcagent_args="-c ${lcagent_config}"
+command_args="${lcagent_args}"
+command_background=true
+command_user="lcagent:lcagent"
+extra_started_commands="reload"
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+	use logger net
+}
+
+checkconfig() {
+	checkpath --owner ${command_user} --mode 0660 --file ${lcagent_config}
+
+	if [ ! -e "${lcagent_config}" ] ; then
+		eerror "You need an ${lcagent_config} file to run lcagent as a service"
+		eerror "There is a sample file in /usr/share/doc/lcagent-*/lcagentrc"
+		eerror "See lcagentrc(5)."
+		return 1
+	fi
+	su -c "${command} ${command_args} checkrc" - lcagent || return $?
+}
+
+start_pre() {
+	# If this isn't a restart, make sure that the user's config isn't
+	# busted before we try to start the daemon (this will produce
+	# better error messages than if we just try to start it blindly).
+	#
+	# If, on the other hand, this *is* a restart, then the stop_pre
+	# action will have ensured that the config is usable and we don't
+	# need to do that again.
+	if [ "${RC_CMD}" != "restart" ] ; then
+		checkconfig || return $?
+	fi
+}
+
+stop_pre() {
+	# If this is a restart, check to make sure the user's config
+	# isn't busted before we stop the running daemon.
+	if [ "${RC_CMD}" = "restart" ] ; then
+		checkconfig || return $?
+	fi
+}
+
+reload() {
+	ebegin "Reloading ${RC_SVCNAME}"
+	start-stop-daemon --signal HUP --pidfile "${pidfile}"
+	eend $?
+}

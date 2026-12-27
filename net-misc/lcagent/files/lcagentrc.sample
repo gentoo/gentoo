@@ -1,0 +1,45 @@
+# This is an example rcfile for lcagent(1)
+# See lcagentrc(5) for documentation of the rcfile format and options.
+
+# Comments begin with a hash and run until the end of the line.
+# Whitespace, including blank lines are ignored.
+# Indenting channel settings is optional, but is recommended for readability.
+# Leaving a blank line between channels is also advised.
+
+# enable debug logging and set logfile
+debug
+logfile /var/log/lcagent.log
+seed somepassword
+
+# set any global options
+# these can be overridden by individual channel options
+# these are the defaults:
+join
+enable
+
+channel "my very first channel"
+	# we usually indent the settings for each channel
+	noenable             # this channel will not be executed
+	command "/this/command/not/executed"
+
+# this channel will not be joined, but can still be executed
+# with ‘lcagent exec‘
+channel ’single quotes are valid string delimiters too’
+	nojoin               # this channel will not be joined
+	command "cat > /tmp/somefile"
+	command "bzip2 /tmp/somefile"
+	reload               # reload lcagent config on success
+
+channel unquoted-string-channel
+	try "/bin/false"     # this can fail, and we still continue
+	command "/bin/true"  # this command must succeed, or we stop
+	command "/usr/local/bin/someplugin"
+	restart              # restart lcagent config on success
+
+# this channel will apply a git patch sent to it which was created
+# with git-format-patch(1).
+# If the patch applies without error, ‘gmake test‘ is run
+channel "lcagent patchtest"
+	directory /home/lcagent/src/lcagent
+	command "git am --committer-date-is-author-date"
+	command "gmake test"

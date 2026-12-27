@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>bacs@librecast.net</email>
+		<name>Brett A C Sheffield</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<longdescription>
+		lcagent sends and receives data over multicast and can pipe data between programs on one computer and as many receivers as the multicast network can support simultaneously.
+
+		lcagent can be used for running CI builds on multiple build servers simultaneously, triggered by multicasting the patch to all servers. Can also be useful for monitoring and configuration management etc
+	</longdescription>
+	<upstream>
+		<maintainer status="active">
+			<email>bugs@librecast.net</email>
+			<name>Librecast Project</name>
+		</maintainer>
+		<remote-id type="codeberg">librecast/lcagent</remote-id>
+		<remote-id type="sourcehut">~librecast/lcagent</remote-id>
+	</upstream>
+</pkgmetadata>
