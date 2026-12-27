@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>bacs@librecast.net</email>
+		<name>Brett A C Sheffield</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<longdescription>
+		C multicast library which aims to make working with multicast easier.
+		Extends IPv6 multicast to provide a multicast communication layer with support for encodings, encryption, file syncing, router topologies and overlay multicast.
+	</longdescription>
+	<upstream>
+		<maintainer status="active">
+			<email>bugs@librecast.net</email>
+			<name>Librecast Project</name>
+		</maintainer>
+		<remote-id type="codeberg">librecast/librecast</remote-id>
+		<remote-id type="sourcehut">~librecast/librecast</remote-id>
+	</upstream>
+	<use>
+		<flag name="lcrq">Enable network coding with <pkg>dev-libs/lcrq</pkg></flag>
+		<flag name="sodium">Enable encryption with <pkg>dev-libs/libsodium</pkg></flag>
+	</use>
+</pkgmetadata>
