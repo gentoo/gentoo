@@ -1,0 +1,10 @@
+--- a/src/frontend/libxml2/libxml2_Model.cc
++++ b/src/frontend/libxml2/libxml2_Model.cc
+@@ -22,6 +22,7 @@
+ #include "AbstractLogger.hh"
+ #include "libxml2_Model.hh"
+ 
++#include <libxml/parser.h>
+ #include <iostream>
+ 
+ xmlDoc*

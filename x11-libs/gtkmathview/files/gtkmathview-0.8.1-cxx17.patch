@@ -1,0 +1,141 @@
+Fix C++17 / libc++ compatibility by removing deprecated <functional> adapters
+
+std::unary_function, std::binary_function, std::bind2nd, and std::not1 were
+deprecated in C++11 and removed in C++17, breaking builds with Clang + libc++
+(and GCC with -std=c++17 -D_GLIBCXX_USE_DEPRECATED=0).
+
+- Drop std::unary_function / std::binary_function base classes (only needed
+  by the removed C++98 adapters).
+- Replace std::bind2nd() calls with equivalent C++11 lambdas.
+- Replace std::find_if(..., std::not1(...)) == end() with std::all_of().
+
+Bug: https://bugs.gentoo.org/919469
+--- a/src/common/StringHash.hh
++++ b/src/common/StringHash.hh
+@@ -23,12 +23,12 @@
+ 
+ #include "String.hh"
+ 
+-struct GMV_MathView_EXPORT StringHash : public std::unary_function<String, size_t>
++struct GMV_MathView_EXPORT StringHash
+ {
+   size_t operator()(const String&) const;
+ };
+ 
+-struct GMV_MathView_EXPORT StringEq : public std::binary_function<String, String, bool>
++struct GMV_MathView_EXPORT StringEq
+ {
+   bool operator()(const String& s1, const String& s2) const
+   { return s1 == s2; }
+--- a/src/engine/common/Adapters.hh
++++ b/src/engine/common/Adapters.hh
+@@ -25,47 +25,41 @@
+ 
+ template <typename T, typename TPtr = SmartPtr<T> >
+ struct ConstructAdapter
+-  : public std::unary_function<TPtr,void>
+ {
+   void operator()(const TPtr& elem) const
+   { elem->construct(); }
+ };
+ 
+ template <typename C, typename T, typename TPtr = SmartPtr<T> >
+ struct RefineAdapter
+-  : public std::binary_function<TPtr,C*,void>
+ {
+   void operator()(const TPtr& elem, C* context) const
+   { elem->refine(*context); }
+ };
+ 
+ template <typename C, typename T, typename R, typename TPtr = SmartPtr<T> >
+ struct FormatAdapter
+-  : public std::binary_function<TPtr,C*,R>
+ {
+   R operator()(const TPtr& elem, C* context) const
+   { return elem->format(*context); }
+ };
+ 
+ template <typename T, typename TPtr = SmartPtr<T> >
+ struct SetFlagDownAdapter
+-  : public std::binary_function<TPtr, typename T::Flags,void>
+ {
+   void operator()(const TPtr& elem, typename T::Flags f) const
+   { elem->setFlagDown(f); }
+ };
+ 
+ template <typename T, typename TPtr = SmartPtr<T> >
+ struct ResetFlagDownAdapter
+-  : public std::binary_function<TPtr, typename T::Flags,void>
+ {
+   void operator()(const TPtr& elem, typename T::Flags f) const
+   { elem->resetFlagDown(f); }
+ };
+ 
+ template <typename T, typename TPtr = SmartPtr<T> >
+ struct NotNullPredicate
+-  : public std::unary_function<TPtr,bool>
+ {
+   bool operator()(const TPtr& elem) const
+   { return elem; }
+--- a/src/engine/mathml/MathMLAdapters.hh
++++ b/src/engine/mathml/MathMLAdapters.hh
+@@ -23,7 +23,6 @@
+ #include "MathMLElement.hh"
+ 
+ struct IsSpaceLikePredicate
+-  : public std::unary_function<SmartPtr<MathMLElement>,bool>
+ {
+   bool operator()(const SmartPtr<MathMLElement>& elem) const
+   { return elem->IsSpaceLike(); }
+--- a/src/engine/common/AttributeSet.cc
++++ b/src/engine/common/AttributeSet.cc
+@@ -27,7 +27,6 @@
+ #include "AttributeSignature.hh"
+ 
+ struct IsPredicate
+-  : public std::binary_function<SmartPtr<Attribute>,AttributeId,bool>
+ {
+   bool operator()(const SmartPtr<Attribute>& attr, const AttributeId& id) const
+   {
+--- a/src/engine/common/LinearContainerTemplate.hh
++++ b/src/engine/common/LinearContainerTemplate.hh
+@@ -102,10 +102,10 @@
+   { return content.rend(); }
+ 
+   void setFlagDown(Element::Flags f)
+-  { for_each(std::bind2nd(SetFlagDownAdapter<T,TPtr>(), f)); }
++  { for_each([f](const TPtr& elem) { SetFlagDownAdapter<T,TPtr>()(elem, f); }); }
+ 
+   void resetFlagDown(Element::Flags f)
+-  { for_each(std::bind2nd(ResetFlagDownAdapter<T,TPtr>(), f)); }
++  { for_each([f](const TPtr& elem) { ResetFlagDownAdapter<T,TPtr>()(elem, f); }); }
+ 
+ private:
+   std::vector<TPtr> content;
+--- a/src/engine/mathml/MathMLTableElement.cc
++++ b/src/engine/mathml/MathMLTableElement.cc
+@@ -123,10 +123,10 @@
+ 
+       for_each_if(cell.begin(), cell.end(),
+ 		  NotNullPredicate<MathMLTableCellElement>(),
+-		  std::bind2nd(FormatAdapter<FormattingContext,MathMLTableCellElement,AreaRef>(), &ctxt));
++		  [&ctxt](const SmartPtr<MathMLTableCellElement>& elem) { return elem->format(ctxt); });
+       for_each_if(label.begin(), label.end(),
+ 		  NotNullPredicate<MathMLTableCellElement>(),
+-		  std::bind2nd(FormatAdapter<FormattingContext,MathMLTableCellElement,AreaRef>(), &ctxt));
++		  [&ctxt](const SmartPtr<MathMLTableCellElement>& elem) { return elem->format(ctxt); });
+       //std::cerr << "formatting table 2 bis" << std::endl;
+ 
+       std::vector<BoxedLayoutArea::XYArea> content;
+--- a/src/engine/mathml/MathMLRowElement.cc
++++ b/src/engine/mathml/MathMLRowElement.cc
+@@ -121,8 +121,7 @@
+ bool
+ MathMLRowElement::IsSpaceLike() const
+ {
+-  return std::find_if(content.begin(), content.end(),
+-		      std::not1(IsSpaceLikePredicate())) == content.end();
++  return std::all_of(content.begin(), content.end(), IsSpaceLikePredicate());
+ }
+ 
+ TokenId

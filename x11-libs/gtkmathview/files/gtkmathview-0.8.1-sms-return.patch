@@ -1,0 +1,12 @@
+diff --git a/mathmlsvg/SMS.cc b/mathmlsvg/SMS.cc
+index be7add8..f4b0ddc 100644
+--- a/mathmlsvg/SMS.cc
++++ b/mathmlsvg/SMS.cc
+@@ -704,6 +704,7 @@ SMS::fun_depart(const HandlerArgs& args) const
+   if (asLocation(args[0], loc1) && asLocation(args[1], loc2))
+   // delete "return 0" and insert here the code
+     return 0;
++  return 0;
+ }
+ 
+ SmartPtr<Value>
