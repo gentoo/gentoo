@@ -1015,8 +1015,7 @@ toolchain_setup_ada() {
 		fi
 	fi
 
-	# OK, even gnat-gpl didn't work. Give up for now.
-	# TODO: Source a newer, or build our own, bootstrap tarball (bug #940472).
+	# OK, even gnat-gpl didn't work. Give up.
 	if [[ -z ${ada_bootstrap} ]] ; then
 		eerror "Couldn't find a suitable GNAT compiler for Ada!"
 		eerror "Please try installing dev-lang/ada-bootstrap or failing that, dev-lang/gnat-gpl."
