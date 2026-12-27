@@ -16,7 +16,7 @@ LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS="amd64 ~arm x86"
 
-DEPEND="media-video/vdr:=[ttxtsubs]"
+DEPEND="media-video/vdr:=[ttxtsubs(-)]"
 RDEPEND="${DEPEND}"
 
 src_prepare() {
