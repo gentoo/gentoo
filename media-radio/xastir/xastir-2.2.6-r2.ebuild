@@ -19,17 +19,18 @@ SLOT="0"
 KEYWORDS="~amd64 ~x86"
 IUSE="geotiff"
 
-DEPEND=">=x11-libs/motif-2.3:0
+DEPEND="<x11-libs/motif-2.5:0
 	x11-libs/cairo
 	x11-libs/libXt
 	x11-libs/libX11
 	x11-libs/libXpm
 	x11-apps/xfontsel
+	dev-libs/cJSON
 	dev-libs/libpcre2:=
 	net-misc/curl
 	sys-libs/db:=
 	sci-libs/shapelib:=
-	media-gfx/graphicsmagick:=[-q32]
+	media-gfx/graphicsmagick:=[jpeg,png,-q32]
 	geotiff? ( sci-libs/proj
 		sci-libs/libgeotiff:=
 		media-libs/tiff:= )"
