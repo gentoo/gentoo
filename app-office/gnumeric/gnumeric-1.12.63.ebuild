@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit gnome.org libtool python-r1 xdg
+inherit gnome.org libtool python-single-r1 xdg
 
 DESCRIPTION="The GNOME Spreadsheet"
 HOMEPAGE="https://gnome.pages.gitlab.gnome.org/gnumeric-web/"
@@ -13,8 +13,11 @@ HOMEPAGE="https://gnome.pages.gitlab.gnome.org/gnumeric-web/"
 LICENSE="|| ( GPL-2 GPL-3 )"
 SLOT="0"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~sparc ~x86"
-IUSE="+introspection perl"
-REQUIRED_USE="introspection? ( ${PYTHON_REQUIRED_USE} )"
+IUSE="+introspection perl python"
+REQUIRED_USE="
+	introspection? ( ${PYTHON_REQUIRED_USE} )
+	python? ( introspection ${PYTHON_REQUIRED_USE} )
+"
 
 # Missing gnome-extra/libgnomedb required version in tree
 # but its upstream is dead and will be dropped soon.
@@ -23,14 +26,6 @@ REQUIRED_USE="introspection? ( ${PYTHON_REQUIRED_USE} )"
 # upstream bug #721556
 RESTRICT="test"
 
-# Gnumeric has two python components
-# 1. The python loader for loading python-based plugins.
-#    This component is pure python 2 and a port "is not currently being worked on".
-# 2. The python gobject-based introspection API. This component is compatible
-#    with python 3.
-# Component 1. can only be re-enabled once someone has ported the upstream
-# codebase to python 3.
-# https://gitlab.gnome.org/GNOME/gnumeric/issues/419#note_618852
 RDEPEND="
 	app-arch/bzip2
 	virtual/zlib:=
@@ -49,6 +44,12 @@ RDEPEND="
 		>=dev-libs/gobject-introspection-1.82.0-r2:=
 	)
 	perl? ( dev-lang/perl:= )
+	python? (
+		${PYTHON_DEPS}
+		$(python_gen_cond_dep '
+			dev-python/pygobject:3[${PYTHON_USEDEP}]
+		')
+	)
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -60,6 +61,12 @@ BDEPEND="
 	dev-util/itstool
 	virtual/pkgconfig
 "
+
+pkg_setup() {
+	if use introspection || use python; then
+		python-single-r1_pkg_setup
+	fi
+}
 
 src_prepare() {
 	default
@@ -86,9 +93,9 @@ src_configure() {
 		--disable-schemas-compile \
 		--disable-static \
 		--without-psiconv \
-		--without-python \
 		--with-zlib \
 		--without-gda \
+		$(use_with python) \
 		$(use_enable introspection) \
 		$(use_with perl)
 }
@@ -99,7 +106,7 @@ src_install() {
 
 	if use introspection; then
 		python_moduleinto gi.overrides
-		python_foreach_impl python_domodule introspection/gi/overrides/Gnm.py
+		python_domodule introspection/gi/overrides/Gnm.py
 	fi
 
 	# no static archives
