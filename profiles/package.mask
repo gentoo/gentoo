@@ -36,6 +36,11 @@
 
 #--- END OF EXAMPLES ---
 
+# Pacho Ramos <pacho@gentoo.org> (2026-12-27)
+# Replaced by gui-libs/libgedit-amtk, no reverse deps left.
+# Removal on 2027-01-26.  Bug #989209.
+gui-libs/amtk
+
 # Pacho Ramos <pacho@gentoo.org> (2026-12-26)
 # Unmaintained, uses old python and old protobuf.
 # Removal on 2027-01-25.  Bug #973763.
