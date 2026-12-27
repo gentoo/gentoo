@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit gnome.org libtool python-single-r1 xdg
+inherit flag-o-matic gnome.org libtool python-single-r1 xdg
 
 DESCRIPTION="The GNOME Spreadsheet"
 HOMEPAGE="https://gnome.pages.gitlab.gnome.org/gnumeric-web/"
@@ -13,7 +13,7 @@ HOMEPAGE="https://gnome.pages.gitlab.gnome.org/gnumeric-web/"
 LICENSE="|| ( GPL-2 GPL-3 )"
 SLOT="0"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~sparc ~x86"
-IUSE="+introspection perl python"
+IUSE="X +introspection perl python"
 REQUIRED_USE="
 	introspection? ( ${PYTHON_REQUIRED_USE} )
 	python? ( introspection ${PYTHON_REQUIRED_USE} )
@@ -36,7 +36,7 @@ RDEPEND="
 	>=x11-libs/pango-1.46.0:=
 	>=dev-libs/fribidi-1.0.6
 
-	>=x11-libs/gtk+-3.20.0:3
+	>=x11-libs/gtk+-3.20.0:3[X?]
 	x11-libs/cairo:=[svg(+)]
 
 	introspection? (
@@ -87,6 +87,8 @@ src_prepare() {
 }
 
 src_configure() {
+	use X || append-cppflags -DGENTOO_GTK_HIDE_X11
+
 	econf \
 		--disable-gtk-doc \
 		--disable-maintainer-mode \
