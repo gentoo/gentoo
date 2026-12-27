@@ -1,0 +1,11 @@
+--- a/ErrorContext.cpp    2026-12-27 20:43:33.404069111 +0200
++++ b/ErrorContext.cpp  2026-12-27 20:52:58.561898317 +0200
+@@ -10,6 +10,7 @@
+ 
+ #include <cstring>
+ #include <cerrno>
++#include <new>
+ 
+ namespace pbzip2
+ {
+
