@@ -31,7 +31,7 @@ RDEPEND="
 BDEPEND="
 	test? (
 		dev-python/coverage[${PYTHON_USEDEP}]
-		dev-python/pydantic-2.5.3[${PYTHON_USEDEP}]
+		>=dev-python/pydantic-2.5.3[${PYTHON_USEDEP}]
 		>=dev-python/email-validator-2.0.0[${PYTHON_USEDEP}]
 	)
 "
