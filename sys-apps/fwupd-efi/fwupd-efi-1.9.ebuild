@@ -21,7 +21,7 @@ else
 		verify-sig? ( https://github.com/fwupd/fwupd-efi/releases/download/${PV}/${P}.tar.xz.asc )
 	"
 
-	KEYWORDS="amd64 ~arm ~arm64 ~loong ~riscv ~x86"
+	KEYWORDS="amd64 ~arm arm64 ~loong ~riscv ~x86"
 
 	BDEPEND="verify-sig? ( sec-keys/openpgp-keys-hughsie )"
 fi
