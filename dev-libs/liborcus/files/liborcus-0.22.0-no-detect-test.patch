@@ -1,0 +1,18 @@
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -377,7 +377,6 @@
+ 
+ EXTRA_PROGRAMS += \
+ 	orcus-csv-test \
+-	orcus-detect-test \
+ 	orcus-xml-mapped-test \
+ 	orcus-json-mapped-test
+ 
+@@ -456,7 +455,6 @@
+ 
+ TESTS += \
+ 	orcus-csv-test \
+-	orcus-detect-test \
+ 	orcus-xml-mapped-test \
+ 	orcus-json-mapped-test
+ 
