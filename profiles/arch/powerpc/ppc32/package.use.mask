@@ -38,12 +38,6 @@ games-roguelike/nethack qt6
 media-plugins/audacious-plugins qtmedia
 media-video/mkvtoolnix dbus gui
 
-# Ionen Wolkens <ionen@gentoo.org> (2026-05-28)
-# Old media-video/ffmpeg-compat:4 was dekeyworded on ppc due to build
-# issues which are not going to be looked into (ffmpeg-4 may be removed
-# entirely in a near future).
-media-sound/moc ffmpeg
-
 # Sam James <sam@gentoo.org> (2026-04-28)
 # dev-cpp/cpp-httplib doesn't support 32-bit arches
 dev-util/ccache http

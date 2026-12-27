@@ -1,6 +1,12 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Ionen Wolkens <ionen@gentoo.org> (2026-12-27)
+# Depends on ffmpeg-compat:4 which is no longer keyworded here.
+# Pre-emptive upper bound with hopes that a bump (fork?) will use
+# newer ffmpeg (bug #989487)
+<media-sound/moc-2.6_alpha4 ffmpeg
+
 # Andreas Sturmlechner <asturm@gentoo.org> (2026-12-10)
 # Dependencies are not keyworded here
 xfce-base/xfce4-polkit lxqt

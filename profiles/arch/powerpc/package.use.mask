@@ -1,6 +1,12 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Ionen Wolkens <ionen@gentoo.org> (2026-12-27)
+# Depends on ffmpeg-compat:4 which is no longer keyworded here.
+# Pre-emptive upper bound with hopes that a bump (fork?) will use
+# newer ffmpeg (bug #989487)
+<media-sound/moc-2.6_alpha4 ffmpeg
+
 # Eli Schwartz <eschwartz@gentoo.org> (2026-11-07)
 # sys-block/libfabric not keyworded here
 sys-cluster/openmpi libfabric
