@@ -639,6 +639,8 @@ dev-games/aseprite
 dev-python/nautilus-python
 gnome-extra/nemo-fileroller
 media-gfx/geeqie
+>=app-office/gnumeric-1.12.63
+>=x11-libs/goffice-0.10.63
 x11-wm/marco
 x11-wm/muffin
 x11-wm/mutter
