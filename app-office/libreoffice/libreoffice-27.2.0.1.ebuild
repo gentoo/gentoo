@@ -124,7 +124,6 @@ COMMON_DEPEND="${PYTHON_DEPS}
 	app-text/libwpd:0.10[tools]
 	app-text/libwpg:0.3
 	>=app-text/libwps-0.4
-	media-libs/libeot
 	app-text/mythes
 	>=dev-cpp/clucene-2.3.3.4-r2
 	>=dev-cpp/libcmis-0.6.2:0=
@@ -153,6 +152,7 @@ COMMON_DEPEND="${PYTHON_DEPS}
 	>=media-libs/harfbuzz-14.3.0:=[graphite,icu]
 	media-libs/lcms:2
 	>=media-libs/libcdr-0.1.0
+	media-libs/libeot
 	>=media-libs/libepoxy-1.3.1[X?]
 	>=media-libs/libfreehand-0.1.0
 	media-libs/libjpeg-turbo:=
@@ -200,8 +200,8 @@ COMMON_DEPEND="${PYTHON_DEPS}
 		app-accessibility/at-spi2-core:2
 		dev-libs/glib:2
 		gnome-base/dconf
-		media-libs/libglvnd
 		gui-libs/gtk:4[wayland?,X?]
+		media-libs/libglvnd
 		x11-libs/pango
 	)
 	java? ( x11-libs/libXt )
@@ -248,12 +248,12 @@ DEPEND="${COMMON_DEPEND}
 	x11-base/xorg-proto
 	java? (
 		dev-java/ant:0
+		dev-java/java-websocket
 		|| (
 			virtual/jdk:21
 			virtual/jdk:25
 			virtual/jdk:27
 		)
-		dev-java/java-websocket
 	)
 	test? (
 		app-crypt/gnupg
