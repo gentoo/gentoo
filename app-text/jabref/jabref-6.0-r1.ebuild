@@ -7,6 +7,8 @@ inherit desktop edo java-pkg-2 multiprocessing xdg
 
 # gradle-deps tarball is tied to this gradle version (kotlin-dsl plugin)
 GRADLE_PV=9.8.1
+# gradle projects to build and install
+JABREF_APPS=( jabgui jabkit jabls-cli jabsrv-cli )
 
 VER_ABBRV=49328907c09ce2620dded6ef21f5cf5ab0c4d73b
 VER_LOCALES=21a175a1d84cc1792dd73f5a627de004fba5b207
@@ -80,18 +82,26 @@ src_compile() {
 		-PprojVersionInfo="${PV}--Gentoo"
 		-Ptagbuild=true
 	)
-	edo gradle-bin-${GRADLE_PV} "${GRADLE_ARGS[@]}" :jabgui:installDist
+	local tasks=( "${JABREF_APPS[@]/#/:}" )
+	edo gradle-bin-${GRADLE_PV} "${GRADLE_ARGS[@]}" "${tasks[@]/%/:installDist}"
 }
 
 src_install() {
 	doicon -s scalable jabgui/src/main/resources/icons/jabref.svg
 	domenu "${FILESDIR}"/jabref.desktop
 	newbin "${FILESDIR}"/jabref-6.sh JabRef
-	dosym "JabRef" "/usr/bin/jabref"
+	local cmd
+	for cmd in jabref jabkit jabls jabsrv; do
+		dosym JabRef /usr/bin/${cmd}
+	done
 
-	cd jabgui/build/install/jabgui || die
-	insinto /usr/share/${PN}
-	doins -r lib
-	exeinto /usr/share/${PN}/bin
-	doexe bin/jabgui
+	local app
+	for app in "${JABREF_APPS[@]}"; do
+		pushd ${app}/build/install/${app} >/dev/null || die
+		insinto /usr/share/${PN}
+		doins -r lib
+		exeinto /usr/share/${PN}/bin
+		doexe bin/${app}
+		popd >/dev/null || die
+	done
 }
