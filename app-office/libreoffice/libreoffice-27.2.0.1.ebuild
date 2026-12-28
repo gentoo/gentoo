@@ -508,7 +508,6 @@ src_configure() {
 		--enable-largefile
 		--enable-mergelibs=more
 		--enable-python=system
-		$(use_enable X randr)
 		--enable-release-build
 		--disable-atspi-tests # bug 933257
 		--disable-breakpad
@@ -538,7 +537,6 @@ src_configure() {
 		--with-parallelism=$(makeopts_jobs)
 		--with-tls=nss
 		--with-vendor="Gentoo Foundation"
-		$(use_with X x)
 		--without-fonts
 		--without-myspell-dicts
 		--with-help="html"
@@ -556,7 +554,6 @@ src_configure() {
 		$(use_enable dbus)
 		$(use_enable debug)
 		$(use_enable eds evolution2)
-		$(use_enable X gen)
 		$(use_enable gstreamer gstreamer-1-0)
 		$(use_enable gtk3)
 		$(use_enable gtk4)
@@ -568,11 +565,14 @@ src_configure() {
 		$(use_enable qt6)
 		$(use_enable qt6 qt6-multimedia)
 		$(use_enable vulkan skia)
+		$(use_enable X gen)
+		$(use_enable X randr)
 		$(use_with accessibility lxml)
 		$(use_with coinmp system-coinmp)
 		$(use_with java)
 		$(use_with odk doxygen)
 		$(use_with valgrind)
+		$(use_with X x)
 	)
 
 	if use eds || use gtk3 || use gtk4 ; then
