@@ -5,7 +5,8 @@ EAPI=8
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_REQ_USE="ncurses(+)"
 
 inherit distutils-r1 optfeature xdg
 
@@ -17,36 +18,41 @@ SLOT="0"
 if [[ "${PV}" == "9999" ]]; then
 	EGIT_REPO_URI="https://codeberg.org/poezio/poezio.git"
 	inherit git-r3
-
-	# We build the html documentation using sphinx.
-	BDEPEND="dev-python/sphinx"
 else
 	inherit pypi
 	KEYWORDS="~amd64"
 fi
 
 RDEPEND="
+	dev-python/pyasn1-modules[${PYTHON_USEDEP}]
+	dev-python/pyasn1[${PYTHON_USEDEP}]
 	>=dev-python/slixmpp-1.14.0[${PYTHON_USEDEP}]
+"
+# setup.py uses pkg-config to locate Python.h
+BDEPEND="
+	virtual/pkgconfig
 "
 
 PATCHES=(
 	"${FILESDIR}/poezio-0.17-Do-not-install-man-pages-and-files-in-usr-share.patch"
 )
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+distutils_enable_sphinx doc/source dev-python/slixmpp
 
-src_prepare() {
-	default
+python_prepare_all() {
+	distutils-r1_python_prepare_all
+
 	# Delete unmaintained plugin which requires an excessive external dep
 	rm plugins/mpd_client.py || die
-}
 
-src_compile() {
-	distutils-r1_src_compile
+	# autodoc imports poezio and its plugins from ${S}, where the C extension
+	# is not available. Also avoid depending on optional plugin dependencies.
+	cat >> doc/source/conf.py <<-EOF || die
 
-	if [[ -n "${EGIT_REPO_URI}" ]]; then
-		emake -C doc html
-	fi
+		autodoc_mock_imports = ['poezio.poopt', 'pyinotify', 'qrcode']
+	EOF
 }
 
 # Poezio provides its own Python C extension 'poopt', which needs to be
@@ -57,19 +63,17 @@ python_test() {
 	epytest "${S}"/test
 }
 
-src_install() {
-	distutils-r1_src_install
+python_install_all() {
+	distutils-r1_python_install_all
 
 	doman data/poezio.1 data/poezio_logs.1
-
-	if [[ -n "${EGIT_REPO_URI}" ]]; then
-		docinto html
-		dodoc -r doc/build/html/*
-	fi
 }
 
 pkg_postinst() {
 	xdg_pkg_postinst
 
+	optfeature "avatar support" dev-python/pillow
+	optfeature "QR code plugin" dev-python/qrcode
 	optfeature "screen autoaway support" dev-python/pyinotify
+	optfeature "syntax highlighting" dev-python/pygments
 }
