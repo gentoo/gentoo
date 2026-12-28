@@ -101,6 +101,11 @@ else
 	BDEPEND+=" verify-sig? ( sec-keys/openpgp-keys-zendodd )"
 fi
 
+QA_CONFIG_IMPL_DECL_SKIP=(
+	# FreeBSD
+	chflagsat bindat
+)
+
 pkg_setup() {
 	# - USE=examples needs Python itself at runtime, but nothing else
 	# - 9999 needs commonmark at build time

@@ -53,7 +53,7 @@ fi
 # GPL-2 for init script
 LICENSE="GPL-3 GPL-3+ GPL-2"
 SLOT="0"
-IUSE="acl examples iconv idn lz4 rrsync ssl stunnel system-zlib test xattr +xxhash zstd"
+IUSE="acl examples iconv idn lz4 pam rrsync ssl stunnel system-zlib test xattr +xxhash zstd"
 RESTRICT+=" !test? ( test )"
 REQUIRED_USE+="
 	examples? ( ${PYTHON_REQUIRED_USE} )
@@ -71,6 +71,7 @@ RDEPEND="
 	iconv? ( virtual/libiconv )
 	idn? ( net-dns/libidn2:= )
 	lz4? ( app-arch/lz4:= )
+	pam? ( sys-libs/pam )
 	rrsync? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep '
@@ -100,6 +101,11 @@ else
 	BDEPEND+=" verify-sig? ( sec-keys/openpgp-keys-zendodd )"
 fi
 
+QA_CONFIG_IMPL_DECL_SKIP=(
+	# FreeBSD
+	chflagsat bindat
+)
+
 pkg_setup() {
 	# - USE=examples needs Python itself at runtime, but nothing else
 	# - 9999 needs commonmark at build time
@@ -111,7 +117,13 @@ pkg_setup() {
 src_prepare() {
 	default
 
-	sed -i -e 's/AC_HEADER_MAJOR_FIXED/AC_HEADER_MAJOR/' configure.ac
+	sed -i -e 's/AC_HEADER_MAJOR_FIXED/AC_HEADER_MAJOR/' configure.ac || die
+
+	# ... ,"security.selinux") failed: Permission denied (13)
+	sed -i \
+		-e 's/from harness.results import test_fail/&, test_skipped/' \
+		-e '/def.*$/a\    test_skipped("test skipped, fails w/ SELinux")' \
+		testsuite/tests/metadata/backup-deleted-directory-attributes.py || die
 
 	if [[ ${PV} == *9999 || -n ${RSYNC_NEEDS_AUTOCONF} ]] ; then
 		eaclocal -I m4
@@ -124,7 +136,7 @@ src_prepare() {
 	fi
 
 	if [[ -f rrsync.1 ]]; then
-		# If the pre-build rrsync.1 man page exists, then link to it
+		# If the pre-built rrsync.1 man page exists, then link to it
 		# from support/rrsync.1 to avoid rsync's build system attempting
 		# re-creating the man page (bug #883049).
 		ln -s ../rrsync.1 support/rrsync.1 || die
@@ -140,6 +152,7 @@ src_configure() {
 		$(use_enable iconv)
 		$(use_enable idn)
 		$(use_enable lz4)
+		$(use_enable pam)
 		$(use_with rrsync)
 		$(use_enable ssl openssl)
 		$(use_with !system-zlib included-zlib)
