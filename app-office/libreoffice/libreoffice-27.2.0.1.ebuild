@@ -545,9 +545,6 @@ src_configure() {
 		--without-myspell-dicts
 		--with-help="html"
 		--without-helppack-integration
-		--with-system-gpgmepp
-		--with-system-openjpeg
-		--with-system-zxcvbn
 		--without-system-abseil
 		--without-system-dragonbox
 		--without-system-frozen
@@ -576,7 +573,6 @@ src_configure() {
 		$(use_with accessibility lxml)
 		$(use_with coinmp system-coinmp)
 		$(use_with java)
-		$(use_with java system-java-websocket)
 		$(use_with odk doxygen)
 		$(use_with valgrind)
 	)
