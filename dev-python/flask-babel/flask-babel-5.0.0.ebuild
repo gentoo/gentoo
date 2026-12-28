@@ -30,6 +30,6 @@ RDEPEND="
 "
 
 distutils_enable_sphinx docs \
-	dev-python/pallets-sphinx-themes
+	dev-python/furo
 EPYTEST_PLUGINS=( pytest-mock )
 distutils_enable_tests pytest
