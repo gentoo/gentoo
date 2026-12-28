@@ -3,15 +3,16 @@
 
 EAPI=8
 
+I18N_TARBALL=
 inherit cmake optfeature pax-utils systemd xdg-utils
 
 if [[ ${PV} != *9999* ]]; then
 	COMMIT=
 	if [[ -n ${COMMIT} ]]; then
 		SRC_URI="https://github.com/johu/quassel/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:8}.tar.gz"
-		# quassel-i18n branch tx-sync (po subdir) @d88d126
-		SRC_URI+=" https://dev.gentoo.org/~asturm/distfiles/${PN}-i18n-${PV/29/27}.tar.xz"
 		S="${WORKDIR}/${PN}-${COMMIT}"
+	elif [[ ${PV} == *_pre* ]]; then
+		SRC_URI="https://dev.gentoo.org/~asturm/distfiles/${P}.tar.xz"
 	else
 		MY_P=${PN}-${PV/_/-}
 		if [[ ${PV} == *_rc* ]]; then
@@ -24,11 +25,12 @@ if [[ ${PV} != *9999* ]]; then
 	# RCs weren't keyworded in past, but we are past that point
 	KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
 else
-	EGIT_REPO_URI=( https://github.com/johu/${PN} ) # as long as Qt6 isn't
-	EGIT_BRANCH=( feat/qt6-migration )              # merged upstream ...
-	# See also: https://github.com/quassel/quassel/pull/631
-	# EGIT_REPO_URI=( "https://github.com/${PN}/${PN}" )
+	EGIT_REPO_URI=( "https://github.com/${PN}/${PN}" )
 	inherit git-r3
+fi
+if [[ -n ${I18N_TARBALL} ]]; then
+	# quassel-i18n master branch (to po subdir) @610189be
+	SRC_URI+=" https://dev.gentoo.org/~asturm/distfiles/${I18N_TARBALL}.tar.xz"
 fi
 
 DESCRIPTION="Qt/KDE IRC client supporting a remote daemon for 24/7 connectivity"
@@ -110,8 +112,11 @@ src_unpack() {
 		9999) git-r3_src_unpack ;&
 		*)
 			default
-			if [[ -n ${COMMIT} ]]; then
-				mv "${WORKDIR}"/po "${S}" || die
+			if [[ -n ${I18N_TARBALL} ]]; then
+				if [[ -d "${S}"/po ]]; then
+					rm -r "${S}"/po || die
+				fi
+				mv "${WORKDIR}"/${I18N_TARBALL} "${S}"/po || die
 			fi
 			;;
 	esac
@@ -136,8 +141,6 @@ src_configure() {
 	# bug #830708
 	if use gui || use monolithic ; then
 		mycmakeargs+=(
-			-DCMAKE_DISABLE_FIND_PACKAGE_LibsnoreQt6=ON # not a thing?
-			-DCMAKE_DISABLE_FIND_PACKAGE_dbusmenu-qt6=ON # not a thing?
 			$(cmake_use_find_package dbus Qt6DBus)
 			$(cmake_use_find_package spell KF6Sonnet)
 		)
