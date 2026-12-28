@@ -3,9 +3,9 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
-inherit flag-o-matic meson-multilib python-any-r1 toolchain-funcs vala
+inherit flag-o-matic meson-multilib python-any-r1 vala
 
 if [[ ${PV} = 9999* ]]; then
 	EGIT_REPO_URI="https://github.com/martinpitt/${PN}.git"
@@ -43,7 +43,8 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-0.19.7-selinux-automagic.patch
+	# https://github.com/martinpitt/umockdev/issues/295
+	"${FILESDIR}"/${PN}-0.21.0-selinux-automagic.patch
 )
 
 pkg_setup() {
@@ -53,16 +54,15 @@ pkg_setup() {
 src_prepare() {
 	default
 	vala_setup
+
+	# Keep Unix socket paths below Linux's 108-byte sun_path limit
+	# under Portage's TMPDIR, bug #987866
+	sed -i -e 's/umockdev-test\.XXXXXX/XXXXXX/' tests/tmpdir-wrapper || die
 }
 
 multilib_src_configure() {
 	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101270
 	filter-flags -fno-semantic-interposition
-
-	if tc-is-clang; then
-		# https://github.com/martinpitt/umockdev/issues/260
-		filter-flags '-O*'
-	fi
 
 	local emesonargs=(
 		$(meson_feature selinux)
