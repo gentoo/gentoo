@@ -374,7 +374,9 @@ multilib_src_test() {
 	if multilib_is_native_abi; then
 		emake -Onone $(usex test-full 'xdevtest' 'test')
 	else
-		emake  srctree-check fuzztest sourcetest $TESTPROGS testrunner
+		# https://sqlite.org/forum/forumpost/819460b601 (bug #984773)
+		rm "${BUILD_DIR}"/test/shellB.test || die
+		emake srctree-check fuzztest sourcetest $TESTPROGS testrunner
 	fi
 }
 
