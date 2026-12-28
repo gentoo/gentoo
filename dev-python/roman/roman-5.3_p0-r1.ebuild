@@ -21,6 +21,14 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 
 distutils_enable_tests unittest
 
+src_prepare() {
+	distutils-r1_src_prepare
+
+	# stop it from being installed
+	# https://github.com/zopefoundation/roman/issues/39
+	mv src/tests.py . || die
+}
+
 python_test() {
-	eunittest -s src
+	eunittest
 }
