@@ -5,4 +5,7 @@
 	<email>freedesktop-bugs@gentoo.org</email>
 	<name>Gentoo Freedesktop Project</name>
 </maintainer>
+<upstream>
+	<remote-id type="gnome-gitlab">Archive/policykit-gnome</remote-id>
+</upstream>
 </pkgmetadata>
