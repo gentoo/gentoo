@@ -2,10 +2,11 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 inherit go-module linux-info systemd
 
 # share same source with net-vpn/tailscale
-VERSION_GIT_HASH="c811bb19bf3b0c89061ac7b7a073f6cd23b504d0"
+VERSION_GIT_HASH=495fc46e0376ace00c2c941cafd9d43a7be01e73
 VERSION_MINOR=$(ver_cut 2)
 VERSION_SHORT=${PV}
 VERSION_LONG=${PV}-t${VERSION_GIT_HASH::9}
@@ -18,6 +19,8 @@ SRC_URI+=" https://github.com/gentoo-golang-dist/tailscale/releases/download/v${
 S="${WORKDIR}/${MY_P}"
 
 LICENSE="MIT"
+# Dependent licenses
+LICENSE+=" Apache-2.0 BSD BSD-2 ISC MIT MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
 
@@ -26,7 +29,7 @@ CONFIG_CHECK="~TUN"
 BDEPEND="
 	acct-group/derper
 	acct-user/derper
-	>=dev-lang/go-1.26.4
+	>=dev-lang/go-1.27.4
 "
 
 RESTRICT="test"
