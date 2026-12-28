@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit flag-o-matic
 
@@ -16,7 +16,7 @@ IUSE="hamlib nls pulseaudio"
 IUSE_CPU_FLAGS=" sse sse2 sse3"
 IUSE+=" ${IUSE_CPU_FLAGS// / cpu_flags_x86_}"
 
-RDEPEND="x11-libs/fltk:1=[threads(+),xft(+)]
+RDEPEND="x11-libs/fltk:1=[threads(+),xft(+),X(+)]
 	x11-libs/libX11
 	virtual/libudev:=
 	media-libs/libsamplerate
