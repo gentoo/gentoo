@@ -1,0 +1,95 @@
+diff -r c4cfd57ba3bd jobctrl.c
+--- a/jobctrl.c	Tue Dec 22 00:26:10 2026 +0100
++++ b/jobctrl.c	Mon Dec 28 11:10:08 2026 +0100
+@@ -138,7 +138,7 @@
+ 	j->errfd = -1;
+ 	if (in) {
+ 		j->infn = in;
+-		int fd = open(in,O_RDONLY);
++		int fd = open(in,O_RDONLY|O_CLOEXEC);
+ 		if (-1 == fd) {
+ 			warn("cannot access %s: %s\n",err,strerror(errno));
+ 			j->status = jst_open_in;
+@@ -574,8 +574,8 @@
+ 	assert(ret == 0);
+ 	ret = posix_spawn_file_actions_adddup2(&acts,j->outfd,STDOUT_FILENO);
+ 	assert(ret == 0);
+-	ret = posix_spawn_file_actions_addclosefrom_np(&acts,STDERR_FILENO+1);
+-	assert(ret == 0);
++	//ret = posix_spawn_file_actions_addclosefrom_np(&acts,STDERR_FILENO+1);
++	//assert(ret == 0);
+ 	if (posix_spawn(&j->pid,j->args[0],&acts,0,j->args,Env) == 0) {
+ 		name_job(j);
+ 		if (ShowPID)
+diff -r c4cfd57ba3bd lexextra.c
+--- a/lexextra.c	Tue Dec 22 00:26:10 2026 +0100
++++ b/lexextra.c	Mon Dec 28 11:10:08 2026 +0100
+@@ -39,7 +39,7 @@
+ #if __CYGWIN__
+ 		if (-1 == Input) {
+ 			dbug("yyinput(): reopening input\n");
+-			Input = open(Script,O_RDONLY);
++			Input = open(Script,O_RDONLY|O_CLOEXEC);
+ 			if (Input == -1)
+ 			{
+ 				warn("unable to reopen named pipe %s: %s\n",Script,strerror(errno));
+diff -r c4cfd57ba3bd settings.c
+--- a/settings.c	Tue Dec 22 00:26:10 2026 +0100
++++ b/settings.c	Mon Dec 28 11:10:08 2026 +0100
+@@ -161,7 +161,7 @@
+ {
+ 	struct stat st;
+ 	dbug("looking for config file %s\n",cf);
+-	int fd = open(cf,O_RDONLY);
++	int fd = open(cf,O_RDONLY|O_CLOEXEC);
+ 	if (fd == -1) {
+ 		if (errno == ENOENT)
+ 			dbug("no config file %s\n",cf);
+@@ -396,7 +396,7 @@
+ 	int ret;
+ 	struct stat st;
+ 
+-	Input = open(a,O_RDONLY);
++	Input = open(a,O_RDONLY|O_CLOEXEC);
+ 	if (Input == -1)
+ 		error("could not open input file %s: %s\n",optarg,strerror(errno));
+ 	dbug("opening input script %s\n",optarg);
+@@ -419,7 +419,7 @@
+ 		if (ret != 0)
+ 			warn("unable to set owning process for SIGPIPE of named pipe %s: %s\n",optarg,strerror(errno));
+ #endif
+-		ret = fcntl(Input,F_SETFL,O_RDONLY|O_NONBLOCK
++		ret = fcntl(Input,F_SETFL,O_RDONLY|O_NONBLOCK|O_CLOEXEC
+ #ifdef FASYNC
+ 				| FASYNC
+ #endif
+@@ -510,7 +510,7 @@
+ 				error("error in argument to option -l\n");
+ 			break;
+ 		case 'N':
+-			Stdout = open("/dev/null",O_WRONLY);
++			Stdout = open("/dev/null",O_WRONLY|O_CLOEXEC);
+ 			if (Stdout == -1)
+ 				error("could not open /dev/null: %s\n",strerror(errno));
+ 			else
+@@ -518,7 +518,7 @@
+ 			Stderr = Stdout;
+ 			break;
+ 		case 'n':
+-			Stdout = open("/dev/null",O_WRONLY);
++			Stdout = open("/dev/null",O_WRONLY|O_CLOEXEC);
+ 			if (Stdout == -1)
+ 				error("could not open /dev/null: %s\n",strerror(errno));
+ 			else
+diff -r c4cfd57ba3bd xjobs.c
+--- a/xjobs.c	Tue Dec 22 00:26:10 2026 +0100
++++ b/xjobs.c	Mon Dec 28 11:10:08 2026 +0100
+@@ -169,7 +169,7 @@
+ 	} else {
+ 		if (Stdin != -1)
+ 			error("unable to handle duplicate input\n");
+-		Stdin = open(fn,O_RDONLY);
++		Stdin = open(fn,O_RDONLY|O_CLOEXEC);
+ 		if (-1 == Stdin)
+ 			error("could not open default stdin for jobs (%s): %s\n",fn,strerror(errno));
+ 	}

@@ -21,6 +21,8 @@ BDEPEND="app-alternatives/lex"
 DEPEND="sys-libs/ncurses:0="
 RDEPEND="${DEPEND}"
 
+PATCHES=( "${FILESDIR}/${P}-musl.patch" )
+
 src_install() {
 	default
 	use examples && dodoc -r examples
