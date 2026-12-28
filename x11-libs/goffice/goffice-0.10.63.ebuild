@@ -11,7 +11,8 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/goffice/"
 LICENSE="GPL-2"
 SLOT="0.10"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86 ~x64-solaris"
-IUSE="+introspection"
+IUSE="+introspection test"
+RESTRICT="!test? ( test )"
 
 # FIXME: add lasem to tree
 RDEPEND="
@@ -39,6 +40,7 @@ BDEPEND="
 	>=dev-util/intltool-0.35
 	>=sys-devel/gettext-0.19.8
 	virtual/pkgconfig
+	test? ( x11-libs/gdk-pixbuf:2[jpeg] )
 "
 
 src_configure() {
