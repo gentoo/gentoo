@@ -6,19 +6,13 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit distutils-r1
+inherit distutils-r1 pypi
 
-MY_P="python-textile-${PV}"
 DESCRIPTION="A Python port of Textile, A humane web text generator"
 HOMEPAGE="
 	https://github.com/textile/python-textile/
 	https://pypi.org/project/textile/
 "
-SRC_URI="
-	https://github.com/textile/python-textile/archive/${PV}.tar.gz
-		-> ${MY_P}.gh.tar.gz
-"
-S=${WORKDIR}/${MY_P}
 
 LICENSE="BSD"
 SLOT="0"
