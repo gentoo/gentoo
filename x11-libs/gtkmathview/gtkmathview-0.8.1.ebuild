@@ -28,8 +28,6 @@ BDEPEND="
 "
 
 PATCHES=(
-	# https://github.com/AbiWord/gtkmathview/issues/1
-	"${FILESDIR}"/${PN}-0.8.0-cond-t1.patch
 	# https://github.com/AbiWord/gtkmathview/issues/2
 	"${FILESDIR}"/${PN}-0.8.0-gcc7.patch #639448
 	# https://github.com/AbiWord/gtkmathview/issues/3
