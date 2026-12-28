@@ -526,8 +526,6 @@ src_configure() {
 		--without-myspell-dicts
 		--with-help="html"
 		--without-helppack-integration
-		--with-system-gpgmepp
-		--with-system-zxcvbn
 		--without-system-abseil
 		--without-system-dragonbox
 		--without-system-frozen
