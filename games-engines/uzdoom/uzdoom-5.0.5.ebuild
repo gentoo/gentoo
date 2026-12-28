@@ -42,7 +42,9 @@ src_prepare() {
 
 	# These trigger CMake QA warnings but are unused.
 	rm -v libraries/cppdap/third_party/json/CMakeLists.txt \
-		libraries/ZMusic/thirdparty/dumb/cmake/CMakeLists.txt || die
+		libraries/ZMusic/thirdparty/dumb/cmake/CMakeLists.txt \
+		libraries/ZMusic/thirdparty/fluidsynth/gcem/{,tests/}CMakeLists.txt \
+		libraries/ZMusic/thirdparty/fluidsynth/doc/android/fluidsynth-assetloader/CMakeLists.txt || die
 
 	cmake_src_prepare
 
