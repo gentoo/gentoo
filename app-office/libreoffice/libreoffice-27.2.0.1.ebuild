@@ -85,11 +85,10 @@ KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
 LO_EXTS="nlpsolver scripting-beanshell scripting-javascript wiki-publisher"
 
 IUSE="accessibility base bluetooth +branding coinmp +cups custom-cflags +dbus debug eds
-gstreamer +gtk3 gtk4 kde ldap +mariadb odk pdfimport postgres qt6 test valgrind vulkan wayland X
+gstreamer +gtk3 gtk4 kde ldap +mariadb odk pdfimport postgres qt6 test valgrind vulkan X
 $(printf 'libreoffice_extensions_%s ' ${LO_EXTS})"
 
 REQUIRED_USE="${PYTHON_REQUIRED_USE}
-	|| ( wayland X )
 	base? ( java )
 	bluetooth? ( dbus )
 	kde? ( qt6 )
@@ -193,14 +192,14 @@ COMMON_DEPEND="${PYTHON_DEPS}
 		dev-libs/glib:2
 		gnome-base/dconf
 		media-libs/libglvnd
-		x11-libs/gtk+:3[wayland?,X?]
+		x11-libs/gtk+:3[wayland,X?]
 		x11-libs/pango
 	)
 	gtk4? (
 		app-accessibility/at-spi2-core:2
 		dev-libs/glib:2
 		gnome-base/dconf
-		gui-libs/gtk:4[wayland?,X?]
+		gui-libs/gtk:4[wayland,X?]
 		media-libs/libglvnd
 		x11-libs/pango
 	)
@@ -475,7 +474,6 @@ src_configure() {
 		export QT6DIR="${EPREFIX}$(qt_get_bindir 6)/.."
 	fi
 
-	use wayland || append-cppflags -DGENTOO_GTK_HIDE_WAYLAND
 	use X || append-cppflags -DGENTOO_GTK_HIDE_X11
 
 	local gentoo_buildid="Gentoo official package"
