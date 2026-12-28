@@ -10,7 +10,7 @@ HOMEPAGE="https://distrobox.it/
 	https://github.com/89luca89/distrobox/"
 
 SRC_URI="
-	https://github.com/89luca89/${PN}/archive/refs/tags/v${PV}.tar.gz
+	https://github.com/89luca89/${PN}/archive/refs/tags/${PV}.tar.gz
 		-> ${P}.gh.tar.gz
 	https://dev.gentoo.org/~xgqt/distfiles/deps/${PN}-2.0.0-deps.tar.xz
 "
