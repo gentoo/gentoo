@@ -54,6 +54,10 @@ pkg_setup() {
 src_prepare() {
 	default
 	vala_setup
+
+	# Keep Unix socket paths below Linux's 108-byte sun_path limit
+	# under Portage's TMPDIR, bug #987866
+	sed -i -e 's/umockdev-test\.XXXXXX/XXXXXX/' tests/tmpdir-wrapper || die
 }
 
 multilib_src_configure() {
