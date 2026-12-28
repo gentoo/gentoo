@@ -3,7 +3,7 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.85.0"
+RUST_MIN_VER="1.95.0"
 RUST_REQ_USE="rustfmt"
 
 inherit cargo systemd
@@ -23,7 +23,7 @@ else
 fi
 
 LICENSE="Apache-2.0"
-LICENSE+=" BSD-2 BSD ISC MIT Unicode-DFS-2016 Unlicense"
+LICENSE+=" 0BSD BSD-2 BSD ISC MIT Unicode-3.0 Unlicense"
 
 SLOT="0"
 
@@ -46,9 +46,12 @@ QA_FLAGS_IGNORED="usr/bin/below"
 src_unpack() {
 	if [[ ${PV} == 9999* ]]; then
 		git-r3_src_unpack
-		pushd "${S}" > /dev/null || die
+		# Upstream's Cargo.lock is stale, and re-resolving it pairs bindgen
+		# with syn 2 but prettyplease with syn 3, which fails to compile.
+		# Drop this once upstream updated its Cargo.lock:
+		# https://github.com/facebookincubator/below/pull/8296
+		rm "${S}"/Cargo.lock || die
 		cargo_live_src_unpack
-		popd > /dev/null || die
 	else
 		cargo_src_unpack
 	fi
@@ -67,8 +70,16 @@ src_test() {
 		disable_io_stat
 		record_replay_integration
 		test_belowrc_to_event
+		# expects a thread to deliver its result within 20ms
+		test_pid_cmdline
+		# expects at least five running processes, fails with pid-sandbox
+		test_dump_proc_select
+		# read the live /proc, and fail if a process exits meanwhile
+		test_dump_{cgroup,disk,iface,network,process,sys,transport}_content
 	)
-	cargo_src_test --workspace below
+	# test_dump_tc_content expects this, but only another test sets it
+	local -x TZ="US/Pacific"
+	cargo_src_test --workspace
 }
 
 src_install() {
