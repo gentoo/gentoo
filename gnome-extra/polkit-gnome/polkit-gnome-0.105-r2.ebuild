@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=7
@@ -6,7 +6,7 @@ EAPI=7
 inherit gnome.org
 
 DESCRIPTION="A dbus session bus service that is used to bring up authentication dialogs"
-HOMEPAGE="https://gitlab.freedesktop.org/polkit/polkit/"
+HOMEPAGE="https://gitlab.gnome.org/Archive/policykit-gnome"
 
 LICENSE="LGPL-2"
 SLOT="0"
