@@ -51,5 +51,5 @@ src_configure() {
 }
 
 src_test() {
-	virtx cmake_src_test
+	virtx cmake_src_test -j 1
 }
