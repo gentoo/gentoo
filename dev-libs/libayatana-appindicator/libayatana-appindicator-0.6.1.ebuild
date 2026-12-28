@@ -27,6 +27,11 @@ BDEPEND="$(vala_depend)
 	test? ( dev-util/dbus-test-runner )
 "
 
+PATCHES=(
+	# https://github.com/AyatanaIndicators/libayatana-appindicator/pull/9
+	"${FILESDIR}"/${P}-fallback-test.patch
+)
+
 src_prepare() {
 	vala_setup
 	cmake_src_prepare
