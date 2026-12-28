@@ -190,6 +190,8 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-6.11.3-skip-gentoo-chainload.patch
 	"${FILESDIR}"/${PN}-6.11.3-QTBUG-152241.patch
 	"${FILESDIR}"/${PN}-6.12.1-QTBUG-151991.patch
+	"${FILESDIR}"/${PN}-6.12.1-CVE-2026-124632.patch
+	"${FILESDIR}"/${PN}-6.12.1-CVE-2026-124650.patch
 )
 
 src_prepare() {
