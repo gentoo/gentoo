@@ -38,8 +38,8 @@ REQUIRED_USE="
 LIB_DEPEND="
 	audit? ( sys-process/audit[static-libs(+)] )
 	ldns? (
-		net-libs/ldns[static-libs(+)]
-		net-libs/ldns[ecdsa(+),ssl(+)]
+		net-libs/ldns:=[static-libs(+)]
+		net-libs/ldns:=[ecdsa(+),ssl(+)]
 	)
 	libedit? ( dev-libs/libedit:=[static-libs(+)] )
 	security-key? ( >=dev-libs/libfido2-1.5.0:=[static-libs(+)] )
@@ -407,8 +407,7 @@ pkg_postinst() {
 	if ver_replacing -lt "10.7_p1" && use ldns; then
 		ewarn "Upstream have now marked ldns support as experimental"
 		ewarn "in part because it is easy to misconfigure and cause security"
-		ewarn "issues."
-		ewarn "Check the 10.7 release notes for details."
+		ewarn "issues. Check the 10.7 release notes for details."
 	fi
 
 	if [[ -n ${show_ssl_warning} ]]; then
