@@ -7,7 +7,7 @@ RPM_COMPRESS_TYPE=zstd
 inherit rpm xdg
 
 DESCRIPTION="Spanish government certificate and digital signature manager"
-HOMEPAGE="https://administracionelectronica.gob.es/ctt/verPestanaGeneral.htm?idIniciativa=clienteafirma
+HOMEPAGE="https://firmaelectronica.gob.es/
 	https://github.com/ctt-gob-es/clienteafirma"
 
 # Upstream blocks wget, so we need a fallback option
