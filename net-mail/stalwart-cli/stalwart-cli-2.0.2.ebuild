@@ -27,8 +27,17 @@ S="${WORKDIR}/cli-${PV}"
 LICENSE="|| ( AGPL-3 )"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD CDLA-Permissive-2.0 ISC MIT MPL-2.0 Unicode-3.0
-"
+		Apache-2.0
+		ISC
+		Apache-2.0-with-LLVM-exceptions
+		BSD
+		CDLA-Permissive-2.0
+		MIT
+		Unicode-DFS-2016
+		MPL-2.0
+		Unicode-3.0
+		WTFPL-2
+		ZLIB"
 
 # 0.16.x has breaking changes so avoid installing new cli with old server
 DEPEND+="
@@ -43,11 +52,5 @@ src_compile() {
 }
 
 pkg_postinst() {
-	ewarn "If you are upgrading from v0.15.5 and below, this version includes"
-	ewarn "breaking changes to the internal directory, calendar and contacts."
-	ewarn "Please read the upgrading documentation for more information on "
-	ewarn "how to upgrade from previous versions."
-	ewarn "It can be found here: https://stalw.art/docs/install/upgrade/"
-	ewarn "0.16 upgrade instructions are here:"
-	ewarn "https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md"
+	ewarn "Upgrade Instructions can be found here: https://stalw.art/docs/install/upgrade/"
 }
