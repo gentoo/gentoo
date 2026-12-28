@@ -18,16 +18,18 @@ SLOT="0/7"
 KEYWORDS="~amd64"
 IUSE="+lcrq +sodium"
 
-DEPEND="
+RDEPEND="
 	dev-libs/blake3:=
 	lcrq? ( dev-libs/lcrq:= )
 	sodium? ( dev-libs/libsodium:= )
+"
+DEPEND="
+	${RDEPEND}
 	virtual/os-headers
 "
 BDEPEND="
 	verify-sig? ( >=sec-keys/openpgp-keys-librecast-20261224 )
 "
-RDEPEND="${DEPEND}"
 
 src_unpack() {
 	if use verify-sig; then
