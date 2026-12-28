@@ -34,6 +34,7 @@ DEPEND="dev-libs/libpcre:3
 		app-arch/zstd:=
 		dev-libs/libxml2
 		dev-libs/libical:=
+		<dev-libs/libical-4
 		net-libs/nghttp2:=
 		sci-libs/shapelib:=
 	)
@@ -69,8 +70,7 @@ RDEPEND+=" selinux? ( sec-policy/selinux-cyrus )"
 BDEPEND="app-alternatives/lex
 	virtual/pkgconfig
 	app-alternatives/yacc
-	http? ( app-editors/vim-core )"
-# app-editors/vim-core needed for xxd
+	http? ( dev-util/xxd )"
 
 REQUIRED_USE="afs? ( kerberos )
 	backup? ( sqlite )
