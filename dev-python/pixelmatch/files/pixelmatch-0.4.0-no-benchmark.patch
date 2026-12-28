@@ -1,0 +1,18 @@
+diff --git a/test_pixelmatch.py b/test_pixelmatch.py
+index d432992..19c93d3 100644
+--- a/test_pixelmatch.py
++++ b/test_pixelmatch.py
+@@ -11,6 +11,13 @@ FIXTURES_PATH = Path(__file__).parent / "fixtures"
+ OPTIONS = {"threshold": 0.05}
+ 
+ 
++@pytest.fixture
++def benchmark():
++    def call(func, *args, **kwargs):
++        return func(*args, **kwargs)
++    return call
++
++
+ def read_img(name: str):
+     return Image.open(FIXTURES_PATH / f"{name}.png")
+ 
