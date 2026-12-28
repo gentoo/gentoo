@@ -1,0 +1,27 @@
+--- a/meson.build
++++ b/meson.build
+@@ -74,10 +74,10 @@
+ optional_defines = []
+ 
+-selinux = cc.find_library('libselinux', required: false)
++selinux = cc.find_library('libselinux', required: get_option('selinux'))
+ if selinux.found()
+-  if cc.check_header('selinux/selinux.h')
++  if cc.check_header('selinux/selinux.h', required: get_option('selinux'))
+     optional_defines += ['--define=HAVE_SELINUX']
+   endif
+ endif
+ 
+ glib = dependency('glib-2.0', version: '>= 2.32.0')
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -1,4 +1,9 @@
+ option('gtk_doc',
+        type : 'boolean',
+        value : false,
+        description : 'use gtk-doc to build documentation')
++
++option('selinux',
++       type : 'feature',
++       value : 'auto',
++       description : 'SELinux support')
