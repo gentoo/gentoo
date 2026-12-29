@@ -4,7 +4,7 @@
 EAPI=8
 
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/librecast.asc
-inherit verify-sig
+inherit fcaps verify-sig
 
 DESCRIPTION="Librecast Multicast File Sync Tool"
 HOMEPAGE="https://librecast.net/lcsync.html"
@@ -24,6 +24,10 @@ RDEPEND="${DEPEND}"
 BDEPEND="
 	verify-sig? ( >=sec-keys/openpgp-keys-librecast-20261224 )
 "
+
+FILECAPS=(
+	cap_net_raw bin/lcshare
+)
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-0.5.0-fix-implicit-printf.patch
