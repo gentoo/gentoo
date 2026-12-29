@@ -29,4 +29,4 @@ SRC_URI+=" https://savannah.gnu.org/project/memberlist-gpgkeys.php?group=libtool
 # emailed Ileana on 2026-09-20
 SRC_URI+=" https://lists.gnu.org/archive/html/info-gnu/2026-07/binoWdoAfOW9p.bin -> ${P}-ileana-renewed.asc"
 
-KEYWORDS="~alpha ~amd64 ~arm arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="~alpha ~amd64 ~arm arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc x86"
