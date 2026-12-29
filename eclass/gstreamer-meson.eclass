@@ -226,7 +226,7 @@ gstreamer_system_library() {
 : "${GST_TARBALL_SUFFIX:="xz"}"
 
 # Even though xz-utils are in @system, they must still be added to BDEPEND; see
-# https://archives.gentoo.org/gentoo-dev/msg_a0d4833eb314d1be5d5802a3b710e0a4.xml
+# https://public-inbox.gentoo.org/gentoo-dev/201108231512.24910.vapier@gentoo.org/
 if [[ ${GST_TARBALL_SUFFIX} == "xz" ]]; then
 	BDEPEND="${BDEPEND} app-arch/xz-utils"
 fi
