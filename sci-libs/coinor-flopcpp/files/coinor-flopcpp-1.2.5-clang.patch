@@ -1,0 +1,22 @@
+From 67bfadf3a6ebe4f73011cf6cae336425bf02060b Mon Sep 17 00:00:00 2001
+From: Ted Ralphs <ted@lehigh.edu>
+Date: Wed, 27 May 2020 13:35:12 -0400
+Subject: [PATCH] Fixing compiler error on clang
+
+---
+ FlopCpp/src/MP_set.hpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/FlopCpp/src/MP_set.hpp b/FlopCpp/src/MP_set.hpp
+index 5bb6381..0a279de 100644
+--- a/src/MP_set.hpp
++++ b/src/MP_set.hpp
+@@ -209,7 +209,7 @@ class MP_subset : public MP_set {
+     }
+ 
+     const MP_domain& operator()(const SUBSETREF& s) {
+-	return MP_domain(s);
++       return MP_domain::getEmpty();
+     }
+ 
+     int evaluate(const std::vector<MP_index*>& I) const {
