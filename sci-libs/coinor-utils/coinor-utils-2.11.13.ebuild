@@ -3,7 +3,7 @@
 
 EAPI=9
 
-inherit toolchain-funcs
+inherit libtool toolchain-funcs
 
 MY_PN=CoinUtils
 
@@ -53,6 +53,7 @@ src_prepare() {
 		|| die "failed to fix the pkgconfig path in ${S}/configure"
 
 	default
+	elibtoolize
 }
 
 src_configure() {
