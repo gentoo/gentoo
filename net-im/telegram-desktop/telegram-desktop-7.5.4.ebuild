@@ -6,7 +6,10 @@ EAPI=8
 # Add tinyasr@0.1.0 after 7.5.3
 CRATES="
 	autocfg@1.5.1
+	hashbrown@0.17.2
+	memchr@2.4.0
 	num-integer@0.1.47
+	once_cell@1.21.4
 	phf@0.13.1
 	phf_shared@0.13.1
 	proc-macro2@1.0.107
@@ -24,7 +27,11 @@ CRATES="
 	xsum@0.1.6
 "
 
-PYTHON_COMPAT=( python3_{12..15} )
+declare -A GIT_CRATES=(
+	[regress]="https://github.com/UnigramDev/regress;7c02c03a8a8c2fbddb74c167f15c3875247ebb69;"
+)
+
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit cargo xdg cmake python-any-r1 optfeature flag-o-matic
 
@@ -92,9 +99,9 @@ DEPEND="${CDEPEND}
 	>=dev-libs/protobuf-21.12
 	dev-libs/tmarkdown
 	<=dev-libs/tmath-0.1.0_p20261210-r9999
-	<=media-libs/tinyasr-0.1.0_p20261210-r9999
-	media-libs/tinylid
+	>=media-libs/tinyasr-0.1.0
 "
+
 BDEPEND="
 	${PYTHON_DEPS}
 	>=dev-build/cmake-3.16
@@ -137,6 +144,13 @@ src_prepare() {
 	# Make sure to check the excluded files for new
 	# CMAKE_DISABLE_FIND_PACKAGE/CMAKE_REQUIRE_FIND_PACKAGE entries.
 
+	# Change custom regress version to avoid collision.
+	sed -i "s/0.12.0/0.11.0/" "${S}/Telegram/ThirdParty/nova-safe/regress/Cargo.toml" || die
+	sed -i "s/0.12.0/0.11.0/" "${S}/Telegram/ThirdParty/nova-safe/Cargo.lock" || die
+
+	# Can't work online in sandbox and ECARGO_OFFLINE is ineffective for this purpose
+	sed -i "s/--locked/--offline/" "${S}/Telegram/cmake/build_widget_helper_rust.cmake" || die
+
 	# Some packages are found through pkg_check_modules, rather than find_package
 	sed -e '/find_package(lz4 /d' -i cmake/external/lz4/CMakeLists.txt || die
 	sed -e '/find_package(xxHash /d' -i cmake/external/xxhash/CMakeLists.txt || die
@@ -148,7 +162,6 @@ src_prepare() {
 		libprisma  # Telegram-specific library, no stable releases
 		tgcalls  # Telegram-specific library, no stable releases
 		tinyasr
-		tinylid
 		tmarkdown
 		tmath
 		twidget  # Telegram-specific fork of litehtml, no stable releases
@@ -216,6 +229,11 @@ src_prepare() {
 	sed -e "\:-DHELPER_CARGO_HOME=:s:\$[^\)]*:'${CARGO_HOME}':" \
 		-i Telegram/cmake/lib_widget_helper_rust.cmake || die
 
+	# 7.5.4 has package collision in the lockfile
+	# if there are two different instances of regress present
+	# so we removed the oldest one.
+#rm -rf Telegram/ThirdParty/nova-safe/regress
+#ln -s ../regress-7c02c03a8a8c2fbddb74c167f15c3875247ebb69/ Telegram/ThirdParty/nova-safe/regress
 	cmake_src_prepare
 }
 
@@ -273,8 +291,8 @@ src_configure() {
 		-DDESKTOP_APP_TINYASR_INCLUDE_DIR="${ESYSROOT}/usr/include/tinyasr"
 		-DDESKTOP_APP_TINYASR_LIBRARY="${ESYSROOT}/usr/$(get_libdir)/libtinyasr.so"
 
-		-DDESKTOP_APP_TINYLID_INCLUDE_DIR="${ESYSROOT}/usr/include/tinylid"
-		-DDESKTOP_APP_TINYLID_LIBRARY="${ESYSROOT}/usr/$(get_libdir)/libtinylid.so"
+		-DDESKTOP_APP_TINYLID_INCLUDE_DIR="${ESYSROOT}/usr/include/tinyasr"
+		-DDESKTOP_APP_TINYLID_LIBRARY="${ESYSROOT}/usr/$(get_libdir)/libtinyasr.so"
 
 		-DDESKTOP_APP_TMARKDOWN_INCLUDE_DIR="${ESYSROOT}/usr/include/tmarkdown"
 		-DDESKTOP_APP_TMARKDOWN_LIBRARY="${ESYSROOT}/usr/$(get_libdir)/libtmarkdown_c.so"
