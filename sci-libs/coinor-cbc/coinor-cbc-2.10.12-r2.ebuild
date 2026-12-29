@@ -3,6 +3,8 @@
 
 EAPI=8
 
+inherit libtool
+
 MY_PN=Cbc
 
 DESCRIPTION="COIN-OR branch-and-cut mixed integer program solver"
@@ -48,6 +50,7 @@ src_prepare() {
 		|| die "failed to fix the pkgconfig path in ${S}/configure"
 
 	default
+	elibtoolize
 }
 
 src_configure() {
