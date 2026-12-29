@@ -4,7 +4,7 @@
 EAPI=9
 
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/alekseysanin.asc
-inherit autotools verify-sig
+inherit autotools toolchain-funcs verify-sig
 
 MY_PV=$(ver_rs 3 '-') # normalize RC versions
 DESCRIPTION="Command line tool for signing, verifying, encrypting and decrypting XML"
@@ -75,6 +75,12 @@ src_prepare() {
 	# Upstream has removed the option not to build docs - use the Force
 	if ! use doc; then
 		sed -i -e 's/^SUBDIRS.*$/SUBDIRS = include src apps man/' Makefile.am || die
+	fi
+
+	# if we do not have 64-bit time_t, skip check-dsig
+	# as many of these tests fail since 1.3.13 #989120
+	if ! tc-has-64bit-time_t; then
+		sed -i -e '2i exit 0' tests/testDSig.sh || die
 	fi
 
 	eautoreconf
