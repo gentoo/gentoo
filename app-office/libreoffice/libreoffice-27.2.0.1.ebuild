@@ -191,7 +191,6 @@ COMMON_DEPEND="${PYTHON_DEPS}
 		app-accessibility/at-spi2-core:2
 		dev-libs/glib:2
 		gnome-base/dconf
-		media-libs/libglvnd
 		x11-libs/gtk+:3[wayland,X?]
 		x11-libs/pango
 	)
@@ -200,7 +199,6 @@ COMMON_DEPEND="${PYTHON_DEPS}
 		dev-libs/glib:2
 		gnome-base/dconf
 		gui-libs/gtk:4[wayland,X?]
-		media-libs/libglvnd
 		x11-libs/pango
 	)
 	java? ( x11-libs/libXt )
