@@ -18,15 +18,14 @@ IUSE="${IUSE_SERVERS} debug +elogind minimal selinux suid systemd test +udev unw
 RESTRICT="!test? ( test )"
 
 CDEPEND="
-	dev-libs/libbsd
 	dev-libs/openssl:0=
 	x11-apps/xkbcomp
 	>=x11-libs/libdrm-2.4.109
 	>=x11-libs/libXau-1.0.4
 	>=x11-libs/libXdmcp-1.0.2
 	>=x11-libs/libXfont2-2.0.1
-	>=x11-libs/libxshmfence-1.1
 	>=x11-libs/pixman-0.27.2
+	!elibc_Darwin? ( dev-libs/libbsd )
 	xorg? (
 		>=x11-libs/libpciaccess-0.12.901
 		>=x11-libs/libxcvt-0.1.0
@@ -47,6 +46,7 @@ CDEPEND="
 		media-libs/libglvnd[X]
 		>=media-libs/mesa-18[X(+),egl(+),gbm(+)]
 		>=media-libs/libepoxy-1.5.4[X,egl(+)]
+		>=x11-libs/libxshmfence-1.1
 	)
 	udev? ( virtual/libudev:= )
 	unwind? ( sys-libs/libunwind:= )
@@ -78,9 +78,11 @@ DEPEND="${CDEPEND}
 "
 RDEPEND="${CDEPEND}
 	>=x11-misc/xkeyboard-config-2.4.1-r3
-	!systemd? ( gui-libs/display-manager-init )
 	selinux? ( sec-policy/selinux-xserver )
-	xorg? ( >=x11-apps/xinit-1.3.3-r1 )
+	xorg? (
+		>=x11-apps/xinit-1.3.3-r1
+		!systemd? ( gui-libs/display-manager-init )
+	)
 "
 PDEPEND="
 	xorg? ( >=x11-base/xorg-drivers-$(ver_cut 1-2) )"
@@ -102,6 +104,11 @@ src_prepare() {
 	# libX11 is only used by the unit tests
 	if ! use test; then
 		sed -i -e "s/dependency('x11')/disabler()/" meson.build || die
+	fi
+
+	# libxshmfence is only needed for DRI3, but is linked whenever it is found
+	if use minimal; then
+		sed -i -e "/^xshmfence_dep = /s/dependency(.*/dependency('', required: false)/" meson.build || die
 	fi
 }
 
