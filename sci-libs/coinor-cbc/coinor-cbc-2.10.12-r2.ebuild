@@ -83,4 +83,6 @@ src_install() {
 	rm -r "${ED}/usr/share/coin/doc/${MY_PN}" || die
 
 	use examples && dodoc -r examples
+
+	find "${ED}" -name '*.la' -delete || die
 }
