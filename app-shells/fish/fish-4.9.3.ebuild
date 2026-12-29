@@ -83,6 +83,7 @@ python_check_deps() {
 
 PATCHES=(
 	"${FILESDIR}"/${P}-tmux-completion.patch
+	"${FILESDIR}"/${P}-cmake.patch
 )
 
 pkg_setup() {
