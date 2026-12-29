@@ -1,0 +1,15 @@
+# Correctly detect Cups backend location
+
+diff -u a/hplj1000 b/hplj1000
+--- a/hplj1000
++++ b/hplj1000
+@@ -43,7 +43,8 @@
+ # Path to the USB CUPS backend. We use this backend to upload the firmware
+ # into the printer when we are on a CUPS/libusb-based system.
+ #
+-USB_BACKEND=/usr/lib/cups/backend/usb
++CUPS_SERVERBIN=$(cups-config --serverbin 2>/dev/null)
++USB_BACKEND=${CUPS_SERVERBIN:-/usr/libexec/cups}/backend/usb
+ 
+ #
+ # Directory to find downloadable HP firmware files sihpMMMM.dl

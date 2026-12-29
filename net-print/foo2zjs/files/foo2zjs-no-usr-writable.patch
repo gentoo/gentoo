@@ -1,0 +1,123 @@
+# Do not make directories in /usr/share writable to lp group
+
+diff -u a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -764,7 +764,7 @@
+ 	# Install prebuilt CRD files (from m2300w project)
+ 	#
+ 	$(INSTALL) -d $(SHAREZJS)/
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREZJS)/crd/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREZJS)/crd/
+ 	for i in crd/zjs/*.*; do \
+ 	    $(INSTALL) -c -m 644 $$i $(SHAREZJS)/crd/; \
+ 	done
+@@ -772,7 +772,7 @@
+ 	# Install prebuilt CRD files for CLP-300/CLP-600
+ 	#
+ 	$(INSTALL) -d $(SHAREQPDL)/
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREQPDL)/crd/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREQPDL)/crd/
+ 	for i in crd/qpdl/*cms* crd/qpdl/*.ps; do \
+ 	    $(INSTALL) -c -m 644 $$i $(SHAREQPDL)/crd/; \
+ 	done
+@@ -782,7 +782,7 @@
+ 	# Install prebuilt psfiles files (from m2300w project)
+ 	#
+ 	$(INSTALL) -d $(SHAREHP)/
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREHP)/psfiles/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREHP)/psfiles/
+ 	for i in psfiles/*.*; do \
+ 	    $(INSTALL) -c -m 644 $$i $(SHAREHP)/psfiles/; \
+ 	done
+@@ -796,14 +796,14 @@
+ 	#
+ 	$(INSTALL) -d $(SHAREZJS)/
+ 	# foo2zjs ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREZJS)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREZJS)/icm/
+ 	for i in DL*.icm CP*.icm km2430*.icm hp-cp1025*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHAREZJS)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2zjs Firmware files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREZJS)/firmware/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREZJS)/firmware/
+ 	for i in sihp1*.img; do \
+ 	    if [ -f $$i ]; then \
+ 		base=`basename $$i .img`; \
+@@ -812,7 +812,7 @@
+ 	    fi; \
+ 	done
+ 	# foo2xqx Firmware files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREXQX)/firmware/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREXQX)/firmware/
+ 	for i in sihpP*.img; do \
+ 	    if [ -f $$i ]; then \
+ 		base=`basename $$i .img`; \
+@@ -821,56 +821,56 @@
+ 	    fi; \
+ 	done
+ 	# foo2oak ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREOAK)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREOAK)/icm/
+ 	for i in hpclj2[56]*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHAREOAK)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2hp ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREHP)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREHP)/icm/
+ 	for i in hpclj26*.icm km2430*.icm hp1215*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHAREHP)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2lava ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHARELAVA)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHARELAVA)/icm/
+ 	for i in km-1600*.icm km2530*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHARELAVA)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2qpdl ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREQPDL)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREQPDL)/icm/
+ 	for i in samclp*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHAREQPDL)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2slx ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHARESLX)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHARESLX)/icm/
+ 	for i in lex*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHARESLX)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2hiperc ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREHC)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREHC)/icm/
+ 	for i in OK*.icm C3400*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHAREHC)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2hbpl ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREHBPL)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREHBPL)/icm/
+ 	for i in hbpl*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHAREHBPL)/icm/; \
+ 	    fi; \
+ 	done
+ 	# foo2ddst ICM files (if any)
+-	$(INSTALL) $(LPuid) $(LPgid) -m 775 -d $(SHAREDDST)/icm/
++	$(INSTALL) $(LPuid) $(LPgid) -m 755 -d $(SHAREDDST)/icm/
+ 	for i in ddst*.icm; do \
+ 	    if [ -f $$i ]; then \
+ 		$(INSTALL) -c -m 644 $$i $(SHAREDDST)/icm/; \
