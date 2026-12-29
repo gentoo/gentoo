@@ -7,7 +7,7 @@ DOCS_BUILDER="doxygen"
 DOCS_DEPEND="media-gfx/graphviz"
 DOCS_DIR="doxydoc"
 DOCS_CONFIG_NAME="doxygen.conf"
-inherit docs toolchain-funcs
+inherit docs libtool toolchain-funcs
 
 MY_PN=Clp
 
@@ -71,6 +71,7 @@ src_prepare() {
 		|| die "failed to fix the pkgconfig path in ${S}/configure"
 
 	default
+	elibtoolize
 }
 
 src_configure() {
