@@ -58,13 +58,14 @@ SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ppc ppc64 ~riscv ~s390 ~sparc x86"
 COMMON_DEPEND="
 	>=dev-texlive/texlive-basic-2024
+	>=dev-texlive/texlive-fontsrecommended-2024
 	>=dev-texlive/texlive-latex-2024
+	>=dev-texlive/texlive-latexrecommended-2024
+	>=dev-texlive/texlive-plaingeneric-2024
 "
 RDEPEND="
 	${COMMON_DEPEND}
 "
 DEPEND="
 	${COMMON_DEPEND}
-	>=dev-texlive/texlive-latexrecommended-2024
-	>=dev-texlive/texlive-plaingeneric-2024
 "
