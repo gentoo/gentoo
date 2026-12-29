@@ -1,0 +1,20 @@
+Make JPEGXL optional.
+
+--- a/converter/other/Makefile
++++ b/converter/other/Makefile
+@@ -80,6 +80,7 @@
+ endif
+ endif
+ 
++ifneq ($(JPEGXL_LIBS),NONE)
+ TEST_PKGCONFIG_LIBJXL := \
+   if $(PKG_CONFIG) libjxl --exists; then echo exists; fi
+ 
+@@ -91,6 +92,7 @@
+   JPEGXL_LIBS = NONE
+   JPEGXL_CFLAGS = NONE
+ endif
++endif
+ 
+ ifneq ($(TIFFLIB),NONE)
+   ifneq ($(TIFFHDR_DIR)x,x)
