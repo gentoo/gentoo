@@ -25,6 +25,10 @@ BDEPEND="
 	verify-sig? ( >=sec-keys/openpgp-keys-librecast-20261224 )
 "
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-0.5.0-fix-implicit-printf.patch
+)
+
 src_unpack() {
 	if use verify-sig; then
 		verify-sig_uncompress_verify_unpack "${DISTDIR}"/${P}.tar.{xz,asc}

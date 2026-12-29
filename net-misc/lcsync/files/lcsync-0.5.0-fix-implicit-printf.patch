@@ -1,0 +1,13 @@
+https://bugs.gentoo.org/989576
+https://codeberg.org/librecast/lcsync/commit/037b52f30a6b400692eb1389f83f6c26e5be856f
+
+--- a/src/sec.c
++++ b/src/sec.c
+@@ -7,6 +7,7 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <grp.h>
++#include <stdio.h>
+ #include <string.h>
+ #include <termios.h>
+ #include <unistd.h>
