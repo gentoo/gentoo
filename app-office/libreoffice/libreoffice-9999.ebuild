@@ -197,7 +197,6 @@ COMMON_DEPEND="${PYTHON_DEPS}
 		app-accessibility/at-spi2-core:2
 		dev-libs/glib:2
 		gnome-base/dconf
-		media-libs/mesa[egl(+)]
 		gui-libs/gtk[wayland,X]
 		x11-libs/pango
 	)
