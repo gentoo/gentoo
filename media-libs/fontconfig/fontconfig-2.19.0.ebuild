@@ -19,7 +19,7 @@ SLOT="1.0"
 if ! [[ $(ver_cut 3) -ge 90 ]] ; then
 	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 fi
-IUSE="doc nls test truetype"
+IUSE="doc nls test"
 RESTRICT="!test? ( test )"
 
 # - Check minimum freetype & other deps on bumps. See
@@ -37,11 +37,11 @@ RESTRICT="!test? ( test )"
 #   Keep an eye on it.
 RDEPEND="
 	>=dev-libs/expat-2.1.0-r3[${MULTILIB_USEDEP}]
+	>=media-libs/freetype-2.9.1[${MULTILIB_USEDEP}]
 	virtual/libintl[${MULTILIB_USEDEP}]
 	!elibc_Darwin? ( !elibc_SunOS? ( sys-apps/util-linux[${MULTILIB_USEDEP}] ) )
 	elibc_Darwin? ( sys-libs/native-uuid )
 	elibc_SunOS? ( sys-libs/libuuid )
-	truetype? ( >=media-libs/freetype-2.9.1[${MULTILIB_USEDEP}] )
 "
 DEPEND="
 	${RDEPEND}
@@ -124,7 +124,6 @@ multilib_src_configure() {
 		$(meson_native_use_feature doc doc-pdf)
 
 		$(meson_native_use_feature nls)
-		$(meson_feature truetype freetype)
 		$(meson_feature test tests)
 		-Dtests-bwrap=disabled
 		-Dtests-external-fonts=disabled
