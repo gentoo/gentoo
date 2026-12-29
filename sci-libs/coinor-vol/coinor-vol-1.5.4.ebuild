@@ -3,6 +3,8 @@
 
 EAPI=7
 
+inherit libtool
+
 MY_PN=Vol
 
 DESCRIPTION="COIN-OR volume algorithm linear program solver"
@@ -53,6 +55,7 @@ src_prepare() {
 		|| die
 
 	default
+	elibtoolize
 }
 
 src_configure() {
