@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{11..14} )
 inherit autotools elisp-common flag-o-matic python-single-r1 xdg-utils
 
 DESCRIPTION="Free computer algebra environment based on Macsyma"
-HOMEPAGE="http://maxima.sourceforge.net/"
+HOMEPAGE="https://maxima.sourceforge.io/"
 SRC_URI="https://downloads.sourceforge.net/${PN}/${P}.tar.gz"
 
 # Licensing is a mess. COPYING is GPL-2. A few files such as
