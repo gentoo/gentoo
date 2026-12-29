@@ -67,6 +67,9 @@ DOCS=( BUG-REPORT ChangeLog MORE.STUFF NEWS PROBLEMS PROJECTS README TODO )
 PATCHES=(
 	# bug #16108, bug #17580, bug #121502
 	"${FILESDIR}"/${PN}-1.19.2-man-unicode-dashes.patch
+
+	# backport for https://savannah.gnu.org/bugs/?68942, bug #988008, bug #989280
+	"${FILESDIR}"/${P}-fix_segv_grotty.patch
 )
 
 src_prepare() {

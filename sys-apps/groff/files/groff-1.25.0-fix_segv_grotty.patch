@@ -1,0 +1,29 @@
+Backport fixes for a segfault on large vertical motion, see https://savannah.gnu.org/bugs/?68942
+112ec438 [grotty]: Fix Savannah #68942.
+2881122a [grotty]: Improve fix for Savannah #68942.
+a9342dcb src/devices/grotty/tty.cpp: Fix overflow check.
+3f5e7d26 [grotty]: Fix fatal diagnostic message text.
+See also https://bugs.gentoo.org/988008 and https://bugs.gentoo.org/989280
+--- a/src/devices/grotty/tty.cpp
++++ b/src/devices/grotty/tty.cpp
+@@ -425,14 +425,18 @@ void tty_printer::add_char(output_character c, int w,
+       tty_glyph **old_lines = lines;
+       // If we exceed the previous page length, double the size so that
+       // we don't thrash the allocator.  See Savannah #68145.
+-      int new_nlines = nlines * 2;
++      int new_nlines = nlines;
++      while ((vpos > new_nlines) && (new_nlines < (INT_MAX / 2)))
++	new_nlines *= 2;
++      if (vpos > new_nlines)
++        fatal("requested vertical motion to line %1 is too large", vpos);
+       lines = 0 /* nullptr */;
+       try {
+ 	lines = new tty_glyph *[new_nlines];
+       }
+       catch (const std::bad_alloc &e) {
+ 	fatal("cannot allocate %1 bytes to render %2 lines"
+-	      " of terminal output", (new_nlines * sizeof(tty_glyph)),
++	      " of terminal output", (new_nlines * sizeof(tty_glyph *)),
+ 	      new_nlines);
+       }
+       memset(lines, 0, new_nlines * sizeof(tty_glyph *));
