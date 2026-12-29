@@ -663,7 +663,7 @@ cargo_live_src_unpack() {
 
 	# Let cargo copy all required crates to "${WORKDIR}" for offline use in later phases.
 	einfo "${CARGO} vendor ${offline:+--offline} ${ECARGO_VENDOR}"
-	"${CARGO}" vendor ${offline:+--offline} "${ECARGO_VENDOR}" --manifest-path ${path} || die #nowarn
+	"${CARGO}" vendor ${offline:+--offline} "${ECARGO_VENDOR}" --no-delete --versioned-dirs --manifest-path ${path} || die #nowarn
 
 	# Users may have git checkouts made by cargo.
 	# While cargo vendors the sources, it still needs git checkout to be present.
