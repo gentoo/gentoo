@@ -5,7 +5,7 @@ EAPI=9
 
 inherit git-r3 netsurf
 
-DESCRIPTION="string internment library, written in C"
+DESCRIPTION="String internment library, written in C"
 HOMEPAGE="https://www.netsurf-browser.org/projects/libwapcaplet/"
 EGIT_REPO_URI="git://git.netsurf-browser.org/${PN}.git"
 
@@ -15,10 +15,8 @@ IUSE="test"
 
 RESTRICT="!test? ( test )"
 
-DEPEND="
-	test? ( >=dev-libs/check-0.9.11 )"
-BDEPEND="
-	>=dev-build/netsurf-buildsystem-1.7-r1"
+DEPEND="test? ( dev-libs/check )"
+BDEPEND="dev-build/netsurf-buildsystem"
 
 _emake() {
 	netsurf_define_makeconf
