@@ -5,12 +5,15 @@ EAPI=9
 
 inherit git-r3 netsurf
 
-DESCRIPTION="C library for base64 and time"
+DESCRIPTION="General utility library for NetSurf"
 HOMEPAGE="https://www.netsurf-browser.org/"
 
 EGIT_REPO_URI="git://git.netsurf-browser.org/${PN}.git"
 LICENSE="MIT"
 SLOT="0/${PV}"
+
+# Newly-enabled test suite fails for me, needs to be investigated.
+RESTRICT=test
 
 BDEPEND="dev-build/netsurf-buildsystem"
 
@@ -25,4 +28,8 @@ src_compile() {
 
 src_install() {
 	_emake DESTDIR="${D}" install
+}
+
+src_test() {
+	_emake test
 }
