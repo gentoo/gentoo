@@ -1,0 +1,18 @@
+Subject: Remove unused gee_dep from meson.build
+
+Not used since:
+c73ceb3cf2fd ("Update libgnome-games-support, use add_score_full and
+present_dialog", 2025-12-13)
+
+https://gitlab.gnome.org/GNOME/gnome-mines/-/merge_requests/68
+
+--- a/meson.build
++++ b/meson.build
+@@ -23,7 +23,6 @@ bindir = join_paths (get_option ('prefix'), get_option ('bindir'))
+ 
+ # Dependencies
+ glib_dep = dependency ('glib-2.0', version: '>= 2.40.0')
+-gee_dep = dependency ('gee-0.8')
+ gtk_dep = dependency ('gtk4', version: '>= 4.6')
+ adw_dep = dependency ('libadwaita-1', version: '>= 1.8.alpha')
+ librsvg_dep = dependency ('librsvg-2.0', version: '>=2.32.0')
