@@ -12,7 +12,7 @@ EGIT_REPO_URI="git://git.netsurf-browser.org/${PN}.git"
 LICENSE="GPL-2 MIT"
 SLOT="0"
 IUSE="bmp fbcon truetype +gif +gtk +javascript +jpeg
-	+png +psl rosprite +svg +svgtiny +webp"
+	+jpegxl +png +psl rosprite +svg +svgtiny +webp"
 
 REQUIRED_USE="|| ( fbcon gtk )"
 
@@ -43,6 +43,7 @@ RDEPEND="
 		dev-lang/duktape:=
 	)
 	jpeg? ( media-libs/libjpeg-turbo:= )
+	jpegxl? ( media-libs/libjxl:= )
 	png? ( media-libs/libpng:0= )
 	psl? ( media-libs/libnspsl )
 	rosprite? ( media-libs/librosprite )
@@ -86,6 +87,7 @@ _emake() {
 		NETSURF_USE_DUKTAPE=$(usex javascript YES NO)
 		NETSURF_USE_GIF=$(usex gif YES NO)
 		NETSURF_USE_JPEG=$(usex jpeg YES NO)
+		NETSURF_USE_JPEGXL=$(usex jpegxl YES NO)
 		NETSURF_USE_PNG=$(usex png YES NO)
 		NETSURF_USE_NSPSL=$(usex psl YES NO)
 		NETSURF_USE_NSSVG=$(usex svg $(usex svgtiny YES NO) NO)
