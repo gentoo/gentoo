@@ -10,6 +10,9 @@
 		Use your earnings to buy a better ship or to upgrade the weapons and engines on your current one. Blow up pirates.
 		Take sides in a civil war. Or leave human space behind and hope to find some friendly aliens whose culture is more civilized than your own...
 	</longdescription>
+	<use>
+		<flag name="sdl3">Use SDL3 instead of SDL2</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">endless-sky/endless-sky</remote-id>
 	</upstream>
