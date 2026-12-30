@@ -15,7 +15,7 @@ S="${WORKDIR}/${P}/${PN}"
 
 LICENSE="BSD"
 SLOT="0" # namespace is not compatible with ~net-p2p/freenet-0.7.5_p1507
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="amd64 ~arm64"
 
 CP_DEPEND="
 	dev-java/caffeine:0
