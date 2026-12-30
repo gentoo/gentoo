@@ -12,7 +12,7 @@ else
 fi
 
 PYTHON_COMPAT=( python3_{12..15} )
-inherit bash-completion-r1 meson python-any-r1 udev
+inherit meson python-any-r1 shell-completion udev
 
 DESCRIPTION="Qualcomm MSM (Mobile Station Modem) Interface (QMI) modem protocol library"
 HOMEPAGE="https://www.freedesktop.org/wiki/Software/libqmi/ https://gitlab.freedesktop.org/mobile-broadband/libqmi"
