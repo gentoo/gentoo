@@ -147,6 +147,7 @@ dev-python/progressbar2
 dev-python/pudb
 dev-python/pydevd
 dev-python/pykwalify
+dev-python/pylint-venv
 dev-python/pymongo
 dev-python/pyspf
 dev-python/pytest-bdd
