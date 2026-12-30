@@ -215,6 +215,10 @@ XFAIL_TEST_LIST=(
 
 	# https://sourceware.org/PR34433
 	tst-dl-llp-stack
+
+	# https://sourceware.org/PR35253
+	tst-dl-cache-old-format
+	tst-ldconfig-cache
 )
 
 XFAIL_NSPAWN_TEST_LIST=(

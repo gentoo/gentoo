@@ -212,6 +212,10 @@ XFAIL_TEST_LIST=(
 
 	# Fails only in portage. Needs investigation.
 	tst-setvbuf2
+
+	# https://sourceware.org/PR35253
+	tst-dl-cache-old-format
+	tst-ldconfig-cache
 )
 
 XFAIL_NSPAWN_TEST_LIST=(
