@@ -1,0 +1,51 @@
+From 90a36fca9b53533368ad68568a42ec51b0becbbc Mon Sep 17 00:00:00 2001
+From: Michael Orlitzky <michael@orlitzky.com>
+Date: Wed, 30 Dec 2026 15:12:09 -0500
+Subject: [PATCH] test/base64.c: replace scanf() with read(STDIN_FILENO, ...)
+
+The initial call to scanf(), to read the input, fails on linux under
+both musl and glibc. The call
+
+  scanf("%1024c%n", buffer, &buffer_len)
+
+is intended to read up to 1024 characters into buffer, and record the
+actual number read in buffer_len. Glibc and musl's interpretations
+notwithstanding, this usage would seem to contradict POSIX, which
+documents "c" as matching [exactly] a sequence of bytes of the number
+specified by the field width (1024, in this case).
+
+The linux man page for sscanf(3) is a little more explicit: "This
+conversion only succeeds if the number of characters specified by the
+maximum field can be matched."
+
+In any case, if the goal is to read <=1024 bytes from stdin, we can do
+that with read(STDIN_FILENO). This has been verified to work on linux
+with both libc implementations.
+---
+ test/base64.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/test/base64.c b/test/base64.c
+index 047ff06..5cb151d 100644
+--- a/test/base64.c
++++ b/test/base64.c
+@@ -52,10 +52,15 @@ int main(int argc, char**argv)
+                 return 1;
+         }
+ 
+-        if (scanf("%1024c%n", buffer, (int *)&buffer_len) != 1) {
++        ssize_t read_result = read(STDIN_FILENO, buffer, 1024);
++        if (read_result == -1) {
+                 free(buffer);
++                perror("read stdin");
+                 return 1;
+         }
++        else {
++                buffer_len = read_result;
++        }
+ 
+         if (decode) {
+                 /* decode */
+-- 
+2.98.0
+

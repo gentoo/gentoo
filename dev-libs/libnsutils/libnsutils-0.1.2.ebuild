@@ -13,10 +13,9 @@ LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~x86"
 
-# Newly-enabled test suite fails for me, needs to be investigated.
-RESTRICT=test
-
 BDEPEND="dev-build/netsurf-buildsystem"
+
+PATCHES=( "${FILESDIR}/${P}-testfix.patch" )
 
 _emake() {
 	netsurf_define_makeconf
@@ -27,10 +26,10 @@ src_compile() {
 	_emake
 }
 
-src_install() {
-	_emake DESTDIR="${D}" install
-}
-
 src_test() {
 	_emake test
+}
+
+src_install() {
+	_emake DESTDIR="${D}" install
 }
