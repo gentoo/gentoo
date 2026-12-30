@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -27,7 +27,7 @@ SLOT="3.0/3"
 IUSE="cpu_flags_arm_neon cpu_flags_ppc_altivec cpu_flags_x86_avx cpu_flags_x86_avx2 cpu_flags_x86_fma3 cpu_flags_x86_fma4 cpu_flags_x86_sse cpu_flags_x86_sse2 doc fortran mpi openmp test threads zbus"
 RESTRICT="!test? ( test )"
 
-RDEPEND="mpi? ( >=virtual/mpi-2.0-r4[${MULTILIB_USEDEP}] )"
+RDEPEND="mpi? ( >=virtual/mpi-2.0-r4 )"
 DEPEND="${RDEPEND}"
 BDEPEND="test? ( dev-lang/perl )"
 
@@ -91,7 +91,7 @@ multilib_src_configure() {
 				$(use_enable cpu_flags_x86_sse sse)
 				$(use_enable cpu_flags_x86_sse2 sse2)
 				$(use_enable cpu_flags_arm_neon neon)
-				$(use_enable mpi)
+				$(multilib_native_use_enable mpi)
 			)
 			;;
 
@@ -100,14 +100,14 @@ multilib_src_configure() {
 				$(use_enable cpu_flags_x86_avx avx)
 				$(use_enable cpu_flags_x86_avx2 avx2)
 				$(use_enable cpu_flags_x86_sse2 sse2)
-				$(use_enable mpi)
+				$(multilib_native_use_enable mpi)
 			)
 			;;
 
 		longdouble-*)
 			myconf+=(
 				--enable-long-double
-				$(use_enable mpi)
+				$(multilib_native_use_enable mpi)
 			)
 			;;
 
@@ -154,7 +154,7 @@ src_install() {
 		local x
 		for x in "${ED}"/usr/$(get_libdir)/pkgconfig/*.pc; do
 			local u
-			for u in $(usev mpi) $(usev threads) $(usex openmp omp ""); do
+			for u in $(multilib_native_usev mpi) $(usev threads) $(usex openmp omp ""); do
 				sed -e "s|-lfftw3[flq]\?|&_${u} &|" "${x}" > "${x%.pc}_${u}.pc" || die
 			done
 		done
