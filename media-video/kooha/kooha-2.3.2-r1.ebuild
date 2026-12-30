@@ -21,10 +21,10 @@ KEYWORDS="~amd64"
 
 DEPEND="
 	>=dev-libs/glib-2.88:2
-	>=gui-libs/gtk-4.22:4
+	>=gui-libs/gtk-4.22:4[wayland,X]
 	>=gui-libs/libadwaita-1.9:1
 	>=media-libs/gstreamer-1.24:1.0
-	>=media-libs/gst-plugins-base-1.24:1.0
+	>=media-libs/gst-plugins-base-1.24:1.0[egl,opengl,wayland,X]
 
 	media-libs/graphene
 "
