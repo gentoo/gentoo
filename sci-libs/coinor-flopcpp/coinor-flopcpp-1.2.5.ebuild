@@ -21,7 +21,10 @@ BDEPEND="
 	virtual/pkgconfig
 	doc? ( app-text/doxygen[dot] )"
 
-PATCHES=( "${FILESDIR}"/${P}-clang.patch )
+PATCHES=(
+	"${FILESDIR}"/${P}-clang.patch
+	"${FILESDIR}"/${P}-configure.patch
+)
 
 src_prepare() {
 	default
