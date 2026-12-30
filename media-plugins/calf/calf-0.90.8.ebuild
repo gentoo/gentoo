@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -45,6 +45,7 @@ RDEPEND="${DEPEND}"
 PATCHES=(
 	# pending upstream PRs:
 	"${FILESDIR}/${PN}-0.90.7-no-remove-ttl.patch"
+	"${FILESDIR}/${P}-cmake-4.5.patch" # bug 988912
 )
 
 src_configure() {
