@@ -24,10 +24,6 @@ BDEPEND="
 	dev-build/netsurf-buildsystem
 	virtual/pkgconfig"
 
-src_prepare() {
-	default
-}
-
 _emake() {
 	netsurf_define_makeconf
 	emake "${NETSURF_MAKECONF[@]}" COMPONENT_TYPE=lib-shared $@
