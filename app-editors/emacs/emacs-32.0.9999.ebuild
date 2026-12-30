@@ -95,7 +95,7 @@ X_DEPEND="x11-libs/libICE
 		)
 	)"
 
-RDEPEND=">=app-emacs/emacs-common-1.11[games?,gui?]
+RDEPEND=">=app-emacs/emacs-common-1.15[games?,gui?]
 	sys-libs/ncurses:0=
 	acl? ( virtual/acl )
 	alsa? ( media-libs/alsa-lib )
@@ -130,7 +130,7 @@ RDEPEND=">=app-emacs/emacs-common-1.11[games?,gui?]
 		imagemagick? ( media-gfx/imagemagick:0=[jpeg?,png?,svg?,tiff?] )
 		!aqua? (
 			gsettings? (
-				>=app-emacs/emacs-common-1.11[gsettings]
+				>=app-emacs/emacs-common-1.15[gsettings]
 				>=dev-libs/glib-2.28.6
 			)
 			gtk? ( !X? (
@@ -533,26 +533,16 @@ src_install() {
 		cdir="/usr/src/debug/${CATEGORY}/${PF}/${S#"${WORKDIR}/"}/src"
 	fi
 
-	sed -e "${cdir:+#}/^Y/d" -e "s/^[XY]//" >"${T}/${SITEFILE}" <<-EOF || die
-	;;; ${EMACS_SUFFIX} site-lisp configuration  -*-lexical-binding:t-*-
-	X
-	(when (string-equal emacs-version "${FULL_VERSION}")
-	Y  (setq find-function-C-source-directory
-	Y        "${EPREFIX}${cdir}")
-	X  (let ((path (getenv "INFOPATH"))
-	X        (dir "${EPREFIX}/usr/share/info/${EMACS_SUFFIX}")
-	X        (re "\\\\\`${EPREFIX}/usr/share\\\\>"))
-	X    (and path
-	X         ;; move Emacs Info dir before anything else in /usr/share
-	X         (let* ((p (cons nil (split-string path ":"))) (q p))
-	X           (while (and (cdr q)
-	X                       (not (string-match re (cadr q)))
-	X                       (not (equal (cdr q) '(""))))
-	X             (setq q (cdr q)))
-	X           (setcdr q (cons dir (delete dir (cdr q))))
-	X           (setenv "INFOPATH" (mapconcat #'identity (cdr p) ":"))))))
-	EOF
-	elisp-site-file-install "${T}/${SITEFILE}" || die
+	if [[ -n ${cdir} ]]; then
+		sed 's/^X//' >"${T}/${SITEFILE}" <<-EOF || die
+		;;; ${EMACS_SUFFIX} site-lisp configuration  -*-lexical-binding:t-*-
+		X
+		(when (string-equal emacs-version "${FULL_VERSION}")
+		X  (setq find-function-C-source-directory
+		X        "${EPREFIX}${cdir}"))
+		EOF
+		elisp-site-file-install "${T}/${SITEFILE}" || die
+	fi
 
 	dodoc README BUGS CONTRIBUTE
 
