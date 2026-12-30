@@ -19,7 +19,7 @@ if [[ ${PV} == *9999 ]]; then
 else
 	SRC_URI="https://gitweb.gentoo.org/proj/pambase.git/snapshot/${P}.tar.bz2"
 
-	KEYWORDS="~amd64"
+	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 fi
 
 LICENSE="MIT"
@@ -57,8 +57,11 @@ RDEPEND="
 	homed? ( sys-apps/systemd[homed] )
 	systemd? ( sys-apps/systemd[pam] )
 	!systemd? (
-		sys-apps/openrc[pam]
-		!elogind? ( sys-auth/pam_xdg )
+		!turnstile? (
+			sys-apps/openrc[pam]
+			!elogind? ( sys-auth/pam_xdg )
+		)
+		turnstile? ( sys-apps/turnstile )
 	)
 	yescrypt? ( sys-libs/libxcrypt[system] )
 	sssd? ( sys-auth/sssd )
@@ -87,7 +90,6 @@ src_configure() {
 		# TODO: pam_shells
 		$(usev caps '--caps')
 		$(usev debug '--debug')
-		$(usev elogind '--elogind')
 		$(usev gnome-keyring '--gnome-keyring')
 		$(usev homed '--homed')
 		$(usev minimal '--minimal')
@@ -102,10 +104,20 @@ src_configure() {
 		$(usev selinux '--selinux')
 		$(usex systemd '--systemd' '--openrc')
 		$(usev sssd '--sssd')
-		$(usev turnstile '--turnstile')
 
 		--encrypt=${crypt}
 	)
+
+	if use systemd ; then
+		pamargs+=( '--systemd' )
+	elif use turnstile ; then
+		pamargs+=( '--turnstile' )
+	else
+		pamargs+=(
+			$(usev elogind '--elogind')
+			'--openrc'
+		)
+	fi
 
 	edo ${EPYTHON} ./${PN}.py "${pamargs[@]}"
 }
