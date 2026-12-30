@@ -32,7 +32,7 @@ RDEPEND="
 	icu? ( dev-libs/icu:=[${MULTILIB_USEDEP}] )
 	!icu? ( virtual/libiconv[${MULTILIB_USEDEP}] )
 	lzma? ( app-arch/xz-utils:=[${MULTILIB_USEDEP}] )
-	mpi? ( virtual/mpi[${MULTILIB_USEDEP},threads] )
+	mpi? ( virtual/mpi[threads] )
 	python? (
 		${PYTHON_DEPS}
 		numpy? ( dev-python/numpy:=[${PYTHON_USEDEP}] )
@@ -40,10 +40,11 @@ RDEPEND="
 	zlib? ( virtual/zlib:=[${MULTILIB_USEDEP}] )
 	zstd? ( app-arch/zstd:=[${MULTILIB_USEDEP}] )"
 DEPEND="${RDEPEND}"
-BDEPEND=">=dev-build/b2-5.2.0"
+BDEPEND=">=dev-build/b2-5.1.0"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-1.92.0-disable_icu_rpath.patch
+	"${FILESDIR}"/${PN}-1.88.0-build-auto_index-tool.patch
 	"${FILESDIR}"/${PN}-1.88.0-beast-network-sandbox.patch
 	"${FILESDIR}"/${PN}-1.88.0-system-crashing-test.patch
 	"${FILESDIR}"/${PN}-1.88.0-yap-cstdint.patch
@@ -53,14 +54,13 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-1.89.0-python-exclude-broken-tests.patch
 	"${FILESDIR}"/${PN}-1.89.0-unordered-no-tbb.patch
 	"${FILESDIR}"/${PN}-1.90.0-cobalt.patch
+	"${FILESDIR}"/${PN}-1.92.0-mpi-missing-operator.patch
+	"${FILESDIR}"/${PN}-1.92.0-mpi-fix-operator-namespace.patch
 	"${FILESDIR}"/${PN}-1.92.0-msm-std.patch
 	"${FILESDIR}"/${PN}-1.90.0-unsigned-char-EOF.patch
 	"${FILESDIR}"/${PN}-1.91.0-spirit-test.patch
 	"${FILESDIR}"/${PN}-1.91.0-uninitialised-buffer.patch
 	"${FILESDIR}"/${PN}-1.91.0-wave-test-cfg.patch
-	"${FILESDIR}"/${PN}-1.93.0-decimal-u256-no-avx2.patch
-	"${FILESDIR}"/${PN}-1.93.0-thread-fib_task_region-x86.patch
-	"${FILESDIR}"/${PN}-1.93.0-leaf-so_dll_test-bound-threads.patch
 )
 
 create_user-config.jam() {
@@ -76,7 +76,7 @@ create_user-config.jam() {
 	compiler="gcc"
 	compiler_version="$(gcc-version)"
 
-	if use mpi; then
+	if multilib_native_use mpi; then
 		local mpi_configuration="using mpi ;"
 	fi
 
@@ -185,7 +185,7 @@ src_configure() {
 		-d+2
 		pch=off
 		$(usex icu "${icuarg}" '--disable-icu boost.locale.icu=off')
-		$(usev !mpi --without-mpi)
+		$(multilib_native_usev !mpi --without-mpi)
 		$(usev !nls --without-locale)
 		$(usev !context '--without-context --without-coroutine --without-fiber')
 		$(usev !stacktrace --without-stacktrace)
@@ -210,8 +210,8 @@ src_configure() {
 		append-ldflags -Wl,-headerpad_max_install_names
 	fi
 
-	# Use C++20 globally as of 1.93
-	append-cxxflags -std=c++20
+	# Use C++17 globally as of 1.80
+	append-cxxflags -std=c++17
 
 	if [[ ${CHOST} != *-darwin* ]]; then
 		# On modern macOS, file I/O is already 64-bit by default,
@@ -246,8 +246,6 @@ multilib_src_test() {
 
 	# The following libraries do not compile or fail their tests:
 	local libs_excluded=(
-		# tests link against -lOpenCL, which is not a dependency
-		"compute"
 		# test output comparison failure
 		"config"
 		# undefined reference to `boost::math::concepts::real_concept boost::math::bernoulli_b2n<boost::math::concepts::real_concept>(int)
@@ -302,7 +300,7 @@ multilib_src_test() {
 		libs_excluded+=( ${no_clang[@]} )
 	fi
 
-	if ! use mpi; then
+	if ! multilib_native_use mpi; then
 		# graph_parallel tries to use MPI even with use=-mpi
 		local no_mpi=( "mpi" "graph_parallel" )
 		einfo "Disabling tests due to USE=-mpi: ${no_mpi[@]}"
