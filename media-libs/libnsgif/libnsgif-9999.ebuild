@@ -21,10 +21,6 @@ BDEPEND="
 
 PATCHES=( "${FILESDIR}/${PN}-1.0.0-make-test-failures-fatal.patch" )
 
-src_prepare() {
-	default
-}
-
 _emake() {
 	netsurf_define_makeconf
 	emake "${NETSURF_MAKECONF[@]}" COMPONENT_TYPE=lib-shared $@
