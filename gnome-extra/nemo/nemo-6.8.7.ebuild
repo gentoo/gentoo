@@ -77,7 +77,6 @@ DEPEND="
 "
 BDEPEND="
 	>=dev-util/gdbus-codegen-2.80.5-r1
-	>=dev-util/intltool-0.40.1
 	sys-devel/gettext
 	virtual/pkgconfig
 
