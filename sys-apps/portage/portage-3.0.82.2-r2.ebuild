@@ -99,8 +99,9 @@ PDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/0001-bintree-provide-an-empty-default-for-USER_PATCHES.patch
-	"${FILESDIR}"/0001-config-restore-the-missing-warnings-import.patch
+	"${FILESDIR}"/${P}-qemu-filtered-vars.patch
+	"${FILESDIR}"/0001-cnf-quote-port-in-FETCHCOMMAND_-SSH-SFTP.patch
+	"${FILESDIR}"/0002-cnf-exit-early-for-malformed-host-port-in-FETCHCOMMA.patch
 )
 
 pkg_pretend() {

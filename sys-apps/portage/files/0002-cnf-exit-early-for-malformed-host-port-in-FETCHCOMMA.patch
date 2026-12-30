@@ -1,0 +1,65 @@
+From 1a8883a97ae3c619219435aea22c50da5f561dd6 Mon Sep 17 00:00:00 2001
+Message-ID: <1a8883a97ae3c619219435aea22c50da5f561dd6.1798674660.git.sam@gentoo.org>
+In-Reply-To: <b7ed5ecaf1cde274dc57af2c0b970fbd63bcf979.1798674660.git.sam@gentoo.org>
+References: <b7ed5ecaf1cde274dc57af2c0b970fbd63bcf979.1798674660.git.sam@gentoo.org>
+From: Sam James <sam@gentoo.org>
+Date: Wed, 30 Dec 2026 23:45:19 +0000
+Subject: [PATCH 2/2] cnf: exit early for malformed host/port in
+ FETCHCOMMAND_{SSH,SFTP}
+
+Bug: https://bugs.gentoo.org/989640
+Thanks-to: Erich Seifert <eseifert@error-reports.org>
+Signed-off-by: Sam James <sam@gentoo.org>
+---
+ NEWS.d/989640.security                   | 4 +++-
+ cnf/make.globals                         | 4 ++--
+ lib/portage/tests/util/test_getconfig.py | 4 ++--
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/NEWS.d/989640.security b/NEWS.d/989640.security
+index 2bfe2eb6b..366b36d7e 100644
+--- a/NEWS.d/989640.security
++++ b/NEWS.d/989640.security
+@@ -1,3 +1,5 @@
+-Quote port in FETCHCOMMAND_SSH and FETCHCOMMAND_SFTP.
++Validate host/port in FETCHCOMMAND_SSH and FETCHCOMMAND_SFTP and quote.
++
++This is a mitigation until a more thorough fix can be implemented.
+ 
+ Thank you to Erich Seifert <eseifert@error-reports.org>.
+diff --git a/cnf/make.globals b/cnf/make.globals
+index 2f0c8d58e..ee5ca7a14 100644
+--- a/cnf/make.globals
++++ b/cnf/make.globals
+@@ -67,11 +67,11 @@ FETCHCOMMAND_RSYNC="rsync -LtvP \"\${URI}\" \"\${DISTDIR}/\${FILE}\""
+ RESUMECOMMAND_RSYNC="rsync -LtvP \"\${URI}\" \"\${DISTDIR}/\${FILE}\""
+ 
+ # NOTE: rsync will evaluate quotes embedded inside PORTAGE_SSH_OPTS
+-FETCHCOMMAND_SSH="bash -c \"x=\\\${2#ssh://} ; host=\\\${x%%/*} ; port=\\\${host##*:} ; host=\\\${host%:*} ; [[ \\\${host} = \\\${port} ]] && port= ; exec rsync --rsh=\\\"ssh \\\${port:+-p\\\"\\\${port}\\\"} \\\${3}\\\" -avP \\\"\\\${host}:/\\\${x#*/}\\\" \\\"\\\$1\\\"\" rsync \"\${DISTDIR}/\${FILE}\" \"\${URI}\" \"\${PORTAGE_SSH_OPTS}\""
++FETCHCOMMAND_SSH="bash -c \"x=\\\${2#ssh://} ; host=\\\${x%%/*} ; port=\\\${host##*:} ; host=\\\${host%:*} ; [[ \\\${host} = \\\${port} ]] && port= ; [[ \\\${host} = -* || \\\${port} = *[!0-9]* ]] && exit 1 ; exec rsync --rsh=\\\"ssh \\\${port:+-p\\\"\\\${port}\\\"} \\\${3}\\\" -avP \\\"\\\${host}:/\\\${x#*/}\\\" \\\"\\\$1\\\"\" rsync \"\${DISTDIR}/\${FILE}\" \"\${URI}\" \"\${PORTAGE_SSH_OPTS}\""
+ RESUMECOMMAND_SSH=${FETCHCOMMAND_SSH}
+ 
+ # NOTE: bash eval is used to evaluate quotes embedded inside PORTAGE_SSH_OPTS
+-FETCHCOMMAND_SFTP="bash -c \"x=\\\${2#sftp://} ; host=\\\${x%%/*} ; port=\\\${host##*:} ; host=\\\${host%:*} ; [[ \\\${host} = \\\${port} ]] && port= ; eval \\\"declare -a ssh_opts=(\\\${3})\\\" ; exec sftp \\\${port:+-P \\\"\\\${port}\\\"} \\\"\\\${ssh_opts[@]}\\\" \\\"\\\${host}:/\\\${x#*/}\\\" \\\"\\\$1\\\"\" sftp \"\${DISTDIR}/\${FILE}\" \"\${URI}\" \"\${PORTAGE_SSH_OPTS}\""
++FETCHCOMMAND_SFTP="bash -c \"x=\\\${2#sftp://} ; host=\\\${x%%/*} ; port=\\\${host##*:} ; host=\\\${host%:*} ; [[ \\\${host} = \\\${port} ]] && port= ; [[ \\\${host} = -* || \\\${port} = *[!0-9]* ]] && exit 1 ; eval \\\"declare -a ssh_opts=(\\\${3})\\\" ; exec sftp \\\${port:+-P \\\"\\\${port}\\\"} \\\"\\\${ssh_opts[@]}\\\" \\\"\\\${host}:/\\\${x#*/}\\\" \\\"\\\$1\\\"\" sftp \"\${DISTDIR}/\${FILE}\" \"\${URI}\" \"\${PORTAGE_SSH_OPTS}\""
+ 
+ # Default user options
+ FEATURES="assume-digests binpkg-docompress binpkg-dostrip binpkg-logs
+diff --git a/lib/portage/tests/util/test_getconfig.py b/lib/portage/tests/util/test_getconfig.py
+index a7fa11e2c..df212c72f 100644
+--- a/lib/portage/tests/util/test_getconfig.py
++++ b/lib/portage/tests/util/test_getconfig.py
+@@ -19,8 +19,8 @@ class GetConfigTestCase(TestCase):
+     _cases = {
+         "FETCHCOMMAND": 'wget -t 3 -T 60 --passive-ftp -U "Portage (Gentoo, gentoo.org) distfile-fetch" -O "${DISTDIR}/${FILE}" "${URI}"',
+         "FETCHCOMMAND_RSYNC": 'rsync -LtvP "${URI}" "${DISTDIR}/${FILE}"',
+-        "FETCHCOMMAND_SFTP": 'bash -c "x=\\${2#sftp://} ; host=\\${x%%/*} ; port=\\${host##*:} ; host=\\${host%:*} ; [[ \\${host} = \\${port} ]] && port= ; eval \\"declare -a ssh_opts=(\\${3})\\" ; exec sftp \\${port:+-P \\"\\${port}\\"} \\"\\${ssh_opts[@]}\\" \\"\\${host}:/\\${x#*/}\\" \\"\\$1\\"" sftp "${DISTDIR}/${FILE}" "${URI}" "${PORTAGE_SSH_OPTS}"',
+-        "FETCHCOMMAND_SSH": 'bash -c "x=\\${2#ssh://} ; host=\\${x%%/*} ; port=\\${host##*:} ; host=\\${host%:*} ; [[ \\${host} = \\${port} ]] && port= ; exec rsync --rsh=\\"ssh \\${port:+-p\\"\\${port}\\"} \\${3}\\" -avP \\"\\${host}:/\\${x#*/}\\" \\"\\$1\\"" rsync "${DISTDIR}/${FILE}" "${URI}" "${PORTAGE_SSH_OPTS}"',
++        "FETCHCOMMAND_SFTP": 'bash -c "x=\\${2#sftp://} ; host=\\${x%%/*} ; port=\\${host##*:} ; host=\\${host%:*} ; [[ \\${host} = \\${port} ]] && port= ; [[ \\${host} = -* || \\${port} = *[!0-9]* ]] && exit 1 ; eval \\"declare -a ssh_opts=(\\${3})\\" ; exec sftp \\${port:+-P \\"\\${port}\\"} \\"\\${ssh_opts[@]}\\" \\"\\${host}:/\\${x#*/}\\" \\"\\$1\\"" sftp "${DISTDIR}/${FILE}" "${URI}" "${PORTAGE_SSH_OPTS}"',
++        "FETCHCOMMAND_SSH": 'bash -c "x=\\${2#ssh://} ; host=\\${x%%/*} ; port=\\${host##*:} ; host=\\${host%:*} ; [[ \\${host} = \\${port} ]] && port= ; [[ \\${host} = -* || \\${port} = *[!0-9]* ]] && exit 1 ; exec rsync --rsh=\\"ssh \\${port:+-p\\"\\${port}\\"} \\${3}\\" -avP \\"\\${host}:/\\${x#*/}\\" \\"\\$1\\"" rsync "${DISTDIR}/${FILE}" "${URI}" "${PORTAGE_SSH_OPTS}"',
+         "PORTAGE_ELOG_MAILSUBJECT": "[portage] ebuild log for ${PACKAGE} on ${HOST}",
+     }
+ 
+-- 
+2.98.0
+

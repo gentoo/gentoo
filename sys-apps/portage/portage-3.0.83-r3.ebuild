@@ -21,7 +21,7 @@ if [[ ${PV} == 9999 ]] ; then
 	inherit git-r3
 else
 	SRC_URI="https://gitweb.gentoo.org/proj/portage.git/snapshot/${P}.tar.bz2"
-	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+	KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 fi
 
 LICENSE="GPL-2"
@@ -99,7 +99,10 @@ PDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/0001-isolated-functions.sh-restore-the-__repo_attr-functi.patch
+	"${FILESDIR}"/0001-bintree-provide-an-empty-default-for-USER_PATCHES.patch
+	"${FILESDIR}"/0001-config-restore-the-missing-warnings-import.patch
+	"${FILESDIR}"/0001-cnf-quote-port-in-FETCHCOMMAND_-SSH-SFTP.patch
+	"${FILESDIR}"/0002-cnf-exit-early-for-malformed-host-port-in-FETCHCOMMA.patch
 )
 
 pkg_pretend() {
