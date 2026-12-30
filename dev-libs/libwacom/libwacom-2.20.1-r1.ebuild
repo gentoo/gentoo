@@ -52,6 +52,11 @@ src_configure() {
 	meson_src_configure
 }
 
+src_install() {
+	use doc && local HTML_DOCS=( "${BUILD_DIR}"/html/. )
+	meson_src_install
+}
+
 pkg_postinst() {
 	udev_reload
 }
