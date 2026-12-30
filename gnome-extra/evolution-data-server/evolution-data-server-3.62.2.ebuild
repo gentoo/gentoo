@@ -74,7 +74,6 @@ BDEPEND="
 		dev-util/gi-docgen
 		app-text/docbook-xml-dtd:4.1.2
 	)
-	>=dev-util/intltool-0.35.5
 	>=sys-devel/gettext-0.18.3
 	virtual/pkgconfig
 "
