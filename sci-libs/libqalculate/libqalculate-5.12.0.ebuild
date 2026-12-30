@@ -30,7 +30,7 @@ DEPEND="dev-libs/gmp:=
 	readline? ( sys-libs/readline:= )"
 RDEPEND="${DEPEND}
 	gnuplot? ( >=sci-visualization/gnuplot-3.7 )"
-BDEPEND="dev-util/intltool
+BDEPEND="
 	sys-devel/gettext
 	virtual/pkgconfig"
 
