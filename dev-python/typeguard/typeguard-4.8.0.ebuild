@@ -24,6 +24,9 @@ RDEPEND="
 "
 BDEPEND="
 	>=dev-python/setuptools-scm-6.4[${PYTHON_USEDEP}]
+	test? (
+		dev-python/coverage[${PYTHON_USEDEP}]
+	)
 "
 
 EPYTEST_PLUGINS=()
