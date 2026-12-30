@@ -5,7 +5,7 @@ EAPI=9
 
 inherit git-r3 netsurf
 
-DESCRIPTION="implementation of the W3C DOM, written in C"
+DESCRIPTION="Implementation of the W3C DOM in C"
 HOMEPAGE="https://www.netsurf-browser.org/projects/libdom/"
 
 EGIT_REPO_URI="git://git.netsurf-browser.org/${PN}.git"
