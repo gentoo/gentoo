@@ -1,0 +1,129 @@
+From bb59f6fcf1d4835b26ad1c1e00a359ecc63d7643 Mon Sep 17 00:00:00 2001
+From: bzoltan1 <zoltan@bakter.hu>
+Date: Wed, 30 Dec 2026 12:15:13 +0200
+Subject: [PATCH] Compatibility changes for libgit2 2.0.0
+
+libgit2 2.0.0 made two incompatible changes that affect this code:
+
+- git_checkout_progress_cb now returns int, so return GIT_OK to let
+  the checkout continue instead of assigning a void function to it.
+- git_checkout_options and git_clone_options replaced the per-callback
+  payload fields with a single payload, so use that on 2.0.
+
+2.0 also sends progress events while planning the diff, with zero
+totals, before total_steps is known (and on dry runs, which 1.9 did not
+report). Skip those on 2.0 so the 1.x path stays unchanged. The
+GgitCheckoutOptions::progress vfunc stays void, so cancellation is not
+exposed.
+
+This fixes the 2.0 build with the default deprecation settings; the
+remaining deprecated API usage is a follow-up.
+---
+ libgit2-glib/ggit-checkout-options.c | 31 ++++++++++++++++++++++++----
+ libgit2-glib/ggit-clone-options.c    | 14 +++++++++----
+ 2 files changed, 37 insertions(+), 8 deletions(-)
+
+diff --git a/libgit2-glib/ggit-checkout-options.c b/libgit2-glib/ggit-checkout-options.c
+index 3ed8b10..70dc9fa 100644
+--- a/libgit2-glib/ggit-checkout-options.c
++++ b/libgit2-glib/ggit-checkout-options.c
+@@ -189,7 +189,11 @@ ggit_checkout_options_get_property (GObject    *object,
+ 	}
+ }
+ 
++#if LIBGIT2_VER_MAJOR >= 2
++static gint
++#else
+ static void
++#endif
+ progress_callback_wrapper (const gchar *path,
+                            gsize        completed_steps,
+                            gsize        total_steps,
+@@ -197,10 +201,19 @@ progress_callback_wrapper (const gchar *path,
+ {
+ 	GgitCheckoutOptions *options = payload;
+ 
+-	GGIT_CHECKOUT_OPTIONS_GET_CLASS (options)->progress (options,
+-	                                                     path,
+-	                                                     completed_steps,
+-	                                                     total_steps);
++	/* Skip events whose total is not yet known (2.0 reports planning
++	 * steps with zero totals, and sends some on dry runs too). */
++#if LIBGIT2_VER_MAJOR >= 2
++	if (total_steps > 0)
++#endif
++		GGIT_CHECKOUT_OPTIONS_GET_CLASS (options)->progress (options,
++		                                                     path,
++		                                                     completed_steps,
++		                                                     total_steps);
++
++#if LIBGIT2_VER_MAJOR >= 2
++	return GIT_OK;
++#endif
+ }
+ 
+ static gint
+@@ -249,14 +262,24 @@ ggit_checkout_options_constructed (GObject *object)
+ 	if (GGIT_CHECKOUT_OPTIONS_GET_CLASS (object)->progress != NULL)
+ 	{
+ 		priv->options.progress_cb = progress_callback_wrapper;
++#if LIBGIT2_VER_MAJOR < 2
+ 		priv->options.progress_payload = options;
++#endif
+ 	}
+ 
+ 	if (GGIT_CHECKOUT_OPTIONS_GET_CLASS (object)->notify != NULL)
+ 	{
+ 		priv->options.notify_cb = notify_callback_wrapper;
++#if LIBGIT2_VER_MAJOR < 2
+ 		priv->options.notify_payload = options;
++#endif
+ 	}
++
++#if LIBGIT2_VER_MAJOR >= 2
++	if (GGIT_CHECKOUT_OPTIONS_GET_CLASS (object)->progress != NULL ||
++	    GGIT_CHECKOUT_OPTIONS_GET_CLASS (object)->notify != NULL)
++		priv->options.payload = options;
++#endif
+ }
+ 
+ static void
+diff --git a/libgit2-glib/ggit-clone-options.c b/libgit2-glib/ggit-clone-options.c
+index 70bac69..efc2aff 100644
+--- a/libgit2-glib/ggit-clone-options.c
++++ b/libgit2-glib/ggit-clone-options.c
+@@ -92,10 +92,13 @@ ggit_clone_options_finalize (GObject *object)
+ 	ggit_fetch_options_free (priv->fetch_options);
+ 
+ 	priv->native.repository_cb = NULL;
+-	priv->native.repository_cb_payload = NULL;
+-
+ 	priv->native.remote_cb = NULL;
++#if LIBGIT2_VER_MAJOR >= 2
++	priv->native.payload = NULL;
++#else
++	priv->native.repository_cb_payload = NULL;
+ 	priv->native.remote_cb_payload = NULL;
++#endif
+ 
+ 	G_OBJECT_CLASS (ggit_clone_options_parent_class)->finalize (object);
+ }
+@@ -225,10 +228,13 @@ ggit_clone_options_init (GgitCloneOptions *options)
+ 	GgitCloneOptionsPrivate *priv;
+ 
+ 	native.repository_cb = create_repository_wrapper;
+-	native.repository_cb_payload = options;
+-
+ 	native.remote_cb = create_remote_wrapper;
++#if LIBGIT2_VER_MAJOR >= 2
++	native.payload = options;
++#else
++	native.repository_cb_payload = options;
+ 	native.remote_cb_payload = options;
++#endif
+ 
+ 	priv = ggit_clone_options_get_instance_private (options);
+ 	priv->native = native;
+-- 
+GitLab
+
