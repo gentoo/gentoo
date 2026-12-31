@@ -72,7 +72,7 @@ REQUIRED_USE="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.64.1-cmake_lua_version.patch
+	"${FILESDIR}"/${PN}-2.74.0-cmake_lua_version.patch
 )
 
 pkg_setup() {
