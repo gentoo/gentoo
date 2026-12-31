@@ -40,6 +40,7 @@ BDEPEND="
 EPYTEST_DESELECT=(
 	# Network sandbox
 	tests/test_connection.py::_TestCanonicalizeHost::test_canonicalize_failure
+	tests/test_connection.py::_TestCanonicalizeHost::test_canonicalize_fully_qualified
 	tests/test_x11.py::_TestX11::test_consecutive_different_servers
 	tests/test_x11.py::_TestX11::test_from_connect
 	tests/test_x11.py::_TestX11::test_wildcard_address
