@@ -35,7 +35,10 @@ DOCS=( AUTHORS.md COPYING README.markdown )
 distutils_enable_sphinx docs \
 	dev-python/linkify-it-py \
 	dev-python/myst-parser
-distutils_enable_tests unittest
+
+EPYTEST_PLUGINS=()
+EPYTEST_XDIST=1
+distutils_enable_tests pytest
 
 python_install_all() {
 	if use examples ; then
