@@ -96,6 +96,7 @@ src_configure() {
 		$(use_with nss)
 		$(use_with openssl)
 		--disable-ftp
+		--disable-hardening
 		--disable-werror
 		--enable-concatkdf
 		--enable-dh
