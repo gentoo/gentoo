@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -35,8 +35,7 @@ DEPEND="${COMMON_DEPEND}
 	")
 "
 RDEPEND="${DEPEND}"
-BDEPEND="app-editors/vim-core"
-	# vim-core is needed for "xxd"
+BDEPEND="dev-util/xxd"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-6.3.0-use-system-hsakmt.patch"

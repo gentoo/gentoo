@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -18,7 +18,7 @@ else
 fi
 
 DESCRIPTION="Radeon Open Compute Runtime"
-HOMEPAGE="https://github.com/ROCm/ROCR-Runtime"
+HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/develop/projects/rocr-runtime"
 
 LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
@@ -29,14 +29,13 @@ COMMON_DEPEND="dev-libs/elfutils
 DEPEND="${COMMON_DEPEND}
 	dev-libs/roct-thunk-interface:${SLOT}
 	dev-libs/rocm-device-libs:${SLOT}
-	$(llvm_gen_dep '
-		llvm-core/clang:${LLVM_SLOT}=
-		llvm-core/lld:${LLVM_SLOT}=
-	')
+	$(llvm_gen_dep "
+		llvm-core/clang:\${LLVM_SLOT}=
+		llvm-core/lld:\${LLVM_SLOT}=
+	")
 "
 RDEPEND="${DEPEND}"
-BDEPEND="app-editors/vim-core"
-	# vim-core is needed for "xxd"
+BDEPEND="dev-util/xxd"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-6.3.0-use-system-hsakmt.patch"
@@ -47,8 +46,6 @@ CMAKE_QA_COMPAT_SKIP=1
 
 src_prepare() {
 	cd "${S}/runtime/hsa-runtime" || die
-	eapply "${FILESDIR}/${PN}-4.3.0_no-aqlprofiler.patch"
-	eapply "${FILESDIR}/${PN}-6.1.2-gcc15-stdint.patch"
 
 	# Gentoo installs "*.bc" to "/usr/lib" instead of a "[path]/bitcode" directory ...
 	sed -e "s:-O2:--rocm-path=${EPREFIX}/usr/lib/ -O2:" -i image/blit_src/CMakeLists.txt || die
