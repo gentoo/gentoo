@@ -856,10 +856,48 @@ get_kheader_version() {
 	tail -n 1
 }
 
-# We collect all sanity checks here. Consistency is not guranteed between
-# pkg_ and src_ phases, so we call this function both in pkg_pretend and in
-# src_unpack.
+# Print the oldest kernel version that glibc is to be configured to support.
+g_get_min_KV() {
+	if use old-kernel; then
+		printf '%s\n' "${MIN_KERN_VER_UPSTREAM}"
+	else
+		printf '%s\n' "${MIN_KERN_VER_GENTOO}"
+	fi
+}
+
+# Require that the running kernel be supported by this build of glibc, even if
+# provided by a binary package. Where a kernel is older than --enable-kernel
+# specifies, glibc lacks the fallbacks it needs and, as of 2.36, runs anyway.
+check_running_kernel() {
+	local cur_kv min_kv
+
+	if ! is_linux || is_crosscompile; then
+		# The resulting instance of glibc won't use the running kernel.
+		return
+	elif [[ ${MERGE_TYPE} == binary && ${ROOT} ]]; then
+		# ROOT may end up being used with a different kernel.
+		return
+	elif [[ ${MERGE_TYPE} != binary ]] && tc-is-cross-compiler; then
+		# The resulting instance of glibc is for a different machine.
+		return
+	fi
+
+	cur_kv=$(g_get_running_KV)
+	min_kv=$(g_get_min_KV)
+
+	ebegin "Checking running kernel version (${cur_kv} >= ${min_kv})"
+	if [[ $(g_KV_to_int "${cur_kv}") -lt $(g_KV_to_int "${min_kv}") ]]; then
+		eend 1
+		die "Linux ${cur_kv} is too old; either upgrade it or build glibc with USE=old-kernel"
+	fi
+	eend 0
+}
+
+# Perform sanity checks. Called by src_unpack, so as to fail before building,
+# and by pkg_preinst, because a binary package may be merged on another host.
 sanity_prechecks() {
+	local build_kv min_kv
+
 	# Prevent native builds from downgrading
 	if [[ ${MERGE_TYPE} != "buildonly" ]] && \
 	   [[ -z ${ROOT} ]] && \
@@ -902,26 +940,21 @@ sanity_prechecks() {
 		if use amd64 && use multilib && [[ ${MERGE_TYPE} != "binary" ]] ; then
 			ebegin "Checking if the system can execute 32-bit binaries"
 			echo 'int main(){return 0;}' > "${T}/check-ia32-emulation.c"
-			local STAT
-			if ${CC-${CHOST}-gcc} ${CFLAGS_x86} "${T}/check-ia32-emulation.c" -o "${T}/check-ia32-emulation.elf32"; then
-				"${T}/check-ia32-emulation.elf32"
-				STAT=$?
-			else
+			if ! ${CC-${CHOST}-gcc} ${CFLAGS_x86} "${T}/check-ia32-emulation.c" -o "${T}/check-ia32-emulation.elf32"; then
 				# Don't fail here to allow single->multi ABI switch
 				# or recover from breakage like bug #646424
 				ewarn "Failed to compile the ABI test. Broken host glibc?"
-				STAT=0
+			elif ! "${T}/check-ia32-emulation.elf32"; then
+				eend 1
+				die "Can't execute 32-bit binaries; ensure that the kernel supports IA32 emulation"
 			fi
 			rm -f "${T}/check-ia32-emulation.elf32"
-			eend $STAT
-			if [[ $STAT -ne 0 ]]; then
-				eerror "Ensure that CONFIG_IA32_EMULATION is enabled in the kernel."
-				eerror "Seek support otherwise."
-				die "Unable to execute 32-bit binaries"
-			fi
+			eend 0
 		fi
 
 	fi
+
+	check_running_kernel
 
 	# When we actually have to compile something...
 	if ! just_headers && [[ ${MERGE_TYPE} != "binary" ]] ; then
@@ -934,46 +967,16 @@ sanity_prechecks() {
 		fi
 
 		if is_linux ; then
-			if use old-kernel ; then
-				MIN_KERN_VER=${MIN_KERN_VER_UPSTREAM}
-			else
-				MIN_KERN_VER=${MIN_KERN_VER_GENTOO}
-			fi
-
-			local run_kv build_kv want_kv
-
-			run_kv=$(g_get_running_KV)
 			build_kv=$(g_int_to_KV $(get_kheader_version))
-			want_kv=${MIN_KERN_VER}
+			min_kv=$(g_get_min_KV)
 
-			if ! is_crosscompile && ! tc-is-cross-compiler ; then
-				# Building fails on an non-supporting kernel
-				ebegin "Checking running kernel version (${run_kv} >= ${want_kv})"
-				if ! [[ $(g_KV_to_int ${run_kv}) -ge $(g_KV_to_int ${want_kv}) ]] ; then
-					eend 1
-					echo
-					eerror "You need a kernel of at least ${want_kv}!"
-					die "Kernel version too low! Maybe setting USE=old-kernel helps."
-				fi
-				eend 0
+			# Safe because pkg_pretend() never calls this function.
+			ebegin "Checking linux-headers version (${build_kv} >= ${min_kv})"
+			if [[ $(g_KV_to_int "${build_kv}") -lt $(g_KV_to_int "${min_kv}") ]]; then
+				eend 1
+				die "linux-headers ${build_kv} is too old; upgrade it to ${min_kv} or later"
 			fi
-
-			# Do not run this check for pkg_pretend, just pkg_setup and friends (if we ever get used there).
-			# It's plausible (seen it in the wild) that Portage will (correctly) schedule a linux-headers
-			# upgrade before glibc, but because pkg_pretend gets run before any packages are merged at all (not
-			# just glibc), the whole emerge gets aborted without a good reason. We probably don't
-			# need to run this check at all given we have a dependency on the right headers,
-			# but let's leave it as-is for now.
-			if [[ ${EBUILD_PHASE_FUNC} != pkg_pretend ]] ; then
-				ebegin "Checking linux-headers version (${build_kv} >= ${want_kv})"
-				if ! [[ $(g_KV_to_int ${build_kv}) -ge $(g_KV_to_int ${want_kv}) ]] ; then
-					eend 1
-					echo
-					eerror "You need linux-headers of at least ${want_kv}!"
-					die "linux-headers version too low!"
-				fi
-				eend 0
-			fi
+			eend 0
 		fi
 	fi
 }
@@ -998,6 +1001,7 @@ upgrade_warning() {
 # pkg_pretend
 
 pkg_pretend() {
+	check_running_kernel
 	upgrade_warning
 }
 
@@ -1124,12 +1128,7 @@ glibc_do_configure() {
 
 	[[ $(tc-is-softfloat) == "yes" ]] && myconf+=( --without-fp )
 
-	if use old-kernel ; then
-		MIN_KERN_VER=${MIN_KERN_VER_UPSTREAM}
-	else
-		MIN_KERN_VER=${MIN_KERN_VER_GENTOO}
-	fi
-	myconf+=( --enable-kernel=${MIN_KERN_VER} )
+	myconf+=( --enable-kernel=$(g_get_min_KV) )
 
 	# Since SELinux support is only required for nscd, only enable it if:
 	# 1. USE selinux
