@@ -48,10 +48,14 @@ src_prepare() {
 src_configure() {
 	local myeconfargs=(
 		--disable-werror
-		--with-mdds=2.1
 		$(use_with doc docs)
 		$(use_enable test tests)
 	)
+	if has_version ">=dev-util/mdds-4.0"; then
+		myeconfargs+=( --with-mdds=4.0 )
+	else
+		myeconfargs+=( --with-mdds=2.1 )
+	fi
 	econf "${myeconfargs[@]}"
 }
 
