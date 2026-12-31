@@ -1,0 +1,30 @@
+--- a/src/util/file_reader.hpp
++++ b/src/util/file_reader.hpp
+@@ -19,6 +19,7 @@
+ 
+ #include <memory>
+ #include <vector>
++#include <string>
+ 
+ class Size;
+ class Color;
+--- a/src/pingus/pingus_level.hpp
++++ b/src/pingus/pingus_level.hpp
+@@ -19,6 +19,7 @@
+ 
+ #include <map>
+ 
++#include <string>
+ #include "util/file_reader.hpp"
+ 
+ class Pathname;
+--- a/src/pingus/plf_res_mgr.hpp
++++ b/src/pingus/plf_res_mgr.hpp
+@@ -19,6 +19,7 @@
+ 
+ #include "pingus/pingus_level.hpp"
+ #include <SDL.h>
++#include <string>
+ 
+ class Pathname;
+ 

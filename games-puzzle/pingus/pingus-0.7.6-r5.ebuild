@@ -38,6 +38,7 @@ PATCHES=(
 	"${FILESDIR}"/${P}-ar-detection.patch
 	"${FILESDIR}"/${P}-gcc15.patch
 	"${FILESDIR}"/${P}-clang-pointers.patch
+	"${FILESDIR}"/${P}-gcc17.patch
 )
 
 src_compile() {
