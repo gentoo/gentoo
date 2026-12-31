@@ -14,15 +14,17 @@ if [[ ${PV} == "9999" ]] ; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/weechat/weechat.git"
 	EGIT_MIN_CLONE_TYPE=single
+	MANPAGE_PV=9999
 	BDEPEND+="
 		app-arch/libarchive
 		>=dev-ruby/asciidoctor-1.5.4
 	"
 else
+	MANPAGE_PV=4.10.6
 	inherit verify-sig
 	SRC_URI="
 		https://weechat.org/files/src/${P}.tar.xz
-		https://distfiles.s3.rbx.io.cloud.ovh.net/${P}-manpages.tar.xz
+		https://distfiles.s3.rbx.io.cloud.ovh.net/${PN}-${MANPAGE_PV}-manpages.tar.xz
 		verify-sig? ( https://weechat.org/files/src/${P}.tar.xz.asc )
 	"
 	VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/weechat.org.asc
@@ -245,7 +247,7 @@ src_test() {
 
 src_install() {
 	cmake_src_install
-	doman "${WORKDIR}"/${P}-manpages/*.1
+	doman "${WORKDIR}"/${PN}-${MANPAGE_PV}-manpages/*.1
 
 	use guile && guile_unstrip_ccache
 }
