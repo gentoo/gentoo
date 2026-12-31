@@ -47,11 +47,11 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	>=media-libs/graphene-1.10.2[introspection?]
 	>=x11-libs/pango-1.46[introspection?]
+	x11-libs/cairo
 	>=x11-libs/pixman-0.42
-	>=gui-libs/gtk-4.14.0:4[introspection?]
 	>=dev-libs/fribidi-1.0.0
 	>=gnome-base/gsettings-desktop-schemas-51_rc[introspection?]
-	>=dev-libs/glib-2.81.1:2
+	>=dev-libs/glib-2.81.1:2[introspection?]
 	gnome-base/gnome-settings-daemon
 	>=x11-libs/libxkbcommon-1.8.0
 	>=app-accessibility/at-spi2-core-2.46:2[introspection?]
@@ -63,6 +63,7 @@ RDEPEND="
 	>=media-libs/libdisplay-info-0.2:=
 
 	devkit? (
+		>=gui-libs/gtk-4.14.0:4
 		gui-libs/libadwaita
 	)
 	gnome? ( gnome-base/gnome-desktop:4= )
@@ -85,7 +86,7 @@ RDEPEND="
 	systemd? ( sys-apps/systemd )
 	input_devices_wacom? ( >=dev-libs/libwacom-0.13:= )
 	>=media-video/pipewire-1.6.0:=
-	introspection? ( >=dev-libs/gobject-introspection-1.82.0-r2:= )
+	introspection? ( >=dev-libs/gobject-introspection-1.83.2:= )
 	test? (
 		>=x11-libs/gtk+-3.19.8:3[X,introspection?]
 		>=dev-util/umockdev-0.3.0
@@ -94,7 +95,7 @@ RDEPEND="
 "
 
 X11_CLIENT_DEPS="
-	>=gui-libs/gtk-4.14.0:4[X,introspection?]
+	>=gui-libs/gtk-4.14.0:4[X]
 	media-libs/libglvnd[X]
 	>=x11-libs/libX11-1.7.0
 	>=x11-libs/libXcomposite-0.4
