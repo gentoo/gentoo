@@ -42,7 +42,7 @@ RDEPEND=">=app-arch/bzip2-1.0.5
 DEPEND="${RDEPEND}
 	test? (
 		${PYTHON_DEPS}
-		dev-python/libpass[${PYTHON_USEDEP}]
+		dev-python/passlib[${PYTHON_USEDEP}]
 	)"
 
 # Maintainer notes:

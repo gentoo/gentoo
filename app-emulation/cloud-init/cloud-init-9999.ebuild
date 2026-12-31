@@ -44,7 +44,7 @@ BDEPEND="
 	test? (
 		$(python_gen_cond_dep '
 			dev-python/mock[${PYTHON_USEDEP}]
-			dev-python/libpass[${PYTHON_USEDEP}]
+			dev-python/passlib[${PYTHON_USEDEP}]
 			dev-python/pytest[${PYTHON_USEDEP}]
 			dev-python/pytest-mock[${PYTHON_USEDEP}]
 			dev-python/responses[${PYTHON_USEDEP}]

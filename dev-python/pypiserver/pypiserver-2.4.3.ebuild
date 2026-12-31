@@ -36,7 +36,7 @@ BDEPEND="
 	dev-python/setuptools-git[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/build-1.2.0[${PYTHON_USEDEP}]
-		>=dev-python/libpass-1.6[${PYTHON_USEDEP}]
+		>=dev-python/passlib-1.6[${PYTHON_USEDEP}]
 		dev-python/setuptools[${PYTHON_USEDEP}]
 		dev-python/webtest[${PYTHON_USEDEP}]
 	)

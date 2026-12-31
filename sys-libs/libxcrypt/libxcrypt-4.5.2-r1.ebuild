@@ -43,7 +43,7 @@ RDEPEND="
 "
 BDEPEND="
 	dev-lang/perl
-	test? ( $(python_gen_any_dep 'dev-python/libpass[${PYTHON_USEDEP}]') )
+	test? ( $(python_gen_any_dep 'dev-python/passlib[${PYTHON_USEDEP}]') )
 "
 
 PATCHES=(
@@ -52,7 +52,7 @@ PATCHES=(
 )
 
 python_check_deps() {
-	python_has_version "dev-python/libpass[${PYTHON_USEDEP}]"
+	python_has_version "dev-python/passlib[${PYTHON_USEDEP}]"
 }
 
 pkg_pretend() {

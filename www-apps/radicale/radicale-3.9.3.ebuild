@@ -29,7 +29,7 @@ RDEPEND="
 	>=acct-user/radicale-0-r2
 	acct-group/radicale
 	dev-python/defusedxml[${PYTHON_USEDEP}]
-	>=dev-python/libpass-1.9.6[${PYTHON_USEDEP}]
+	>=dev-python/passlib-1.9.6[${PYTHON_USEDEP}]
 	dev-python/vobject[${PYTHON_USEDEP}]
 	sys-apps/util-linux
 "

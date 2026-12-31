@@ -8,3 +8,4 @@ move x11-terms/ghostty-terminfo gui-terms/ghostty-terminfo
 move x11-terms/ptyxis gui-terms/ptyxis
 move gui-apps/foot gui-terms/foot
 move gui-apps/foot-terminfo gui-terms/foot-terminfo
+move dev-python/libpass dev-python/passlib
