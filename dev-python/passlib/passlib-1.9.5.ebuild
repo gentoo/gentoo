@@ -4,8 +4,6 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-# sigh, rename again
-PYPI_PN=passlib
 PYPI_VERIFY_REPO=https://github.com/notypecheck/passlib
 PYTHON_COMPAT=( python3_{12..15} )
 
