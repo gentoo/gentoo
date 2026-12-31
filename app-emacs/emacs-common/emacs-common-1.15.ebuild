@@ -46,6 +46,7 @@ src_install() {
 	sed "s,@libdir@,$(get_libdir),g" subdirs.el.in | newins - subdirs.el
 	pipestatus || die
 	newins site-gentoo.el{,.orig}
+	elisp-site-file-install "${SITEFILE}"
 
 	keepdir /etc/emacs
 	insinto /etc/emacs
@@ -55,7 +56,6 @@ src_install() {
 	newexe emacs.initd emacs
 	exeinto /usr/libexec/emacs
 	doexe emacs-wrapper.sh
-	elisp-site-file-install "${SITEFILE}"
 
 	# don't use systemd_douserunit because it would require inheriting
 	# three eclasses (systemd pulls toolchain-funcs and multilib)
