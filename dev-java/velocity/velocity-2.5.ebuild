@@ -15,7 +15,7 @@ S="${WORKDIR}/${PN}-engine-${PV}/${PN}-engine-core"
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ppc64"
+KEYWORDS="amd64 ~arm64 ppc64"
 
 JAVACC_SLOT="7.0.13"
 BDEPEND="dev-java/javacc:${JAVACC_SLOT}"
