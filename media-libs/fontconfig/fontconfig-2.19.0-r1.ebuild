@@ -239,6 +239,11 @@ pkg_postinst() {
 			rm "${EROOT}"/etc/fonts/conf.d/10-sub-pixel-none.conf || die
 		fi
 	fi
+	if ver_replacing -lt 2.19.0-r1 ; then
+		ewarn "fontconfig-2.19.0 no longer supports fonts in ~/.fonts."
+		ewarn "Please use the XDG directories like in .local/share/fonts instead:"
+		ewarn " https://gitlab.freedesktop.org/fontconfig/fontconfig/-/work_items/574"
+	fi
 
 	if [[ -z ${ROOT} ]] ; then
 		multilib_pkg_postinst() {
