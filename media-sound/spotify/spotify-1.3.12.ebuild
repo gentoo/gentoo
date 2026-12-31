@@ -55,7 +55,9 @@ RDEPEND="
 	x11-libs/pango
 	!gnome-extra/gnome-integration-spotify
 	libnotify? ( x11-libs/libnotify )
+	dev-libs/ayatana-ido
 	dev-libs/libayatana-appindicator
+	dev-libs/libayatana-indicator
 	local-playback? ( media-video/ffmpeg-compat:7 )
 	pulseaudio? ( media-libs/libpulse )
 	!pulseaudio? ( media-sound/apulse )
