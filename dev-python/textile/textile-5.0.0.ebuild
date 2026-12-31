@@ -28,11 +28,5 @@ EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 python_test() {
-	local EPYTEST_DESELECT=(
-		# tests that need network access
-		tests/test_getimagesize.py
-		tests/test_imagesize.py
-		tests/test_textile.py::test_imagesize
-	)
 	epytest -o addopts=
 }
