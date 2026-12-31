@@ -217,6 +217,9 @@ src_configure() {
 		-DENABLE_WAYLAND=$(usex wayland)
 		-DENABLE_WEBRTC=OFF # Requires libdatachannel.
 		-DENABLE_WEBSOCKET=$(usex websocket)
+		# Disable LTO yet again; upstream forces it on without respecting cmake.
+		# We want to respect C(XX)FLAGS here.
+		-DHAS_INTERPROCEDURAL_OPTIMIZATION=OFF
 	)
 
 	if [[ ${PV} != 9999 ]]; then
