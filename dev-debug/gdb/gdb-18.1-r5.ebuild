@@ -156,6 +156,10 @@ pkg_setup() {
 src_prepare() {
 	default
 
+	# should be totally safe, but I don't want to risk it (grobian)
+	[[ ${CHOST} == *-solaris2.* ]] && \
+		eapply "${FILESDIR}"/${PN}-17.1-solaris-gnu-fix.patch
+
 	use guile && guile_bump_sources
 
 	strip-linguas -u bfd/po opcodes/po

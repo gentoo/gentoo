@@ -1,0 +1,69 @@
+revert of commit e067b9d0277039d04698099dc6f42d10c4a2bcb5
+
+Author: Rainer Orth <ro@CeBiTec.Uni-Bielefeld.DE>
+Date:   Tue Aug 19 12:52:41 2025 +0200
+
+    bfd: Fix Solaris/x86 ELF_MAXPAGESIZE
+
+Bug: https://sourceware.org/bugzilla/show_bug.cgi?id=35263
+
+diff --git a/bfd/elf32-i386.c b/bfd/elf32-i386.c
+index 3626119d0bd..0a97ba9634f 100644
+--- a/bfd/elf32-i386.c
++++ b/bfd/elf32-i386.c
+@@ -4686,9 +4686,6 @@ elf_i386_fbsd_init_file_header (bfd *abfd, struct bfd_link_info *info)
+ #undef	TARGET_LITTLE_NAME
+ #define	TARGET_LITTLE_NAME		"elf32-i386-sol2"
+ 
+-#undef	ELF_MAXPAGESIZE
+-#define ELF_MAXPAGESIZE			0x10000
+-
+ #undef	ELF_TARGET_OS
+ #define	ELF_TARGET_OS			is_solaris
+ 
+@@ -4738,9 +4735,6 @@ elf32_iamcu_elf_object_p (bfd *abfd)
+ #undef	ELF_MACHINE_CODE
+ #define	ELF_MACHINE_CODE		EM_IAMCU
+ 
+-#undef	ELF_MAXPAGESIZE
+-#define ELF_MAXPAGESIZE			0x1000
+-
+ #undef	ELF_TARGET_OS
+ #undef	ELF_OSABI
+ #define	ELF_OSABI			ELFOSABI_GNU
+diff --git a/bfd/elf64-x86-64.c b/bfd/elf64-x86-64.c
+index 24e57b98585..0693f7f8a98 100644
+--- a/bfd/elf64-x86-64.c
++++ b/bfd/elf64-x86-64.c
+@@ -6365,7 +6365,7 @@ elf_x86_64_special_sections[]=
+ #define ELF_MACHINE_CODE		    EM_X86_64
+ #define	ELF_OSABI			    ELFOSABI_GNU
+ #define ELF_MAXPAGESIZE			    0x1000
+-#define ELF_COMMONPAGESIZE		    ELF_MAXPAGESIZE
++#define ELF_COMMONPAGESIZE		    0x1000
+ 
+ #define elf_backend_can_gc_sections	    1
+ #define elf_backend_can_refcount	    1
+@@ -6482,10 +6482,7 @@ elf_x86_64_solaris2_add_symbol_hook (bfd *abfd,
+ #undef  TARGET_LITTLE_NAME
+ #define TARGET_LITTLE_NAME		    "elf64-x86-64-sol2"
+ 
+-#undef	ELF_MAXPAGESIZE
+-#define ELF_MAXPAGESIZE			    0x100000
+-
+-#undef	ELF_TARGET_OS
++#undef ELF_TARGET_OS
+ #define	ELF_TARGET_OS			    is_solaris
+ 
+ #undef ELF_OSABI
+@@ -6535,8 +6532,8 @@ elf_x86_64_solaris2_add_symbol_hook (bfd *abfd,
+ #undef ELF_ARCH
+ #define ELF_ARCH			    bfd_arch_i386
+ 
+-#undef	ELF_MAXPAGESIZE
+-#define ELF_MAXPAGESIZE			    0x1000
++#undef	ELF_MACHINE_CODE
++#define ELF_MACHINE_CODE		    EM_X86_64
+ 
+ #undef	ELF_TARGET_OS
+ #undef	ELF_OSABI
