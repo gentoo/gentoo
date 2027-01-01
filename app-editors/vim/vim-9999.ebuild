@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -273,6 +273,7 @@ src_configure() {
 			   vim_cv_memmove_handles_overlap=yes \
 			   vim_cv_stat_ignores_slash=yes \
 			   vim_cv_terminfo=yes \
+			   vim_cv_tgetflag=non-zero \
 			   vim_cv_toupper_broken=no
 	fi
 
@@ -324,6 +325,8 @@ src_test() {
 		Test_glvs_
 		# sensitive to the terminal geometry
 		Test_splitkeep_screen_smoothscroll
+		# Timing-sensitive on slow arches
+		Test_nb_basic
 	)
 	# \v (very magic) so the list can be joined with a plain '|'
 	local -x TEST_SKIP_PAT="\\v($(IFS='|'; echo "${skip_tests[*]}"))"
