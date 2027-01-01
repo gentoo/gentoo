@@ -60,6 +60,7 @@ PATCHES=(
 	"${FILESDIR}"/${P}-riscv32-syscalls-2.patch
 	"${FILESDIR}"/${P}-CVE-2026-107891.patch
 	"${FILESDIR}"/${P}-CVE-2026-107891-2.patch
+	"${FILESDIR}"/${P}-OVE-20261229-0001.patch
 )
 
 just_headers() {
