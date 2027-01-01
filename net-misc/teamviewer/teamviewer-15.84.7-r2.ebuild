@@ -1,4 +1,4 @@
-# Copyright 2021-2026 Gentoo Authors
+# Copyright 2021-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -28,6 +28,7 @@ RDEPEND="
 	dev-libs/nspr
 	dev-libs/nss
 	dev-libs/wayland
+	dev-qt/qtbase[opengl,wayland]
 	media-libs/fontconfig
 	media-libs/freetype
 	media-libs/libglvnd[X]
@@ -49,6 +50,8 @@ RDEPEND="
 	x11-libs/libXrender
 	x11-libs/libXtst
 	x11-libs/libxcb
+	x11-libs/libxkbfile
+	x11-libs/libxshmfence
 "
 # For consolekit incompatibility see https://forums.gentoo.org/viewtopic-p-8332956.html#8332956
 
