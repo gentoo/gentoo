@@ -1,10 +1,10 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 VERIFY_SIG_METHOD="signify"
-inherit pam systemd verify-sig
+inherit autotools pam systemd verify-sig
 
 DESCRIPTION="Lightweight but featured SMTP daemon from OpenBSD"
 HOMEPAGE="https://www.opensmtpd.org"
@@ -16,7 +16,7 @@ S="${WORKDIR}/${P/_}"
 
 LICENSE="ISC BSD BSD-1 BSD-2 BSD-4"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ppc64 ~riscv x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
 IUSE="berkdb +mta pam split-usr"
 
 DEPEND="
@@ -67,6 +67,11 @@ src_unpack() {
 	default
 }
 
+src_prepare() {
+	default
+	eautoreconf
+}
+
 src_configure() {
 	local myeconfargs=(
 		--sysconfdir="${EPREFIX}"/etc/smtpd
@@ -81,6 +86,7 @@ src_configure() {
 		--with-group-queue=smtpq
 		--with-libevent="${EPREFIX}"/usr/$(get_libdir)
 		--with-libssl="${EPREFIX}"/usr/$(get_libdir)
+		--with-libz=="${EPREFIX}"/usr/$(get_libdir)
 		$(use_with berkdb table-db)
 		$(use_with pam auth-pam)
 	)
