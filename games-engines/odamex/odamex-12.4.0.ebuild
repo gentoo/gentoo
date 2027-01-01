@@ -6,7 +6,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{12..14} )
 WX_GTK_VER="3.2-gtk3"
 
-inherit cmake desktop prefix python-any-r1 wxwidgets xdg
+inherit cmake prefix python-any-r1 wxwidgets xdg
 
 DESCRIPTION="Online multiplayer free software engine for DOOM"
 HOMEPAGE="https://odamex.net/"
