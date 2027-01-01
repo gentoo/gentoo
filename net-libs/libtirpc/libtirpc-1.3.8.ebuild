@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -45,6 +45,8 @@ src_prepare() {
 multilib_src_configure() {
 	# bug #911863
 	append-lfs-flags
+
+	append-ldflags $(test-flags-CCLD -Wl,--undefined-version)
 
 	local myeconfargs=(
 		$(use_enable kerberos gssapi)
