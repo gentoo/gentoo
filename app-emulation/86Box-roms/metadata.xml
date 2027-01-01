@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>conikost@gentoo.org</email>
+		<name>Conrad Kostecki</name>
+	</maintainer>
+	<longdescription>
+		This is a set of roms for 86Box, which are needed for several systems.
+		You need them, in order to use most of the provided systems by 86Box.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/86Box/roms/issues</bugs-to>
+		<remote-id type="github">86Box/roms</remote-id>
+	</upstream>
+</pkgmetadata>
