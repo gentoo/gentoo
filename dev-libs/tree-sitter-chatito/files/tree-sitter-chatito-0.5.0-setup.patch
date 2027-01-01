@@ -1,0 +1,19 @@
+--- a/setup.py	2027-01-01 01:14:33.569646905 +0100
++++ b/setup.py	2027-01-01 01:16:48.464073641 +0100
+@@ -9,6 +9,7 @@
+ sources = [
+     "bindings/python/tree_sitter_chatito/binding.c",
+     "src/parser.c",
++    "extensions/chatl/src/parser.c",
+ ]
+ if path.exists("src/scanner.c"):
+     sources.append("src/scanner.c")
+@@ -63,7 +64,7 @@
+             sources=sources,
+             extra_compile_args=cflags,
+             define_macros=macros,
+-            include_dirs=["src"],
++            include_dirs=["src", "extensions/chatl/src"],
+             py_limited_api=limited_api,
+         )
+     ],
