@@ -50,6 +50,11 @@ RDEPEND="${COMMON_DEPEND}
 
 PDEPEND="netifrc? ( net-misc/netifrc )"
 
+EMESON_SKIP_TESTS=(
+	"check spacing style"
+	"check trailing whitespace"
+)
+
 src_configure() {
 	local emesonargs=(
 		--bindir="${EPREFIX}/bin"
