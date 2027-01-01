@@ -6,7 +6,7 @@
 	</maintainer>
 	<stabilize-allarches/>
 	<upstream>
-		<remote-id type="github">djc/rnc2rng</remote-id>
+		<remote-id type="github">jombr/rnc2rng</remote-id>
 		<remote-id type="pypi">rnc2rng</remote-id>
 	</upstream>
 </pkgmetadata>
