@@ -19,7 +19,11 @@ LICENSE="ISC Apache-2.0 MIT"
 SLOT="0"
 
 src_compile() {
-	emake CC="$(tc-getCC)"
+	# as per README.md
+	local no_rt
+	[[ ${CHOST} == *-darwin* ]] && no_rt="LDLIBS="
+
+	emake CC="$(tc-getCC)" "${no_rt}"
 }
 
 src_install() {

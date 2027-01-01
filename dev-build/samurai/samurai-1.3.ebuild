@@ -12,14 +12,18 @@ if [[ "${PV}" == *9999 ]] ; then
 	EGIT_REPO_URI="https://github.com/michaelforney/samurai.git"
 else
 	SRC_URI="https://github.com/michaelforney/samurai/releases/download/${PV}/${P}.tar.gz"
-	KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~ppc ~ppc64 ~riscv ~sparc ~x86 ~x64-solaris"
+	KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~ppc ~ppc64 ~riscv ~sparc ~x86 ~arm64-macos ~x64-macos ~x64-solaris"
 fi
 
 LICENSE="ISC Apache-2.0 MIT"
 SLOT="0"
 
 src_compile() {
-	emake CC="$(tc-getCC)"
+	# as per README.md
+	local no_rt
+	[[ ${CHOST} == *-darwin* ]] && no_rt="LDLIBS="
+
+	emake CC="$(tc-getCC)" "${no_rt}"
 }
 
 src_install() {
