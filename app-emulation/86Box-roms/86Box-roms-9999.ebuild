@@ -12,6 +12,7 @@ HOMEPAGE="https://github.com/86Box/roms"
 
 LICENSE="all-rights-reserved"
 SLOT="0"
+RESTRICT="bindist mirror"
 
 PDEPEND="app-emulation/86Box"
 

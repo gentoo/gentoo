@@ -11,6 +11,7 @@ S="${WORKDIR}/roms-${PV}"
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="~amd64"
+RESTRICT="bindist mirror"
 
 PDEPEND="app-emulation/86Box"
 
