@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -34,6 +34,8 @@ BDEPEND="virtual/fortran
 
 DEPEND="sci-libs/coinor-osi:="
 RDEPEND="${DEPEND}"
+
+PATCHES=( "${FILESDIR}"/${P}-configure.patch )
 
 src_prepare() {
 	# Needed to make the --with-coin-instdir in src_configure happy.
