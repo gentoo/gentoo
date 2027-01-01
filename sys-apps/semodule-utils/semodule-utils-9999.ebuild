@@ -37,6 +37,13 @@ src_compile() {
 	emake CC="$(tc-getCC)"
 }
 
+src_test() {
+	# https://github.com/SELinuxProject/selinux/issues/559
+	local -x SEMODULE_PACKAGE=semodule_package/semodule_package
+	local -x SEMODULE_UNPACKAGE=semodule_package/semodule_unpackage
+	emake test
+}
+
 src_install() {
 	emake DESTDIR="${D}" install
 }
