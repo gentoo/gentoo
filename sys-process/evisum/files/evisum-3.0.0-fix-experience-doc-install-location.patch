@@ -1,0 +1,12 @@
+diff -Naur a/experience/meson.build b/experience/meson.build
+--- a/experience/meson.build	2027-01-01 14:32:53.802345340 -0000
++++ b/experience/meson.build	2027-01-01 14:32:57.411624754 -0000
+@@ -15,7 +15,7 @@
+ have_gettext = intl_in_libc or intl.found()
+ build_catalogs = have_gettext and msgfmt.found()
+ 
+-experience_doc_dir = get_option('datadir') / 'doc' / 'experience'
++experience_doc_dir = get_option('datadir') / 'doc' / ('evisum-' + meson.project_version())
+ config = configuration_data()
+ config.set_quoted('EXPERIENCE_VERSION', experience_version)
+ config.set_quoted('EXPERIENCE_DATA_DIR', get_option('prefix') / get_option('datadir'))

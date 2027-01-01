@@ -1,0 +1,88 @@
+diff -Naur a/enigmatic/client/meson.build b/enigmatic/client/meson.build
+--- a/enigmatic/client/meson.build	2027-01-01 14:10:32.919379870 -0000
++++ b/enigmatic/client/meson.build	2027-01-01 14:11:08.886970314 -0000
+@@ -1,7 +1,7 @@
+ enigmatic_client_inc = include_directories('.')
+ enigmatic_client_sources = files('enigmatic_client.c')
+ inc_client = [ enigmatic_client_inc, enigmatic_config_dir, enigmatic_inc_lz4 ]
+-dep_client = [ dep_eina, dep_ecore, dep_ecore_file, dep_efreet, dep_eio ]
++dep_client = [ dep_eina, dep_ecore, dep_ecore_file, dep_efreet, dep_eio, lz4_deps ]
+ 
+ src_client = []
+ 
+@@ -16,7 +16,7 @@
+    src_client,
+    include_directories : inc_client,
+    dependencies        : dep_client,
+-   link_with           : lz4_lib,
++   link_with           : lz4_link_with,
+    install             : true,
+    version             : meson.project_version(),
+    soversion           : '0',
+diff -Naur a/enigmatic/meson.build b/enigmatic/meson.build
+--- a/enigmatic/meson.build	2027-01-01 14:10:32.920252757 -0000
++++ b/enigmatic/meson.build	2027-01-01 14:11:08.888003504 -0000
+@@ -7,10 +7,18 @@
+ dep_eio = dependency('eio', version: efl_version)
+ dep_elm = dependency('elementary', version: efl_version)
+ 
+-subdir('lz4')
++lz4_deps = []
++lz4_link_with = []
++enigmatic_inc_lz4 = []
++if use_system_lz4
++   lz4_deps += [dependency('liblz4')]
++else
++   subdir('lz4')
++   lz4_link_with += [lz4_lib]
++   enigmatic_inc_lz4 = include_directories('lz4')
++endif
+ 
+ enigmatic_config_dir = include_directories('.')
+-enigmatic_inc_lz4 = include_directories('lz4')
+ enigmatic_inc_monitor = include_directories('monitor')
+ 
+ enigmatic_src = []
+@@ -49,8 +57,8 @@
+ 
+ executable('enigmatic', enigmatic_src,
+    include_directories  : [ enigmatic_config_dir, enigmatic_inc_monitor, enigmatic_inc_lz4 ],
+-   dependencies         : [ dep_eina, dep_eet, dep_ecore, dep_ecore_file, dep_ecore_con, deps_os ],
+-   link_with            : lz4_lib,
++   dependencies         : [ dep_eina, dep_eet, dep_ecore, dep_ecore_file, dep_ecore_con, deps_os, lz4_deps ],
++   link_with            : lz4_link_with,
+    install              : true)
+ 
+ enigmatic_src_start = files([
+diff -Naur a/evisum/src/bin/meson.build b/evisum/src/bin/meson.build
+--- a/evisum/src/bin/meson.build	2027-01-01 14:10:32.927784712 -0000
++++ b/evisum/src/bin/meson.build	2027-01-01 14:11:08.896468145 -0000
+@@ -19,6 +19,6 @@
+ 
+ executable('evisum', src,
+    include_directories  : inc,
+-   dependencies         : [ deps, deps_os, deps_nls ],
+-   link_with            : [ lz4_lib ],
++   dependencies         : [ deps, deps_os, deps_nls, lz4_deps ],
++   link_with            : [ lz4_link_with ],
+    install              : not enigmatic_only)
+diff -Naur a/meson.build b/meson.build
+--- a/meson.build	2027-01-01 14:10:32.921447430 -0000
++++ b/meson.build	2027-01-01 14:11:08.888991963 -0000
+@@ -5,6 +5,8 @@
+ 
+ enigmatic_only = get_option('enigmatic_only')
+ 
++use_system_lz4 = get_option('system-lz4')
++
+ efl_version = '>= 1.27.0'
+ 
+ host_os = host_machine.system()
+diff -Naur a/meson_options.txt b/meson_options.txt
+--- a/meson_options.txt	2027-01-01 14:10:32.921466870 -0000
++++ b/meson_options.txt	2027-01-01 14:11:08.889011963 -0000
+@@ -1,2 +1,4 @@
+ option('enigmatic_only', type: 'boolean', value: false,
+        description: 'Install only the Enigmatic daemon and client library, without Evisum or Experience')
++option('system-lz4', type: 'boolean', value: false,
++       description: 'Link against the system liblz4 instead of building the bundled copy')
