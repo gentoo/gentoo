@@ -12,7 +12,7 @@ S="${WORKDIR}/SoftHSMv2-${PV}"
 
 LICENSE="BSD-2"
 SLOT="2"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc ~x86"
+KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 IUSE="migration-tool test"
 
 RESTRICT="!test? ( test )"
