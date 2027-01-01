@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -6,7 +6,7 @@ EAPI=8
 inherit edo flag-o-matic toolchain-funcs
 
 DESCRIPTION="Nigel's performance MONitor for CPU, memory, network, disks, etc"
-HOMEPAGE="http://nmon.sourceforge.net/"
+HOMEPAGE="https://nmon.sourceforge.io/"
 SRC_URI="https://downloads.sourceforge.net/nmon/nmon${PV}_code_binaries.tar.gz"
 S="${WORKDIR}"
 
