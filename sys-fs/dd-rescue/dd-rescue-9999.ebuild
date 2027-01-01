@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -16,9 +16,17 @@ if [[ ${PV} == 9999 ]] ; then
 	EGIT_BRANCH=DD_RESCUE_1_99_BRANCH
 	inherit git-r3
 else
-	SRC_URI="https://www.garloff.de/kurt/linux/ddrescue/${MY_P}.tar.bz2"
+	VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/kurtgarloff.asc
+	inherit verify-sig
+
+	SRC_URI="
+		https://www.garloff.de/kurt/linux/ddrescue/${MY_P}.tar.bz2
+		verify-sig? ( https://www.garloff.de/kurt/linux/ddrescue/${MY_P}.tar.bz2.asc )
+	"
 	S="${WORKDIR}/${MY_P}"
 	KEYWORDS="~amd64 ~arm ~arm64 ~mips ~ppc ~ppc64 ~sparc ~x86"
+
+	BDEPEND="verify-sig? ( sec-keys/openpgp-keys-kurtgarloff )"
 fi
 
 LICENSE="|| ( GPL-2 GPL-3 )"
@@ -33,7 +41,7 @@ RDEPEND="
 	)
 "
 DEPEND="${RDEPEND}"
-BDEPEND="
+BDEPEND+="
 	test? (
 		lzo? ( app-arch/lzop )
 	)
