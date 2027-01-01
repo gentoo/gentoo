@@ -78,9 +78,9 @@ src_test() {
 }
 
 src_install() {
-	use doc && HTML_DOC=("${BUILD_DIR}/doxydocs/html/")
+	use doc && HTML_DOCS=( doxydoc/html/* )
 
-	emake DESTDIR="${D}" install
+	default
 	find "${ED}" -type f -name '*.la' -delete || die
 
 	# Duplicate junk, and in the wrong location.
