@@ -1,0 +1,28 @@
+Upstream is deliberately pinned to an ancient protobuf via a git submodule, so
+they won't be fixing this in a hurry.
+
+--- a/libraries/protobuf/cmake/CMakeLists.txt
++++ b/libraries/protobuf/cmake/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.5)
++cmake_minimum_required(VERSION 3.5...4.5)
+ 
+ message(WARNING "Calling of cmake with source directory set to \"cmake\" subdirectory of Protocol Buffers project is deprecated. Top-level directory of Protocol Buffers project should be used instead.")
+ 
+--- a/libraries/protobuf/CMakeLists.txt
++++ b/libraries/protobuf/CMakeLists.txt
+@@ -1,5 +1,5 @@
+ # Minimum CMake required
+-cmake_minimum_required(VERSION 3.5)
++cmake_minimum_required(VERSION 3.5...4.5)
+ 
+ if(protobuf_VERBOSE)
+   message(STATUS "Protocol Buffers Configuring...")
+--- a/libraries/libadlmidi/utils/gen_adldata/CMakeLists.txt
++++ b/libraries/libadlmidi/utils/gen_adldata/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required (VERSION 3.2...3.5)
++cmake_minimum_required (VERSION 3.2...4.5)
+ project(gen_adldata CXX)
+ 
+ set(CMAKE_CXX_STANDARD 11)
