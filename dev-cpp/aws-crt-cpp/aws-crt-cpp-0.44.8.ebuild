@@ -1,4 +1,4 @@
-# Copyright 2025-2026 Gentoo Authors
+# Copyright 2025-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -17,14 +17,14 @@ IUSE="test"
 RESTRICT="!test? ( test )"
 
 DEPEND="
-	dev-libs/aws-c-auth:=
+	>=dev-libs/aws-c-auth-1.2.0:=
 	dev-libs/aws-c-cal:=
 	dev-libs/aws-c-common:=
 	dev-libs/aws-c-event-stream:=
 	dev-libs/aws-c-http:=
 	dev-libs/aws-c-io:=
 	dev-libs/aws-c-mqtt:=
-	dev-libs/aws-c-s3:=
+	>=dev-libs/aws-c-s3-1.5.2:=
 	dev-libs/aws-c-sdkutils:=
 	dev-libs/aws-checksums:=
 "
