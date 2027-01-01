@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+# Copyright 1999-2026 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+
+config="/etc/teamspeak3-server/tsserver.yaml"
+directory="/opt/teamspeak3-server"
+name="TeamSpeak3 Server"
+pidfile="/run/${RC_SVCNAME}.pid"
+start_stop_daemon_args="--env TSSERVER_LICENSE=accept"
+
+command="/opt/bin/ts3server"
+command_args="--config-file=${config}"
+command_background="true"
+command_group="teamspeak"
+command_user="teamspeak"
+
+depend() {
+	use mysql
+}

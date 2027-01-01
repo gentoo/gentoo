@@ -1,0 +1,39 @@
+server:
+  accept-license: 1
+  default-voice-port: 9987
+  filetransfer-port: 30033
+  log-path: "/var/log/teamspeak3-server/"
+  log-append: 0
+  license-path: "/opt/teamspeak3-server/"
+  hints-enabled: 1
+  query:
+    timeout: 300
+    skip-brute-force-check: 0
+    buffer-mb: 20
+    log-commands: 0
+    documentation-path: "/opt/teamspeak3-server/serverquerydocs/"
+    ip-allow-list: "query_ip_allowlist.txt"
+    ip-block-list: "query_ip_denylist.txt"
+    raw:
+      enable: 1
+      port: 10011
+      ip:
+        - "0.0.0.0"
+        - "::"
+    ssh:
+      enable: 0
+      port: 10022
+      ip:
+        - "0.0.0.0"
+        - "::"
+      rsa-key: "ssh_host_rsa_key"
+    http:
+      enable: 0
+    https:
+      enable: 0
+  database:
+    sql-path: "/opt/teamspeak3-server/sql/"
+    client-keep-days: 30
+    plugin: "sqlite3"
+    config:
+      connections: 10

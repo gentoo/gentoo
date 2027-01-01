@@ -1,0 +1,15 @@
+[Unit]
+Description=TeamSpeak3 Server
+After=network-online.target
+
+[Service]
+Type=simple
+User=teamspeak
+Group=teamspeak
+WorkingDirectory=/opt/teamspeak3-server
+Environment="LD_LIBRARY_PATH=/opt/teamspeak3-server"
+Environment="TSSERVER_LICENSE=accept"
+ExecStart=/opt/bin/ts3server --config-file=/etc/teamspeak3-server/tsserver.yaml
+
+[Install]
+WantedBy=multi-user.target
