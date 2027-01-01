@@ -1,11 +1,11 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 inherit desktop java-pkg-2 prefix
 
-DOWNLOAD_ID="1176"
+DOWNLOAD_ID="1247"
 MY_DATE="$(ver_cut 4)"
 MY_PN="IPMIView"
 MY_PV="$(ver_cut 1-3)"
