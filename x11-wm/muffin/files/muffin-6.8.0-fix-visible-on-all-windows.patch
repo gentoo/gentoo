@@ -1,0 +1,39 @@
+From b97f3732c3fd35646c79e1520b310f0759b93526 Mon Sep 17 00:00:00 2001
+From: Michael Webster <miketwebster@gmail.com>
+Date: Wed, 16 Dec 2026 11:11:48 -0500
+Subject: [PATCH] window: Don't unstick a window when a transient changes
+ workspace
+
+Activating a dialog moves it to the active workspace, and that move
+also walked the ancestors and unstuck them, so a window lost "Visible
+on all workspaces" when one of its dialogs was presented.
+
+Fixes linuxmint/cinnamon#14233
+---
+ src/core/window.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/core/window.c b/src/core/window.c
+index e4489b781..ba6cb6233 100644
+--- a/src/core/window.c
++++ b/src/core/window.c
+@@ -4214,7 +4214,7 @@ meta_window_activate_full (MetaWindow     *window,
+             }
+         }
+     }
+-  else if (window->transient_for != NULL)
++  else if (window->transient_for != NULL && !window->on_all_workspaces)
+     {
+       /* Move transients to current workspace - preference dialogs should appear over
+          the source window.  */
+@@ -5591,7 +5591,9 @@ static gboolean
+ change_workspace_foreach (MetaWindow *window,
+                           void       *data)
+ {
+-  meta_window_change_workspace_without_transients (window, data);
++  if (!window->on_all_workspaces)
++    meta_window_change_workspace_without_transients (window, data);
++
+   return TRUE;
+ }
+ 

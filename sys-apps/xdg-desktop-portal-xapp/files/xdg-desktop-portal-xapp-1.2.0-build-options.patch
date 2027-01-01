@@ -50,7 +50,7 @@ index 5c4a2b0..6e8e825 100644
  
  built_sources += configure_file(output: 'config.h', configuration: config)
 
-From 8448ace9654e663ad13b87a4e7dca917bd658545 Mon Sep 17 00:00:00 2001
+From dcfa9ac45ea321cc7a4f6832a69fa8f61f7e805e Mon Sep 17 00:00:00 2001
 From: Sparky Bluefang <sparky@bluefang-logic.com>
 Date: Sun, 13 Dec 2026 04:33:42 -0500
 Subject: [PATCH 2/2] Unify systemduserunitdir handling across projects. * Move
@@ -59,21 +59,21 @@ Subject: [PATCH 2/2] Unify systemduserunitdir handling across projects. * Move
  if systemd is disabled and systemduserunitdir is blank.
 
 ---
- data/meson.build  | 18 ++++++++++--------
+ data/meson.build  | 15 +++++++++------
  meson.build       |  7 ++++---
  meson_options.txt |  6 ++++++
- 3 files changed, 20 insertions(+), 11 deletions(-)
+ 3 files changed, 19 insertions(+), 9 deletions(-)
 
 diff --git a/data/meson.build b/data/meson.build
-index 4b127d9..57f0032 100644
+index 4b127d9..f594957 100644
 --- a/data/meson.build
 +++ b/data/meson.build
-@@ -16,14 +16,16 @@ configure_file(
-   install_dir: dbus_service_dir,
+@@ -17,13 +17,16 @@ configure_file(
  )
  
--filename = 'xdg-desktop-portal-xapp'
--# systemd unit
+ filename = 'xdg-desktop-portal-xapp'
++
+ # systemd unit
 -configure_file(
 -  input: filename + '.service.in',
 -  output: filename + '.service',
@@ -81,8 +81,6 @@ index 4b127d9..57f0032 100644
 -  install_dir: systemduserunitdir,
 -)
 +if systemduserunitdir != ''
-+  filename = 'xdg-desktop-portal-xapp'
-+  # systemd unit
 +  configure_file(
 +    input: filename + '.service.in',
 +    output: filename + '.service',
