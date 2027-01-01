@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -21,6 +21,7 @@ KEYWORDS="~amd64"
 RESTRICT="test"
 
 RDEPEND="sys-libs/freeipmi"
+BDEPEND=">=dev-lang/go-1.26.3"
 
 DOCS=(
 	README.md CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md
