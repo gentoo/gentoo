@@ -1,0 +1,11 @@
+--- a/setup.py	2027-01-01 18:00:39.167523804 +0100
++++ b/setup.py	2027-01-01 18:00:52.233370807 +0100
+@@ -10,7 +10,7 @@
+     "src/parser.c",
+ ]
+ if path.exists("src/scanner.c"):
+-    sources.extend("src/scanner.c")
++    sources.append("src/scanner.c")
+ 
+ if system() != "Windows":
+     cflags = ["-std=c11", "-fvisibility=hidden"]
