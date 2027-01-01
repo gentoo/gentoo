@@ -62,6 +62,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}"/${PN}-cmake-min.patch
 	"${FILESDIR}"/${PN}-system-fmt.patch
+	"${FILESDIR}"/${PN}-bash-completions.patch
 )
 
 src_prepare() {

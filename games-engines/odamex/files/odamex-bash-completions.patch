@@ -1,0 +1,29 @@
+From edddbe4cb240320407522db286a301d50812db0d Mon Sep 17 00:00:00 2001
+From: James Le Cuirot <chewi@gentoo.org>
+Date: Fri, 1 Jan 2027 09:27:45 +0000
+Subject: [PATCH] completion: Bash completion filenames should match their
+ commands
+
+They shouldn't have a .bash extension.
+--- a/completion/CMakeLists.txt
++++ b/completion/CMakeLists.txt
+@@ -24,6 +24,7 @@ if(INSTALL_BASH_COMPLETION)
+ 		install(
+ 			FILES "${CMAKE_CURRENT_SOURCE_DIR}/odamex.bash"
+ 			DESTINATION "${CMAKE_INSTALL_DATADIR}/bash-completion/completions"
++			RENAME "odamex"
+ 			COMPONENT client
+ 		)
+ 	endif()
+@@ -33,7 +34,7 @@ if(INSTALL_BASH_COMPLETION)
+ 			FILES
+ 			"${CMAKE_CURRENT_SOURCE_DIR}/odamex.bash"
+ 			DESTINATION "${CMAKE_INSTALL_DATADIR}/bash-completion/completions"
+-			RENAME "odasrv.bash"
++			RENAME "odasrv"
+ 			COMPONENT server
+ 		)
+ 	endif()
+-- 
+2.56.0
+

@@ -20,9 +20,8 @@ they won't be fixing this in a hurry.
    message(STATUS "Protocol Buffers Configuring...")
 --- a/libraries/libadlmidi/utils/gen_adldata/CMakeLists.txt
 +++ b/libraries/libadlmidi/utils/gen_adldata/CMakeLists.txt
-@@ -1,4 +1,4 @@
+@@ -1,4 +1,2 @@
 -cmake_minimum_required (VERSION 3.2...3.5)
-+cmake_minimum_required (VERSION 3.2...4.5)
- project(gen_adldata CXX)
+-project(gen_adldata CXX)
  
  set(CMAKE_CXX_STANDARD 11)
