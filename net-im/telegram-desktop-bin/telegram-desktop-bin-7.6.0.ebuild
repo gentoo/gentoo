@@ -18,7 +18,7 @@ LICENSE="GPL-3-with-openssl-exception"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
-QA_PREBUILT="usr/bin/telegram-desktop"
+QA_PREBUILT="opt/telegram-desktop/*"
 
 RDEPEND="
 	!net-im/telegram-desktop
@@ -46,10 +46,16 @@ src_prepare() {
 }
 
 src_install() {
-	newbin Telegram telegram-desktop
+	exeinto /opt/telegram-desktop
+	newexe Telegram telegram-desktop
+	dosym -r /opt/telegram-desktop/telegram-desktop /usr/bin/telegram-desktop
+
+	exeinto /opt/telegram-desktop/TelegramHelpers
+	doexe TelegramHelpers/TelegramWidgetHelper
+	dostrip -x /opt/telegram-desktop/TelegramHelpers
 
 	insinto /usr/share/TelegramDesktop/externalupdater.d/
-	newins - externalupdater <<<"${EPREFIX}/usr/bin/telegram-desktop"
+	newins - externalupdater <<<"${EPREFIX}/opt/telegram-desktop/telegram-desktop"
 
 	local icon_size
 	for icon_size in 16 32 48 64 128 256 512; do
