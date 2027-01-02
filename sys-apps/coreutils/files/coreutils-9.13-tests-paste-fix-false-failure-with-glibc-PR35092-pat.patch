@@ -1,0 +1,42 @@
+From 65d4a8e964350834374d8931ea0884f5178d14e1 Mon Sep 17 00:00:00 2001
+Message-ID: <65d4a8e964350834374d8931ea0884f5178d14e1.1798853548.git.sam@gentoo.org>
+From: =?UTF-8?q?P=C3=A1draig=20Brady?= <P@draigBrady.com>
+Date: Tue, 29 Dec 2026 17:38:36 -0800
+Subject: [PATCH] tests: paste: fix false failure with glibc PR35092 patched
+
+* tests/paste/multi-byte.sh: Also allow the byte oriented path when
+MB_CUR_MAX is not 1.
+Reported by Collin Funk.
+---
+ tests/paste/multi-byte.sh | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/tests/paste/multi-byte.sh b/tests/paste/multi-byte.sh
+index 1ada82008..396ed8015 100755
+--- a/tests/paste/multi-byte.sh
++++ b/tests/paste/multi-byte.sh
+@@ -114,14 +114,16 @@ if test "$(locale charmap 2>/dev/null)" = CP1255; then
+ 
+   delims=$(env printf '\351\304')
+   paste -s -d "$delims" f3 > out || fail=1
++  env printf '1\3512\3043\n' > exp.b &&
++  env printf '1\351\3042\351\3043\n' > exp.c || framework_failure_
+   if test "$(locale ctype-mb-cur-max 2>/dev/null)" = 1; then
+-    # Since coreutils 9.13 we always take this path
+-    # as the CP1255 charset will be ignored and revert to C
+-    env printf '1\3512\3043\n' > exp || framework_failure_
++    # Ensure the byte oriented path is taken.
++    compare exp.b out || fail=1
+   else
+-    env printf '1\351\3042\351\3043\n' > exp || framework_failure_
++    # Since coreutils 9.13 we generally match exp.b
++    # if the CP1255 charset is ignored and reverts to C
++    compare exp.b out || compare exp.c out || fail=1
+   fi
+-  compare exp out || fail=1
+ fi
+ 
+ Exit $fail
+-- 
+2.98.0
+
