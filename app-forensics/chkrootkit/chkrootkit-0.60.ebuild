@@ -1,4 +1,4 @@
-# Copyright 2022-2026 Gentoo Authors
+# Copyright 2022-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -36,7 +36,7 @@ src_prepare() {
 }
 
 src_compile() {
-	emake CC="$(tc-getCC)" STRIP=/usr/bin/true sense
+	emake CC="$(tc-getCC)" STRIP=/bin/true sense
 }
 
 src_install() {
