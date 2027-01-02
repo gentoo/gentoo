@@ -1,0 +1,11 @@
+--- a/queries/highlights.scm	2027-01-02 09:23:27.942109709 +0100
++++ b/queries/highlights.scm	2027-01-02 09:23:57.576716792 +0100
+@@ -87,7 +87,7 @@
+ 
+ ; Structs and members
+ (member_expression property: (identifier) @property)
+-(struct_expression type: ((expression(identifier)) @type .))
++(struct_expression type: ((expression(identifier)) @type))
+ (struct_field_assignment name: (identifier) @property)
+ 
+ 
