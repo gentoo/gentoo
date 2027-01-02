@@ -44,6 +44,11 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=(
+	"${FILESDIR}/${PN}-3.23.5-001-invalid_memory_allocation_in_roh.patch"
+	"${FILESDIR}/${PN}-3.23.5-002-unchecked_bounds_on_tga.patch"
+)
+
 DOCS=( src/changelog.txt )
 
 src_configure() {

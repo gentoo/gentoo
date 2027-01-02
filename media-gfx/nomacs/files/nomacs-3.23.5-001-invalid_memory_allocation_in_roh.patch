@@ -1,0 +1,36 @@
+From 9aed661459e8fec85a8b3533051704601005de03 Mon Sep 17 00:00:00 2001
+From: Scrubs <scrubbbbs@gmail.com>
+Date: Fri, 18 Dec 2026 11:12:52 -0700
+Subject: [PATCH] fix(loader): invalid memory allocation in roh
+
+---
+ ImageLounge/src/DkCore/DkBasicLoader.cpp | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/ImageLounge/src/DkCore/DkBasicLoader.cpp b/ImageLounge/src/DkCore/DkBasicLoader.cpp
+index 8a09addfa..7f3b42248 100644
+--- a/ImageLounge/src/DkCore/DkBasicLoader.cpp
++++ b/ImageLounge/src/DkCore/DkBasicLoader.cpp
+@@ -594,15 +594,17 @@ bool DkBasicLoader::loadROH(const QString &filePath, QImage &img, QSharedPointer
+     if (!ba || ba->isEmpty())
+         return false;
+ 
+-    int rohW = 4000;
+-    int rohH = 2672;
++    const int rohW = 4000;
++    const int rohH = 2672;
++    if (ba->size() < (2 * rohW * rohH)) {
++        return false;
++    }
++
+     unsigned char fByte; // first byte
+     unsigned char sByte; // second byte
+ 
+     const auto *pData = (const unsigned char *)ba->constData();
+-    auto buffer = std::make_unique<unsigned char>(rohW * rohH);
+-    if (!buffer || ba->size() < (2 * rohW * rohH))
+-        return false;
++    auto buffer = std::make_unique<unsigned char[]>(rohW * rohH);
+ 
+     auto *const buffPtr = buffer.get();
+     for (long long i = 0; i < (rohW * rohH); i++) {
