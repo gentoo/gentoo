@@ -6,7 +6,7 @@ EAPI=8
 inherit linux-mod-r1
 
 # Uses centralised patches from https://github.com/joanbm/broadcom-wl-linux-mainline/
-COMMIT=6b1a7cc8dae345d249359b37dc2920776040beb2
+COMMIT=26cd9efb0a6ee8aee5040a27e4bfa000c8d34743
 
 DESCRIPTION="Broadcom's IEEE 802.11a/b/g/n hybrid Linux device driver"
 HOMEPAGE="https://www.broadcom.com/support/802.11"
