@@ -1,4 +1,4 @@
-# Copyright 2018-2026 Gentoo Authors
+# Copyright 2018-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -37,6 +37,8 @@ EPYTEST_DESELECT=(
 	tests/soft_rw/test_soft_rw_async.py::test_async_leaked_singleton_is_closed_on_teardown
 	tests/soft_rw/test_soft_rw_sync.py::test_leaked_acquired_singleton_is_closed_on_teardown
 	'tests/identity/test_process.py::test_owner_is_stale_dead_owner_by_start_token_reclaimed[another-boot]'
+	# sandbox issues while arch testing
+	tests/identity/test_process.py::test_owner_is_stale_task_name_shaped_like_a_namespace_line_reclaimed
 )
 
 src_prepare() {
