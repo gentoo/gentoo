@@ -8,29 +8,29 @@
 #  https://dl.google.com/linux/chrome-remote-desktop/deb/dists/stable/main/binary-i386/Packages
 #  https://dl.google.com/linux/chrome-remote-desktop/deb/dists/stable/main/binary-amd64/Packages
 # And finally gives you the file name:
-#  pool/main/c/chrome-remote-desktop/chrome-remote-desktop_148.0.7778.58_amd64.deb
+#  pool/main/c/chrome-remote-desktop/chrome-remote-desktop_29.0.1547.32_amd64.deb
 #
 # Use curl to find the answer:
 #  curl -q https://dl.google.com/linux/chrome-remote-desktop/deb/dists/stable/main/binary-amd64/Packages | grep ^Filename
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..13} )
-CHROMIUM_LANGS="am ar bg bn ca cs da de el en-GB en es-419 es et fa fil fi fr gu he hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR pt-PT ro ru sk sl sr sv sw ta te th tr uk vi zh-CN zh-TW"
+PYTHON_COMPAT=( python3_{10..12} )
+PLOCALES="am ar bg bn ca cs da de el en_GB en es_419 es et fa fil fi fr gu he hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt_BR pt_PT ro ru sk sl sr sv sw ta te th tr uk vi zh_CN zh_TW"
 
-inherit unpacker python-single-r1 chromium-2
+inherit unpacker python-single-r1 optfeature plocale
 
 DESCRIPTION="access remote computers via Chrome!"
-PLUGIN_URL="https://remotedesktop.google.com"
+PLUGIN_URL="https://chrome.google.com/remotedesktop"
 HOMEPAGE="https://support.google.com/chrome/answer/1649523
-	https://remotedesktop.google.com"
+	https://chrome.google.com/remotedesktop"
 BASE_URI="https://dl.google.com/linux/chrome-remote-desktop/deb/pool/main/c/${PN}/${PN}_${PV}"
 SRC_URI="amd64? ( ${BASE_URI}_amd64.deb )"
 
 LICENSE="google-chrome"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-IUSE="gnome systemd"
+IUSE=""
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 RESTRICT="bindist mirror"
 
@@ -38,42 +38,22 @@ RESTRICT="bindist mirror"
 RDEPEND="app-admin/sudo
 	${PYTHON_DEPS}"
 # All the libs this package links against.
-#
-# Note: DEBIAN/control says either pkexec or polkit is required as (r)depends,
-# but compatibility with pkexec is not tested on gentoo, so we only support
-# polkit for now.
-#
-# Note: As of May 6, 2026, media-libs/mesa installs libgbm.so.1, which is required
-# by chrome-remote-desktop.
-#
-# Note: There is no guarantee that this package works on non-systemd or non-GNOME
-#       environments, because the .deb package itself depends on systemd and gsettings-
-#       desktop-schemas. gnome and systemd-related packages are set as conditional
-#       packages just for package backward compatibility and for those who wants to try
-#       it in such environments.
 RDEPEND+="
 	>=dev-libs/expat-2
 	dev-libs/glib:2
 	dev-libs/nspr
 	dev-libs/nss
-	gnome? ( gnome-base/gsettings-desktop-schemas )
 	$(python_gen_cond_dep '
-		dev-python/dbus-python[${PYTHON_USEDEP}]
-		dev-python/packaging[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/pyxdg[${PYTHON_USEDEP}]
 	')
 	media-libs/fontconfig
 	media-libs/freetype:2
-	media-libs/mesa
 	sys-apps/dbus
-	systemd? ( sys-apps/systemd )
-	sys-auth/polkit
 	sys-devel/gcc
 	sys-libs/glibc
 	sys-libs/libutempter
 	sys-libs/pam
-	sys-process/psmisc
 	x11-apps/xdpyinfo
 	x11-apps/setxkbmap
 	x11-libs/cairo
@@ -93,12 +73,8 @@ RDEPEND+="
 # - The Xorg invocation uses absolute paths with -logfile & -config which are rejected.
 # - The config takes over the active display in addition to starting up a virtual one.
 RDEPEND+="
+	x11-apps/xauth
 	x11-base/xorg-server[xvfb]"
-# Although DEBIAN/control says xrandr is optional, it's mandatory for xvfb because the buggy
-# _launch_xvfb() function in chrome-remote-desktop always fails if xrandr is unavailable,
-# as subprocess.call("xrandr", ...) raises an exception in such case.
-RDEPEND+="
-	x11-apps/xrandr"
 BDEPEND="$(unpacker_src_uri_depends)"
 
 S=${WORKDIR}
@@ -107,7 +83,6 @@ QA_PREBUILT="/opt/google/chrome-remote-desktop/*"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-91.0.4472.10-always-sudo.patch #541708
-	"${FILESDIR}"/${PN}-148.0.7778.58-fix-xsessions-path.patch
 )
 
 src_prepare() {
@@ -121,11 +96,13 @@ src_prepare() {
 	cd remoting_locales
 	# These isn't always included.
 	rm -f fake-bidi* || die
+	PLOCALES=${PLOCALES//_/-} plocale_find_changes "${PWD}" '' '.pak'
 }
 
 src_install() {
 	pushd opt/google/chrome-remote-desktop/remoting_locales >/dev/null || die
-	chromium_remove_language_paks
+	rm_pak() { local l=${1//_/-}; rm "${l}.pak" "${l}.pak.info"; }
+	plocale_for_each_disabled_locale rm_pak
 	popd >/dev/null
 
 	insinto /etc
@@ -135,12 +112,7 @@ src_install() {
 	insinto /opt
 	doins -r opt/google
 	chmod a+rx "${ED}"/opt/google/${PN}/* || die
-
-	insinto /usr/lib/systemd
-	doins -r lib/systemd/system
-
-	insinto /usr/share
-	doins -r usr/share/wireplumber
+	fperms +s /opt/google/${PN}/user-session
 
 	dodir /etc/pam.d
 	dosym system-remote-login /etc/pam.d/${PN}
@@ -151,12 +123,9 @@ src_install() {
 	newconfd "${FILESDIR}"/${PN}.conf.d ${PN}
 }
 
-pkg_setup() {
-	python_setup
-	chromium_suid_sandbox_check_kernel_config
-}
-
 pkg_postinst() {
+	optfeature "Dynamic resolution changes" "x11-apps/xrandr"
+
 	if [[ -z ${REPLACING_VERSIONS} ]] ; then
 		elog "Two ways to launch the server:"
 		elog "(1) access an existing desktop"
@@ -167,17 +136,13 @@ pkg_postinst() {
 		elog "(2) headless system"
 		elog "    (a) install the Chrome plugin on the client:"
 		elog "        ${PLUGIN_URL}"
-		elog "    (b) open the headless setup wizard on the client:"
-		elog "        ${PLUGIN_URL}/headless"
-		elog "    (c) proceed with the wizard and run the setup command for Debian Linux"
-		elog "    (d) on the client, connect to the server"
+		elog "    (b) run ${EPREFIX}/opt/google/chrome-remote-desktop/start-host --help to get the auth URL"
+		elog "    (c) when it redirects you to a blank page, look at the URL for a code=XXX field"
+		elog "    (d) run start-host again, and past the code when asked for an authorization code"
+		elog "    (e) on the client, connect to the server"
 		elog
 		elog "Configuration settings you might want to be aware of:"
-		elog "  ~/.xsession - shell script to start your session"
+		elog "  ~/.${PN}-session - shell script to start your session"
 		elog "  /etc/init.d/${PN} - script to auto-restart server"
-		elog
-		elog "For example, run the following commands to set up X session for GNOME:"
-		elog "  echo -e '#!/bin/sh\\n\\nexec /etc/X11/Sessions/Gnome' > .xsession"
-		elog "  chmod +x .xsession"
 	fi
 }
