@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -124,6 +124,10 @@ src_prepare() {
 		-e 's/from harness.results import test_fail/&, test_skipped/' \
 		-e '/def.*$/a\    test_skipped("test skipped, fails w/ SELinux")' \
 		testsuite/tests/metadata/backup-deleted-directory-attributes.py || die
+	# Fails if uname -p output contains '/'
+	sed -i \
+		-e 's/uname -p/uname -m/' \
+		packaging/solaris/build_pkg.sh || die
 
 	if [[ ${PV} == *9999 || -n ${RSYNC_NEEDS_AUTOCONF} ]] ; then
 		eaclocal -I m4
