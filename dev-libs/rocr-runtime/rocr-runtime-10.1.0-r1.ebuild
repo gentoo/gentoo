@@ -1,19 +1,19 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-LLVM_COMPAT=( 20 )
+LLVM_COMPAT=( 23 )
 
-inherit cmake flag-o-matic llvm-r1
+inherit cmake flag-o-matic llvm-r2
 
 if [[ ${PV} == *9999 ]] ; then
 	EGIT_REPO_URI="https://github.com/ROCm/ROCR-Runtime/"
 	inherit git-r3
 	S="${WORKDIR}/${P}"
 else
-	SRC_URI="https://github.com/ROCm/ROCR-Runtime/archive/rocm-${PV}.tar.gz -> ${P}.tar.gz"
-	S="${WORKDIR}/ROCR-Runtime-rocm-${PV}"
+	SRC_URI="https://github.com/ROCm/rocm-systems/releases/download/therock-${PV%.0}/${PN}.tar.gz -> ${P}.tar.gz"
+	S="${WORKDIR}/${PN}"
 	KEYWORDS="~amd64"
 fi
 
@@ -35,11 +35,11 @@ DEPEND="${COMMON_DEPEND}
 	")
 "
 RDEPEND="${DEPEND}"
-BDEPEND="app-editors/vim-core"
-	# vim-core is needed for "xxd"
+BDEPEND="dev-util/xxd"
 
 PATCHES=(
-	"${FILESDIR}/${PN}-6.3.0-use-system-hsakmt.patch"
+	"${FILESDIR}/${PN}-10.1.0-use-system-hsakmt.patch"
+	"${FILESDIR}/${PN}-10.1.0-resume-timestamps.patch"
 )
 
 # skip false positive detection in samples, bug #958188
@@ -65,6 +65,7 @@ src_configure() {
 
 	local mycmakeargs=(
 		-DCMAKE_DISABLE_FIND_PACKAGE_rocprofiler-register=ON
+		-Wno-dev
 	)
 
 	cmake_src_configure

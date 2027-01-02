@@ -35,8 +35,7 @@ DEPEND="${COMMON_DEPEND}
 	")
 "
 RDEPEND="${DEPEND}"
-BDEPEND="app-editors/vim-core"
-	# vim-core is needed for "xxd"
+BDEPEND="dev-util/xxd"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-7.2.0-use-system-hsakmt.patch"
