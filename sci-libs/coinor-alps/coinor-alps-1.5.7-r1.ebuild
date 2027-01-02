@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=7
@@ -20,6 +20,8 @@ BDEPEND="
 	virtual/pkgconfig
 	doc? ( app-text/doxygen[dot] )
 	test? ( sci-libs/coinor-cgl )"
+
+PATCHES=( "${FILESDIR}"/${P}-clang++.patch )
 
 src_prepare() {
 	default

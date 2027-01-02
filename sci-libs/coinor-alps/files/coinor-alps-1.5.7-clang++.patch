@@ -1,0 +1,11 @@
+--- a/src/AlpsSearchStrategyBase.h	2027-01-02 12:25:25.064564838 +0100
++++ b/src/AlpsSearchStrategyBase.h	2027-01-02 12:31:14.810484567 +0100
+@@ -94,7 +94,7 @@
+     int getType(){ return type_; }
+     
+     /** Set type of strategy */
+-    void setType(int t) { type_ = t; }
++    void setType(int t) { type_ = static_cast<AlpsSearchType>(t); }
+ };
+ 
+ //#############################################################################
