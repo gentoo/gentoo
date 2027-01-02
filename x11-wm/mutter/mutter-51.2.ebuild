@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -148,7 +148,12 @@ BDEPEND="
 "
 
 PATCHES=(
+	# https://gitlab.gnome.org/GNOME/mutter/-/work_items/5070
 	"${FILESDIR}"/${PN}-50.3-meta-wayland-touch.patch
+
+	# https://gitlab.gnome.org/GNOME/mutter/-/work_items/5070
+	"${FILESDIR}"/${PN}-51.2-remote-desktop-clipboard.patch
+
 	# monitor-backlight sysfs subtests rely on umockdev uevents, which fail
 	# under sandbox
 	"${FILESDIR}"/${PN}-51.2-skip-monitor-backlight-test.patch

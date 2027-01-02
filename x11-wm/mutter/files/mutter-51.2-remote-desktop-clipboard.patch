@@ -1,0 +1,25 @@
+Move core/meta-selection-source-remote.{c,h} out of the
+have_remote_desktop conditional in src/meson.build so
+backends/meta-clipboard-session.c (also used unconditionally by
+meta-input-capture-session.c) links properly when -Dremote_desktop=false.
+Bug: https://gitlab.gnome.org/GNOME/mutter/-/work_items/5070
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -345,6 +345,8 @@
+   'core/meta-selection.c',
+   'core/meta-selection-source.c',
+   'core/meta-selection-source-memory.c',
++  'core/meta-selection-source-remote.c',
++  'core/meta-selection-source-remote.h',
+   'core/meta-session-manager.c',
+   'core/meta-session-state.c',
+   'core/meta-sound-player.c',
+@@ -470,8 +472,6 @@
+     'backends/meta-stream-window.h',
+     'backends/meta-stream.c',
+     'backends/meta-stream.h',
+-    'core/meta-selection-source-remote.c',
+-    'core/meta-selection-source-remote.h',
+   ]
+ endif
+ 
