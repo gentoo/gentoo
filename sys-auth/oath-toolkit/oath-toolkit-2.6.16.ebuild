@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -76,6 +76,19 @@ src_configure() {
 }
 
 src_test() {
+	# Whitespace changes with xmlsec-1.3.14
+	# https://codeberg.org/oath-toolkit/oath-toolkit/issues/125
+	if has_version ">=dev-libs/xmlsec-1.3.14" ; then
+		cat <<-EOF > pskctool/tests/tst_libexamples2.sh || die
+		#!/bin/sh
+		exit 77
+		EOF
+		cat <<-EOF > pskctool/tests/tst_sign.sh || die
+		#!/bin/sh
+		exit 77
+		EOF
+	fi
+
 	# Without -k, it will bail out after the first testsuite failure,
 	# skipping the other testsuites. as they are mostly independent, this sucks.
 	emake -k check
