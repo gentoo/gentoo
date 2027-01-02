@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -63,6 +63,7 @@ PATCHES=(
 	"${FILESDIR}"/netpbm-11.1.0-fix-clang-O2.patch
 	"${FILESDIR}"/netpbm-11.6.1-incompatible-pointer-types.patch
 	"${FILESDIR}"/netpbm-11.17.0-jpegxl-optional.patch
+	"${FILESDIR}"/netpbm-11.17.0-fix-openmp.patch
 )
 
 netpbm_libtype() {

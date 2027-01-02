@@ -1,0 +1,16 @@
+Fix building with openmp
+https://bugs.gentoo.org/989700
+
+--- a/editor/specialty/pampaintspill.c
++++ b/editor/specialty/pampaintspill.c
+@@ -529,8 +529,9 @@
+ 
+     prog_init(&progressReporter, pamP->height);
+ 
++    rowsCompleteCt = 0;
+     #pragma omp parallel for
+-    for (row = 0, rowsCompleteCt = 0; row < pamP->height; ++row) {
++    for (row = 0; row < pamP->height; ++row) {
+         struct Coords         target;
+         double *              newColor;   /* malloc'ed */
+         struct DistanceList * distancesP; /* malloc'ed */
