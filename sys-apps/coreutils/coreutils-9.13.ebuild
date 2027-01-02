@@ -252,6 +252,14 @@ src_test() {
 			#tests/touch/not-owner
 			#tests/touch/not-owner.sh
 		)
+
+		# Fails under sandbox, needs investigation to see if the strace
+		# check needs loosening to accept what sandbox does, or whether
+		# it's a sandbox bug.
+		cat > tests/df/open.sh <<-EOF || die
+		#!/bin/sh
+		exit 77
+		EOF
 	fi
 
 	! tc-has-64bit-time_t && [[ ${enable_year2038} == "no" ]] && xfail_tests+=( test-year2038 )
