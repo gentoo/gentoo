@@ -22,7 +22,7 @@ S=${WORKDIR}/${MY_PN}-${PV}
 
 LICENSE="BSD-2"
 SLOT="0"
-KEYWORDS="amd64 ~arm64"
+KEYWORDS="amd64 arm64"
 
 # Tests require NGINX to be built with debug and WebDAV enabled
 BDEPEND="test? ( www-servers/nginx[debug(-),nginx_modules_http_dav(-)] )"
